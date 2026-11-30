@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#3d5a52">
+<title>男女を分ける線は、何のためにあるのか――競技・浴場・トイレで、性自認と身体の扱いを考える</title>
+<style>
+  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
+     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
+  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
+  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
+     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">論考</p>
+<h1>男女を分ける線は、何のためにあるのか<br>――競技・浴場・トイレで、性自認と身体の扱いを考える</h1>
+<p class="subtitle">The Purposes of Sex Separation: Gender Identity and the Body in Sport, Bathing Facilities and Toilets</p>
+<div class="lede"><p>結論から述べる。体の性と性自認は区別できるが、性自認が身体と無関係に生じるという考えは研究に支えられていない。しかも、原因の研究がどこまで進んでも、誰がどの競技枠や部屋を使うかは決まらない。決め手は、区分が何のためにあるかである。競技の公平と安全や、裸になる場所のプライバシーは身体にかかわる目的なので、性自認の申告だけを基準にすると、基準と目的が切れる。ただし、身体を基準にする線は、外れる人の道を用意し、負担を一部の人に集めないという条件を伴わなければならない。</p></div>
+<div class="meta"><strong>【方法と限界】</strong> 2026-11-30 作成。同日までに確かめた公開情報に基づく。裁判所の判決文、行政の通知、競技団体と国際機関の資料、査読誌の論文、報道を参照した。論文の多くは要旨で確かめたもので、全文は検討していない。 IOC の 2026 年の方針は、公式の全文ではなく、 EU 理事会の文書、報道、米連邦最高裁判決の引用で確かめた。体系的な文献調査ではなく、反対の結果を示す研究を見落としている可能性がある。「本稿の評価」「筆者の推論」「試案」と記した箇所は、事実の記述ではなく、筆者の判断である。</div>
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">二つの現場、一つの問い</a></li>
+<li><a href="#sec2">言葉を分ける――性別、性自認、不一致</a></li>
+<li><a href="#sec3">性自認は、身体からどこまで独立しているのか</a>
+<ol>
+<li><a href="#sec3-1">一つの言い方に混じる五つの主張</a></li>
+<li><a href="#sec3-2">区別はできるが、切り離せない</a></li>
+<li><a href="#sec3-3">脳を調べても、判定はできない</a></li>
+<li><a href="#sec3-4">変わるかどうかは、どの集団かによる</a></li>
+</ol>
+</li>
+<li><a href="#sec4">線の目的は、場面ごとに違う</a></li>
+<li><a href="#sec5">競技――身体の差は、どこまで残るのか</a>
+<ol>
+<li><a href="#sec5-1">思春期がつくる差</a></li>
+<li><a href="#sec5-2">テストステロンを抑えたあと</a></li>
+<li><a href="#sec5-3">数字が決めないこと</a></li>
+</ol>
+</li>
+<li><a href="#sec6">浴場・更衣室・トイレ――利益と、その手段</a>
+<ol>
+<li><a href="#sec6-1">守る利益は、どこで認められているか</a></li>
+<li><a href="#sec6-2">手段になると、結論が分かれる</a></li>
+<li><a href="#sec6-3">安全と孤立の証拠は、両側とも限られる</a></li>
+</ol>
+</li>
+<li><a href="#sec7">制度は、どこに線を引いてきたのか</a>
+<ol>
+<li><a href="#sec7-1">二つの流れを一本の年表にする</a></li>
+<li><a href="#sec7-2">線は一方向に動いたのか</a></li>
+</ol>
+</li>
+<li><a href="#sec8">反対説と、論理の飛躍を点検する</a>
+<ol>
+<li><a href="#sec8-1">「外すのは、参加の権利の侵害だ」</a></li>
+<li><a href="#sec8-2">「体格も才能も遺伝なのに、なぜ性差だけを問題にするのか」</a></li>
+<li><a href="#sec8-3">「該当する人はごくわずかで、問題は誇張されている」</a></li>
+<li><a href="#sec8-4">「違和感を覚えるのは常識だから、共有は許されない」</a></li>
+<li><a href="#sec8-5">「生まれつきの要因があるのだから、性自認に従うべきだ」</a></li>
+<li><a href="#sec8-6">「遺伝子検査で一律に決めれば、争いはなくなる」</a></li>
+</ol>
+</li>
+<li><a href="#sec9">筆者の試案</a>
+<ol>
+<li><a href="#sec9-1">競技の基準を比べる</a></li>
+<li><a href="#sec9-2">場面ごとの線</a></li>
+<li><a href="#sec9-3">代わりの設備を、孤立の場所にしない</a></li>
+</ol>
+</li>
+<li><a href="#sec10">結論と、残る課題</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 二つの現場、一つの問い</h2>
+<p>2022 年、全米大学体育協会 (NCAA) の女子 500 ヤード自由形で、トランスジェンダー女性の選手が全米の頂点に立った。 2025 年 7 月、所属していた大学は米教育省と合意し、この選手に敗れた女性選手へ記録と称号を戻して、影響を受けた選手に謝罪することになった。当時の出場は、大会時点の NCAA の規定に沿ったものだった。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup></p>
+<p>もう一つの現場は、米アイダホ州の高校のトイレである。公立学校のトイレと更衣室を性別で区切る州法をめぐる訴訟で、影響を受けると申告していたトランスジェンダーの生徒の一人が、 2026 年 1 月に自ら命を絶った。裁判所への提出書類に基づく報道である。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 同じ高校では、トランスジェンダーではない女子生徒が、法の執行が止まっていた 2025 年に女子トイレでトランスジェンダーの同級生と二度居合わせ、不適切な行為があったと訴えた。同級生は否定した。学区は 2026 年 9 月、過失を認めないまま 34,000 ドル（弁護士費用 24,000 ドルを含む）を支払うことで和解した。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup><sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup></p>
+<div class="note"><p>一人の死の原因を、一つの法律に帰すことはできない。両者の因果関係を独立に検証した資料は、本稿の調べた範囲にない。つらい気持ちを抱えている場合は、厚生労働省の「まもろうよ こころ」に、電話で相談できる窓口がまとめられている。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></p></div>
+<p>二つの現場は、遠く離れて見える。一方では女性の枠を守れという訴えが起き、他方では別扱いされる側の孤立と、居合わせる側の不安の両方が訴えられた。それでも争点の形は同じである。男女を分ける線のところで、性自認と身体のどちらを基準にするのか。</p>
+<p>この問いは、賛否の前に「何のために分けるのか」を問わなければ解けない。本稿は、線の引き方を次の三つの物差しで比べる。</p>
+<ul>
+<li>目的との整合<br>基準は、区分の目的と関係する特性を測っているか。</li>
+<li>代わりの道<br>基準から外れる人に、参加し利用する別の手段があるか。</li>
+<li>不利益の偏り<br>負担が、特定の人々だけに集まっていないか。</li>
+</ul>
+<p>扱うのは、男女で区切られた競技と、体を扱う共用の場所である。生活や雇用で性自認を尊重することの是非、医療のあり方、性分化疾患の選手の扱いの詳細には立ち入らない。性自認を尊重することと、特定の場所に別の基準を置くことは、それだけでは矛盾しない。物差しを当てる前に、言葉をそろえる必要がある。</p>
+
+<h2 id="sec2">2. 言葉を分ける――性別、性自認、不一致</h2>
+<dl class="words">
+<dt>性別 (sex)</dt><dd>染色体、遺伝子の働き、ホルモン、生殖器の構造などの、生物学的な属性の集まり。世界保健機関 (WHO) の説明による。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></dd>
+<dt>ジェンダー (gender)</dt><dd>社会的に作られた、女性や男性の特徴。規範や役割を含み、社会と時代で異なる。 <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></dd>
+<dt>性自認 (gender identity)</dt><dd>深く感じられる、個人の内面のジェンダーの経験。 WHO は、生まれ持つもので、身体や出生時に指定された性と一致することも、しないこともあると説明する。 <sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup></dd>
+<dt>性別不合 (gender incongruence)</dt><dd>国際疾病分類 ICD-11 の用語。経験しているジェンダーと指定された性の不一致を指す。 ICD-11 は、これを精神疾患の章から外した。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></dd>
+<dt>性別違和 (gender dysphoria)</dt><dd>米国精神医学会の診断名。不一致に伴う、臨床的に意味のある苦痛や支障を指す。同学会は、トランスジェンダーであること自体は精神医学の診断ではないとしている。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup></dd>
+<dt>トランスジェンダー女性</dt><dd>出生時に男性とされ、性自認が女性である人。</dd>
+<dt>性分化疾患 (DSD)</dt><dd>染色体、性腺、性器などの発達が、典型的な男女の型と異なる状態の総称。トランスジェンダーとは別の概念である。</dd>
+</dl>
+<p>定義に「生まれ持つ」と書かれていても、原因が解明されたことにはならない。哲学では、「女性」という語が何を指すかも争われている。成人の人間の雌を指すとする議論と、トランスジェンダーの人々の自己認識を出発点に受け止めるべきだとする議論が並ぶ。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 言葉をどう定めても、誰がどの枠や部屋を使うかは自動的には決まらない。まず確かめられるのは、性自認が身体とどう結びついているかである。</p>
+
+<h2 id="sec3">3. 性自認は、身体からどこまで独立しているのか</h2>
+<h3 id="sec3-1">3.1 一つの言い方に混じる五つの主張</h3>
+<p>「体の性と心の性は別々にある」という言い方には、強さの違う主張が混じる。分けないまま賛否を問うと、論者ごとに別のものを肯定し、別のものを否定することになる。先に本稿の評価を示す。</p>
+<table class="cards">
+<thead><tr><th>主張</th><th>内容</th><th>本稿の評価</th></tr></thead>
+<tbody>
+<tr><td data-label="主張">① 区別</td><td data-label="内容">体の性と性自認は別の項目で、一致しない人がいる。</td><td data-label="本稿の評価">支持される。診断と定義に取り入れられている。</td></tr>
+<tr><td data-label="主張">② 因果の独立</td><td data-label="内容">性自認は、体と無関係に生じる。</td><td data-label="本稿の評価">支持されない。多くの人で両者は一致し、生物学的な要因の関与も示されている。</td></tr>
+<tr><td data-label="主張">③ 生物学的な寄与</td><td data-label="内容">性自認の形成には、生まれつきの要因がかかわる。</td><td data-label="本稿の評価">一定の根拠がある。仕組みは解明されていない。</td></tr>
+<tr><td data-label="主張">④ 脳の性</td><td data-label="内容">体と逆の型の脳があり、それが性自認を決める。</td><td data-label="本稿の評価">確立していない。研究の結果は単純な型に収まらない。</td></tr>
+<tr><td data-label="主張">⑤ 区分の規範</td><td data-label="内容">性自認に従って、人を区分すべきである。</td><td data-label="本稿の評価">科学だけでは決まらない。目的と制度の問いである。</td></tr>
+</tbody>
+</table>
+
+<h3 id="sec3-2">3.2 区別はできるが、切り離せない</h3>
+<p>①は、現在の診断の枠組みの前提である。性別不合も性別違和も、指定された性と性自認がずれうることを前提にする。 <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup><sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup> 一方で、ずれる人は少数である。米国の調査機関 Pew Research Center の 2022 年の調査（成人 10,188 人）では、性自認が出生時の性と異なる人（トランスジェンダーまたはノンバイナリー）は 1.6% だった。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></p>
+<p>②を検討する手がかりの一つは、性分化疾患の追跡である。先天性副腎過形成は、胎児期に多量の男性ホルモンにさらされる状態を含む。染色体が女性型の患者についての文献の総括では、女児として育てられた 250 人の 94.8% が、のちに女性としての性自認を持ち、性別違和を感じなかった。深刻な問題があった 13 人 (5.2%) の割合は、一般の女性が男性へ移行する頻度より高い。男児として育てられた 33 人では、 4 人 (12.1%) に深刻な問題が報告された。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup></p>
+<p>総排泄腔外反症というまれな先天疾患では、向きの違う結果が出ている。染色体が男性型の 16 人を調べた研究で、出生直後に女性とされた 14 人のうち 8 人が、追跡中に自分は男性だと表明した。男性として育てられた 2 人は、男性のままだった。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 前者では多くが育てられた性に沿い、後者では手術と育て方を女性にそろえても半数を超える人が沿わなかった。筆者は、身体の条件と育つ環境の双方がかかわり、どちらか一方では決まらないと解釈する。いずれもまれな状態の小さな集団で、一般の人にそのまま当てはめることはできない。</p>
+<p>双子の症例報告をまとめた総説では、一卵性の 23 組のうち 9 組 (39.1%) で、二人とも性同一性障害（当時の診断名）だった。同性の二卵性の 21 組には、一致する組がなかった。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 遺伝の関与を示唆するが、一卵性でも一致は半数に届かない。症例報告の集まりなので、偏りのおそれもある。行動遺伝学の総説は、性自認を、多数の遺伝子を含む多くの要因がかかわる形質だとする仮説を示した。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 米国内分泌学会は 2020 年の立場表明で、性自認の根底に持続的な生物学的要素があることを示す科学的根拠が相当に現れたと述べ、同時に、具体的な仕組みは完全には理解されていないと記した。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup></p>
+<p>③と②の違いが要点である。性自認に生物学的な基盤があるという主張は、性自認が体から切り離されて存在するという主張ではない。基盤があるなら、性自認もまた、脳を含む体の働きに根を持つことになる。</p>
+
+<h3 id="sec3-3">3.3 脳を調べても、判定はできない</h3>
+<p>1995 年、死後の脳を調べた研究が注目された。分界条床核という部位の一部は男性で女性より大きく、出生時は男性で女性として生きることを望んだ人々では、女性の大きさだったという。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> ところが同じ研究グループの 2002 年の研究では、この部位の男女差が統計的に明確になるのは成人期だった。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 子どもの頃から違和を訴える人がいる以上、成人の脳に見えた差を原因とみなすには慎重さが要る。これは筆者の推論である。</p>
+<p>2021 年の国際共同研究は、ホルモン治療を受けていないトランスジェンダーの人とそうでない人、計 803 人の脳構造を比べた。トランスジェンダーの人々の脳は、男女のどちらかの側へずれるだけではなく、独自の特徴を持つとみられた。 <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> そもそも脳を二つの型に分けられるかにも論争がある。 1,400 以上の脳を解析した研究は、男女の平均差はあるが分布の重なりは大きく、多くの脳は両方の特徴が混じる「モザイク」だと報告した。 <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> これには、特徴の組み合わせから男女を判別できるという反論と、用いた手法では大きく一貫した性差も検出できないという反論が出ている。 <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup><sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 現状では、一人の脳を調べて性自認を判定することはできない。</p>
+
+<h3 id="sec3-4">3.4 変わるかどうかは、どの集団かによる</h3>
+<p>オランダの研究は、 12 歳未満で性別違和のため受診し、思春期まで追跡した 127 人を調べた。違和が続いた人と続かなかった人がおり、子ども期の違和の強さが持続を予測する重要な要因だった。 <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 北米の研究は、幼少期に名前や服装などの社会的な性別移行をした 317 人を追った。平均 5 年後、一度でも再び移行した人は 7.3% で、 94% は男女いずれかのトランスジェンダーを、 2.5% は出生時の性と同じ性を自認していた。 <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 集め方も条件も違う集団なので、一方の数字で他方は否定できない。「性自認は決して変わらない」とも「子どもの性自認は大半が変わる」とも、一般化はできない。</p>
+<div class="point"><p>体の性と性自認は区別できる。しかし無関係に生じるとはいえず、仕組みは未解明である。そして、仕組みがすべて解明されても、誰がどの更衣室を使い、どの競技枠に出るかは決まらない。決めるには、線が何を守るのかを問う必要がある。</p></div>
+
+<h2 id="sec4">4. 線の目的は、場面ごとに違う</h2>
+<p>競技の体重別階級は体重で、年齢別クラスは年齢で区切る。区分の基準は、区分の目的にかかわる特性で選ぶのが原則である。「男女で分ける」と一言でいっても、場面が違えば目的も、目的にかかわる特性も違う。次の表は筆者の整理である。</p>
+<table class="cards">
+<thead><tr><th>場面</th><th>分ける目的</th><th>目的にかかわる特性</th></tr></thead>
+<tbody>
+<tr><td data-label="場面">エリート競技、対人接触のある競技</td><td data-label="分ける目的">公平な勝負、安全、女性の機会の確保。</td><td data-label="目的にかかわる特性">筋量、筋力、体格、骨格、血液の酸素運搬能力。</td></tr>
+<tr><td data-label="場面">公衆浴場、共用の更衣室とシャワー</td><td data-label="分ける目的">裸の体を見られないこと、見せられないこと。</td><td data-label="目的にかかわる特性">外から見える身体の特徴。</td></tr>
+<tr><td data-label="場面">個室が並ぶ共用トイレ</td><td data-label="分ける目的">居合わせる不安への配慮と、誰もが使えること。</td><td data-label="目的にかかわる特性">体が見える度合いは低い。利害は場所と事情で変わる。</td></tr>
+<tr><td data-label="場面">独立した一人用の個室</td><td data-label="分ける目的">誰もが使えること。</td><td data-label="目的にかかわる特性">区分する必要が小さい。</td></tr>
+</tbody>
+</table>
+<p>性自認は内面の感覚で、それだけでは筋量も外見も変えない。ホルモン療法や手術は身体を変えるが、その効果は治療の内容と時期で決まる。ここから二つのことがいえる。第一に、性自認の申告だけを基準にすると、競技と裸になる場所では、基準と目的が切れる。第二に、目的が違う以上、同じ人が場所によって違う基準で扱われても、矛盾ではない。</p>
+<div class="point"><p>基準は性自認の「真偽」を判定する道具ではなく、その場所の目的にかかわる特性を測る道具である。これは筆者の推論で、基準は目的と関連するべきだという原則に立つ。</p></div>
+<p>では、目的にかかわる身体の差は、実際にどれほど大きいのか。競技から確かめる。</p>
+
+<h2 id="sec5">5. 競技――身体の差は、どこまで残るのか</h2>
+<h3 id="sec5-1">5.1 思春期がつくる差</h3>
+<p>思春期の前には、血中テストステロン濃度にも競技成績にも男女差がほとんどない。思春期以降、男性の濃度は女性の 15 倍を超え、筋量、筋力、ヘモグロビン濃度の差を生む。内分泌学者らの総説は、成績の差を走と水泳で 10 〜 12% 、跳躍で約 20% と整理した。 <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> 別の総説は、差は競技によって 10 〜 50% に達し、筋量や瞬発力、とくに上半身に頼る種目で大きいとする。 <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> 問題は、男性としての思春期を経たあとにホルモンを抑えると、この差がどうなるかである。</p>
+
+<h3 id="sec5-2">5.2 テストステロンを抑えたあと</h3>
+<ul>
+<li>血液<br>24 件の研究の系統的レビューでは、ホルモン療法の開始から 4 か月で、トランスジェンダー女性のヘモグロビン濃度は女性と同等になった。 <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup></li>
+<li>筋力と筋量<br>同じレビューでは、 12 か月で筋力、除脂肪量、筋面積が有意に減るが、 36 か月後でも女性の値を上回った。 36 か月まで調べたデータは少ない。 <sup id="fnref-26-2"><a href="#ref-26">[26]</a></sup> 別の総説は、 12 か月の減少を約 5% とした。 <sup id="fnref-25-2"><a href="#ref-25">[25]</a></sup></li>
+<li>走力<br>米空軍のトランスジェンダー女性 46 人の記録では、治療前の 1.5 マイル走は女性の平均より 21% 速かった。 1 年後も走る速度は 9% 上回り、 2 年後の比較でも 12% 速かった。一方、腕立て伏せと上体起こしの差は 2 年で消えた。 <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup></li>
+<li>新しいメタ分析<br>2026 年に公表された 52 研究（ 6,485 人）の統合では、女性と比べて、体重比の除脂肪量、上半身と下半身の筋力、最大酸素摂取量に統計的に明確な差はなかった。除脂肪量そのものは多かった。著者らは、根拠の多くは確実性が低いとしたうえで、生来の競技上の優位という説を支持しないと結論した。 <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> この論文には 2026 年に訂正が 2 回出ている（訂正の内容は本稿では未確認）。 <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup></li>
+</ul>
+<div class="caution"><p>どの研究にも大きな限界がある。標本は小さく、鍛えた競技者を直接追った研究は乏しい。ワールドラグビーは、指針の根拠にした研究が、競技の訓練を受けていないトランスジェンダー女性を調べたものであることを認めたうえで、結論を導くには足りると判断した。 <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 「差は残る」と「差は見られない」の対立は、何を、誰について、どの指標で測ったかの違いを含んでいる。</p></div>
+
+<h3 id="sec5-3">5.3 数字が決めないこと</h3>
+<p>筆者の読みでは、血液の指標は比較的早く女性の水準になり、筋力や体格の指標は項目と研究によって結果が分かれる。国際オリンピック委員会 (IOC) は 2026 年の方針で、テストステロンの抑制やホルモン治療が男性の競技上の優位をなくすという根拠はないとした。米連邦最高裁は同年の判決でこの記述を引き、医学と科学の論争は決着していないと述べた。 <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup> 上のメタ分析は、反対の向きの結論を出している。 <sup id="fnref-28-2"><a href="#ref-28">[28]</a></sup></p>
+<p>研究が一致しても、残る問いがある。どれほどの有利なら許容するのか。身体がぶつかる競技では、公平のほかに安全も加わる。ワールドラグビーは、体の大きさと速さの差がタックル時の首や頭への負荷を左右するという解析を挙げ、男性の思春期を経たトランスジェンダー女性を女子の試合から外した。 <sup id="fnref-30-2"><a href="#ref-30">[30]</a></sup> どこまでの危険と有利を引き受けるかは、測定値だけでは決まらない価値判断である。</p>
+
+<h2 id="sec6">6. 浴場・更衣室・トイレ――利益と、その手段</h2>
+<h3 id="sec6-1">6.1 守る利益は、どこで認められているか</h3>
+<p>世論をみると、 Pew Research Center の 2025 年 2 月の調査（米国の成人 5,097 人）では、出生時の性に合う公衆トイレの使用をトランスジェンダーの人に義務づける法律に、 49% が賛成し、 26% が反対した。 <sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup> ただし、これは政策への賛否で、抵抗感の有無を測ったものではない。支持の多さは、政策の正しさの証明でもない。</p>
+<p>日本では、厚生労働省が 2023 年 6 月の通知で、混浴の禁止は風紀の観点によるので、そこでいう男女は身体的な特徴で判断し、体は男性で心は女性の者が女湯に入らないようにする必要があるとの考えを示した。 <sup id="fnref-33-1"><a href="#ref-33">[33]</a></sup> 米国では、 2022 年の第 11 巡回区控訴裁判所大法廷（ Adams 事件）が 7 対 4 で、性別で分ける学区の方針を合憲かつ適法とし、異性から離れてトイレを使い、体を隠すという生徒のプライバシーの利益を守ることは、明らかに重要な政府の目的だと述べた。 <sup id="fnref-34-1"><a href="#ref-34">[34]</a></sup></p>
+<p>アイダホ州法をめぐっても、第 9 巡回区控訴裁判所が 2025 年 3 月、仮の差し止めを認めない地裁の判断を維持した。体を見られないという利益が最も強くかかわるのは更衣室と仕切りのない共同シャワーであり、そこを性別で分けることが州の目的と結びつかないという主張は、この段階では見当たらないという判断である。裁判所はまた、州法が、複数人用の設備を使いたくない、または使えない生徒の誰にでも便宜を認めることから、一人用の設備を使えば当事者だと知られるとは、記録からは直ちにいえないとした。 <sup id="fnref-35-1"><a href="#ref-35">[35]</a></sup></p>
+
+<h3 id="sec6-2">6.2 手段になると、結論が分かれる</h3>
+<p>利益を認めることと、特定の人を締め出すことの間には距離がある。 2020 年の第 4 巡回区控訴裁判所（ Grimm 事件）は、出生時の性が女性で男性を自認する生徒の勝訴を 2 対 1 で維持した。法廷意見は、生徒にプライバシーの利益があることは誰も疑わないとした。そのうえで、生徒は個室の戸を閉めて使い、小便器の仕切りなども追加されたので、締め出しは利益の保護と実質的に結びつかないと判断した。別に設けられた一人用トイレは授業の教室から遠く、生徒は烙印と孤立を訴えていた。 <sup id="fnref-36-1"><a href="#ref-36">[36]</a></sup></p>
+<p>日本の最高裁は 2023 年 7 月、経済産業省の職員をめぐる事件で判決を出した。性同一性障害の診断を受けて女性として勤務する職員（戸籍上は男性で、健康上の理由から性別適合手術を受けていない）は、執務する階とその上下の階の女性トイレを使えず、離れた階を使っていた。職員は女性ホルモンの投与を受け、性衝動に基づく性暴力の可能性は低いとする診断もあった。説明会では数名の女性職員が違和感を抱いているように見えたが、明確に異を唱える職員はうかがわれず、約 4 年 10 か月の間、トラブルもなかった。最高裁は全員一致で、この制限を認めた人事院の判定を、他の職員への配慮を過度に重視し、本人の不利益を不当に軽視したものとして違法とした。 <sup id="fnref-37-1"><a href="#ref-37">[37]</a></sup></p>
+<p>補足意見は、違和感の扱いを具体的に論じている。 <sup id="fnref-37-2"><a href="#ref-37">[37]</a></sup></p>
+<ul>
+<li>渡惠理子裁判官（林道晴裁判官が同調）<br>生物学的な区別を前提に男女別トイレを使う職員への配慮は不可欠だが、利益の調整は感覚的・抽象的にではなく、客観的・具体的に行うべきである。</li>
+<li>宇賀克也裁判官<br>女性職員が抱く可能性のある違和感や羞恥心は、理解が十分でないことによる部分が少なくなく、研修で相当程度払拭できると考えられる。</li>
+<li>今崎幸彦裁判長<br>他の職員の理解がないまま自由な使用を無条件に認めることについて、社会の合意があるとはいえない。この判決は、不特定または多数の人が使う公共施設のあり方には触れていない。</li>
+</ul>
+<p>英国では、最高裁が 2025 年 4 月、平等法の「男性」「女性」「性」は生物学的な性を指すと全員一致で判断した。 <sup id="fnref-38-1"><a href="#ref-38">[38]</a></sup> これを受けた平等人権委員会の行為準則は 2026 年 8 月に施行された。男女別のサービスは生物学的な性に基づいて提供でき、同時に、トランスジェンダーの人が使えるサービスが何もない状態に置いてはならないという整理である。 <sup id="fnref-39-1"><a href="#ref-39">[39]</a></sup></p>
+
+<h3 id="sec6-3">6.3 安全と孤立の証拠は、両側とも限られる</h3>
+<p>居合わせる側の安全については、米マサチューセッツ州で、性自認を含む差別禁止の条例がある自治体とない自治体を対にして比べた研究がある。条例は、公衆トイレや更衣室での犯罪の件数や頻度に影響せず、そうした被害の報告自体がきわめてまれだった。 <sup id="fnref-40-1"><a href="#ref-40">[40]</a></sup><sup id="fnref-41-1"><a href="#ref-41">[41]</a></sup> アイダホ州の裁判では、地裁が 2025 年、州の挙げた「危険」の事例は不明確か、誇張されているか、推測にとどまると指摘した。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></p>
+<p>分けられる側の不利益にも研究がある。米国のトランスジェンダーとノンバイナリーの中高生 3,673 人の調査では、学校でトイレや更衣室の利用を制限されていた生徒は、過去 1 年に性暴力の被害に遭った割合が高い群があった。リスク比は、トランスジェンダー男子で 1.26 、出生時に女性とされたノンバイナリーで 1.42 、トランスジェンダー女子で 2.49 である。出生時に男性とされたノンバイナリーでは関係がみられず、一時点の調査なので、制限が被害を生んだとは断定できない。 <sup id="fnref-42-1"><a href="#ref-42">[42]</a></sup></p>
+<p>2024 年の研究は、 2018 年から 2022 年に米国の州で成立した、トランスジェンダーの人々の権利を制限する 48 の法律の影響を推定し、若者の過去 1 年の自殺企図が 7 〜 72% 増えたと報告した。さまざまな法律をまとめた推定で、要旨からはトイレの規定だけの影響は分からない。著者は性的少数者の若者を支援する団体の研究者である。 <sup id="fnref-43-1"><a href="#ref-43">[43]</a></sup></p>
+<p>注意すべきは、事件の件数と、居合わせること自体への抵抗感は、別のものだという点である。事件の報告がないことは、不安がないことの証明ではない。反対に、不安があることは、特定の人が危険であることの証明ではない。安全の問いとプライバシーの問いは、分けて扱う必要がある。では、制度はこれらの問いに、どこで線を引いてきたのか。</p>
+
+<h2 id="sec7">7. 制度は、どこに線を引いてきたのか</h2>
+<h3 id="sec7-1">7.1 二つの流れを一本の年表にする</h3>
+<ul class="tl">
+<li><span class="yr">2003 年</span> <strong>IOC ストックホルム合意</strong><br>思春期後に性別を移行した選手は、性腺の摘出を含む外科手術、法的な性別の承認、十分な期間のホルモン療法を条件に出場できるとした。資格は性腺摘出から 2 年以上あとが望ましいとされ、 2004 年のアテネ大会から適用された。 <sup id="fnref-44-1"><a href="#ref-44">[44]</a></sup></li>
+<li><span class="yr">2015 年</span> <strong>IOC 合意の改定</strong><br>手術の要件が外れた（公表は 2016 年 1 月）。 <sup id="fnref-45-1"><a href="#ref-45">[45]</a></sup> 女子への出場には、血中テストステロンを 10 nmol/L 未満に 12 か月以上保つことが求められた。 <sup id="fnref-25-3"><a href="#ref-25">[25]</a></sup></li>
+<li><span class="yr">2020 年 10 月</span><strong>ワールドラグビー</strong><br>男性の思春期を経たトランスジェンダー女性を、女子ラグビーから外す指針を承認した。非接触の混合形式には出場できる。 <sup id="fnref-46-1"><a href="#ref-46">[46]</a></sup><sup id="fnref-30-3"><a href="#ref-30">[30]</a></sup></li>
+<li><span class="yr">2021 年 11 月</span> <strong>IOC の新しい枠組み</strong><br>優位性を推定しないことを原則の一つに掲げ、基準づくりを各国際競技団体に委ねた。同年の東京大会には、五輪で初めてトランスジェンダー女性の選手が出場した。 <sup id="fnref-47-1"><a href="#ref-47">[47]</a></sup></li>
+<li><span class="yr">2022 〜 2023 年</span><strong>水泳と陸上</strong><br>世界水泳連盟は 2022 年、男性の思春期を一部でも経た選手を女子のエリート競技から外し、世界陸連も 2023 年 3 月に同様の決定をした。 <sup id="fnref-48-1"><a href="#ref-48">[48]</a></sup> 水泳が 2023 年のワールドカップで試験的に設けたオープンカテゴリーには、出場の申し込みがなく、競技は行われなかった。 <sup id="fnref-49-1"><a href="#ref-49">[49]</a></sup></li>
+<li><span class="yr">2023 年 3 〜 7 月</span><strong>アイダホ州法と日本の二つの判断</strong><br>3 月にアイダホ州知事が学校の設備を性別で区切る法律に署名し、 7 月に生徒団体が提訴した。 <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> 日本では 6 月に浴場の通知が、 7 月に経済産業省職員をめぐる最高裁判決が出た。 <sup id="fnref-33-2"><a href="#ref-33">[33]</a></sup><sup id="fnref-37-3"><a href="#ref-37">[37]</a></sup></li>
+<li><span class="yr">2023 年 10 月</span><strong>日本の性別変更の要件</strong><br>最高裁大法廷は、戸籍の性別を変える条件のうち、生殖能力をなくす手術を事実上求める要件を違憲とした。外性器の外観に関する要件は、高裁に審理を差し戻した。 <sup id="fnref-50-1"><a href="#ref-50">[50]</a></sup></li>
+<li><span class="yr">2025 年 2 〜 4 月</span><strong>米大学競技、米控訴審、英最高裁</strong><br>NCAA は、女子競技を出生時に女性とされた選手に限った。大統領令の翌日の決定である。 <sup id="fnref-51-1"><a href="#ref-51">[51]</a></sup> 第 9 巡回区控訴裁判所はアイダホ州法の執行を認め、英最高裁は平等法の性を生物学的な性と解した。 <sup id="fnref-35-2"><a href="#ref-35">[35]</a></sup><sup id="fnref-38-2"><a href="#ref-38">[38]</a></sup></li>
+<li><span class="yr">2025 年 9 月</span><strong>遺伝子検査の導入</strong><br>世界陸連は、女子の世界ランキング対象競技の資格に、生涯 1 回の SRY 遺伝子（男性への性分化にかかわる、通常は Y 染色体上の遺伝子）の検査を課した。 <sup id="fnref-52-1"><a href="#ref-52">[52]</a></sup> 日本陸連は、世界選手権に出るために本人が受検を望む場合に限って支援する形をとり、検査の是非には慎重な議論が必要だとした。 <sup id="fnref-53-1"><a href="#ref-53">[53]</a></sup></li>
+<li><span class="yr">2025 年 10 月</span><strong>日本の外観要件</strong><br>東京高裁は、外観の要件を申立人に適用するのは違憲だとして性別の変更を認め、法改正の要否を国会が検討すべきだと指摘した。要件の規定そのものは違憲と断じていない。 <sup id="fnref-54-1"><a href="#ref-54">[54]</a></sup></li>
+<li><span class="yr">2026 年 3 月</span> <strong>IOC の新方針</strong><br>2028 年のロサンゼルス大会以降の五輪と IOC の大会で、女子カテゴリーを、原則 1 回の SRY 遺伝子検査で判定する生物学的な女性に限った。 <sup id="fnref-55-1"><a href="#ref-55">[55]</a></sup> 男性ホルモンの作用を受けない完全型アンドロゲン不応症などには例外がある。遡及せず、草の根の競技には適用しない。外れる選手は、男子の枠、混合種目の男子枠、オープンの枠に出場できる。 <sup id="fnref-56-1"><a href="#ref-56">[56]</a></sup></li>
+<li><span class="yr">2026 年 6 月</span><strong>米国の二つの判断と日本の指針</strong><br>アイダホ州は同年、公共施設や店舗で出生時の性と異なる側のトイレなどを使う行為を罰する法律を作った（再犯は重罪）。連邦地裁は 16 日、一人用の設備が使えない場合の罰則の執行を仮に差し止めた。 <sup id="fnref-57-1"><a href="#ref-57">[57]</a></sup> 連邦最高裁は 30 日、 6 対 3 で、学校の女子競技を生物学的な性で区切る州法は連邦法と憲法に反しないと判断した。性自認に基づく参加を学校が認めてよいかは、判断していない。 <sup id="fnref-31-2"><a href="#ref-31">[31]</a></sup> 日本スポーツ協会は同日のガイドライン改定版で、国際大会の検査や制限を、学校や地域の活動に当然のこととして持ち込むべきではないとした。 <sup id="fnref-47-2"><a href="#ref-47">[47]</a></sup></li>
+<li><span class="yr">2026 年 11 月</span><strong>フランスの問題提起</strong><br>フランスは EU の理事会に、 IOC などの遺伝子検査は生命倫理法で禁じられているとして、情報提供の議題を求めた。 <sup id="fnref-55-2"><a href="#ref-55">[55]</a></sup></li>
+</ul>
+
+<h3 id="sec7-2">7.2 線は一方向に動いたのか</h3>
+<p>国際的なエリート競技に限れば、基準は手術から、ホルモン値、思春期の経験、遺伝子へと移り、身体の側へ寄ってきた。本稿が確かめた範囲では、国際団体のエリート大会に、性自認の申告だけで足りるとする規定は見当たらない。出発点の 2003 年の合意も、 2015 年の改定も、身体に関する条件を置いていた。</p>
+<p>共有の場所では、事情がまとまらない。日本の浴場の通知は身体の特徴を、日本の職場の判決は個別の具体的な事情を重くみる。英国の準則は生物学的な性を軸にしつつ代わりの手段を求め、アイダホ州の 2026 年の法律は罰則にまで進んだ。同じ「出生時の性」を基準にしても、便宜を用意する制度と、違反を罰する制度では、人にかかる重みがまったく違う。日本では司法判断を受け、戸籍の性別と身体の特徴が一致しない場合も生じうるので、「何の性別で判断するのか」を場面ごとに明示する必要は増している。これは筆者の見方である。</p>
+
+<h2 id="sec8">8. 反対説と、論理の飛躍を点検する</h2>
+<p>線の引き方への賛否には、もっともな核と、そこから先の飛躍がある。両側の主張を順に点検する。</p>
+<h3 id="sec8-1">8.1 「外すのは、参加の権利の侵害だ」</h3>
+<p>この主張には重みがある。スポーツは健康と社会参加の手段で、遠ざけられる害は現実にある。ただし、ある枠に出られないことと、どの枠にも出られないことは違う。 IOC の方針は男子とオープンの枠を残し、米連邦最高裁も、参加できない生徒が出ることを残念だとしつつ、法が保障するのは平等な競技の機会だとした。 <sup id="fnref-56-2"><a href="#ref-56">[56]</a></sup><sup id="fnref-31-3"><a href="#ref-31">[31]</a></sup></p>
+<p>問われるのは代わりの道の中身である。水泳のオープンカテゴリーには申し込みがなかった。 <sup id="fnref-49-2"><a href="#ref-49">[49]</a></sup> 日本スポーツ協会の指針は、別枠が、参加の機会に見えながら、当事者を既存の枠から排除し、本人の意に反して身体や性自認の情報を可視化する危険を指摘する。同じ指針は、ワールドトライアスロンが 2025 年に年齢別の部の男子枠をオープン枠に作り替えた例も紹介している。 <sup id="fnref-47-3"><a href="#ref-47">[47]</a></sup></p>
+<h3 id="sec8-2">8.2 「体格も才能も遺伝なのに、なぜ性差だけを問題にするのか」</h3>
+<p>差の構造が違う。個人差は連続的にばらつく。性差は思春期を境に生じる系統的な差で、血中テストステロン濃度の分布は重ならない二つの山になる。 <sup id="fnref-24-2"><a href="#ref-24">[24]</a></sup> 個人差のすべてに枠を作ることはできないが、系統的に大きく違う二つの集団を分けないことも合理的ではない。女子の枠があること自体が、この判断の上に成り立っている。</p>
+<h3 id="sec8-3">8.3 「該当する人はごくわずかで、問題は誇張されている」</h3>
+<p>少数であることは軽視できない事実である。世界陸連は 2025 年の時点で、当時の規定のもと国際のエリート競技に出ているトランスジェンダー女性はいないと説明した。 <sup id="fnref-52-2"><a href="#ref-52">[52]</a></sup> しかし制度は頻度だけでは決まらない。一人の出場の後ろには、同じ枠を争う別の選手がいる。同時に、少数という事実は逆向きにも働く。少数なら、代わりの設備や枠を整える費用は小さく、多数の女性全員に検査を課す負担との釣り合いが問われる。</p>
+<h3 id="sec8-4">8.4 「違和感を覚えるのは常識だから、共有は許されない」</h3>
+<p>一つの文に見えて、必要な根拠が違う四つの段階を含む。</p>
+<ol class="steps">
+<li><strong>違和感を持つ人が多い</strong>事実の問いである。調査で確かめる。</li>
+<li><strong>背後に、守るべき利益がある</strong>規範の問いである。体を見られないという利益は、判例と行政が認めている。</li>
+<li><strong>守るには、共有を禁じる必要がある</strong>手段の問いである。仕切り、個室、時間の区分で足りるかは、場面で違う。</li>
+<li><strong>禁じることの不利益は、受け入れられる</strong>比較の問いである。外される側の負担を測らなければ答えられない。</li>
+</ol>
+<p>「常識」という言葉が支えるのは、第一の段階と、第二の段階の一部までである。偏見の一語で退けることもできないが、それだけで第三と第四を飛び越えることもできない。</p>
+<h3 id="sec8-5">8.5 「生まれつきの要因があるのだから、性自認に従うべきだ」</h3>
+<p>前に見たとおり、生物学的な要因の関与には一定の根拠がある。しかし、ある特性に生まれつきの基盤があることから、あらゆる区分をその特性で引くべきだという結論は出ない。裏返しも成り立つ。原因が解明されていないからといって、本人の経験を尊重しなくてよいことにはならない。原因の研究と、場所の基準は、別の問いである。</p>
+<h3 id="sec8-6">8.6 「遺伝子検査で一律に決めれば、争いはなくなる」</h3>
+<p>基準が明確で、原則 1 回で済むことは利点である。 IOC は、 SRY 遺伝子の有無は男性型の性発達を経たことの精度の高い証拠だとする。 <sup id="fnref-56-3"><a href="#ref-56">[56]</a></sup> 一方で、外れるのはトランスジェンダー女性だけではない。検査は、本人の知らなかった性分化の特徴を明らかにすることがあり、遺伝情報は家族にもかかわる。 <sup id="fnref-47-4"><a href="#ref-47">[47]</a></sup> IOC の方針には、性的少数者の国際団体から、すべての女性の体への監視を強めるという批判が出た。 <sup id="fnref-56-4"><a href="#ref-56">[56]</a></sup><sup id="fnref-58-1"><a href="#ref-58">[58]</a></sup> SRY 遺伝子を発見した研究者も、この遺伝子の有無だけで判定するのは単純化しすぎだとして反対している。 <sup id="fnref-59-1"><a href="#ref-59">[59]</a></sup> 国内法で検査が制限される国もある。 <sup id="fnref-55-3"><a href="#ref-55">[55]</a></sup> 日本陸連が受検を本人の希望に限り、遺伝の専門医の説明と支援を組んだのは、この負担を見込んだ対応といえる。 <sup id="fnref-53-2"><a href="#ref-53">[53]</a></sup></p>
+
+<h2 id="sec9">9. 筆者の試案</h2>
+<h3 id="sec9-1">9.1 競技の基準を比べる</h3>
+<p>競技の資格基準の候補を、目的との整合、当事者への負担、運用の難しさで比べる。代わりの道は、次の節で場面ごとに示す。評価は筆者の判断である。</p>
+<table class="cardrow">
+<thead><tr><th>基準</th><th>目的との整合</th><th>当事者への負担</th><th>運用の難しさ</th></tr></thead>
+<tbody>
+<tr><th>性自認の申告のみ</th><td data-label="目的との整合">低い。身体の条件を測らない。</td><td data-label="当事者への負担">小さい。</td><td data-label="運用の難しさ">手続きは容易だが、公平と安全の根拠を示せない。</td></tr>
+<tr><th>テストステロン値の抑制</th><td data-label="目的との整合">中程度。筋力や体格の差が残るかで結果が割れる。</td><td data-label="当事者への負担">中程度。治療と継続的な測定が条件になる。</td><td data-label="運用の難しさ">測定と管理が要る。</td></tr>
+<tr><th>男性の思春期を経たか</th><td data-label="目的との整合">高い。差が生じる時期に対応する。</td><td data-label="当事者への負担">大きい。後から変えられない条件になる。</td><td data-label="運用の難しさ">病歴の確認が要り、私的な情報に触れる。</td></tr>
+<tr><th>SRY 遺伝子検査</th><td data-label="目的との整合">高いが、遺伝子の有無と身体の発達は常に一致しない。</td><td data-label="当事者への負担">大きい。性分化疾患の選手にも及ぶ。</td><td data-label="運用の難しさ">原則 1 回。法律上の制約がある国がある。</td></tr>
+<tr><th>別枠のオープン部門</th><td data-label="目的との整合">ほかの基準と組み合わせて使う。</td><td data-label="当事者への負担">設計しだいで、孤立や情報の露出を生む。</td><td data-label="運用の難しさ">参加者が集まらないおそれがある。</td></tr>
+</tbody>
+</table>
+<h3 id="sec9-2">9.2 場面ごとの線</h3>
+<table class="cards">
+<thead><tr><th>場面</th><th>線の引き方の案</th><th>外れる人の道</th></tr></thead>
+<tbody>
+<tr><td data-label="場面">エリート競技、対人接触のある競技</td><td data-label="線の引き方の案">女子の枠を身体の条件（男性の思春期を経たかなど）で区切る。性自認の申告だけでは資格にしない。</td><td data-label="外れる人の道">男子の枠、混合種目、オープンの枠。</td></tr>
+<tr><td data-label="場面">学校、地域、愛好者の競技</td><td data-label="線の引き方の案">国際大会の基準を自動的に持ち込まず、競技の接触の度合いと安全、参加の目的で決める。</td><td data-label="外れる人の道">本人と相談した配慮。男女を分けない活動。</td></tr>
+<tr><td data-label="場面">公衆浴場、共用の更衣室とシャワー</td><td data-label="線の引き方の案">身体の特徴で分ける。</td><td data-label="外れる人の道">貸切や時間の区分、一人用の浴室と更衣の個室。</td></tr>
+<tr><td data-label="場面">個室が並ぶ共用トイレ</td><td data-label="線の引き方の案">性別で分けることに根拠はある。職場などで特定の個人を制限するかは、具体的な事情で判断する。</td><td data-label="外れる人の道">近くの、誰でも使える個室。</td></tr>
+<tr><td data-label="場面">独立した一人用の個室</td><td data-label="線の引き方の案">性別で分けない。</td><td data-label="外れる人の道">全員が利用できる。</td></tr>
+</tbody>
+</table>
+<p>競技で IOC と同じ遺伝子検査を第一の手段にしないのは、差の源である発達の経過をより直接に問いたいことと、遺伝情報の扱いの重さを考えるためである。ただし思春期の経験の確認にも私的な情報が要り、どちらの負担が軽いかは、本稿の資料では判定できない。</p>
+<h3 id="sec9-3">9.3 代わりの設備を、孤立の場所にしない</h3>
+<p>物差しの二つ目と三つ目は、代わりの手段の中身を問う。一部の人だけに遠い場所や専用の場所を割り当てれば、負担はその人に集まり、誰が当事者かも周囲に伝わる。 Grimm 事件の一人用トイレは、この形に近い。 <sup id="fnref-36-2"><a href="#ref-36">[36]</a></sup> そこで筆者は、次の四つを条件に置く。</p>
+<ul>
+<li>ふだんの教室や執務場所の近くにある。</li>
+<li>特定の人の専用にせず、理由を問わず誰でも使える。</li>
+<li>鍵がかかり、中が見えない。</li>
+<li>利用のための申請や事情の開示を、できるだけ求めない。</li>
+</ul>
+<p>アイダホ州の学校の法律は、便宜の対象を当事者に限らない点で第二の条件に沿う。他方、書面の申し出を前提にする点は、第四の条件と緊張する。 <sup id="fnref-60-1"><a href="#ref-60">[60]</a></sup> 日本スポーツ協会の指針も、更衣室の中に個室として使える区画を設ける、性別を問わず使える更衣の場所を用意するといった工夫を挙げている。 <sup id="fnref-47-5"><a href="#ref-47">[47]</a></sup></p>
+<div class="point"><p>身体にかかわる目的を持つ線は、身体を基準に引くことに根拠がある。ただし、その線は、近くて誰でも使える代わりの手段と組にして、はじめて引ける。</p></div>
+<div class="caution"><p>この試案には限界がある。個室や別枠には費用と場所が要り、浴場では解決しにくい場面が残る。共用の側を使いたいという要望も残る。職場や学校での特定の制限が適法かは、国と具体的な事情で変わる。試案は個別の事件の法的な結論ではなく、効果も検証されていない。</p></div>
+
+<h2 id="sec10">10. 結論と、残る課題</h2>
+<p>冒頭の問いに答える。性自認と身体のどちらを基準にするかは、何のために分けるかで決まる。競技の公平と安全、裸になる場所の利益は身体にかかわるので、性自認の申告だけでは線の根拠にならない。他方、身体を基準にする線も、外れる人の道がなく、負担が少数に集まるなら、目的を超えた排除になる。個室が並ぶトイレのように目的との結びつきが弱い場所ほど、一律の線より、事情に応じた調整が要る。</p>
+<p>残る課題は三つある。鍛えた競技者を長く追う測定。性自認の形成と、共用のあり方がすべての利用者に与える影響の研究。そして、誰も孤立させない個室と、参加者が実際に集まる競技の枠を整えることである。争点を「その人の性自認は本物か」から「どの場所で、誰のどの利益を、どの手段で守るか」へ移せば、少なくとも主張を検証できるようになる。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1"><a href="#fnref-1-1">^</a> Associated Press. UPenn updates swimming records to settle with feds on transgender athletes case. <em>NPR</em>. 2025 年 7 月 2 日。 <a href="https://www.npr.org/2025/07/02/nx-s1-5454369/upenn-swimming-records-feds-transgender-athletes">NPR</a></li>
+<li id="ref-2"><a href="#fnref-2-1">^</a> Savransky B. Challenge over Idaho's school bathroom law dropped. <em>Idaho Statesman</em> （ The Spokesman-Review による配信）。 2026 年 5 月 21 日。 <a href="https://www.spokesman.com/stories/2026/may/21/challenge-over-idahos-school-bathroom-law-dropped-/">The Spokesman-Review</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> Suppe R. A disputed Boise High incident became central to Idaho's transgender bathroom fight. <em>Idaho Education News</em> （ KMVT による転載）。 2026 年 7 月 15 日。 <a href="https://www.kmvt.com/2026/07/15/disputed-boise-high-incident-became-central-idahos-transgender-bathroom-fight/">KMVT</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> Suppe R. Boise School District settles transgender bathroom lawsuit. <em>Idaho Education News</em>. 2026 年 9 月 14 日。 <a href="https://www.idahoednews.org/news/boise-school-district-settles-transgender-bathroom-lawsuit/">Idaho Education News</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> 厚生労働省。まもろうよ こころ「電話相談窓口」（ 2026 年 11 月 30 日閲覧）。 <a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/">厚生労働省</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> <sup><a href="#fnref-6-3">c</a></sup> World Health Organization. Gender and health (Questions and answers) . <a href="https://www.who.int/news-room/questions-and-answers/item/gender-and-health">WHO</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> World Health Organization. Gender incongruence and transgender health in the ICD (Frequently asked questions) . <a href="https://www.who.int/standards/classifications/frequently-asked-questions/gender-incongruence-and-transgender-health-in-the-icd">WHO</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> American Psychiatric Association. What is Gender Dysphoria? <a href="https://www.psychiatry.org/patients-families/gender-dysphoria/what-is-gender-dysphoria">米国精神医学会</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> Mikkola M. Feminist perspectives on sex and gender. <em>Stanford Encyclopedia of Philosophy</em> （ 2022 年 1 月改訂版）。 <a href="https://plato.stanford.edu/entries/feminism-gender/">Stanford Encyclopedia of Philosophy</a></li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> Brown A. About 5% of young adults in the U.S. say their gender is different from their sex assigned at birth. <em>Pew Research Center</em>. 2022. <a href="https://www.pewresearch.org/short-reads/2022/06/07/about-5-of-young-adults-in-the-u-s-say-their-gender-is-different-from-their-sex-assigned-at-birth/">Pew Research Center</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> Dessens AB, Slijper FME, Drop SLS. Gender dysphoria and gender change in chromosomal females with congenital adrenal hyperplasia. <em>Archives of Sexual Behavior</em> 34 (4) , 389–397, 2005. <a href="https://doi.org/10.1007/s10508-005-4338-5">DOI</a></li>
+<li id="ref-12"><a href="#fnref-12-1">^</a> Reiner WG, Gearhart JP. Discordant sexual identity in some genetic males with cloacal exstrophy assigned to female sex at birth. <em>New England Journal of Medicine</em> 350 (4) , 333–341, 2004. <a href="https://doi.org/10.1056/NEJMoa022236">DOI</a></li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> Heylens G, De Cuypere G, Zucker KJ, et al. Gender identity disorder in twins: a review of the case report literature. <em>Journal of Sexual Medicine</em> 9 (3) , 751–757, 2012. <a href="https://doi.org/10.1111/j.1743-6109.2011.02567.x">DOI</a></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> Polderman TJC, Kreukels BPC, Irwig MS, et al. The biological contributions to gender identity and gender diversity: bringing data to the table. <em>Behavior Genetics</em> 48 (2) , 95–108, 2018. <a href="https://doi.org/10.1007/s10519-018-9889-z">DOI</a></li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> Endocrine Society. Transgender Health: An Endocrine Society Position Statement. 2020 年 12 月 16 日。 <a href="https://www.endocrine.org/news-and-advocacy/position-statements/transgender-health">米国内分泌学会</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> Zhou JN, Hofman MA, Gooren LJ, Swaab DF. A sex difference in the human brain and its relation to transsexuality. <em>Nature</em> 378, 68–70, 1995. <a href="https://doi.org/10.1038/378068a0">DOI</a></li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> Chung WC, De Vries GJ, Swaab DF. Sexual differentiation of the bed nucleus of the stria terminalis in humans may extend into adulthood. <em>Journal of Neuroscience</em> 22 (3) , 1027–1033, 2002. <a href="https://doi.org/10.1523/JNEUROSCI.22-03-01027.2002">DOI</a></li>
+<li id="ref-18"><a href="#fnref-18-1">^</a> Mueller SC, Guillamon A, Zubiaurre-Elorza L, et al. The neuroanatomy of transgender identity: mega-analytic findings from the ENIGMA Transgender Persons Working Group. <em>Journal of Sexual Medicine</em> 18 (6) , 1122–1129, 2021. <a href="https://doi.org/10.1016/j.jsxm.2021.03.079">DOI</a></li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> Joel D, Berman Z, Tavor I, et al. Sex beyond the genitalia: the human brain mosaic. <em>PNAS</em> 112 (50) , 15468–15473, 2015. <a href="https://doi.org/10.1073/pnas.1509654112">DOI</a></li>
+<li id="ref-20"><a href="#fnref-20-1">^</a> Chekroud AM, Ward EJ, Rosenberg MD, Holmes AJ. Patterns in the human brain mosaic discriminate males from females. <em>PNAS</em> 113 (14) , E1968, 2016. <a href="https://doi.org/10.1073/pnas.1523888113">DOI</a></li>
+<li id="ref-21"><a href="#fnref-21-1">^</a> Del Giudice M, Lippa RA, Puts DA, Bailey DH, Bailey JM, Schmitt DP. Joel et al.'s method systematically fails to detect large, consistent sex differences. <em>PNAS</em> 113 (14) , E1965, 2016. <a href="https://doi.org/10.1073/pnas.1525534113">DOI</a></li>
+<li id="ref-22"><a href="#fnref-22-1">^</a> Steensma TD, McGuire JK, Kreukels BPC, Beekman AJ, Cohen-Kettenis PT. Factors associated with desistence and persistence of childhood gender dysphoria: a quantitative follow-up study. <em>Journal of the American Academy of Child and Adolescent Psychiatry</em> 52 (6) , 582–590, 2013. <a href="https://doi.org/10.1016/j.jaac.2013.03.016">DOI</a></li>
+<li id="ref-23"><a href="#fnref-23-1">^</a> Olson KR, Durwood L, Horton R, Gallagher NM, Devor A. Gender identity 5 years after social transition. <em>Pediatrics</em> 150 (2) , e2021056082, 2022. <a href="https://doi.org/10.1542/peds.2021-056082">DOI</a></li>
+<li id="ref-24">^ <sup><a href="#fnref-24-1">a</a></sup> <sup><a href="#fnref-24-2">b</a></sup> Handelsman DJ, Hirschberg AL, Bermon S. Circulating testosterone as the hormonal basis of sex differences in athletic performance. <em>Endocrine Reviews</em> 39 (5) , 803–829, 2018. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6391653">PubMed Central</a></li>
+<li id="ref-25">^ <sup><a href="#fnref-25-1">a</a></sup> <sup><a href="#fnref-25-2">b</a></sup> <sup><a href="#fnref-25-3">c</a></sup> Hilton EN, Lundberg TR. Transgender women in the female category of sport: perspectives on testosterone suppression and performance advantage. <em>Sports Medicine</em> 51, 199–214, 2021 （同年に訂正あり）。 <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7846503">PubMed Central</a></li>
+<li id="ref-26">^ <sup><a href="#fnref-26-1">a</a></sup> <sup><a href="#fnref-26-2">b</a></sup> Harper J, O'Donnell E, Sorouri Khorashad B, McDermott H, Witcomb GL. How does hormone transition in transgender women change body composition, muscle strength and haemoglobin? Systematic review with a focus on the implications for sport participation. <em>British Journal of Sports Medicine</em> 55, 865–872, 2021. <a href="https://doi.org/10.1136/bjsports-2020-103106">DOI</a></li>
+<li id="ref-27"><a href="#fnref-27-1">^</a> Roberts TA, Smalley J, Ahrendt D. Effect of gender affirming hormones on athletic performance in transwomen and transmen: implications for sporting organisations and legislators. <em>British Journal of Sports Medicine</em> 55, 577–583, 2021. <a href="https://doi.org/10.1136/bjsports-2020-102329">DOI</a></li>
+<li id="ref-28">^ <sup><a href="#fnref-28-1">a</a></sup> <sup><a href="#fnref-28-2">b</a></sup> Mendes Sieczkowska S, Caruso Mazzolani B, Reis Coimbra D, et al. Body composition and physical fitness in transgender versus cisgender individuals: a systematic review with meta-analysis. <em>British Journal of Sports Medicine</em> 60 (3) , 198–210, 2026. <a href="https://pubmed.ncbi.nlm.nih.gov/41633803/">PubMed</a></li>
+<li id="ref-29"><a href="#fnref-29-1">^</a> Correction: Body composition and physical fitness in transgender versus cisgender individuals. <em>British Journal of Sports Medicine</em> 60 (14) , e5, 2026; 60 (18) , e6, 2026. <a href="https://doi.org/10.1136/bjsports-2025-110239corr1">訂正 1</a> <a href="https://doi.org/10.1136/bjsports-2025-110239corr2">訂正 2</a></li>
+<li id="ref-30">^ <sup><a href="#fnref-30-1">a</a></sup> <sup><a href="#fnref-30-2">b</a></sup> <sup><a href="#fnref-30-3">c</a></sup> World Rugby. Transgender guidelines: transgender women. <a href="https://www.world.rugby/the-game/player-welfare/guidelines/transgender/women?lang=en">World Rugby</a></li>
+<li id="ref-31">^ <sup><a href="#fnref-31-1">a</a></sup> <sup><a href="#fnref-31-2">b</a></sup> <sup><a href="#fnref-31-3">c</a></sup> West Virginia v. B. P. J., No. 24–43, together with Little v. Hecox, No. 24–38 (U.S. June 30, 2026) . <a href="https://www.supremecourt.gov/opinions/25pdf/24-43_2b35.pdf">米国連邦最高裁 (PDF)</a></li>
+<li id="ref-32"><a href="#fnref-32-1">^</a> Pew Research Center. Americans have grown more supportive of restrictions for trans people in recent years. 2025 年 2 月 26 日。 <a href="https://www.pewresearch.org/short-reads/2025/02/26/americans-have-grown-more-supportive-of-restrictions-for-trans-people-in-recent-years/">Pew Research Center</a></li>
+<li id="ref-33">^ <sup><a href="#fnref-33-1">a</a></sup> <sup><a href="#fnref-33-2">b</a></sup> 厚生労働省医薬・生活衛生局生活衛生課長。公衆浴場や旅館業の施設の共同浴室における男女の取扱いについて（薬生衛発 0623 第 1 号）。 2023 年 6 月 23 日。 <a href="https://www.mhlw.go.jp/content/001168571.pdf">通知 (PDF)</a></li>
+<li id="ref-34"><a href="#fnref-34-1">^</a> Adams v. School Board of St. Johns County, No. 18-13592 (11th Cir. en banc, Dec. 30, 2022) . <a href="https://media.ca11.uscourts.gov/opinions/pub/files/201813592.2.pdf">判決 (PDF)</a></li>
+<li id="ref-35">^ <sup><a href="#fnref-35-1">a</a></sup> <sup><a href="#fnref-35-2">b</a></sup> Roe v. Critchfield, No. 23-2807 (9th Cir. Mar. 20, 2025) . <a href="https://cdn.ca9.uscourts.gov/datastore/opinions/2025/03/20/23-2807.pdf">判決 (PDF)</a></li>
+<li id="ref-36">^ <sup><a href="#fnref-36-1">a</a></sup> <sup><a href="#fnref-36-2">b</a></sup> Grimm v. Gloucester County School Board, 972 F.3d 586 (4th Cir. 2020) . <a href="https://www.ca4.uscourts.gov/opinions/191952.P.pdf">判決 (PDF)</a></li>
+<li id="ref-37">^ <sup><a href="#fnref-37-1">a</a></sup> <sup><a href="#fnref-37-2">b</a></sup> <sup><a href="#fnref-37-3">c</a></sup> 最高裁判所第三小法廷判決、令和 5 年 7 月 11 日（令和 3 年（行ヒ）第 285 号）。 <a href="https://www.courts.go.jp/assets/hanrei/hanrei-pdf-92191.pdf">判決全文 (PDF)</a></li>
+<li id="ref-38">^ <sup><a href="#fnref-38-1">a</a></sup> <sup><a href="#fnref-38-2">b</a></sup> 英国最高裁判所。 <em>For Women Scotland Ltd v The Scottish Ministers</em> [2025] UKSC 16 の判決要旨。 2025 年 4 月 16 日。 <a href="https://supremecourt.uk/cases/press-summary/uksc-2024-0042">英国最高裁</a></li>
+<li id="ref-39"><a href="#fnref-39-1">^</a> Faragher J. EHRC code of practice comes into force. <em>Personnel Today</em>. 2026 年 8 月 5 日。 <a href="https://www.personneltoday.com/hr/ehrc-code-of-practice-comes-into-force/">Personnel Today</a></li>
+<li id="ref-40"><a href="#fnref-40-1">^</a> Hasenbush A, Flores AR, Herman JL. Gender identity nondiscrimination laws in public accommodations: a review of evidence regarding safety and privacy in public restrooms, locker rooms, and changing rooms. <em>Sexuality Research and Social Policy</em> 16 (1) , 70–83, 2019. <a href="https://doi.org/10.1007/s13178-018-0335-z">DOI</a></li>
+<li id="ref-41"><a href="#fnref-41-1">^</a> Williams Institute, UCLA School of Law. 上記の研究の発表資料。 2018 年。 <a href="https://williamsinstitute.law.ucla.edu/press/trans-pub-acc-laws-press-release">Williams Institute</a></li>
+<li id="ref-42"><a href="#fnref-42-1">^</a> Murchison GR, Agénor M, Reisner SL, Watson RJ. School restroom and locker room restrictions and sexual assault risk among transgender youth. <em>Pediatrics</em> 143 (6) , e20182902, 2019. <a href="https://doi.org/10.1542/peds.2018-2902">DOI</a></li>
+<li id="ref-43"><a href="#fnref-43-1">^</a> Lee WY, Hobbs JN, Hobaica S, DeChants JP, Price MN, Nath R. State-level anti-transgender laws increase past-year suicide attempts among transgender and non-binary young people in the USA. <em>Nature Human Behaviour</em> 8 (11) , 2096–2106, 2024. <a href="https://doi.org/10.1038/s41562-024-01979-5">DOI</a></li>
+<li id="ref-44"><a href="#fnref-44-1">^</a> International Olympic Committee. Statement of the Stockholm consensus on sex reassignment in sports （ World Sailing による掲載、 2004 年 5 月 18 日）。 <a href="https://www.sailing.org/2004/05/18/ioc-approves-consensus-with-regard-to-athletes-who-have-changed-sex">World Sailing</a></li>
+<li id="ref-45"><a href="#fnref-45-1">^</a> PBS News. With new Olympic guidelines, trans athletes can compete without surgery. 2016 年 1 月 25 日。 <a href="https://www.pbs.org/newshour/amp/world/with-new-olympic-guidelines-trans-athletes-can-compete-without-surgery">PBS</a></li>
+<li id="ref-46"><a href="#fnref-46-1">^</a> World Rugby. World Rugby approves updated transgender participation guidelines. 2020 年 10 月。 <a href="https://www.world.rugby/news/591776/world-rugby-approves-updated-transgender-participation-guidelines">World Rugby</a></li>
+<li id="ref-47">^ <sup><a href="#fnref-47-1">a</a></sup> <sup><a href="#fnref-47-2">b</a></sup> <sup><a href="#fnref-47-3">c</a></sup> <sup><a href="#fnref-47-4">d</a></sup> <sup><a href="#fnref-47-5">e</a></sup> 日本スポーツ協会。体育・スポーツにおける多様な性のあり方ガイドライン第 6 版。 2026 年 6 月 30 日。 <a href="https://www.japan-sports.or.jp/Portals/0/data/supoken/doc/SOGIguigeline/jspo_optimal_sexual_diversity_vor6_high_20260630.pdf">ガイドライン (PDF)</a></li>
+<li id="ref-48"><a href="#fnref-48-1">^</a> Reuters. World Athletics votes to exclude transgender women athletes. <em>CBC</em>. 2023 年 3 月 23 日。 <a href="https://www.cbc.ca/lite/story/1.6788581">CBC</a></li>
+<li id="ref-49">^ <sup><a href="#fnref-49-1">a</a></sup> <sup><a href="#fnref-49-2">b</a></sup> Associated Press. Plans to allow for transgender swimmers at World Cup meet scrapped due to no entries. <em>CBC</em>. 2023 年 10 月 3 日。 <a href="https://www.cbc.ca/lite/story/1.6985344">CBC</a></li>
+<li id="ref-50"><a href="#fnref-50-1">^</a> Human Rights Watch. 最高裁、強制断種手術規定を違憲と判断。 2023 年 10 月 25 日。 <a href="https://www.hrw.org/ja/news/2023/10/25/victory-for-transgender-rights-in-japan">Human Rights Watch</a></li>
+<li id="ref-51"><a href="#fnref-51-1">^</a> Olson E. NCAA will limit women's competition to athletes assigned female at birth. Associated Press (ajc.com) 。 2025 年 2 月 6 日。 <a href="https://www.ajc.com/sports/ncaa-will-limit-womens-competition-to-athletes-assigned-female-at-birth/FUIGKRJXLVDINDK7PTEIBSZLBY/">ajc.com</a></li>
+<li id="ref-52">^ <sup><a href="#fnref-52-1">a</a></sup> <sup><a href="#fnref-52-2">b</a></sup> World Athletics. World Athletics introduces SRY gene test for athletes wishing to compete in the female category. 2025 年 7 月 30 日。 <a href="https://worldathletics.org/news/press-releases/sry-gene-test-athletes-female-category">World Athletics</a></li>
+<li id="ref-53">^ <sup><a href="#fnref-53-1">a</a></sup> <sup><a href="#fnref-53-2">b</a></sup> 日本陸上競技連盟。 WA が新たに設けた「女子カテゴリー」参加資格に関する規則への日本陸連の対応。 2025 年 9 月 9 日。 <a href="https://www.jaaf.or.jp/news/article/22548/">日本陸上競技連盟</a></li>
+<li id="ref-54"><a href="#fnref-54-1">^</a> Asia News Network. Tokyo court rules appearance requirement for legal change in gender status could be unconstitutional. 2025 年 11 月 12 日。 <a href="https://asianews.network/tokyo-court-rules-appearance-requirement-for-legal-change-in-gender-status-could-be-unconditional">Asia News Network</a></li>
+<li id="ref-55">^ <sup><a href="#fnref-55-1">a</a></sup> <sup><a href="#fnref-55-2">b</a></sup> <sup><a href="#fnref-55-3">c</a></sup> Council of the European Union. Issues related to the mandatory genetic femininity testing of female athletes: information from France (15905/26) . 2026 年 11 月 18 日。 <a href="https://data.consilium.europa.eu/doc/document/ST-15905-2026-INIT/en/pdf">EU 理事会文書 (PDF)</a></li>
+<li id="ref-56">^ <sup><a href="#fnref-56-1">a</a></sup> <sup><a href="#fnref-56-2">b</a></sup> <sup><a href="#fnref-56-3">c</a></sup> <sup><a href="#fnref-56-4">d</a></sup> ABC News (Australia) . International Olympic Committee bans transgender athletes from women's events. 2026 年 3 月 27 日。 <a href="https://www.abc.net.au/news/2026-03-27/ioc-bans-transgender-participation-in-women-s-events/106500478">ABC News</a></li>
+<li id="ref-57"><a href="#fnref-57-1">^</a> Suppe R. Federal judge partially blocks criminal bathroom penalties for transgender Idahoans. <em>Idaho Education News</em>. 2026 年 6 月 16 日。 <a href="https://www.idahoednews.org/top-news/federal-judge-partially-blocks-criminal-bathroom-penalties-for-transgender-idahoans/">Idaho Education News</a></li>
+<li id="ref-58"><a href="#fnref-58-1">^</a> RTÉ. Transgender women barred from female Olympic events. 2026 年 3 月 27 日。 <a href="https://www.rte.ie/news/world/2026/0327/1565437-ioc-decision/">RTÉ</a></li>
+<li id="ref-59"><a href="#fnref-59-1">^</a> ABC News (Australia) . IOC should not use SRY test to determine gender of women's athletes, says scientist who discovered it. 2026 年 3 月 31 日。 <a href="https://www.abc.net.au/news/2026-03-31/scientist-says-ioc-shouldnt-use-sry-test-transgender-athletes/106514954">ABC News</a></li>
+<li id="ref-60"><a href="#fnref-60-1">^</a> Idaho Code §§ 33-6703, 33-6704, 33-6705. FindLaw の掲載（ 2024 年 1 月 1 日時点の条文）。 <a href="https://codes.findlaw.com/id/title-33-education/id-st-sect-33-6703/">§ 33-6703</a> <a href="https://codes.findlaw.com/id/title-33-education/id-st-sect-33-6704/">§ 33-6704</a> <a href="https://codes.findlaw.com/id/title-33-education/id-st-sect-33-6705/">§ 33-6705</a></li>
+</ol>
+<p class="endnote">本稿は、公開された資料の範囲での検討であり、特定の個人・団体を評価するものでも、個別の事案の法的な判断を示すものでもない。研究と制度は変わり続けるため、引用した内容は原典で確かめてほしい。</p>
+</div>
+</main>
+</body>
+</html>
