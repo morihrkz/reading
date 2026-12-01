@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#3d5a52">
+<title>楽譜から Threads まで――無料の道具で曲を届ける手順と、「無料」の境界線</title>
+<style>
+  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
+     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
+  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
+  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
+     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+  /* この文書の追加指定。狭い画面で dl.spec の 4 字の見出し語(楽譜作成)が折り返さないよう、見出し語の列を広げる */
+  @media (max-width: 640px) {
+    dl.spec > div { grid-template-columns: 5.8em 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">実用ガイド・音楽制作ソフト</p>
+<h1>楽譜から Threads まで<br>――無料の道具で曲を届ける手順と、「無料」の境界線</h1>
+<p class="subtitle">A Practical Route from Free Music Notation to Social Media Sharing and the Boundaries of Its No-Cost Use</p>
+<div class="lede">
+<p>無料の楽譜作成アプリ MuseScore Studio で曲を整え、動画ファイルに書き出せば、有料の契約をせずに SNS の Threads へ投稿できる。 2026 年 5 月以降、この道のりは大きく短くなった。本稿は、 Windows のパソコンで楽譜作りを始めた個人に向けて、手順を作業の順に示し、あわせて料金がかかる境界と、無料が成り立つ理由を整理する。</p>
+</div>
+<div class="meta"><strong>【方法と限界】</strong> 2026 年 12 月 1 日に、公式の文書と告知、公開されたソースコード、専門メディアや解説サイトの記事を確認してまとめた。メニュー名は、英語の公式ハンドブックと、 MuseScore Studio の日本語翻訳データで照合した。画面操作を通しで試すことと、 Threads への試験投稿はしていない。</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">結論――支払いをせずに、曲は投稿まで届く</a></li>
+<li><a href="#sec2">準備―― MuseScore Studio と FFmpeg を入れる</a></li>
+<li><a href="#sec3">楽譜を整える――楽器・小節・調を直す</a>
+<ol>
+<li><a href="#sec3-1">手元の楽譜や録音から始める</a></li>
+<li><a href="#sec3-2">楽器を置き換える</a></li>
+<li><a href="#sec3-3">余分な小節を削除する</a></li>
+<li><a href="#sec3-4">曲全体を移調する</a></li>
+<li><a href="#sec3-5">臨時記号の書き方を整える</a></li>
+</ol>
+</li>
+<li><a href="#sec4">動画にする――基本はアプリからの直接書き出し</a>
+<ol>
+<li><a href="#sec4-1">MuseScore Studio から MP4 を書き出す</a></li>
+<li><a href="#sec4-2">書き出した MP4 は Threads の仕様に収まるか</a></li>
+<li><a href="#sec4-3">Clipchamp で画像と音声を組み合わせる</a></li>
+</ol>
+</li>
+<li><a href="#sec5">Threads に投稿する――音は動画に載せて届ける</a></li>
+<li><a href="#sec6">料金の境界――似た名前でも、無料の範囲は違う</a></li>
+<li><a href="#sec7">無料の理由と行方――収益はアプリの外で生まれる</a>
+<ol>
+<li><a href="#sec7-1">サイトと販売の収入が周りを固める</a></li>
+<li><a href="#sec7-2">開発体制と株主は動いている</a></li>
+<li><a href="#sec7-3">今後も無料なのか</a></li>
+</ol>
+</li>
+<li><a href="#sec8">投稿前の点検</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 結論――支払いをせずに、曲は投稿まで届く</h2>
+<p>曲を人に聴かせるまでに必要な作業は三つである。 MuseScore Studio で楽譜を整える。曲を MP4 （広く使われる動画ファイルの形式）にする。その動画を Threads に投稿する。どの段階にも、有料の契約は要らない。</p>
+<p>以前は、中ほどに遠回りがあった。アプリに動画の書き出し機能がなく、楽譜の画像と音声を別々に書き出して動画編集ソフトで貼り合わせるなどの工夫が必要だったためである。 2026 年 5 月公開の版 4.7 は、再生に合わせて楽譜が動く MP4 を、アプリから直接書き出せるようにした。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup><sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 動画編集ソフトは、必須の道具から、見せ方を工夫したいときの選択肢に変わった。</p>
+<figure>
+<svg viewBox="0 0 480 336" role="img" aria-label="楽譜を整えたあと、直接書き出しかClipchamp経由でMP4を作り、Threadsに投稿する流れ">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="f-accent" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="f-gray s-accent" x="20" y="10" width="440" height="64" rx="3"/>
+<text class="t" x="240" y="51" text-anchor="middle">楽譜を整える</text>
+<path class="nf s-accent s-thick" d="M127 76 L127 126" marker-end="url(#ar)"/>
+<path class="nf s-accent s-thick" d="M353 76 L353 126" marker-end="url(#ar)"/>
+<rect class="f-accent s-accent" x="20" y="136" width="214" height="64" rx="3"/>
+<text class="t white" x="127" y="177" text-anchor="middle">直接書き出し</text>
+<rect class="f-gray s-accent" x="246" y="136" width="214" height="64" rx="3"/>
+<text class="t" x="353" y="177" text-anchor="middle">Clipchamp 経由</text>
+<path class="nf s-accent s-thick" d="M127 202 L127 252" marker-end="url(#ar)"/>
+<path class="nf s-accent s-thick" d="M353 202 L353 252" marker-end="url(#ar)"/>
+<text class="t" x="240" y="236" text-anchor="middle">MP4</text>
+<rect class="f-gray s-accent" x="20" y="262" width="440" height="64" rx="3"/>
+<text class="t" x="240" y="303" text-anchor="middle">Threads に投稿する</text>
+</svg>
+<figcaption><span class="cap">図 1 : 楽譜が投稿になるまで</span>整えた楽譜を、アプリから直接書き出すか、動画編集ソフト Clipchamp で画像と音声を組み合わせるかして MP4 にし、 Threads に投稿する。緑の経路が基本である。</figcaption>
+</figure>
+<p>基本の経路には条件がある。 FFmpeg という部品を一度だけ追加すること、曲の長さをおよそ 4 分 54 秒以内にすること、解像度（画面の細かさ）を 1080p にすることである。理由は順に述べる。まず、道具をそろえる。</p>
+
+<h2 id="sec2">2. 準備―― MuseScore Studio と FFmpeg を入れる</h2>
+<dl class="spec">
+<div><dt>楽譜作成</dt><dd>MuseScore Studio 4.7 以降。最新の安定版は、 2026 年 11 月 12 日公開の 4.7.7 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></dd></div>
+<div><dt>動画出力</dt><dd>FFmpeg （映像と音声を変換するソフトウェア部品） <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></dd></div>
+<div><dt>投稿先</dt><dd>Threads のアカウント</dd></div>
+<div><dt>任意</dt><dd>Clipchamp と、個人用の Microsoft アカウント（ 4.3 の方法を使う場合）</dd></div>
+<div><dt>対応 OS</dt><dd>Windows 10 以降、 macOS 11 以降、 2022 年以降に公開された Linux <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></dd></div>
+<div><dt>性能</dt><dd>メモリー 8 GB 以上（推奨 16 GB ）、 CPU は 4 コア以上（推奨 8 ）、空き容量 500 MB 以上（追加音源を使うなら 15 GB ） <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup></dd></div>
+</dl>
+<p>MuseScore Studio は、画面の譜面に音符を書き込み、再生して耳で確かめられるアプリである。 GPL 3.0 というライセンスでソースコードが公開されており、条件を守れば改変と再配布もできる。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 楽譜は PDF のほか、 MIDI （演奏情報の形式）や MusicXML （楽譜ソフト間でデータを受け渡す形式）にも書き出せる。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 旧称は MuseScore で、 2024 年 1 月に現在の名称になった。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></p>
+<p>公式のダウンロードページで Windows と Mac に主に案内されるのは、 MuseHub という配布用アプリである。 MuseHub には Windows 10 以降か macOS 12 以降が必要になる。アプリ本体だけを入手する版も、同じページにある。 <sup id="fnref-3-4"><a href="#ref-3">[3]</a></sup> ただし、高音質の追加音源 MuseSounds を使うには MuseHub が要る。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> すでに導入している場合は、「ヘルプ &gt; MuseScore Studio について」で版を確かめる。</p>
+<p>次に FFmpeg を追加する。公式ハンドブックは、指定の方法以外で入れた FFmpeg は動かない場合があるとしている。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></p>
+<ol class="steps">
+<li><strong>入手する</strong>公式ハンドブックの「 Installing FFmpeg 」のページから、 MuseScore Studio 向けに配布されている Buanzo 版のインストーラーを入手する。 <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup></li>
+<li><strong>インストールする</strong> Windows では MSI ファイル、 Mac では PKG ファイルを開く。 Linux は、配布元のパッケージ管理の仕組みで入れる。 <sup id="fnref-7-3"><a href="#ref-7">[7]</a></sup></li>
+<li class="goal"><strong>認識させる</strong> MuseScore Studio を再起動する。自動で見つからない場合は、環境設定の「動画」で、 FFmpeg の部品があるフォルダー（ Windows では通常 bin ）を指定する。 <sup id="fnref-7-4"><a href="#ref-7">[7]</a></sup></li>
+</ol>
+<div class="caution"><p>Windows では、 Microsoft Defender が「発行元が不明」と警告することがある。ハンドブックは、インストーラーに署名がないためと説明し、配布元が示す SHA-256 （ファイルの中身から計算する照合用の値）と比べる方法を案内している。 <sup id="fnref-7-5"><a href="#ref-7">[7]</a></sup> 一致を確かめられないときは実行せず、 4.3 の Clipchamp を使う方法を選ぶとよい。</p></div>
+<p>道具がそろえば、次は中身である。書き出す動画には楽譜がそのまま映る。余った小節も、読みにくい臨時記号も、聴き手の目に入る。</p>
+
+<h2 id="sec3">3. 楽譜を整える――楽器・小節・調を直す</h2>
+<h3 id="sec3-1">3.1 手元の楽譜や録音から始める</h3>
+<p>音符を一から打ち込まずに済む場合がある。 2026 年 10 月公開の 4.7.6 から、「ホーム &gt; スコア」の「変換」で、 PDF ・スキャン画像・写真の楽譜を、編集できる楽譜にできる。録音や、 YouTube などのリンクからの変換も、試験版として加わった。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup></p>
+<p>変換は無料だが、 MuseScore.com のアカウントが必要である。公開時の告知では、当面はアカウントごとに合計 200 件までで、のちに見直すとされた。結果は非公開で保存される。 <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup> 認識の仕組みは改良の途中とされるため、変換後の譜面は目と耳で確かめる必要がある。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></p>
+<div class="must"><p>変換してよいのは、自作の曲、利用の許可がある曲、著作権の保護期間が終わった曲に限られる。保護期間が終わった作品でも、特定の録音や編曲には権利が残っている場合がある。 <sup id="fnref-8-3"><a href="#ref-8">[8]</a></sup></p></div>
+
+<h3 id="sec3-2">3.2 楽器を置き換える</h3>
+<p>ピアノで下書きした旋律をフルートに割り当てる、といった変更は、譜面の上から行える。</p>
+<ol class="steps">
+<li><strong>プロパティを開く</strong>譜表の何もない部分か、譜面左の楽器名を右クリックし、「譜表 / パートのプロパティ…」を選ぶ。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></li>
+<li><strong>楽器を選ぶ</strong>「楽器を置換…」を押し、一覧から新しい楽器を選ぶ。 <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup></li>
+<li class="goal"><strong>確定する</strong>「 OK 」で閉じる。</li>
+</ol>
+<p>左側の「レイアウト」パネルは、表示されていなければ <code>F7</code> キーか「表示 &gt; レイアウト」で開く。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> パネル内の楽器ごとの設定にも「楽器を置換」がある。置換すると、再生音、譜表の名前、移調の設定がまとめて変わる。打楽器のように譜表の種類が違う楽器に置き換えると、再生が乱れることもある。 <sup id="fnref-10-3"><a href="#ref-10">[10]</a></sup></p>
+<p>変ロ調のトランペットのような移調楽器は、書かれた音と実際に鳴る音がずれる。初期状態の譜面は、楽器ごとの書き方で表示される。実際の音の高さで確かめるには、画面下のステータスバー右側にある「実音」にチェックを入れる。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup><sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup></p>
+
+<h3 id="sec3-3">3.3 余分な小節を削除する</h3>
+<ol class="steps">
+<li><strong>入力を終える</strong>音符入力の途中なら、 <code>Esc</code> キーで抜ける。</li>
+<li><strong>小節を選ぶ</strong>消したい小節の空いた部分をクリックする。複数なら、 <code>Shift</code> キーを押しながら最後の小節をクリックする。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup></li>
+<li class="goal"><strong>削除する</strong> <code>Ctrl</code> + <code>Delete</code> （または <code>Ctrl</code> + <code>Backspace</code> ）を押す。 Mac では <code>Ctrl</code> の代わりに <code>Cmd</code> を使う。右クリックして「小節を削除」を選んでもよい。 <sup id="fnref-14-2"><a href="#ref-14">[14]</a></sup></li>
+</ol>
+<div class="caution"><p><code>Delete</code> キーだけを押すと、音符が休符に置き換わり、小節は残る。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup></p></div>
+<p>曲の最後に空の小節が並んでいる場合は、「ツール &gt; 末尾の空の小節を削除」でまとめて消せる。 <sup id="fnref-14-3"><a href="#ref-14">[14]</a></sup> 残しておくと、その分だけ動画の無音の時間が延びると考えられる。</p>
+
+<h3 id="sec3-4">3.4 曲全体を移調する</h3>
+<p>歌いにくい、楽器の音域に合わない、という場合は移調する。何も選択しなければ、曲全体が対象になる。一部だけを変えるときは、先に範囲を選ぶ。 <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup></p>
+<ol class="steps">
+<li><strong>画面を開く</strong>「ツール &gt; 移調…」を選ぶ。</li>
+<li><strong>音程を指定する</strong>「半音階で移調」の「音程で」を選び、方向（「上」か「下」）と音程を指定する。</li>
+<li class="goal"><strong>確定する</strong>「調号を移調」にチェックがあることを確かめて、「 OK 」を押す。 <sup id="fnref-12-3"><a href="#ref-12">[12]</a></sup></li>
+</ol>
+<table class="cards">
+<caption>よく使う移調の幅と音程名</caption>
+<thead><tr><th>動かす幅</th><th>音程の名前</th></tr></thead>
+<tbody>
+<tr><td data-label="動かす幅">半音 1 個</td><td data-label="音程の名前">短 2 度</td></tr>
+<tr><td data-label="動かす幅">半音 3 個</td><td data-label="音程の名前">短 3 度</td></tr>
+<tr><td data-label="動かす幅">半音 4 個（全音 2 個）</td><td data-label="音程の名前">長 3 度</td></tr>
+<tr><td data-label="動かす幅">半音 6 個（全音 3 個）</td><td data-label="音程の名前">増 4 度</td></tr>
+</tbody>
+</table>
+<p>行き先の調が決まっているなら、「調に移調」で調号を直接選ぶ方法が早い。少しだけ動かすときは、範囲を選んで矢印キーを押せば半音ずつ、 <code>Ctrl</code> （ Mac は <code>Cmd</code> ）を加えればオクターブ単位で上下する。 <sup id="fnref-12-4"><a href="#ref-12">[12]</a></sup></p>
+
+<h3 id="sec3-5">3.5 臨時記号の書き方を整える</h3>
+<p>移調をくり返すと、シャープやフラットが入り組んだ譜面になることがある。同じ高さの音は複数の書き方ができるため、鳴る音を変えずに表記だけを選び直せる。</p>
+<p>全体を直すには、 <code>Ctrl</code> + <code>A</code> （ Mac は <code>Cmd</code> + <code>A</code> ）で曲を選択し、「ツール」の「音高をシャープで再表記」か「音高をフラットで再表記」を実行する。表記の選び直しをアプリに任せる場合は、「ツール &gt; 異名同音表記 &gt; 異名同音表記を最適化」を使う。一音だけなら、その音を選んで <code>J</code> キーを押すたびに表記が切り替わる。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup></p>
+<p>譜面が整った。残るのは、これを他人の端末で鳴る形に変える作業である。</p>
+
+<h2 id="sec4">4. 動画にする――基本はアプリからの直接書き出し</h2>
+<h3 id="sec4-1">4.1 MuseScore Studio から MP4 を書き出す</h3>
+<ol class="steps">
+<li><strong>書き出し画面を開く</strong>「ファイル &gt; エクスポート…」を選ぶ。</li>
+<li><strong>形式を選ぶ</strong>フォーマットを「 MP4 動画」にする。 FFmpeg が見つからないと、エクスポートのボタンは押せない。 <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup></li>
+<li><strong>設定を確かめる</strong>解像度は 1080p を選ぶ。サンプルレート（音を 1 秒間に記録する回数）は 48 kHz 以下にする。</li>
+<li class="goal"><strong>書き出す</strong>「エクスポート」を押して保存し、できた動画を再生して確かめる。</li>
+</ol>
+<p>版 4.7.7 の初期設定では、動画は三部からなる。冒頭の 3 秒は黒地に曲名を示す画面、本編は楽譜の上を青い再生位置の帯が進む画面、末尾の 3 秒は「 Made with MuseScore 」の画面である。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup><sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 譜面の配置は、初期状態ではページ表示と同じになる。「動画の解像度に合わせて再配置」を選ぶと、横長の画面に合わせた配置に組み直される。 <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup></p>
+
+<h3 id="sec4-2">4.2 書き出した MP4 は Threads の仕様に収まるか</h3>
+<p>Threads の運営元 Meta は、開発者向けの API （外部のプログラムから投稿する窓口）の動画仕様を公開している。 <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 版 4.7.7 のソースコードから読み取れる出力と並べると、次のようになる。 <sup id="fnref-17-2"><a href="#ref-17">[17]</a></sup><sup id="fnref-18-2"><a href="#ref-18">[18]</a></sup><sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup></p>
+<table class="cards">
+<thead><tr><th>項目</th><th>書き出される MP4</th><th>API の仕様</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">ファイル形式</td><td data-label="書き出される MP4">MP4</td><td data-label="API の仕様">MP4 か MOV</td></tr>
+<tr><td data-label="項目">映像の圧縮方式</td><td data-label="書き出される MP4">H.264</td><td data-label="API の仕様">H.264 か HEVC</td></tr>
+<tr><td data-label="項目">音声の圧縮方式</td><td data-label="書き出される MP4">AAC</td><td data-label="API の仕様">AAC 、 48 kHz 以下</td></tr>
+<tr><td data-label="項目">横の画素数</td><td data-label="書き出される MP4">1920 （ 1080p の場合）</td><td data-label="API の仕様">1920 以下</td></tr>
+<tr><td data-label="項目">毎秒のコマ数</td><td data-label="書き出される MP4">24 （初期設定）</td><td data-label="API の仕様">23 〜 60</td></tr>
+<tr><td data-label="項目">長さ</td><td data-label="書き出される MP4">曲の再生時間 + 6 秒（初期設定）</td><td data-label="API の仕様">300 秒以下</td></tr>
+<tr><td data-label="項目">容量</td><td data-label="書き出される MP4">映像は毎秒 10 メガビットの設定で、 5 分なら約 375 MB （試算）</td><td data-label="API の仕様">1 GB 以下</td></tr>
+</tbody>
+</table>
+<p>1 章で挙げた条件は、この表から出てくる。曲は 300 秒から 6 秒を引いた 4 分 54 秒以内にする。書き出し画面では 1440p や 2160p も選べるが、横の画素数が 1920 を超える。 <sup id="fnref-18-3"><a href="#ref-18">[18]</a></sup> これより長い曲は、区切って書き出すか、別の動画サービスに載せてリンクを投稿する方法がある。 <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup></p>
+<div class="note">比べたのは主な項目だけである。仕様にはファイル内部の構造に関する条件もあり、そこまでは確認していない。また、表の右列は API の仕様で、アプリやブラウザーから投稿する場合の条件と一致するとは限らない。</div>
+<p>直接の書き出しで映るのは楽譜である。一枚の絵を見せたい、文字を添えたい、という場合には別の道がある。</p>
+
+<h3 id="sec4-3">4.3 Clipchamp で画像と音声を組み合わせる</h3>
+<p>Clipchamp は、 Microsoft が提供する初心者向けの動画編集ソフトである。パソコンの Microsoft Edge か Google Chrome 、または Windows 用アプリで使う。 <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> Windows 11 ではスタートメニューから探せ、 Windows 10 では Microsoft Store から入手する。 <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 楽譜の画像や好みの絵に曲を重ねる動画は、次の手順で作れる。</p>
+<ol class="steps">
+<li><strong>素材を書き出す</strong> MuseScore Studio の「ファイル &gt; エクスポート…」で「 PNG 画像」を保存する。白い背景にするなら「透明な背景」のチェックを外す。続けて「 MP3 オーディオ」か「 WAV オーディオ」を保存する。 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup></li>
+<li><strong>新しい動画を作る</strong> Clipchamp を開いて個人用の Microsoft アカウントでサインインし、「新しいビデオを作成」を押す。 <sup id="fnref-22-2"><a href="#ref-22">[22]</a></sup><sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup></li>
+<li><strong>素材を並べる</strong>「メディアのインポート」で画像と音声を読み込み、画面下のタイムライン（時間順に素材を並べる欄）に両方を置く。 <sup id="fnref-24-2"><a href="#ref-24">[24]</a></sup></li>
+<li><strong>長さをそろえる</strong>タイムラインの画像の端をドラッグして、音声の終わりまで伸ばす。 <sup id="fnref-24-3"><a href="#ref-24">[24]</a></sup></li>
+<li class="goal"><strong>書き出す</strong>右上の「エクスポート」を押し、 1080p か 720p を選ぶ。毎秒 30 コマの MP4 ができ、通常はダウンロードフォルダーに保存される。 <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup></li>
+</ol>
+<p>無料プランでも、透かし（ロゴなどの重ね表示）のない動画を 1080p まで書き出せる。 <sup id="fnref-22-3"><a href="#ref-22">[22]</a></sup> 有料の素材や効果を使うと、書き出しの選択肢にひし形の印が付く。無料で済ませるなら、その要素を外してから書き出す。 <sup id="fnref-25-2"><a href="#ref-25">[25]</a></sup></p>
+<p>Clipchamp には、曲の紹介動画に使える機能がほかにもある。</p>
+<div class="box">
+<ul>
+<li>画面、カメラ、声の録画 <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup></li>
+<li>音声を文字に起こす自動字幕（ 80 以上の言語） <sup id="fnref-23-2"><a href="#ref-23">[23]</a></sup></li>
+<li>入力した文章を読み上げる AI ナレーション <sup id="fnref-23-3"><a href="#ref-23">[23]</a></sup></li>
+<li>雑音や無音部分の除去 <sup id="fnref-23-4"><a href="#ref-23">[23]</a></sup></li>
+<li>用意された動画、画像、音楽、効果音（ストック素材） <sup id="fnref-23-5"><a href="#ref-23">[23]</a></sup></li>
+</ul>
+</div>
+<p>使う前に知っておきたい制約もある。サインインや変更の保存には、インターネット接続が必要である。 <sup id="fnref-22-4"><a href="#ref-22">[22]</a></sup> 快適に動かすには、 64 ビットのパソコンと 8 GB 以上のメモリー（ 16 GB 以上がより望ましい）が目安となる。 <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> 動画の処理はパソコン内で行われるが、自動字幕などの機能はクラウドも利用しうる。 <sup id="fnref-22-5"><a href="#ref-22">[22]</a></sup> 職場や学校のアカウントは別の扱いで、対象のライセンスと管理者による有効化が必要になる。 <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> なお、 iPhone 向けアプリは 2026 年 6 月 9 日以降サポートされていない。 <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup></p>
+<div class="caution"><p>個人用アカウントでコンテンツのバックアップ機能を使っていない場合は、読み込んだ元のファイルを削除、改名、移動しない。編集プロジェクトを開き直すときに問題が起こりうる。 <sup id="fnref-27-2"><a href="#ref-27">[27]</a></sup></p></div>
+
+<h2 id="sec5">5. Threads に投稿する――音は動画に載せて届ける</h2>
+<p>音楽なら音声ファイルをそのまま投稿したくなる。しかし、 Meta の開発者向け文書が仕様を示す添付の媒体は画像と動画で、音声ファイルの仕様は載っていない。 <sup id="fnref-19-2"><a href="#ref-19">[19]</a></sup> Threads にはかつて、投稿画面で 30 秒まで録音する機能が案内されていた。 2026 年 11 月の解説記事は、この機能が投稿画面から消えたと報告している。 <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> Meta の公式な説明は確認できなかった。曲を届けるには、 MP4 にして投稿するのが確実だと考えられる。</p>
+<ol class="steps">
+<li><strong>Threads を開く</strong>パソコンのブラウザーで Threads を開き、ログインする。</li>
+<li><strong>動画を添付する</strong>投稿の作成画面で添付のアイコンを押し、書き出した MP4 を選ぶ。 <sup id="fnref-21-2"><a href="#ref-21">[21]</a></sup></li>
+<li><strong>文章を添える</strong>曲名や聴きどころを書く。本文は 500 文字までである。 <sup id="fnref-19-3"><a href="#ref-19">[19]</a></sup></li>
+<li class="goal"><strong>投稿する</strong>投稿後に自分の画面で再生し、音が出ることを確かめる。</li>
+</ol>
+<p>見落としやすいのは音である。解説サイトによれば、 Threads の動画は初期状態では無音で自動再生される。 <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup> 公式の説明は確認できなかったが、本文に「音声オンでお聴きください」と一言添えておくとよい。直接書き出した動画なら、最初の 3 秒に曲名が出るため、無音のままでも何の曲かは伝わると考えられる。</p>
+<p>画面の形にも触れておく。 Meta は縦長の 9:16 を勧めているが、横長の動画も仕様の範囲内である。 <sup id="fnref-19-4"><a href="#ref-19">[19]</a></sup> 公開する曲の権利は、 3.1 の変換と同じく、投稿の前に確かめておきたい。</p>
+<p>ここまでの手順で、支払いは一度も生じていない。では、どこから有料になるのか。</p>
+
+<h2 id="sec6">6. 料金の境界――似た名前でも、無料の範囲は違う</h2>
+<p>紛らわしいのは名前である。パソコンのアプリ MuseScore Studio は無料だが、楽譜を投稿・閲覧するサイト MuseScore.com には有料会員制度がある。</p>
+<table class="cards">
+<thead><tr><th>サービス</th><th>無料でできること</th><th>有料の部分</th></tr></thead>
+<tbody>
+<tr><td data-label="サービス">MuseScore Studio</td><td data-label="無料でできること">楽譜の作成、再生、書き出し <sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup></td><td data-label="有料の部分">アプリの利用料はない</td></tr>
+<tr><td data-label="サービス">MuseScore.com</td><td data-label="無料でできること">広告付きでの利用 <sup id="fnref-33-1"><a href="#ref-33">[33]</a></sup></td><td data-label="有料の部分">会員特典として、広告の非表示、楽譜のダウンロード、公式楽譜の利用と最大 42% の購入割引など <sup id="fnref-34-1"><a href="#ref-34">[34]</a></sup></td></tr>
+<tr><td data-label="サービス">MuseSounds</td><td data-label="無料でできること">基本の 12 種（ MuseHub の無料アカウントが必要） <sup id="fnref-35-1"><a href="#ref-35">[35]</a></sup></td><td data-label="有料の部分">定額の MuseSounds Pro や、音源の個別購入 <sup id="fnref-35-2"><a href="#ref-35">[35]</a></sup></td></tr>
+<tr><td data-label="サービス">MuseHub</td><td data-label="無料でできること">無料のソフトや音源の入手 <sup id="fnref-36-1"><a href="#ref-36">[36]</a></sup></td><td data-label="有料の部分">有料のソフトや音源の購入 <sup id="fnref-36-2"><a href="#ref-36">[36]</a></sup></td></tr>
+<tr><td data-label="サービス">Clipchamp</td><td data-label="無料でできること">透かしなし、最大 1080p の書き出し、無料の素材 <sup id="fnref-26-2"><a href="#ref-26">[26]</a></sup></td><td data-label="有料の部分">Microsoft 365 Personal か Family の契約で、 4K の書き出し、上位の素材と効果、ブランドキット（ロゴ・色・書体の登録）一組 <sup id="fnref-26-3"><a href="#ref-26">[26]</a></sup></td></tr>
+</tbody>
+</table>
+<p>MuseScore.com が楽譜のダウンロードを会員向けにしている理由として挙げるのは、出版社や作詞・作曲者に支払う使用料である。広告収入だけでは、その支払いを賄えないと説明している。 <sup id="fnref-33-2"><a href="#ref-33">[33]</a></sup></p>
+<p>MuseSounds Pro は、有料音源 40 種を契約中だけ使える仕組みで、料金は月 3,000 円か年 22,499 円、無料の試用期間はない。解約すると、その期の終わりに Pro の音源は使えなくなるが、基本の 12 種は残る。 Linux では利用できない。 <sup id="fnref-35-3"><a href="#ref-35">[35]</a></sup> 料金は変わる可能性がある。</p>
+<div class="point"><p>楽譜を作り、再生し、 MP4 にして投稿するだけなら、表の有料の部分はどれも要らない。申し込む場合は、料金と自動更新の条件を先に確かめる。</p></div>
+<p>これほどの道具を、開発元はなぜ無料で配れるのか。</p>
+
+<h2 id="sec7">7. 無料の理由と行方――収益はアプリの外で生まれる</h2>
+<h3 id="sec7-1">7.1 サイトと販売の収入が周りを固める</h3>
+<p>手がかりは 2018 年にある。 MuseScore の創業者らは、楽譜を共有する商用サービスが、無料ソフトの開発を支えてきたと説明した。同時に、利用の拡大に会社の資源が追いつかないとして、ギター向け楽譜サイト Ultimate Guitar の傘下に入ると告げた。 <sup id="fnref-37-1"><a href="#ref-37">[37]</a></sup> 現在の親会社でキプロスに本拠を置く Muse Group は、この系譜の上にある。 <sup id="fnref-38-1"><a href="#ref-38">[38]</a></sup><sup id="fnref-39-1"><a href="#ref-39">[39]</a></sup></p>
+<p>収入の入り口は複数ある。 MuseScore.com は、無料利用者向けの広告と、有料会員の購読料を二本の柱に挙げる。ただし、そこから権利者への支払いが出るため、会費がそのまま開発費になるわけではない。 <sup id="fnref-33-3"><a href="#ref-33">[33]</a></sup><sup id="fnref-40-1"><a href="#ref-40">[40]</a></sup> もう一つが MuseHub である。外部の開発会社も出品する販売の場で、 2026 年 7 月の発表では、 110 を超える開発パートナーを抱え、支払いは累計 100 万ドルを超えた。 <sup id="fnref-36-3"><a href="#ref-36">[36]</a></sup> 売上は出品者と分け合う方式であるから、運営側にも収入が生じると考えられる。 <sup id="fnref-41-1"><a href="#ref-41">[41]</a></sup></p>
+<p>グループは、 2023 年に楽譜出版社 Hal Leonard も買収した。 <sup id="fnref-38-2"><a href="#ref-38">[38]</a></sup> 無料のアプリは単独の商品ではなく、楽譜、音源、出版にまたがる事業群の一部として開発されていると考えられる。事業ごとの収益額や開発費への配分は、確認した資料には示されていなかった。</p>
+
+<h3 id="sec7-2">7.2 開発体制と株主は動いている</h3>
+<ul class="tl">
+<li><span class="yr">1998 年</span> <strong>Ultimate Guitar の開始</strong><br>のちの Muse Group の出発点となる。 <sup id="fnref-38-3"><a href="#ref-38">[38]</a></sup></li>
+<li><span class="yr">2017 年</span> <strong>MuseScore の買収</strong><br>Ultimate Guitar の傘下に入る。創業者らの告知は 2018 年 2 月である。 <sup id="fnref-38-4"><a href="#ref-38">[38]</a></sup><sup id="fnref-37-2"><a href="#ref-37">[37]</a></sup></li>
+<li><span class="yr">2023 年</span> <strong>Hal Leonard の買収</strong><br>投資会社 Francisco Partners の出資を受けて実現し、同年 12 月に完了した。 <sup id="fnref-39-2"><a href="#ref-39">[39]</a></sup></li>
+<li><span class="yr">2025 〜 2026 年</span><strong>主要な担当者の退社</strong><br>ソフトウェア部門の責任者、 MuseScore Studio の製品責任者、楽譜の組版（譜面の見た目を整える技術）の責任者が会社を離れた。 <sup id="fnref-39-3"><a href="#ref-39">[39]</a></sup></li>
+<li><span class="yr">2026 年 6 月</span><strong>出資の終了</strong><br>Francisco Partners の出資が終わり、創業者が過半を保有して経営を続ける。 <sup id="fnref-39-4"><a href="#ref-39">[39]</a></sup></li>
+<li><span class="yr">2027 年 2 月</span><strong>版 5.0 の公開予定</strong><br>2026 年 10 月の告知は 2 月初旬を予定とし、計画は変わりうるとしている。 <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup></li>
+</ul>
+<p>会社側は専門メディアに対し、開発は以前より活発で、方向性は変わらないと説明している。 <sup id="fnref-39-5"><a href="#ref-39">[39]</a></sup> 5.0 には、音量変化の表現を細かく操る機能、複数の奏者の分を一段にまとめて示す機能、ページの割り付けを固定する機能などが予定されている。古い楽譜は、開くときに一部の位置情報が変換されるという。 <sup id="fnref-9-3"><a href="#ref-9">[9]</a></sup> 大事な楽譜は、移行の前に複製を残しておくと安全だろう。画面や手順が本稿と変わる可能性もある。</p>
+
+<h3 id="sec7-3">7.3 今後も無料なのか</h3>
+<p>Muse Group は、 MuseScore は常に無料のオープンソースソフトであり続けると表明している。 <sup id="fnref-32-2"><a href="#ref-32">[32]</a></sup> さらに、 GPL で公開されたソースコードは、後から会社の方針が変わっても、公開時の条件で利用できる。 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup></p>
+<p>答えは三層に分けられる。公開済みのコードはライセンスが支え、今後の無料提供は会社の表明が支える。開発体制と周辺サービスの料金は、変わりうる。</p>
+
+<h2 id="sec8">8. 投稿前の点検</h2>
+<p>最後に、投稿の直前に確かめる項目をまとめる。</p>
+<div class="checklist">
+<ul>
+<li><input type="checkbox" id="c1"><label for="c1">余分な小節を消し、最初から最後まで再生して確かめた</label></li>
+<li><input type="checkbox" id="c2"><label for="c2">移調後の音域と臨時記号を確かめた</label></li>
+<li><input type="checkbox" id="c3"><label for="c3">公開してよい権利のある曲である</label></li>
+<li><input type="checkbox" id="c4"><label for="c4">形式は MP4 、長さは 5 分以内である（直接書き出しなら曲は 4 分 54 秒以内）</label></li>
+<li><input type="checkbox" id="c5"><label for="c5">解像度は 1080p 以下である</label></li>
+<li><input type="checkbox" id="c6"><label for="c6">書き出した動画をパソコンで再生し、音を確かめた</label></li>
+<li><input type="checkbox" id="c7"><label for="c7">投稿文に、音声オンを促す一言を添えた</label></li>
+</ul>
+</div>
+<p>曲を届けるために要るのは、高価な契約ではない。整えた楽譜と、仕様に合う動画と、聴き手に音を出してもらうための一言である。最初の一本には、短い曲を選ぶとよい。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> MuseScore. “MuseScore Studio 4.7 is now available!” <em>musescore.org</em>, 13 May 2026. <a href="https://musescore.org/en/4.7">4.7 の告知</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> MuseScore. “Exporting video.” <em>MuseScore Studio Handbook</em>. <a href="https://handbook.musescore.org/video/exporting-video">ハンドブック</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> <sup><a href="#fnref-3-4">d</a></sup> MuseScore. “Download.” <em>musescore.org</em>. <a href="https://musescore.org/en/download">ダウンロードページ</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> MuseScore. <em>MuseScore Studio</em>, source repository and README. <a href="https://github.com/musescore/MuseScore">GitHub</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> MuseScore. “File export.” <em>MuseScore Studio Handbook</em>. <a href="https://handbook.musescore.org/file-management/file-export">ハンドブック</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> Wikipedia contributors. “MuseScore.” <em>Wikipedia</em>. <a href="https://en.wikipedia.org/wiki/MuseScore">Wikipedia</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> <sup><a href="#fnref-7-3">c</a></sup> <sup><a href="#fnref-7-4">d</a></sup> <sup><a href="#fnref-7-5">e</a></sup> MuseScore. “Installing FFmpeg.” <em>MuseScore Studio Handbook</em>. <a href="https://handbook.musescore.org/video/installing-ffmpeg">ハンドブック</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> <sup><a href="#fnref-8-3">c</a></sup> MuseScore. “MuseScore Studio 4.7.6 is now available.” <em>musescore.org</em>, 26 Oct. 2026. <a href="https://musescore.org/en/4.7.6">4.7.6 の告知</a></li>
+<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> <sup><a href="#fnref-9-3">c</a></sup> MuseScore. “Upcoming Release Plans: 4.7.6 and 5.0.” <em>musescore.org</em>, 14 Oct. 2026. <a href="https://musescore.org/en/node/396505">公開予定の告知</a></li>
+<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> <sup><a href="#fnref-10-3">c</a></sup> MuseScore. “Staff/Part properties.” <em>MuseScore Studio Handbook</em>. <a href="https://handbook.musescore.org/notation/instruments-staves-and-systems/staff-part-properties">ハンドブック</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> MuseScore. “Setting up your score.” <em>MuseScore Studio Handbook</em>. <a href="https://handbook.musescore.org/basics/setting-up-your-score">ハンドブック</a></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> <sup><a href="#fnref-12-3">c</a></sup> <sup><a href="#fnref-12-4">d</a></sup> MuseScore. “Transposition.” <em>MuseScore Studio Handbook</em>. <a href="https://handbook.musescore.org/notation/pitch/transposition">ハンドブック</a></li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> MuseScore. “The user interface.” <em>MuseScore Studio Handbook</em>. <a href="https://handbook.musescore.org/navigation/the-user-interface">ハンドブック</a></li>
+<li id="ref-14">^ <sup><a href="#fnref-14-1">a</a></sup> <sup><a href="#fnref-14-2">b</a></sup> <sup><a href="#fnref-14-3">c</a></sup> MuseScore. “Adding and removing measures.” <em>MuseScore Studio Handbook</em>. <a href="https://handbook.musescore.org/basics/adding-and-removing-measures">ハンドブック</a></li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> MuseScore. “Editing notes and rests.” <em>MuseScore Studio Handbook</em>. <a href="https://handbook.musescore.org/basics/editing-notes-and-rests">ハンドブック</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> MuseScore. “Respell pitches.” <em>MuseScore Studio Handbook</em>. <a href="https://handbook.musescore.org/notation/pitch/respell-pitches">ハンドブック</a></li>
+<li id="ref-17">^ <sup><a href="#fnref-17-1">a</a></sup> <sup><a href="#fnref-17-2">b</a></sup> MuseScore. “videowriter.cpp,” version 4.7.7. <em>GitHub</em>. <a href="https://github.com/musescore/MuseScore/blob/v4.7.7/src/importexport/videoexport/internal/videowriter.cpp">ソースコード</a></li>
+<li id="ref-18">^ <sup><a href="#fnref-18-1">a</a></sup> <sup><a href="#fnref-18-2">b</a></sup> <sup><a href="#fnref-18-3">c</a></sup> MuseScore. “videoexportconfiguration.cpp,” version 4.7.7. <em>GitHub</em>. <a href="https://github.com/musescore/MuseScore/blob/v4.7.7/src/importexport/videoexport/internal/videoexportconfiguration.cpp">ソースコード</a></li>
+<li id="ref-19">^ <sup><a href="#fnref-19-1">a</a></sup> <sup><a href="#fnref-19-2">b</a></sup> <sup><a href="#fnref-19-3">c</a></sup> <sup><a href="#fnref-19-4">d</a></sup> Meta. 「 Threads API の概要」 <em>Meta for Developers</em> 。 <a href="https://developers.facebook.com/documentation/threads/overview">開発者向け文書</a></li>
+<li id="ref-20"><a href="#fnref-20-1">^</a> MuseScore. “videoencoder.cpp,” FFmpeg 8 build, version 4.7.7. <em>GitHub</em>. <a href="https://github.com/musescore/MuseScore/blob/v4.7.7/src/framework/media/internal/ffmpeg/v8/videoencoder.cpp">ソースコード</a></li>
+<li id="ref-21">^ <sup><a href="#fnref-21-1">a</a></sup> <sup><a href="#fnref-21-2">b</a></sup> JoltSage Editorial. “How to Post a Video on Threads: Steps, Limits, and Fixes.” <em>JoltSage</em>, 8 Nov. 2026. <a href="https://www.joltsage.com/blog/how-to-post-a-video-on-threads-steps-limits-and-fixes">解説記事</a></li>
+<li id="ref-22">^ <sup><a href="#fnref-22-1">a</a></sup> <sup><a href="#fnref-22-2">b</a></sup> <sup><a href="#fnref-22-3">c</a></sup> <sup><a href="#fnref-22-4">d</a></sup> <sup><a href="#fnref-22-5">e</a></sup> Microsoft. 「 Clipchamp とは」 <em>Microsoft サポート</em>。 <a href="https://support.microsoft.com/ja-jp/clipchamp/what-is-clipchamp">サポート記事</a></li>
+<li id="ref-23">^ <sup><a href="#fnref-23-1">a</a></sup> <sup><a href="#fnref-23-2">b</a></sup> <sup><a href="#fnref-23-3">c</a></sup> <sup><a href="#fnref-23-4">d</a></sup> <sup><a href="#fnref-23-5">e</a></sup> Microsoft. 「 Microsoft Clipchamp のオンライン ビデオ エディター」 <em>Clipchamp</em> 。 <a href="https://clipchamp.com/ja/">公式サイト</a></li>
+<li id="ref-24">^ <sup><a href="#fnref-24-1">a</a></sup> <sup><a href="#fnref-24-2">b</a></sup> <sup><a href="#fnref-24-3">c</a></sup> Microsoft. 「 Clipchamp でビデオを編集する方法」 <em>Microsoft サポート</em>。 <a href="https://support.microsoft.com/ja-jp/clipchamp/how-to-edit-a-video-in-clipchamp">サポート記事</a></li>
+<li id="ref-25">^ <sup><a href="#fnref-25-1">a</a></sup> <sup><a href="#fnref-25-2">b</a></sup> Microsoft. 「 Clipchamp で動画をエクスポートして保存する」 <em>Microsoft サポート</em>。 <a href="https://support.microsoft.com/ja-jp/clipchamp/exporting-and-saving-a-video-in-clipchamp">サポート記事</a></li>
+<li id="ref-26">^ <sup><a href="#fnref-26-1">a</a></sup> <sup><a href="#fnref-26-2">b</a></sup> <sup><a href="#fnref-26-3">c</a></sup> Microsoft. 「 Clipchamp の無料プランとプレミアム サブスクリプション プランを比較する」 <em>Clipchamp</em> 。 <a href="https://clipchamp.com/ja/pricing/">料金ページ</a></li>
+<li id="ref-27">^ <sup><a href="#fnref-27-1">a</a></sup> <sup><a href="#fnref-27-2">b</a></sup> Microsoft. 「 Clipchamp が適切に動作することを確認する」 <em>Microsoft サポート</em>。 <a href="https://support.microsoft.com/ja-jp/clipchamp/make-sure-clipchamp-works-well-for-you">サポート記事</a></li>
+<li id="ref-28"><a href="#fnref-28-1">^</a> Microsoft. 「職場または学校アカウントで Microsoft Clipchamp にアクセスする方法」 <em>Microsoft サポート</em>。 <a href="https://support.microsoft.com/ja-jp/clipchamp/how-to-access-microsoft-clipchamp-with-your-work-or-school-account">サポート記事</a></li>
+<li id="ref-29"><a href="#fnref-29-1">^</a> Microsoft. 「 Clipchamp iOS アプリの非推奨」 <em>Microsoft サポート</em>。 <a href="https://support.microsoft.com/ja-jp/clipchamp/clipchamp-ios-app-deprecation">サポート記事</a></li>
+<li id="ref-30"><a href="#fnref-30-1">^</a> JoltSage Editorial. “Voice Notes on Threads Are Gone: What to Use Instead.” <em>JoltSage</em>, 11 Nov. 2026. <a href="https://www.joltsage.com/blog/voice-notes-on-threads-are-gone-what-to-use-instead">解説記事</a></li>
+<li id="ref-31"><a href="#fnref-31-1">^</a> PostFast. “Threads Video Size and Specifications.” <em>PostFast</em>, updated 25 Sep. 2026. <a href="https://postfa.st/sizes/threads/video">解説ページ</a></li>
+<li id="ref-32">^ <sup><a href="#fnref-32-1">a</a></sup> <sup><a href="#fnref-32-2">b</a></sup> Muse Group. “MuseScore Studio.” <em>mu.se</em>. <a href="https://www.mu.se/musescore-studio">製品ページ</a></li>
+<li id="ref-33">^ <sup><a href="#fnref-33-1">a</a></sup> <sup><a href="#fnref-33-2">b</a></sup> <sup><a href="#fnref-33-3">c</a></sup> MuseScore.com. 「ダウンロードがプロ機能である理由」 <em>MuseScore.com</em> 。 <a href="https://musescore.com/download-terms">サイトの説明</a></li>
+<li id="ref-34"><a href="#fnref-34-1">^</a> MuseScore.com. 「 MuseScore サブスクリプションを利用」 <em>MuseScore.com</em> 。 <a href="https://musescore.com/upgrade">有料会員の案内</a></li>
+<li id="ref-35">^ <sup><a href="#fnref-35-1">a</a></sup> <sup><a href="#fnref-35-2">b</a></sup> <sup><a href="#fnref-35-3">c</a></sup> MuseHub. “What is MuseSounds Pro?” <em>MuseHub</em>, updated Nov. 2026. <a href="https://www.musehub.com/learn/what-is-musesounds-pro">MuseHub の解説</a></li>
+<li id="ref-36">^ <sup><a href="#fnref-36-1">a</a></sup> <sup><a href="#fnref-36-2">b</a></sup> <sup><a href="#fnref-36-3">c</a></sup> Muse Group. “MuseHub Exceeds $1 Million in Payouts to Over 110 Developer Partners.” <em>mu.se</em>, 15 July 2026. <a href="https://www.mu.se/posts/musehub-exceeds-1-million-in-payouts-to-over-110-developer-partners">企業の発表</a></li>
+<li id="ref-37">^ <sup><a href="#fnref-37-1">a</a></sup> <sup><a href="#fnref-37-2">b</a></sup> Bonte, Thomas, et al. “MuseScore joins Ultimate Guitar.” <em>musescore.org</em>, 19 Feb. 2018. <a href="https://musescore.org/en/node/269605">創業者らの告知</a></li>
+<li id="ref-38">^ <sup><a href="#fnref-38-1">a</a></sup> <sup><a href="#fnref-38-2">b</a></sup> <sup><a href="#fnref-38-3">c</a></sup> <sup><a href="#fnref-38-4">d</a></sup> Muse Group. “About.” <em>mu.se</em>. <a href="https://www.mu.se/about">会社概要</a></li>
+<li id="ref-39">^ <sup><a href="#fnref-39-1">a</a></sup> <sup><a href="#fnref-39-2">b</a></sup> <sup><a href="#fnref-39-3">c</a></sup> <sup><a href="#fnref-39-4">d</a></sup> <sup><a href="#fnref-39-5">e</a></sup> Scoring Notes. “Private equity exits Muse Group amidst MuseScore Studio leadership changes.” <em>Scoring Notes</em>, 2026. <a href="https://www.scoringnotes.com/news/private-equity-exits-muse-group-amidst-musescore-studio-leadership-changes/">専門メディアの記事</a></li>
+<li id="ref-40"><a href="#fnref-40-1">^</a> MuseScore.com. “Why are scores licensed?” <em>MuseScore.com</em>. <a href="https://musescore.com/licensing">利用許諾の説明</a></li>
+<li id="ref-41"><a href="#fnref-41-1">^</a> MuseHub. “Join MuseHub.” <em>MuseHub</em>. <a href="https://join.musehub.com/">出品者向けの案内</a></li>
+</ol>
+<p class="endnote">出典はすべて 2026 年 12 月 1 日に閲覧した。版の番号、機能、料金は変更されることがある。解説サイトを出典とする記述は、公式の仕様ではない。</p>
+</div>
+</main>
+</body>
+</html>
