@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>実家の固定電話の名義を、母から自分へ移す―― NTT の「譲渡」手続きと、本人確認書類の揃え方</title>
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#3d5a52">
+<style>
+  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
+     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
+  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
+  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
+     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">契約・名義の手続き ・ 手順書</p>
+<h1>実家の固定電話の名義を、母から自分へ移す<br>―― NTT の「譲渡」手続きと、本人確認書類の揃え方</h1>
+<p class="subtitle">A Procedure for Transferring a Parent's NTT Landline Subscription to a Child While the Parent Is Alive</p>
+<div class="lede">
+<p>母が存命のまま、固定電話の名義を子へ移す手続きは、 NTT の区分では「譲渡」にあたる。手数料は 1 回線につき 880 円で、 24 時間、 Web から申し込める。申し込みには、母と自分、両方の本人確認書類が要る。母の書類は、「後期高齢者医療資格確認書」が公式の例にあるが、介護保険の 2 枚は例にない。この点は、申し込みの前に NTT へ確かめる。</p>
+</div>
+<div class="meta"><strong>【方法と限界】</strong> 2026 年 12 月 2 日に、 NTT 東日本と NTT 西日本の公式ページを読んで確かめた。電話や窓口での確認はしていない。実家の地域（東日本か西日本か）と、回線の種類は、まだ分からない前提で書いた。介護保険被保険者証と介護保険負担割合証が本人確認書類として使えるかは、公式ページから確認できなかった。確認できなかった事項は、本文でそう断った。</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">手続きは「譲渡」で、先に三つを確かめる</a>
+<ol>
+<li><a href="#sec1-1">母が存命なら「譲渡」になる</a></li>
+<li><a href="#sec1-2">実家は NTT 東日本か西日本か</a></li>
+<li><a href="#sec1-3">回線の種類で、窓口が変わる</a></li>
+</ol>
+</li>
+<li><a href="#sec2">本人確認書類を揃える</a>
+<ol>
+<li><a href="#sec2-1">公式が求める書類の組み合わせ</a></li>
+<li><a href="#sec2-2">母の三つの書類を、あてはめる</a></li>
+<li><a href="#sec2-3">自分の書類</a></li>
+<li><a href="#sec2-4">撮影とアップロードの決まり</a></li>
+</ol>
+</li>
+<li><a href="#sec3">申し込む</a>
+<ol>
+<li><a href="#sec3-1">Web での手順</a></li>
+<li><a href="#sec3-2">Web で申し込めないとき</a></li>
+</ol>
+</li>
+<li><a href="#sec4">費用と、引き継ぐもの</a></li>
+<li><a href="#sec5">手続きのあとに、確かめること</a></li>
+<li><a href="#sec6">順番に進めれば、迷わない</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 手続きは「譲渡」で、先に三つを確かめる</h2>
+<p>申し込みの画面を開く前に、手続きの種類、 NTT の地域、回線の種類の三つを確かめる。これで、申し込みの窓口が決まる。</p>
+
+<h3 id="sec1-1">1.1 母が存命なら「譲渡」になる</h3>
+<p>NTT の名義変更には、「譲渡」「承継」「改称」の 3 種類がある。親が存命のまま名義を変える場合は「譲渡」、相続の一環として変える場合は「承継」である。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 今回は母が存命なので、「譲渡」を選ぶ。</p>
+<table class="cards">
+<caption>名義変更の種類と手数料</caption>
+<thead>
+<tr><th>種類</th><th>使う場面</th><th>手数料</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="種類">譲渡</td><td data-label="使う場面">存命の人から、別の人へ移す（今回はこれ）</td><td data-label="手数料">1 回線につき 880 円（税込）</td></tr>
+<tr><td data-label="種類">承継</td><td data-label="使う場面">契約者の死亡による相続、法人の合併・分割</td><td data-label="手数料">無料</td></tr>
+<tr><td data-label="種類">改称</td><td data-label="使う場面">結婚などによる氏名の変更、法人の商号の変更</td><td data-label="手数料">無料</td></tr>
+</tbody>
+</table>
+<div class="must"><p>母が存命のうちは、「承継」を選ばない。承継は、新契約者が名義を有効に引き継いだと誓約して申し込む手続きで、親族の同意を得ていることも誓約させられる。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></p></div>
+
+<h3 id="sec1-2">1.2 実家は NTT 東日本か西日本か</h3>
+<p>固定電話の窓口は、実家の所在地で決まる。 NTT 東日本の対象は、北海道、青森、岩手、秋田、宮城、山形、福島、茨城、栃木、群馬、埼玉、千葉、東京、神奈川、山梨、長野、新潟である。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> これ以外の地域は、 NTT 西日本の窓口になる。</p>
+<p>どちらも、手続きの種類、手数料（譲渡は 880 円）、 Web で申し込める点は同じである。以降の書き方は、 NTT 東日本の案内を主に読んで確かめたものである。 NTT 西日本の地域では、同じ流れで、西日本のページに従って進める。</p>
+
+<h3 id="sec1-3">1.3 回線の種類で、窓口が変わる</h3>
+<p>固定電話といっても、回線の種類はいくつかある。請求書や契約書類に書かれた名前で、どれにあたるかを確かめる。</p>
+<table class="cards">
+<caption>回線の種類と、申し込みの窓口</caption>
+<thead>
+<tr><th>回線の種類</th><th>譲渡の申し込み先</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="回線の種類">加入電話、 INS ネット 64 、光回線電話、ワイヤレス固定電話</td><td data-label="譲渡の申し込み先">NTT の Web フォーム <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup></td></tr>
+<tr><td data-label="回線の種類">加入電話・ライトプラン、 INS ネット 64 ・ライト</td><td data-label="譲渡の申し込み先">Web では申し込めない。オペレーターに電話して、「名義を変更したい」を選ぶ <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup></td></tr>
+<tr><td data-label="回線の種類">光コラボレーション事業者のサービス</td><td data-label="譲渡の申し込み先">NTT では扱えない。契約している事業者に問い合わせる <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup></td></tr>
+</tbody>
+</table>
+<p>インターネットの環境が手元にない場合も、 Web では申し込めず、郵送になる。 <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup> ただ、スマートフォンがあれば Web で申し込めるので、多くの場合は問題にならない。</p>
+
+<h2 id="sec2">2. 本人確認書類を揃える</h2>
+<p>申し込みでは、母と自分の本人確認書類の画像を提出する。この章が、手続きの中でもっとも手間取りやすい。</p>
+
+<h3 id="sec2-1">2.1 公式が求める書類の組み合わせ</h3>
+<p>「個人」から「個人」への譲渡では、現契約者（母）と新契約者（自分）の両方について、本人確認書類を 1 点か 2 点出す。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></p>
+<dl class="spec">
+<div class="hot"><dt>共通の条件</dt><dd>契約者名、住所、生年月日が確認できること。有効期限内のものであること。有効期限のない書類は、発行から 3 か月以内のものであること（ NTT 東日本の案内） <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup></dd></div>
+<div><dt>1 枚で足りる</dt><dd>運転免許証。マイナンバーカードは、顔写真のある表面だけを出す。在留カード、特別永住者証明書、各種の障がい者手帳もこの区分に入る <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup></dd></div>
+<div><dt>2 枚組み合わせる</dt><dd>公式の表の区分で、 B と B 、または B と C の組み合わせ。 C と C は認められない <sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup></dd></div>
+</dl>
+<p>2 枚組み合わせる区分には、国民年金手帳、健康保険資格確認書、後期高齢者医療資格確認書、公共料金の領収証書、住民票などが例として挙がっている。 <sup id="fnref-2-6"><a href="#ref-2">[2]</a></sup> 例は「一部」と断ってあり、ここに載らない書類が使えないとは、このページからは言い切れない。</p>
+
+<h3 id="sec2-2">2.2 母の三つの書類を、あてはめる</h3>
+<p>母の手元にある書類は、後期高齢者医療資格確認書、介護保険被保険者証、介護保険負担割合証の三つである。公式の例示に照らすと、次のようになる。なお、 NTT は「後期高齢者医療資格確認書」と書いている。「確認証」ではなく「確認書」である。 <sup id="fnref-2-7"><a href="#ref-2">[2]</a></sup></p>
+<table class="cards">
+<caption>母の書類と、公式の例示との照らし合わせ</caption>
+<thead>
+<tr><th>書類</th><th>公式の例示</th><th>申し込む前に確かめること</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="書類">後期高齢者医療資格確認書</td><td data-label="公式の例示">ある。 2 枚組み合わせる側の例に挙がる。「被保険者番号」「保険者番号」を隠して撮影する <sup id="fnref-2-8"><a href="#ref-2">[2]</a></sup></td><td data-label="申し込む前に確かめること">券面に、住所、氏名、生年月日がそろって載っているか。住所がなければ、これだけでは足りない</td></tr>
+<tr><td data-label="書類">介護保険被保険者証</td><td data-label="公式の例示">読んだ範囲には、ない</td><td data-label="申し込む前に確かめること">認められるかは未確認。申し込みの前に、 NTT へ問い合わせる</td></tr>
+<tr><td data-label="書類">介護保険負担割合証</td><td data-label="公式の例示">読んだ範囲には、ない</td><td data-label="申し込む前に確かめること">認められるかは未確認。同じく、 NTT へ問い合わせる</td></tr>
+</tbody>
+</table>
+<div class="caution"><p>介護保険の 2 枚を本人確認書類として出せるかは、公式ページから確認できなかった。画像を一度アップロードすると、削除も差し替えもできない。 <sup id="fnref-2-9"><a href="#ref-2">[2]</a></sup> 認められない書類を出して申し込みをやり直す事態を避けるため、先に電話などで、使えるかどうかを確かめておく。</p></div>
+<p>公式の例示だけで組むなら、後期高齢者医療資格確認書に、住民票か公共料金の領収証書を足す形になる。住民票は市区町村の窓口で取れる。どの書類がどの区分にあたるかは、申し込みの画面の案内で、あらためて確かめる。</p>
+
+<h3 id="sec2-3">2.3 自分の書類</h3>
+<p>自分の側は、運転免許証があれば 1 枚で足りる。マイナンバーカードなら、表面だけを出す。裏面と、通知カードは認められない。 <sup id="fnref-2-10"><a href="#ref-2">[2]</a></sup> 書類の住所は、新契約者として届け出る住所と合わせておく。</p>
+
+<h3 id="sec2-4">2.4 撮影とアップロードの決まり</h3>
+<dl class="spec">
+<div><dt>ファイル形式</dt><dd>jpg 、 jpeg 、 jpe 、 gif 、 tif 、 png 、 pdf <sup id="fnref-2-11"><a href="#ref-2">[2]</a></sup></dd></div>
+<div><dt>大きさと数</dt><dd>1 ファイルにつき 5 MB まで。 10 ファイルまで。書類が多いときは、まとめる <sup id="fnref-2-12"><a href="#ref-2">[2]</a></sup></dd></div>
+<div class="hot"><dt>やり直し</dt><dd>一度アップロードした画像は、削除も差し替えもできない <sup id="fnref-2-13"><a href="#ref-2">[2]</a></sup></dd></div>
+<div><dt>隠す箇所</dt><dd>資格確認書は被保険者番号と保険者番号、国民年金手帳は基礎年金番号、住民票は住民票コードとマイナンバー（ NTT 西日本の案内。 NTT 東日本も、記載のある番号を隠す） <sup id="fnref-2-14"><a href="#ref-2">[2]</a></sup><sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup></dd></div>
+</dl>
+<p>ぼやけた画像、光が反射した画像、影が入った画像、対象が小さい画像、情報を塗りつぶした画像は、不備になりやすい。 <sup id="fnref-2-15"><a href="#ref-2">[2]</a></sup> 明るい場所で、書類を画面いっぱいに撮る。</p>
+<div class="checklist">
+<span class="cl-title">申し込みの前に手元に揃える物</span>
+<ul>
+<li><input type="checkbox" id="c1"><label for="c1">実家の電話番号（請求書や電話機の表示で確かめる）</label></li>
+<li><input type="checkbox" id="c2"><label for="c2">現在の支払い方法（クレジットカード、口座振替、請求書のどれか）</label></li>
+<li><input type="checkbox" id="c3"><label for="c3">自分の氏名、住所など、新契約者の情報</label></li>
+<li><input type="checkbox" id="c4"><label for="c4">母の本人確認書類（使えると確認できたもの、必要な番号を隠して撮影したもの）</label></li>
+<li><input type="checkbox" id="c5"><label for="c5">自分の本人確認書類（運転免許証、またはマイナンバーカードの表面）</label></li>
+</ul>
+</div>
+
+<h2 id="sec3">3. 申し込む</h2>
+<p>書類が揃ったら、 Web で申し込む。 Web の受付は 24 時間である。 <sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup></p>
+
+<h3 id="sec3-1">3.1 Web での手順</h3>
+<ol class="steps">
+<li><strong>公式ページで、種類と書類を確かめる</strong> NTT 東日本なら、名義変更のページから「名義変更の種類と必要書類のご確認」へ進む。名義を「個人名義」、手続きを「第三者の個人への譲渡（相続を除く）」と選ぶと、必要書類が表示される。 <sup id="fnref-2-16"><a href="#ref-2">[2]</a></sup> NTT 西日本なら、名義変更のページの Web フォームから進む。 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup></li>
+<li><strong>申し込み情報を入力する</strong>電話番号、現在の支払い方法、新契約者（自分）の氏名・住所などを入れる。 <sup id="fnref-1-8"><a href="#ref-1">[1]</a></sup></li>
+<li><strong>本人確認書類をアップロードする</strong>母と自分の書類の画像を、 2.4 の決まりに従って出す。 NTT 西日本は、申し込みのあとに、メールで書類の提出を頼まれることもある。その場合は、メールを受け取ってから 2 週間以内に出す。 <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup></li>
+<li><strong>受付のメールを確認する</strong> NTT 西日本の案内では、フォームの入力が終わると、受付のメールが届く。 <sup id="fnref-4-4"><a href="#ref-4">[4]</a></sup> 届かなければ、迷惑メールの振り分けも見る。</li>
+<li class="goal"><strong>NTT の確認を待つ</strong> NTT が、申し込みの内容と書類を確認して、名義変更を行う。 <sup id="fnref-4-5"><a href="#ref-4">[4]</a></sup> 完了までの日数は、今回読んだ資料からは分からない。</li>
+</ol>
+
+<h3 id="sec3-2">3.2 Web で申し込めないとき</h3>
+<p>光コラボの回線は NTT では扱えず、ライトプランの回線はオペレーターに電話する。それ以外で Web が使えない場合は、郵送で申し込む。 NTT 東日本は、譲渡の申込書（案内と記入例つきの PDF ）を公式ページで配っている。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> ただし、 Web なら封をして投函する手間がなく、郵送の日数もかからないので、 NTT は Web での申し込みを勧めている。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></p>
+
+<h2 id="sec4">4. 費用と、引き継ぐもの</h2>
+<p>譲渡では、費用がかかる。それに加えて、母が抱えている義務も、そのまま引き継ぐことになる。</p>
+<dl class="spec">
+<div><dt>手数料</dt><dd>880 円（税込）。 1 契約・ 1 利用権ごとに必要である <sup id="fnref-2-17"><a href="#ref-2">[2]</a></sup></dd></div>
+<div class="hot"><dt>引き継ぐ義務</dt><dd>母が払っていない料金（基本料金、通話料金、手続きに関する料金。計算中や繰り越し中のものを含む）を、自分が引き継ぐ <sup id="fnref-2-18"><a href="#ref-2">[2]</a></sup></dd></div>
+<div><dt>引き継ぐ権利</dt><dd>母が持っていた権利（ネットワークサービス、追加番号など） <sup id="fnref-2-19"><a href="#ref-2">[2]</a></sup></dd></div>
+<div><dt>支払い方法</dt><dd>現在の方法を続けるなら、原則として手続きは要らない。状況によっては、 NTT から連絡が来る。続けない場合は、名義変更のあとに別の手続きが要る <sup id="fnref-2-20"><a href="#ref-2">[2]</a></sup></dd></div>
+</dl>
+<p>支払い方法には、見落としやすい点がある。口座振替やクレジットカードが母の名義のままなら、料金は引き続き母の口座やカードから引かれる。自分の口座に替えたいときは、名義変更の完了を待って、別に手続きする。母の口座から引かれ続けてよいかは、家族で決めておく。</p>
+
+<h2 id="sec5">5. 手続きのあとに、確かめること</h2>
+<p>名義変更が済んだら、次の点を確かめる。</p>
+<div class="checklist">
+<span class="cl-title">名義変更が済んだあとの確認</span>
+<ul>
+<li><input type="checkbox" id="d1"><label for="d1">NTT から、手続きの完了の連絡が届いた</label></li>
+<li><input type="checkbox" id="d2"><label for="d2">次回以降の請求書の名義が、自分になっている</label></li>
+<li><input type="checkbox" id="d3"><label for="d3">請求書の送付先が、読める人のところに届く</label></li>
+<li><input type="checkbox" id="d4"><label for="d4">支払い方法を替えた場合、その手続きを済ませた</label></li>
+<li><input type="checkbox" id="d5"><label for="d5">母に、名義を移したことと、請求が来なくなることを伝えた</label></li>
+</ul>
+</div>
+<p>母が自分で申し込みに関わるか、書類の準備を子が代わりに行ってよいかは、公式ページには書かれていなかった。手続きに母の同意や署名が要るのか、母の判断が難しい状況での扱いはどうなるのかは、申し込みの前に、 NTT に確かめる。</p>
+
+<h2 id="sec6">6. 順番に進めれば、迷わない</h2>
+<p>手続きは、確認、書類、申し込み、確認の順に進める。書類の確認が、いちばん手戻りの起きやすい段階である。</p>
+<ol class="steps">
+<li><strong>地域と回線の種類を確かめる</strong>東日本か西日本か。加入電話・光回線電話か、ライトプランか、光コラボか。</li>
+<li><strong>母の書類が使えるかを問い合わせる</strong>介護保険被保険者証と負担割合証が、本人確認書類として使えるかを NTT に聞く。使えなければ、住民票などを用意する。</li>
+<li><strong>書類を撮影する</strong>必要な番号を隠し、 5 MB 以内の画像にする。</li>
+<li><strong>「譲渡」で申し込む</strong> Web で、情報を入力して書類をアップロードする。手数料は 880 円である。</li>
+<li class="goal"><strong>完了を確かめる</strong> NTT からの連絡と、次回の請求書の名義を見る。</li>
+</ol>
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> <sup><a href="#fnref-1-8">h</a></sup> NTT 東日本「名義変更のお手続き」（対象エリア、手数料、 Web で申し込めない場合の窓口、親が存命の場合の区分）。 <a href="https://flets.com/meigi/">NTT 東日本の公式ページ</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <sup><a href="#fnref-2-5">e</a></sup> <sup><a href="#fnref-2-6">f</a></sup> <sup><a href="#fnref-2-7">g</a></sup> <sup><a href="#fnref-2-8">h</a></sup> <sup><a href="#fnref-2-9">i</a></sup> <sup><a href="#fnref-2-10">j</a></sup> <sup><a href="#fnref-2-11">k</a></sup> <sup><a href="#fnref-2-12">l</a></sup> <sup><a href="#fnref-2-13">m</a></sup> <sup><a href="#fnref-2-14">n</a></sup> <sup><a href="#fnref-2-15">o</a></sup> <sup><a href="#fnref-2-16">p</a></sup> <sup><a href="#fnref-2-17">q</a></sup> <sup><a href="#fnref-2-18">r</a></sup> <sup><a href="#fnref-2-19">s</a></sup> <sup><a href="#fnref-2-20">t</a></sup> NTT 東日本「名義変更の種類と必要書類のご確認」（個人から個人への譲渡の必要書類、アップロードの決まり、承継時の誓約事項、譲渡時の注意事項）。 <a href="https://flets.com/meigi/confirmation.html">NTT 東日本の公式ページ</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> NTT 東日本「申込様式ダウンロードページ」（郵送で申し込む場合の様式）。 <a href="https://flets.com/meigi/download.html">NTT 東日本の公式ページ</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> <sup><a href="#fnref-4-3">c</a></sup> <sup><a href="#fnref-4-4">d</a></sup> <sup><a href="#fnref-4-5">e</a></sup> NTT 西日本「電話名義の変更」（手続きの流れ、手続きの種類、書類の隠し方）。 <a href="https://www.ntt-west.co.jp/denwa/tetsuduki/name/">NTT 西日本の公式ページ</a></li>
+</ol>
+<p class="endnote">本稿は、公開資料をもとに手続きの段取りを整理したものである。手数料、必要書類、受付の方法は変わりうるので、申し込みの前に NTT の最新の案内で確かめる必要がある。</p>
+</div>
+</main>
+</body>
+</html>
