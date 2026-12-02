@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#3d5a52">
+<title>DJI Goggles 3 を拡張ソフト Visor で強化するための導入手順</title>
+<style>
+  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
+     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
+  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
+  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
+     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">機材の解説と導入ガイド</p>
+<h1>DJI Goggles 3 を拡張ソフト Visor で強化するための導入手順</h1>
+<div class="lede">
+<p>DJI Goggles 3 は、本来は DJI のデジタル映像だけを受け取る機器である。ところが Visor というソフトを入れると、シミュレーターの画面表示や、パソコンへの高画質出力が使えるようになる。アナログ映像を外付けの受信機なしで受ける機能も、実演の段階まで進んでいる。本稿は、この話題を伝える海外の記事 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> を土台に、読者が試すかどうかを判断し準備と手順をたどれるように解説する。</p>
+</div>
+<div class="meta">本記事は実機で導入を試した記録ではない。手順は、元の記事の概要と、公式サイト <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> で公開されている範囲に基づく。公式サイトの公開部分（プラグインの説明と規約）は 2026 年 12 月 2 日に確認したが、サインイン後の画面は確かめていない。価格と提供状況は 2026 年 12 月 1 日時点の情報で、すぐに変わりうる。</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">先に結論――何ができて、何がまだできないか</a></li>
+<li><a href="#sec2">前提知識――読み進めるための基礎</a>
+<ol>
+<li><a href="#sec2-1">FPV と、アナログ・デジタルの違い</a></li>
+<li><a href="#sec2-2">ファームウェアとプラグイン</a></li>
+<li><a href="#sec2-3">SDR と遅延</a></li>
+</ol>
+</li>
+<li><a href="#sec3">Visor の機能と値段</a></li>
+<li><a href="#sec4">始める前に判断する</a>
+<ol>
+<li><a href="#sec4-1">向いている人と、向いていない人</a></li>
+<li><a href="#sec4-2">起こりうる不利益</a></li>
+</ol>
+</li>
+<li><a href="#sec5">用意するもの</a></li>
+<li><a href="#sec6">導入の手順</a></li>
+<li><a href="#sec7">Simulator Display でシミュレーターをゴーグルに映す</a>
+<ol>
+<li><a href="#sec7-1">仕組みと性能</a></li>
+<li><a href="#sec7-2">追加で必要なもの</a></li>
+<li><a href="#sec7-3">映すまでの手順</a></li>
+<li><a href="#sec7-4">快適に使う工夫と安全</a></li>
+<li><a href="#sec7-5">映らない、またはカクつくとき</a></li>
+</ol>
+</li>
+<li><a href="#sec8">うまくいかないときの確かめ方</a></li>
+<li><a href="#sec9">アナログ受信が公開されたら</a>
+<ol>
+<li><a href="#sec9-1">そろえる機材</a></li>
+<li><a href="#sec9-2">電波法と機体の登録</a></li>
+<li><a href="#sec9-3">確かめたい性能</a></li>
+</ol>
+</li>
+<li><a href="#sec10">試す順番についての考え</a></li>
+<li><a href="#sec11">ことば集</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 先に結論――何ができて、何がまだできないか</h2>
+<p>Visor は、 DJI Goggles 3 に有料のプラグイン（追加機能）を入れるための仕組みである。入れる作業にゴーグルの分解もはんだ付けも要らない。必要なのは、パソコンと USB ケーブルである。</p>
+<p>2026 年 12 月 1 日時点で、すでに公開されているのは三つだ。シミュレーターの画面表示、パソコンへの高画質な映像出力、 OSD の書体の変更である。一方、話題の中心であるアナログ映像の受信は、実演されただけで、一般には公開されていない。価格も未定である。</p>
+<p>したがって、「いまアナログ機を飛ばしたくて買う」という判断は成り立たない。試せるのは、シミュレーターなど公開済みの機能に限られる。この記事の手順も、その前提で読んでほしい。シミュレーターの画面をゴーグルに映す具体的な方法は、 7 章で詳しく述べる。</p>
+<div class="note">本稿は Visor 導入を勧める文書ではない。ゴーグルの内部ソフトを書き換える行為には保証や故障の面で不利益がありうる。判断に必要な材料を並べることがこの記事の目的である。</div>
+
+<h2 id="sec2">2. 前提知識――読み進めるための基礎</h2>
+<p>専門語が多い分野なので先に最低限の言葉をそろえる。巻末の「ことば集」には、これ以外の専門語を載せた。</p>
+
+<h3 id="sec2-1">2.1 FPV と、アナログ・デジタルの違い</h3>
+<p>FPV では機体に積んだカメラの映像が電波で機体からゴーグルへ送られるが、この送り方にアナログとデジタルの二方式がある。</p>
+<table class="cards">
+<caption>アナログ映像とデジタル映像の一般的な違い</caption>
+<thead><tr><th>項目</th><th>アナログ</th><th>デジタル（ DJI など）</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">画質</td><td data-label="アナログ">粗く、ノイズが乗る</td><td data-label="デジタル（ DJI など）">精細で、色もきれい</td></tr>
+<tr><td data-label="項目">機材の値段</td><td data-label="アナログ">一般に安い</td><td data-label="デジタル（ DJI など）">一般に高い</td></tr>
+<tr><td data-label="項目">電波が弱くなったとき</td><td data-label="アナログ">映像が少しずつ荒れる</td><td data-label="デジタル（ DJI など）">乱れや停止が急に起きやすい</td></tr>
+<tr><td data-label="項目">互換性</td><td data-label="アナログ">方式が共通で多くの機器がつながる</td><td data-label="デジタル（ DJI など）">同じメーカーの組み合わせが基本</td></tr>
+</tbody>
+</table>
+<p>DJI Goggles 3 はデジタル専用であり、デジタル映像を送信する機体との組み合わせで使われる。もし、安価なアナログ機（特に、室内で飛ばす小型の tiny whoop ）から受信した映像を同じゴーグルで見られる様になれば、持ち運ぶ機材を減らせる。元の記事の筆者が興奮した理由はここにある。</p>
+
+<h3 id="sec2-2">2.2 ファームウェアとプラグイン</h3>
+<p>Visor は、ファームウェアの上に追加の部品（プラグイン）を載せる。</p>
+<p>ここで重要なのは、 Visor が対応するファームウェアの版が一つに固定されていることだ。現在の対応は <code>v01.00.1600</code> だけである。もし DJI が新しい版を配布した場合、その版で更新された機器では Visor が動かなくなるおそれがある。</p>
+<div class="must"><p>ゴーグルのファームウェアは Visor 導入を済ませるまで更新しないこと。また Visor 側が新しい版への対応を告知するまでは、 DJI のアプリや DJI Assistant 2 が更新を促しても承諾しないこと。</p></div>
+
+<h3 id="sec2-3">2.3 SDR と遅延</h3>
+<p>SDR （ソフトウェア無線）は、電波を処理する部分を回路ではなくソフトで切り替えられる技術である。ラジオの「受け方」を、ソフトで書き換えられると考えるとよい。<br>DJI Goggles 3 の無線部がこの性質を持つため、ソフトの改造だけでアナログ映像も受けられる、というのが元の記事の説明である。</p>
+<p>遅延は、カメラが捉えた瞬間から、ゴーグルに映るまでの時間差である。ミリ秒 (ms) で表す。 FPV では遅延が大きいと操作に対して機体の反応が遅れて見え、墜落しやすくなる。元の記事は、アナログ受信の遅延がまだ信頼できる形で測られていないと指摘している。</p>
+
+<h2 id="sec3">3. Visor の機能と値段</h2>
+<p>Visor は、プラグインを選んで買う方式である。元の記事が開発者の発表として挙げた一覧を次に示す。</p>
+<table class="cards">
+<caption>Visor のプラグイン一覧（ 2026 年 12 月 1 日時点）</caption>
+<thead><tr><th>プラグイン</th><th>内容</th><th>価格（米ドル）</th><th>状況</th></tr></thead>
+<tbody>
+<tr><td data-label="プラグイン">Native Video Output</td><td data-label="内容">高ビットレートの映像を、パソコンへ配信する</td><td data-label="価格（米ドル）">100</td><td data-label="状況">公開済み</td></tr>
+<tr><td data-label="プラグイン">Mobile Bitrate</td><td data-label="内容">一般的な USB 経由の映像配信で、ビットレートを最大 30 Mbps まで上げる</td><td data-label="価格（米ドル）">30</td><td data-label="状況">発表済み</td></tr>
+<tr><td data-label="プラグイン">Picture-in-Picture</td><td data-label="内容">別のカメラやパソコンの映像を、ゴーグルの中に小さく重ねる</td><td data-label="価格（米ドル）">50</td><td data-label="状況">開発中</td></tr>
+<tr><td data-label="プラグイン">Custom OSD Fonts</td><td data-label="内容">DJI O3 と O4 の OSD の文字を、好みの書体にする</td><td data-label="価格（米ドル）">10</td><td data-label="状況">公開済み</td></tr>
+<tr><td data-label="プラグイン">Simulator Display</td><td data-label="内容">FPV シミュレーターの画面を、ゴーグルに映す</td><td data-label="価格（米ドル）">20</td><td data-label="状況">公開済み</td></tr>
+<tr><td data-label="プラグイン">Analog VRX</td><td data-label="内容">外付けの受信機なしで、アナログ映像を受ける</td><td data-label="価格（米ドル）">未定</td><td data-label="状況">実演のみ</td></tr>
+</tbody>
+</table>
+<p>ビットレートは、 1 秒あたりに送る映像データの量で、大きいほど画質に余裕が出る。 OSD は、飛行中の電池残量などを映像に重ねて出す表示である。</p>
+<p>シミュレーターでの用途が、初心者にはいちばん身近である。ゴーグルには本来、映像の入力端子がない。 Visor はパソコンの画面を USB 経由でゴーグルに送り、外付けモニターのように見せる。元の記事によれば、開発者はパソコンの画面に対する表示の遅れを、最適化の結果、約 6 ms と述べている。ただし、数値はパソコンの性能で変わる。公式サイトが示す測定値は、 7.1 節で紹介する。</p>
+<p>Native Video Output は、競技会の中継などで使われる。 Cosmostreamer や Squirrel Receiver といった対応ソフトが、 DJI の画質の低い共有用映像ではなく、高ビットレートの映像を取り出せるようになる。</p>
+
+<h2 id="sec4">4. 始める前に判断する</h2>
+
+<h3 id="sec4-1">4.1 向いている人と、向いていない人</h3>
+<div class="box">
+<strong>向いている人</strong><br>
+<ul>
+<li>すでに DJI Goggles 3 を持ち、ファームウェアを <code>v01.00.1600</code> のまま保っている人</li>
+<li>「シミュレーターで練習したい」、「映像を配信したい」など、公開済みの機能に興味がある人</li>
+<li>パソコンの基本操作（ソフトのインストール、 USB 機器の接続）ができる人</li>
+<li>うまくいかなかった場合の不利益を、自分で引き受けられる人</li>
+</ul>
+</div>
+<div class="box">
+<strong>向いていない人</strong><br>
+<ul>
+<li>ゴーグルを仕事や大事な撮影に使っており、不具合で使えなくなると困る人</li>
+<li>Goggles 3 以外（ N3 / Goggles 2 / Integra / V2 / 旧 FPV Goggles - いずれも現時点では非対応）を使っている人</li>
+<li>アナログ受信の公開を待たずに、ゴーグルを新しく買おうとしている人</li>
+<li>ファームウェアを、すでに新しい版へ更新してしまった人</li>
+</ul>
+</div>
+<p>非対応の機種について、将来の対応を望む声は出ている。しかしその可能性だけを根拠に購入するのは、元の記事の筆者も勧めていない。</p>
+
+<h3 id="sec4-2">4.2 起こりうる不利益</h3>
+<p>Visor は、 DJI 公式の機能ではなく、ソフトの穴や仕組みを利用した改造である。元の記事は、次の四つの懸念を挙げている。</p>
+<ul>
+<li><strong>保証への影響</strong><br>高価な機器のソフトを書き換えるため、 DJI の保証が受けられなくなる可能性がある。公式の規約も、 Visor は DJI が供給や承認をしたものではなく、「取り除いても保証の資格が戻るとは限らない」と記している <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。</li>
+<li><strong>導入の失敗</strong><br>途中で電源や USB が途切れると、機器が使えなくなるおそれがある。規約は、最悪の場合は永久に使えなくなりうること、復旧が常に可能とは限らないことを明記している <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> 。</li>
+<li><strong>将来の更新との衝突</strong><br>DJI のファームウェア更新で、 Visor が使えなくなるかもしれない。</li>
+<li><strong>飛行中の信頼性</strong><br>通常の飛行で予期しない不具合が出るか、まだ分かっていない。</li>
+</ul>
+<div class="caution"><p>費用面でも心配がある。プラグインは有料で、アナログ受信の価格は未定だが、元の記事は、「安価なアナログ専用ゴーグル 1 台分に達するかもしれない」と見ている。</p></div>
+
+<h2 id="sec5">5. 用意するもの</h2>
+<p>導入そのものは、パソコンと USB ケーブルがあれば進められる。ただし、あとで困らない様に次のものをそろえてから始めるとよい。</p>
+<dl class="spec">
+<div><dt>ゴーグル</dt><dd>DJI Goggles 3 （ファームウェア <code>v01.00.1600</code> ）</dd></div>
+<div><dt>パソコン</dt><dd>Windows 64 ビット、または Apple Silicon の Mac （ macOS 12 以降）。シミュレーターに映す場合は、 Windows 64 ビットと、 NVIDIA か AMD の GPU が要る。 Mac での利用は未確定である（ 7.2 節）</dd></div>
+<div><dt>ケーブル</dt><dd>データ通信ができる USB ケーブル</dd></div>
+<div><dt>ソフト</dt><dd>DJI Assistant 2 （ Consumer Drones Series ）と、 Visor Companion</dd></div>
+<div><dt>アカウント</dt><dd>Visor のアカウント（ 18 歳以上）。プラグインの購入には、支払い手段も要る。決済は外部の Creem を通る</dd></div>
+<div class="hot"><dt>注意</dt><dd>導入が終わるまで、ファームウェアを更新しない</dd></div>
+</dl>
+<p>USB ケーブルには、充電しかできないものがある。データの線が入っていないのでゴーグルをつないでもパソコンが認識しない。ゴーグルに付属のケーブルかスマートフォンとパソコンの間でファイルを移せるケーブルを使うと失敗が少ない。</p>
+<p>DJI Assistant 2 は、 DJI 製品の設定や更新に使うパソコン用のソフトである。 Visor の画面は、 <a href="https://www.dji.com/downloads/softwares/dji-assistant-2-consumer-drones-series">DJI の配布ページ</a>にある Consumer Drones Series 版を案内している。 USB ドライバーつきで入れ、入れたあとは、ゴーグルを接続する前に Assistant を閉じる、というのが公式の指示である。 Visor Companion は、 Windows 64 ビット版と、 Apple Silicon の Mac 版（ macOS 12 以降）が公開されている（版 0.1.20 、 2026 年 12 月 2 日に確認）。入手は、 Visor の公式サイトの案内に従う。いずれも、公式以外の場所からは入手しない。</p>
+<div class="checklist">
+<span class="cl-title">作業を始める前の確認</span>
+<ul>
+<li><input type="checkbox" id="c5-1"><label for="c5-1">ゴーグルを満充電にし、パソコンも電源につないだ。</label></li>
+<li><input type="checkbox" id="c5-2"><label for="c5-2">データ通信できる USB ケーブルがある。</label></li>
+<li><input type="checkbox" id="c5-3"><label for="c5-3">ファームウェアが <code>v01.00.1600</code> であることを確かめた。</label></li>
+<li><input type="checkbox" id="c5-4"><label for="c5-4">ゴーグルの設定画面と、 microSD カードの映像を、控えた。</label></li>
+<li><input type="checkbox" id="c5-5"><label for="c5-5">不具合の可能性と保証への影響を、理解した上で進める。</label></li>
+</ul>
+</div>
+
+<h2 id="sec6">6. 導入の手順</h2>
+<p>元の記事は、導入の流れを 6 段階で紹介している。ここでは、初心者がつまずきやすい確認の作業を足して、 7 段階に広げた。公式の案内と食い違う場合は、公式の案内を優先すること。規約は、飛行中や、ゴーグルを安全のために頼っている最中に、導入や更新をしないよう求めている。</p>
+<figure>
+<svg viewBox="0 0 480 330" role="img" aria-label="パソコンとゴーグルを、データ通信できる USB ケーブルでつなぐ構成の図">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="f-accent" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="f-gray s-accent" x="40" y="20" width="400" height="100" rx="3"/>
+<text class="t" x="240" y="62" text-anchor="middle">パソコン</text>
+<text class="t" x="240" y="98" text-anchor="middle">Assistant 2 と Companion</text>
+<path class="nf s-accent s-thick" d="M240 124 L240 196" marker-end="url(#ar)"/>
+<path class="nf s-accent s-thick" d="M240 196 L240 124" marker-end="url(#ar)"/>
+<text class="t" x="258" y="166">USB ケーブル</text>
+<rect class="f-accent s-accent" x="40" y="200" width="400" height="100" rx="3"/>
+<text class="t white" x="240" y="242" text-anchor="middle">DJI Goggles 3</text>
+<text class="t white" x="240" y="278" text-anchor="middle">版は v01.00.1600</text>
+</svg>
+<figcaption><span class="cap">図 1 : 導入時の接続</span>パソコンに二つのソフトを入れ、データ通信できる USB ケーブルでゴーグルとつなぐ。ゴーグルのファームウェアは、 <code>v01.00.1600</code> でなければならない。</figcaption>
+</figure>
+<ol class="steps">
+<li><strong>ファームウェアの版を確かめる</strong><p>ゴーグルの設定画面で、機器の情報（バージョン）を表示する。メニューの名前は版によって異なるため、「情報」「バージョン」に当たる項目を探す。 <code>v01.00.1600</code> と一致しなければ、ここで止める。版を変える方法は、本稿では扱わない。</p></li>
+<li><strong>設定と中身を控える</strong><p>設定画面をスマートフォンで撮影し、 microSD カードの映像を、パソコンにコピーしておく。万一、初期化が必要になっても、元の状態に戻しやすい。</p></li>
+<li><strong>Visor のアカウントを作る</strong><p>公式サイト <a href="https://visor.technology/">visor.technology</a> を開き、サインインの案内に従ってアカウントを作る。他のサービスと同じパスワードを使い回さない。パスワードの入力と確認の操作は、必ず自分で行う。</p></li>
+<li><strong>パソコンにソフトを入れる</strong><p>DJI Assistant 2 (Consumer Drones Series) を、 USB ドライバーつきで入れ、入れたら Assistant を閉じる。続いて Visor Companion を Visor のサイトのダウンロード欄から入れる。入れ終えたら Companion を起動してエラーが出ないかを確かめる。</p></li>
+<li><strong>Companion を結びつけ、ゴーグルをつなぐ</strong><p>先に Visor Companion を起動し Visor のアカウントと結びつける。サインインするか、 Companion が示すペアリングコードをサイトの入力欄に入れる。結びつけたらゴーグルの電源を入れ、データ通信できる USB ケーブルでパソコンにつなぐ。 Companion がゴーグルを検出し点検を始めるので数秒待つ。接続するゴーグルが自分のものであることを確かめてから確定する。この順序は、公式サイトに基づく第三者の解説 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> による。うまく接続できなければケーブルとポートを替える。</p></li>
+<li><strong>初回の承認を受け Visor を導入する</strong><p>初めての導入には運営の承認が要る場合がある。規約は完全な申請を受けてから 3 営業日以内の審査を目標とし 5 営業日以内に提供できなければ未使用の購入分を全額返金で取り消せると定めている <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> 。承認が必要な場合は、先にプラグインを買わないと申請できないことがある。作業中は USB を抜かず、 Companion を閉じず、パソコンをスリープさせず、ゴーグルの電源も切らない。画面が安全と示すまで待つこと。</p></li>
+<li><strong>プラグインを一つ選んで入れる</strong><p>購入の前に公式サイトの返金と苦情の案内（ Refunds and complaints ）を読む。プラグイン管理の画面で、買って、入れて、有効にする。最初は安価で効果が分かりやすい一つ（たとえば Simulator Display ）にとどめる。複数を一度に入れると不具合の原因を切り分けにくい。</p></li>
+<li class="goal"><strong>完了</strong>選んだプラグインが動きゴーグルが DJI のデジタル映像もこれまでどおり映すことを確かめる。実機を飛ばすのはプロペラを外した状態で、映像と OSD に異常がないことを見てからにする。</li>
+</ol>
+<div class="note">この手順は元の記事の概要と公開情報から組み立てたもので、筆者の実機での確認を経ていない。メニューの名前や操作の順序が実際と違う場合がある。</div>
+
+<h2 id="sec7">7. Simulator Display でシミュレーターをゴーグルに映す</h2>
+<p>この章は、 Visor のプラグイン Simulator Display を使い、パソコンで動く FPV シミュレーターの画面を DJI Goggles 3 に映すまでの手順を述べる。公式サイトでの名称は Sim Display である。内容は、公式サイトの公開部分にあるプラグインの説明 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> に基づく。購入後の画面と VisorSim の実物は、筆者が確かめていない。画面の表示が本文と違うときは、画面の指示を優先すること。</p>
+
+<h3 id="sec7-1">7.1 仕組みと性能</h3>
+<p>シミュレーター本体はこれまでどおりパソコンで動く。変わるのはその画面の届け方である。 VisorSim という送信用のソフトがゲームのウィンドウかモニター全体を取り込む。それを GPU の圧縮機能で映像データにして USB ケーブルでゴーグルへ送る。ゴーグルの側では、 Sim Display が受け取って表示する。</p>
+<figure>
+<svg viewBox="0 0 480 430" role="img" aria-label="パソコンで動くシミュレーターの画面を、 VisorSim が取り込んで圧縮し、 USB ケーブルでゴーグルに送る流れの図">
+<defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="f-accent" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="f-gray s-accent" x="40" y="20" width="400" height="90" rx="3"/>
+<text class="t" x="240" y="58" text-anchor="middle">シミュレーター</text>
+<text class="t" x="240" y="92" text-anchor="middle">パソコンで動く</text>
+<path class="nf s-accent s-thick" d="M240 114 L240 166" marker-end="url(#ar2)"/>
+<text class="t" x="258" y="147">画面の映像</text>
+<rect class="f-accent s-accent" x="40" y="170" width="400" height="90" rx="3"/>
+<text class="t white" x="240" y="208" text-anchor="middle">VisorSim</text>
+<text class="t white" x="240" y="242" text-anchor="middle">画面を取り込んで圧縮</text>
+<path class="nf s-accent s-thick" d="M240 264 L240 316" marker-end="url(#ar2)"/>
+<text class="t" x="258" y="297">USB ケーブル</text>
+<rect class="f-gray s-accent" x="40" y="320" width="400" height="90" rx="3"/>
+<text class="t" x="240" y="358" text-anchor="middle">DJI Goggles 3</text>
+<text class="t" x="240" y="392" text-anchor="middle">More → PC Sim で受信</text>
+</svg>
+<figcaption><span class="cap">図 2 : 画面が届くまでの流れ</span>シミュレーターの画面を、パソコン側の VisorSim が圧縮し、 USB ケーブル経由でゴーグルへ送る。ゴーグル側は、メニューの <code>More</code> から <code>PC Sim</code> を開いて受ける。</figcaption>
+</figure>
+<dl class="spec">
+<div><dt>画面の大きさ</dt><dd>1080p （フル HD ）</dd></div>
+<div><dt>コマ数</dt><dd>60 、 90 、 100 fps から選ぶ</dd></div>
+<div><dt>ビットレート</dt><dd>最大 40 Mb/s</dd></div>
+<div><dt>遅延（公式の測定）</dt><dd>中央値 5.0 ms 、平均 6.1 ms 、 95 パーセンタイル 9.0 ms</dd></div>
+</dl>
+<p>公式が示す遅延はパソコンの画面からゴーグルの画面までの時間差である。 181 回の測定で中央値は 5.0 ms 、平均は 6.1 ms だった。 95 パーセンタイル、つまり測定値を小さい順に並べて 95% の位置の値は 9.0 ms である。これは開発側の自社測定で、第三者の検証ではない。公式自身も結果はパソコンや取り込み方、表示の設定で変わると断っている。</p>
+
+<h3 id="sec7-2">7.2 追加で必要なもの</h3>
+<p>6 章で Visor の導入と Sim Display の購入を終えていることが前提である。そのほかに次が要る。</p>
+<ul>
+<li><strong>NVIDIA か AMD の GPU</strong><br>VisorSim は NVIDIA か AMD の圧縮機能を使う。公式の説明には Intel の内蔵 GPU だけのパソコンへの対応は書かれていない。</li>
+<li><strong>Windows 64 ビットのパソコン</strong><br>公式の説明文は送信ソフトを現在は Windows 64 ビット向けと説明している。 Mac で使えるかどうかは次の枠に述べるとおり、確定していない。</li>
+<li><strong>データ通信できる USB ケーブル</strong><br>導入のときと同じ条件である。座って使うので長さに余裕のあるものが望ましい。</li>
+<li><strong>シミュレーターと送信機</strong><br>代表的なシミュレーターに、 Liftoff や VelociDrone がある。画面ごと送る仕組みなので画面に出る FPV シミュレーターなら原理的には映せると考えられる。ただし公式の公開部分は動作を確かめたシミュレーターの一覧を示していない。送信機（プロポ）は USB でパソコンにつなぐとゲームコントローラーとして認識される機種が多い。接続と設定は送信機の取扱説明書に従う。</li>
+</ul>
+<div class="box">
+<strong>Mac で使えるか（ 2026 年 12 月 2 日時点）</strong><br>
+<ul>
+<li>導入そのものは Mac でもできる。 Visor Companion に、 Apple Silicon の Mac で macOS 12 以降向けの版がある。</li>
+<li>公式の説明文は送信ソフトを現在は Windows 64 ビット向けとし、 NVIDIA か AMD の圧縮機能を使うと述べる。</li>
+<li>同じ公式ページに VisorSim の Mac 用の配布欄（ DMG 形式）がある。筆者がファイルの属性を照会したところ大きさは約 3.9 MB 、最終更新は 12 月 1 日 22:05 （ GMT ）で、 Windows 版の 11 月 30 日より新しい。</li>
+<li>第三者の解説 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> は、送信側を Windows のアプリと述べ、 Mac には触れていない。</li>
+<li>筆者は、 Mac 版が最近加わり、説明文が追いついていない可能性があると推測する。ただし動作する機種、遅延、画質は不明である。 Apple Silicon の Mac は NVIDIA や AMD の GPU を持たないため、 Windows 版とは別の仕組みで動くと考えられる。</li>
+<li>確かめるには公式の問い合わせ先に尋ねる。問い合わせ先は規約のページに記載がある。 Mac だけで使う予定なら回答を得てから購入するのが安全である。規約が返金を認める場面に Mac で映らない場合が含まれるかは書かれていない。</li>
+</ul>
+</div>
+
+<h3 id="sec7-3">7.3 映すまでの手順</h3>
+<p>公式の説明文は、操作の順をプラグインの有効化、ゴーグルでの PC Sim の起動、送信ソフトの展開と起動、取り込む対象の選択、送信の開始、と示している。次の手順はこれを初心者向けに分けたものである。</p>
+<ol class="steps">
+<li><strong>導入と有効化を確かめる</strong><p>Visor が導入済みで Sim Display の購入と有効化が済んでいることを確かめる。済んでいなければ 6 章に戻る。</p></li>
+<li><strong>VisorSim を入手して展開する</strong><p>公式の Sim Display のページに、 Windows 64 ビット用の ZIP を入手するリンクがある。 ZIP は圧縮ファイルで、そのままでは動かない。 Windows では、右クリックして「すべて展開」を選び、フォルダーに取り出す。中に <code>VisorSim.exe</code> がある。実行ファイルなので、必ず公式のページから入手する。警告が出たら、入手元が公式であることを確かめ、不安なら実行を見合わせて、公式に問い合わせる。</p></li>
+<li><strong>ゴーグルで PC Sim を開く</strong><p>ゴーグルのメニューで <code>More</code> を開き、 <code>PC Sim</code> を選ぶ。項目が見当たらないときは、 Sim Display が有効になっているかを確かめる。</p></li>
+<li><strong>ゴーグルとパソコンを USB でつなぐ</strong><p>データ通信できる USB ケーブルで、ゴーグルとパソコンをつなぐ。筆者は、ハブを介さず、パソコン本体のポートに直接つなぐほうが、不調の原因を減らせると考える。</p></li>
+<li><strong>VisorSim を起動して、取り込む対象を選ぶ</strong><p><code>VisorSim.exe</code> を実行する。取り込む対象は、ウィンドウかモニターから選べる。ゲームだけを送るならウィンドウ、画面全体を送るならモニターである。筆者は、最初はモニター全体を選ぶほうが、設定の誤りを避けやすいと考える。</p></li>
+<li><strong>コマ数とビットレートを決めて、送信を始める</strong><p>コマ数は 60 、 90 、 100 fps から選び、ビットレートは最大 40 Mb/s まで設定できる。筆者は、最初は 60 fps で映ることを確かめ、安定してから上げるのがよいと考える。決めたら <code>Start stream to goggles</code> を選ぶと、送信が始まる。</p></li>
+<li><strong>シミュレーターを起動して、操作を確かめる</strong><p>シミュレーターを起動し、ゴーグルの中に画面が出ることを確かめる。送信機をつないで、操作に合わせて機体が動くかも見る。ゴーグルを着ける前に、シミュレーターの設定を済ませておくと、手間が減る。</p></li>
+<li><strong>通信の状態を見る</strong><p>送信中にゴーグルの中央のボタンを押すと、受信側のコマ数、ビットレート、映像面のコマ数、走査周波数（ scanout Hz ）、取りこぼし（ drops ）が表示される。</p></li>
+<li class="goal"><strong>完了</strong>ゴーグルの中にシミュレーターの画面が映り、送信機で操作できる。やめるときは、ゴーグルの Back を押してメニューに戻る。</li>
+</ol>
+<div class="note">この手順は、公式の説明文と、規約の注意書きから組み立てたもので、筆者の実機での確認を経ていない。メニューの名前や、ボタンの配置が違う場合がある。</div>
+
+<h3 id="sec7-4">7.4 快適に使う工夫と安全</h3>
+<ul>
+<li><strong>解像度をそろえる</strong><br>送る映像は 1080p である。筆者は、シミュレーターの解像度も 1080p にそろえると、画面の拡大や縮小による荒れが出にくいと考える。</li>
+<li><strong>ノートパソコンは電源につなぐ</strong><br>画面の取り込みと圧縮は、 GPU に負荷がかかる。電池で動かすと、性能が落ちたり、途中で切れたりするおそれがある。</li>
+<li><strong>休憩を取る</strong><br>ゴーグルの中の映像は、動きが激しい。気分が悪くなったら、すぐに外して休む。</li>
+</ul>
+<div class="caution"><p>ゴーグルを着けている間は、周りが見えない。ケーブルが足や手に絡まない配置にして、椅子に座って使うこと。立ったまま操作すると、転倒や、機器の破損につながる。</p></div>
+
+<h3 id="sec7-5">7.5 映らない、またはカクつくとき</h3>
+<ul>
+<li><strong>ゴーグルが待ち受けのまま、映らない</strong><br>次を順に確かめる。 Sim Display が有効か。ゴーグルで <code>PC Sim</code> を開いているか。 VisorSim で送信を始めたか。 USB ケーブルがデータ通信に対応しているか。パソコンに、 NVIDIA か AMD の GPU があるか。</li>
+<li><strong>映像がカクつく</strong><br>中央のボタンで、取りこぼしの数を見る。多ければ、コマ数かビットレートを下げる。パソコンで動いている、ほかの重いソフトを閉じる。 USB ポートも替えてみる。</li>
+<li><strong>途中で USB が抜けた</strong><br>つなぎ直すと準備済みの送信が再開すると公式は説明している。再開しなければ VisorSim の送信をいったん止めて始め直す。</li>
+<li><strong>それでも直らない</strong><br>症状と、ソフトの版を控えて、公式の問い合わせ先に連絡する。問い合わせ先は、規約のページに記載がある <sup id="fnref-3-4"><a href="#ref-3">[3]</a></sup> 。パスワードや回復コードは、送らない。</li>
+</ul>
+
+<h2 id="sec8">8. うまくいかないときの確かめ方</h2>
+<p>原因はケーブルとソフトと版の三つに分けて探すとよい。上から順に確かめる。</p>
+<ul>
+<li><strong>パソコンがゴーグルを認識しない</strong><br>ケーブルを、付属品や別のものに替える。パソコン側のポートも替える。ハブを使っているなら、外して直接つなぐ。 DJI Assistant 2 が開いたままなら、閉じる。</li>
+<li><strong>導入の途中で止まった</strong><br>電源やケーブルを、慌てて抜かない。画面の表示を控え、 Visor の公式案内か問い合わせ先で、対処を確かめる。</li>
+<li><strong>プラグインが動かない</strong><br>ファームウェアの版が <code>v01.00.1600</code> のままかを確かめる。版が違えば、 Visor は対応していない。</li>
+<li><strong>導入の直後に映像がおかしい</strong><br>飛行は中止して、プロペラを外した状態で原因を探す。 DJI のデジタル映像に異常があるなら、 Visor を取り除けるかを確かめる。公式サイトのアカウント画面には、 Visor とプラグインを取り除く Remove Visor の操作がある。ただし、再導入に新たな承認が要ることがあり、取り除いても保証の資格が戻るとは限らない。</li>
+</ul>
+<p>DJI の保証に関わる相談は、 DJI の窓口に、 Visor を入れたことを伏せずに行うのが筋である。説明を偽ると、あとで問題が大きくなりうる。</p>
+
+<h2 id="sec9">9. アナログ受信が公開されたら</h2>
+<p>アナログ受信のプラグインは、 2026 年 12 月 1 日の時点で、一般には公開されていない。この章は、公開された場合に備えて、読者が先に知っておくとよい事柄をまとめる。</p>
+
+<h3 id="sec9-1">9.1 そろえる機材</h3>
+<p>アナログ映像を送る側の機体が要る。映像送信機 (VTX) が付いた完成機を選ぶと手間が少ない。</p>
+<p>機体側の部品の選び方は、元の記事の関連記事 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> に詳しい。ゴーグルとの接続は、設定の問題だけになり、外付けの受信機やケーブルは要らない、というのが期待されている点である。</p>
+
+<h3 id="sec9-2">9.2 電波法と機体の登録</h3>
+<p>日本では、 5.8 GHz 帯のアナログ映像の送信に、アマチュア無線の資格と、無線局の手続きが要るのが原則である。技適マーク付きの機器でも、使う周波数と出力によって、扱いが変わる。</p>
+<p>また、機体の重さが 100 g 以上なら、機体の登録が必要になる。ルールは改正されることがあるため、最新の内容は、総務省と国土交通省の公式の案内で確かめること <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。</p>
+<div class="caution"><p>電波法の違反は、罰則の対象である。資格や手続きが分からないうちは、屋外でアナログ映像を送信しないこと。</p></div>
+
+<h3 id="sec9-3">9.3 確かめたい性能</h3>
+<p>元の記事の筆者は、次の点の検証結果を待っている。購入を考えるなら、これらの測定が出てからにするのが穏当である。</p>
+<ol>
+<li>映像の遅延は、実際に何 ms か。</li>
+<li>電波の感度と、飛ばせる距離は、専用の受信機と比べて、どうか。</li>
+<li>電波の込み合った場所でも、安定して映るか。</li>
+</ol>
+<p>元の記事は、初期の感想として「飛ばせる」という声があると紹介している。ただし、測定値は示されていない。</p>
+
+<h2 id="sec10">10. 試す順番についての考え</h2>
+<p>以上の材料から、筆者は次の順番が妥当だと考える。もちろん、これは筆者の見解であり、確かめた事実ではない。</p>
+<ol>
+<li>まず、導入せずに、 DJI のデジタル映像で、ゴーグルを使い込む。</li>
+<li>導入したい場合は、安価で公開済みの Simulator Display などから、一つだけ試す。手順は 7 章に述べた。</li>
+<li>アナログ受信は、公開後に、遅延と距離の独立した測定が出るまで、待つ。</li>
+</ol>
+<p>元の記事の筆者は、この試みを、初代 DJI ゴーグルの機能を広げた WTFOS という計画になぞらえている。コミュニティーの力で、機器の可能性が広がるのは、楽しい動きである。ただ、高価な機器を預ける以上、急がずに、実績を見てから動くのが、損の少ない進め方である。</p>
+
+<h2 id="sec11">11. ことば集</h2>
+<dl class="words">
+<dt>VTX</dt><dd>機体に積む映像送信機。</dd>
+<dt>VRX</dt><dd>ゴーグルなどの側にある映像受信機。</dd>
+<dt>SDR</dt><dd>ソフトウェア無線。電波の処理の一部を、ソフトで切り替えられる技術。</dd>
+<dt>OSD</dt><dd>電池残量などを映像に重ねて見せる表示。</dd>
+<dt>エンコーダー</dt><dd>映像を、送りやすい小さなデータに圧縮する部品やソフト。 GPU には、専用の回路がある。</dd>
+<dt>VisorSim</dt><dd>パソコンの画面をゴーグルへ送る、 Sim Display 用の送信ソフト。</dd>
+<dt>パーセンタイル</dt><dd>測定値を小さい順に並べたとき、全体のその割合の位置にある値。 95 パーセンタイルなら、測定の 95% がその値以下である。</dd>
+</dl>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Liang, Oscar. “DJI Goggles 3 Hacked to Support Analog FPV – No Extra Hardware Needed!” <em>Oscar Liang</em>, 2026-12-01. <a href="https://oscarliang.com/dji-goggles-3-visor-analog-hack/">Oscar Liang の記事</a></li>
+<li id="ref-2"><a href="#fnref-2-1">^</a> Visor. <em>Visor Marketplace</em> （ DJI Goggles 3 向けプラグインの販売サイト）。 <a href="https://visor.technology/">Visor 公式サイト</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> <sup><a href="#fnref-3-4">d</a></sup> Visor. <em>Visor Terms and Software Licence</em>, version 2026-11-20.2. <a href="https://visor.technology/terms/">Visor の規約</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> Davis, Justin. “Visor for DJI Goggles 3, Explained: The OSD Hack, Every Plugin Priced, and the Step-by-Step Install.” <em>Drone Camps News</em>, 2026-12-01. <a href="https://dronecamps.com/news/visor-dji-goggles-3-osd-hack-guide">Drone Camps の解説記事</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> Visor. “Sim Display.” <em>Visor Marketplace</em>, plugin information. <a href="https://visor.technology/#plugin/sim-display">Sim Display の説明</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> 総務省 . <em>電波利用ポータル</em>。 <a href="https://www.tele.soumu.go.jp/">総務省 電波利用ポータル</a></li>
+</ol>
+<p class="endnote">本稿の価格と提供状況は、 2026 年 12 月 1 日時点の元の記事と、 12 月 2 日に確認した公式サイトの公開部分に基づく。変わっている可能性が高いため、購入や導入の前に、公式サイトで最新の情報を確かめること。</p>
+</div>
+</main>
+</body>
+</html>
