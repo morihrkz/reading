@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#3d5a52">
+<title>地図の縮尺を欠いた進路像―― 18 歳未満の職業イメージはなぜ両極端になるのか</title>
+<style>
+  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
+     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
+  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
+  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
+     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">進路・キャリア教育の考察</p>
+<h1>地図の縮尺を欠いた進路像<br>―― 18 歳未満の職業イメージはなぜ両極端になるのか</h1>
+<p class="subtitle">The Missing Mid-Scale Map: Polarized Occupational Imagery among Minors</p>
+<div class="lede">
+<p>18 歳未満の人が将来の職業を思い浮かべるとき、像は狭き門の先にある職業か、「会社員」のような粗い概念かの、どちらかに偏りやすいと言われる。本稿は、この見方を公開された調査の数値で検め、地図の縮尺の比喩で整理する。問いは三つである。第一に、偏りはあるのか。あるなら、どのような形か。第二に、中間の像が乏しいとすれば、原因は何か。第三に、像の細かさ（本稿では「解像度」と呼ぶ）を上げる方法に、裏づけはあるか。題名の「両極端」と「縮尺の欠如」は、検討の対象とする通説と仮説であり、本稿の結論ではない。</p>
+</div>
+<div class="meta"><strong>【方法と限界】</strong>本稿は、公開された調査資料を読み直し、筆者の推論を加えた考察である。引用する調査は、対象も設計も異なる。日本の 18 歳未満の職業像の細かさを直接測った調査は、確認できなかった。因果を示した資料もない。主張は、四つに区分して書く。確立した事実は、複数の信頼できる出典で裏づけられるもの、単一の資料による事実は、一つの資料だけが出典のもの、未確定の仮説は、裏づけが部分的なもの、投機的な理論は、推論だけで成り立つものである。</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">問題の所在――二つの極と、調査の数値</a>
+<ol>
+<li><a href="#sec1-1">通説としての二つの極</a></li>
+<li><a href="#sec1-2">調査の数値が示す構図</a></li>
+</ol>
+</li>
+<li><a href="#sec2">地図の縮尺で考える――拡大図・世界地図・中縮尺</a></li>
+<li><a href="#sec3">なぜ中間の縮尺が欠けるのか</a>
+<ol>
+<li><a href="#sec3-1">見える仕事は偏っている</a></li>
+<li><a href="#sec3-2">生活圏に現れない仕事</a></li>
+<li><a href="#sec3-3">職業名が仕事の中身を隠す</a></li>
+<li><a href="#sec3-4">対立する説明</a></li>
+</ol>
+</li>
+<li><a href="#sec4">適切な解像度とは何か</a></li>
+<li><a href="#sec5">予想される反論</a>
+<ol>
+<li><a href="#sec5-1">「会社員」は粗さではなく、合理的な保留ではないか</a></li>
+<li><a href="#sec5-2">偏りは昔から変わらないのではないか</a></li>
+<li><a href="#sec5-3">子どもの夢は一時的ではないか</a></li>
+<li><a href="#sec5-4">学校のキャリア教育がすでにあるのではないか</a></li>
+<li><a href="#sec5-5">職業は変わるのだから、細かく考えても無駄ではないか</a></li>
+</ol>
+</li>
+<li><a href="#sec6">解像度を上げるために</a>
+<ol>
+<li><a href="#sec6-1">方法の裏づけ</a></li>
+<li><a href="#sec6-2">本人にできること</a></li>
+<li><a href="#sec6-3">周囲の大人にできること</a></li>
+</ol>
+</li>
+<li><a href="#sec7">結論と限界</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 問題の所在――二つの極と、調査の数値</h2>
+
+<h3 id="sec1-1">1.1 通説としての二つの極</h3>
+<p>子どもに「将来、何になりたいか」と尋ねると、俳優、スポーツ選手、小説家のように、人前に出て成果が見える職業が挙がりやすい、とよく言われる。反対側の極には、「普通のサラリーマンになる」という言い方がある。「会社員」「公務員」「事務の仕事」といった語は、実在する膨大な仕事の差を一語に畳む。同じ会社の中でも、営業、経理、物流管理、研究開発では、日々の仕事の中身が大きく異なる。</p>
+<p>二つの極は、一見すると正反対である。一方は夢が大きすぎ、他方は夢がなさすぎるように見える。しかし筆者は、どちらも中間の像が欠けた表れではないかと考える。これは出発点の仮説である。以下では、まず公開された数値と突き合わせる。</p>
+
+<h3 id="sec1-2">1.2 調査の数値が示す構図</h3>
+<p>第一生命保険は、全国の小学生（ 3 〜 6 年生）、中学生、高校生とその保護者、計 3,000 組に、 2025 年 12 月にインターネットで調査した。職業は、選択式と自由回答で尋ねている。結果は、小学生男子と中高生で「会社員」が 6 年連続の 1 位、小学生女子では「パティシエ」が 1 位である <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。表 1 は、学年・性別ごとの上位 3 位である。</p>
+<table class="cards">
+<caption>表 1 : 「大人になったらなりたいもの」の上位 3 位（第 37 回、 2025 年 12 月調査）</caption>
+<thead>
+<tr><th>区分</th><th>1 位</th><th>2 位</th><th>3 位</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="区分">小学生男子</td><td data-label="1 位">会社員 15.0%</td><td data-label="2 位">野球選手 11.2%</td><td data-label="3 位">YouTuber ／動画投稿者 9.8%</td></tr>
+<tr><td data-label="区分">小学生女子</td><td data-label="1 位">パティシエ 12.8%</td><td data-label="2 位">会社員 9.2%</td><td data-label="3 位">幼稚園の先生／保育士 6.2%</td></tr>
+<tr><td data-label="区分">中学生男子</td><td data-label="1 位">会社員 19.6%</td><td data-label="2 位">公務員 8.6%</td><td data-label="3 位">IT エンジニア／プログラマー 5.8%</td></tr>
+<tr><td data-label="区分">中学生女子</td><td data-label="1 位">会社員 16.8%</td><td data-label="2 位">薬剤師 5.8%</td><td data-label="3 位">漫画家／イラストレーター 5.6%</td></tr>
+<tr><td data-label="区分">高校生男子</td><td data-label="1 位">会社員 29.8%</td><td data-label="2 位">公務員 8.6%</td><td data-label="3 位">IT エンジニア／プログラマー 6.2%</td></tr>
+<tr><td data-label="区分">高校生女子</td><td data-label="1 位">会社員 22.2%</td><td data-label="2 位">公務員 10.6%</td><td data-label="3 位">看護師 6.6%</td></tr>
+</tbody>
+</table>
+<p>表の上位 3 位の範囲では、「二つの極」というより、「会社員」、人前に出る仕事（野球選手や YouTuber ）、身近な専門職（薬剤師や看護師）が並ぶ三つ組に近い、とも読める。ただし、「公務員」や IT エンジニア／プログラマーのように、どれにも分けにくい職業もある。小学生男子の上位 3 位の合計は 36.0% で、 10 位までの合計は 68.4% である <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。上位だけから、全体の形を決めることはできない。小学生女子の 1 位のパティシエは、狭き門でも粗い概念でもない。確かに言えるのは、両極という見方が、この数値だけでは、そのまま支持されないことである。三つ組は、筆者の読みにとどまる。</p>
+<figure>
+<svg viewBox="0 0 480 290" role="img" aria-label="「会社員」を選んだ割合。小学生男子 15.0%、小学生女子 9.2%、中学生男子 19.6%、中学生女子 16.8%、高校生男子 29.8%、高校生女子 22.2%。">
+<text class="t" x="10" y="39">小学生男子</text><rect class="f-accent" x="140" y="14" width="120" height="28"/><text class="t" x="268" y="39">15.0%</text>
+<text class="t" x="10" y="83">小学生女子</text><rect class="f-accent" x="140" y="58" width="73.6" height="28"/><text class="t" x="221" y="83">9.2%</text>
+<text class="t" x="10" y="127">中学生男子</text><rect class="f-accent" x="140" y="102" width="156.8" height="28"/><text class="t" x="304" y="127">19.6%</text>
+<text class="t" x="10" y="171">中学生女子</text><rect class="f-accent" x="140" y="146" width="134.4" height="28"/><text class="t" x="282" y="171">16.8%</text>
+<text class="t" x="10" y="215">高校生男子</text><rect class="f-accent" x="140" y="190" width="238.4" height="28"/><text class="t" x="386" y="215">29.8%</text>
+<text class="t" x="10" y="259">高校生女子</text><rect class="f-accent" x="140" y="234" width="177.6" height="28"/><text class="t" x="325" y="259">22.2%</text>
+</svg>
+<figcaption><span class="cap">図 1 : 「会社員」を選んだ割合</span>学校段階が上がるほど割合が高い。小学生女子だけが 1 割に届かない。出典は第一生命の調査である <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 。</figcaption>
+</figure>
+<p>ただし、この数値には読み方の注意がある。調査は選択式で、選択肢の粒度（どこまで細かく区切るか）は、調査する側が決めている。「会社員」は、仕事の中身ではなく雇われ方を示す語である。総務省の日本標準職業分類にも、「会社員」という項目はない <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。したがって、「会社員」の割合の高さを、像の粗さの証拠と即断することはできない。</p>
+<p>集中は、国際的にも見られる。 OECD （経済協力開発機構）は、 15 歳を対象にした国際的な学習到達度調査 PISA の 2018 年のデータで、 15 歳が 30 歳で就きたい職業を分析した。 41 か国の男子の 47% 、女子の 53% が、人気上位 10 種のいずれかを希望していた。上位には、医師、教師、企業経営者のような、昔からある職業が並ぶ。この顔ぶれは、 2000 年からあまり変わっていない <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。ただし、これは 41 か国の値で、日本だけの値は確認していない。</p>
+<div class="point"><p>職業の希望が一部に集まることは、複数の資料で確かめられる。しかし、その形が「両極」であるかは、確かめられていない。</p></div>
+
+<h2 id="sec2">2. 地図の縮尺で考える――拡大図・世界地図・中縮尺</h2>
+<p>この章は、中間の像が乏しいという仮説を前提に、比喩を組み立てる。進路を考えることは、まだ行ったことのない土地を歩く計画を立てることに似ている。計画には地図が要る。以下では、職業の像をどこまで細かく描けているかを、「解像度」と呼ぶ。地図でいえば、縮尺にあたる。</p>
+<p>狭き門の職業は、街路の一本一本まで描いた拡大図にあたる。テレビや動画では、その人の活躍が細部まで見える。一方、「会社員」は、国境線だけを引いた世界地図にあたる。大枠は分かるが、そこで朝から晩まで何をするのかは描かれていない。表 2 は、三つの縮尺を比べたものである。</p>
+<table class="cards">
+<caption>表 2 : 縮尺ごとの職業像と、進路の判断への使いやすさ（筆者の見立て）</caption>
+<thead>
+<tr><th>縮尺</th><th>職業像の例</th><th>進路の判断に使えるか</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="縮尺">拡大図</td><td data-label="職業像の例">特定の有名人の活躍</td><td data-label="進路の判断に使えるか">見える一面は詳しいが、そこへ至る道と周辺の仕事が描かれていない</td></tr>
+<tr><td data-label="縮尺">世界地図</td><td data-label="職業像の例">「会社員」「公務員」</td><td data-label="進路の判断に使えるか">大枠は分かるが、日々何をする仕事かが見えにくく、自分との相性を測りにくいと考えられる</td></tr>
+<tr><td data-label="縮尺">中縮尺の地図</td><td data-label="職業像の例">建築なら、意匠設計、構造設計、施工管理、積算といった職種と、その役割</td><td data-label="進路の判断に使えるか">関心や得意なことと照らし合わせ、次に学ぶことを選べる</td></tr>
+</tbody>
+</table>
+<figure>
+<svg viewBox="0 0 480 276" role="img" aria-label="縮尺の三段。上から、拡大図、中縮尺、世界地図。中縮尺が乏しいと考える。">
+<rect class="f-gray s-accent" x="20" y="10" width="440" height="76" rx="3"/>
+<text class="t" x="240" y="40" text-anchor="middle">拡大図</text>
+<text class="t" x="240" y="72" text-anchor="middle">人前に出る仕事の細部</text>
+<rect class="f-yellow s-accent s-thick" x="20" y="100" width="440" height="76" rx="3"/>
+<text class="t" x="240" y="130" text-anchor="middle">中縮尺</text>
+<text class="t" x="240" y="162" text-anchor="middle">職種と役割。乏しいとみる</text>
+<rect class="f-gray s-accent" x="20" y="190" width="440" height="76" rx="3"/>
+<text class="t" x="240" y="220" text-anchor="middle">世界地図</text>
+<text class="t" x="240" y="252" text-anchor="middle">「会社員」などの大枠</text>
+</svg>
+<figcaption><span class="cap">図 2 : 縮尺の比喩</span>両端の像は手に入りやすく、間にある中縮尺の像が乏しい、というのが本稿の見立てである。黄色の段が、乏しいとみる縮尺を示す。</figcaption>
+</figure>
+<p>欠けているのは、表 2 の最後の行にあたる中縮尺の地図だと、筆者は考える。県や市の地図がなければ、拡大図と世界地図をいくら眺めても、目的地へ向かう道は引けない。ただし、地図の縮尺は説明の道具であり、証拠ではない。三つの縮尺という区分も筆者の整理で、調査で測られた区分ではない。</p>
+
+<h2 id="sec3">3. なぜ中間の縮尺が欠けるのか</h2>
+<p>中間の像が乏しいと仮定して、筆者は三つの説明を考えた。この章では、それぞれの裏づけの強さを示し、そのあとで、対立する説明を同じ重みで並べる。</p>
+
+<h3 id="sec3-1">3.1 見える仕事は偏っている</h3>
+<p>子どもの目に触れる職業は、成果が人前に出る職業に偏る、という説明である。舞台、競技場、書店の棚、有名な建物は、成果が名前とともに見える。一方、毎日使うスマートフォンや水道の背後にいる設計者や保守の担当者は、使う側には見えにくいと考えられる。</p>
+<p>この説明には、部分的な裏づけがある。英国の慈善団体 Education and Employers は、 OECD などと共同で、 7 〜 11 歳に、将来なりたい職業を絵に描かせ、その職業をどこで知ったかを尋ねた。職業を知っている人がいる場合は、親と家族の影響が最大だった。知っている人がいない場合は、テレビ・映画・ラジオが最大だった。学校に来た仕事の人から知った子は、 1% 未満だった <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。発表資料は、前者が 36% 、後者のうちテレビ等と答えた子が 45% だったと述べる <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。</p>
+<p>ただし、この調査は、英国の小学生の結果が中心で、 7 〜 11 歳が対象であり、調査主体の発表資料である。日本の 18 歳未満に、そのまま当てはまるかは分からない。確認できたのは、職業を知る経路の偏りまでで、それが中間の像の乏しさにつながるかは、測られていない。</p>
+
+<h3 id="sec3-2">3.2 生活圏に現れない仕事</h3>
+<p>子どもが日常的に接する大人は、保護者、教員、近所の店の人などに限られると考えられ、出会う職業の数はその範囲で決まる、と筆者は推論する。英国の調査で、親と家族が最大の経路だったことは、この推論と矛盾しない <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 。第一生命の資料も、小学生男子が「会社員」を選ぶ理由を、父母の働く背中を見て育っていることの影響と解釈している <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> 。ただし、これらは経路の偏りを示すにとどまる。</p>
+<p>筆者はさらに、企業どうしの取引で成り立つ仕事は、消費者と接点が少なく、子どもの生活圏には現れにくい、と考える。保護者の職場へ行ったことがなければ、その仕事は「会社に行っている」という一語に畳まれる。しかし、この点を直接調べた資料は、確認できなかった。投機的な推論にとどまる。</p>
+
+<h3 id="sec3-3">3.3 職業名が仕事の中身を隠す</h3>
+<p>職業名には、粒度の不揃いがある、という説明である。「建築家」という一語の下には、住宅の設計、構造の計算、現場の管理など、日々の仕事がまったく異なる職種が並ぶ。逆に、「会社員」は、職業名というより、雇われ方を示す語である。</p>
+<p>統計の世界でも、名前の粒度は揃っていない。日本標準職業分類は、大分類 12 、中分類 74 、小分類 329 の三段で、仕事の類似性に着目して整理している。中分類 12 は「医師，歯科医師，獣医師，薬剤師」を一つにまとめ、小分類 249 は「他に分類されない専門的職業従事者」である。ただし、この分類は統計の結果を表示するためのもので、個々の職業を認定するものではない <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。 329 は、世の中の職業の数ではない。</p>
+<p>人は、名前のついた単位で物事を考えやすい、と筆者は推論する。名前の粒度が不揃いなら、思考の粒度も不揃いになる、という筋である。しかし、これを検証した資料は確認できなかった。投機的な説明にとどまる。</p>
+<figure>
+<svg viewBox="0 0 480 340" role="img" aria-label="三つの説明が、中間の縮尺の像が乏しいことへ向かう。見える仕事の偏りは仮説、生活圏に現れない仕事と職業名の粒度の不揃いは投機的。">
+<defs><marker id="ar3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="f-accent" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="f-gray s-accent s-thick" x="16" y="10" width="424" height="64" rx="3"/>
+<text class="t" x="228" y="38" text-anchor="middle">① 見える仕事の偏り</text>
+<text class="t" x="228" y="64" text-anchor="middle">仮説（経路の偏りは部分的に確認）</text>
+<rect class="f-gray s-accent" x="16" y="86" width="424" height="64" rx="3" stroke-dasharray="8 6"/>
+<text class="t" x="228" y="114" text-anchor="middle">② 生活圏に現れない仕事</text>
+<text class="t" x="228" y="140" text-anchor="middle">投機的（調査は未確認）</text>
+<rect class="f-gray s-accent" x="16" y="162" width="424" height="64" rx="3" stroke-dasharray="8 6"/>
+<text class="t" x="228" y="190" text-anchor="middle">③ 職業名の粒度の不揃い</text>
+<text class="t" x="228" y="216" text-anchor="middle">投機的（検証した資料なし）</text>
+<path class="nf s-accent s-thick" d="M440 42 L460 42 M440 118 L460 118 M440 194 L460 194 M460 42 L460 296 L446 296" marker-end="url(#ar3)"/>
+<rect class="f-yellow s-accent s-thick" x="16" y="268" width="424" height="56" rx="3"/>
+<text class="t" x="228" y="304" text-anchor="middle">中間の縮尺の像が乏しい</text>
+</svg>
+<figcaption><span class="cap">図 3 : 三つの説明と、裏づけの強さ</span>実線の枠は、部分的な裏づけがある仮説である。破線の枠は、調べた範囲で裏づけを確認できなかった投機的な説明である。三つが重なって、中間の像が乏しくなる、というのが筆者の見立てである。</figcaption>
+</figure>
+
+<h3 id="sec3-4">3.4 対立する説明</h3>
+<p>同じ数値には、別の読み方もある。三つ挙げる。</p>
+<ul>
+<li><strong>調査設計の産物</strong><br>「会社員」は、調査側が用意した選択肢である。測られているのは、子どもの像の粗さではなく、選択肢の粗さかもしれない。また、今回の調査は、理由を AI チャットボットとの対話形式で初めて尋ねており、理由の読み取りにも、調査方法の影響がありうる <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> 。</li>
+<li><strong>判断の保留</strong><br>中学生では、具体的な理由が薄れ、「特に理由はない」「まだ決まっていない」という回答が増える。第一生命の資料は、背景として、勉強や進路を意識して選択肢が急に増えること、安定や収入という現実的な視点へ移ることを挙げる <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup> 。像が粗いのではなく、まだ絞っていないだけだとも読める。</li>
+<li><strong>安定志向</strong><br>中学生以降は、安定や収入という現実的な視点へ移る。「会社員」は、像の粗さではなく、働き方の安定を重んじる価値判断の表れでありうる。保護者にも、「会社員」「公務員」という安定志向が一定数ある。ただし、自由回答では、「本人がやりたいことを尊重したい」という声が多く <sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup> 、安定志向だけでは説明しきれない。</li>
+</ul>
+<p>三つの説明と、この三つの読み方は、互いに排除しあうものではない。現時点の資料では、いずれが主因かを決められない。</p>
+
+<h2 id="sec4">4. 適切な解像度とは何か</h2>
+<p>筆者は、適切な解像度を、その像を手がかりに次の一歩を決められる粒度と定義する。高ければよいわけではない。一つの職業の詳細に詳しくなることと、進路を考えられることは、別である。</p>
+<div class="box">
+<ul>
+<li><strong>仕事の中身</strong><br>一日の中で、誰と、何を、どの順で行うのか。</li>
+<li><strong>必要な力</strong><br>どのような知識、技能、気質が求められるのか。</li>
+<li><strong>周辺の職種</strong><br>同じ領域に、ほかにどのような入口があるのか。</li>
+<li><strong>道筋</strong><br>どのような学びや経験を経て、その仕事に就くのか。</li>
+</ul>
+</div>
+<figure>
+<svg viewBox="0 0 480 270" role="img" aria-label="一つの職業を、仕事の中身、必要な力、周辺の職種、道筋の四つの観点で語る。">
+<rect class="f-accent s-accent" x="20" y="10" width="440" height="56" rx="3"/>
+<text class="t white" x="240" y="47" text-anchor="middle">一つの職業を、四つで語る</text>
+<rect class="f-gray s-accent" x="20" y="84" width="212" height="80" rx="3"/>
+<text class="t" x="126" y="118" text-anchor="middle">仕事の中身</text>
+<text class="t" x="126" y="148" text-anchor="middle">一日の流れ</text>
+<rect class="f-gray s-accent" x="248" y="84" width="212" height="80" rx="3"/>
+<text class="t" x="354" y="118" text-anchor="middle">必要な力</text>
+<text class="t" x="354" y="148" text-anchor="middle">知識・技能・気質</text>
+<rect class="f-gray s-accent" x="20" y="176" width="212" height="80" rx="3"/>
+<text class="t" x="126" y="210" text-anchor="middle">周辺の職種</text>
+<text class="t" x="126" y="240" text-anchor="middle">ほかの入口</text>
+<rect class="f-gray s-accent" x="248" y="176" width="212" height="80" rx="3"/>
+<text class="t" x="354" y="210" text-anchor="middle">道筋</text>
+<text class="t" x="354" y="240" text-anchor="middle">学びと経験の道</text>
+</svg>
+<figcaption><span class="cap">図 4 : 中縮尺の像を測る四つの観点</span>一つの職業について、仕事の中身、必要な力、周辺の職種、道筋の四つを、おおまかにでも語れれば、中縮尺に達していると考える。</figcaption>
+</figure>
+<p>この四つが語れるなら、像は中縮尺に達していると筆者は考える。ただし、この四つは筆者の提案で、検証された尺度ではない。 18 歳未満の段階で、職業を一つに決める必要はない。望ましいのは、複数の候補を、同じ縮尺で描き比べられることである。</p>
+
+<h2 id="sec5">5. 予想される反論</h2>
+<p>反論は、最も強い形のものから順に扱う。</p>
+
+<h3 id="sec5-1">5.1 「会社員」は粗さではなく、合理的な保留ではないか</h3>
+<p>最も強い反論は、次のとおりである。 15 歳の時点で職種を絞らないほうが、むしろ適応的（変化に対応しやすい）である。 OECD の分析では、生徒の希望する職業の 39% が、今後 10 〜 15 年のうちに自動化されるリスクを抱える <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> 。しかも、 3.4 で見たとおり、「会社員」は調査の選択肢にすぎない。小学生男子がそれを選ぶ理由も、職種への憧れではなく、「働く大人」への信頼感だと、調査主体は解釈している <sup id="fnref-1-8"><a href="#ref-1">[1]</a></sup> 。測られているのは、像の粗さではなく、選択肢の粗さではないか、というのである。</p>
+<p>この反論の一部は、認めるべきである。職種を決めないことは、問題ではない。本稿が問題にするのは、職種の中身を知らないことだけである。ただし、後者を直接測った日本の調査は、確認できなかった。そのため、この反論を、現時点では退けられない。</p>
+
+<h3 id="sec5-2">5.2 偏りは昔から変わらないのではないか</h3>
+<p>反論は、次の形をとる。集中は、認知の発達の自然な段階であり、時間とともに広がる。人気上位への集中は、 2000 年からあまり変わっていない <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> から、ありふれた現象で、問題ではない。ただし、集中が時間とともに広がるかを調べた資料は、確認できなかった。</p>
+<p>変わらないことは、問題がないことを意味しない。 OECD の分析では、高度な職業を希望する生徒の 5 人に 1 人が、その職業に見合う学歴の目標を持たない。この割合は、社会経済的背景（家庭の経済的・社会的な状況）が下位 25% の層で 30% を超え、上位 25% の層で 10% 程度である <sup id="fnref-3-4"><a href="#ref-3">[3]</a></sup> 。四つの観点でいえば、「道筋」の欠落にあたる。英国の調査も、子どもの憧れと、予測される労働力の需要が、大きくずれていると述べる <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup> 。日本の小学生男子の「会社員」は、 2024 年の 10.8% から 2025 年の 15.0% へ増えた <sup id="fnref-1-9"><a href="#ref-1">[1]</a></sup> 。この増加が、意識の変化か、調査方法の変化かは、確認できていない。</p>
+
+<h3 id="sec5-3">5.3 子どもの夢は一時的ではないか</h3>
+<p>幼いころの希望は、成長とともに入れ替わる。早く現実に寄せようとすると、かえって関心の芽を摘む。だから気にしなくてよい、という反論である。筆者も、夢を見ることを否定しない。拡大図への憧れは、関心の入口として有効である。</p>
+<p>ただし、英国の調査は、 7 歳の選ぶ職業のパターンが、 17 歳の選ぶものと似ていると報告する <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> 。憧れと労働力需要のずれは、日本の中学・高校にあたる中等教育の段階にも見られ、報告書は「夢は一時的で無視してよい」という議論に反対している <sup id="fnref-4-4"><a href="#ref-4">[4]</a></sup> 。これは、英国を中心とする調査で、調査主体の資料である。たとえば、舞台俳優に憧れる子どもの周囲には、演出、脚本、照明、音響、舞台美術、制作といった職種が連なる、というのは、筆者の例示にすぎない。それでも、憧れを起点に地図を周辺へ広げれば、夢を消さずに、選べる道を増やせる可能性がある。</p>
+
+<h3 id="sec5-4">5.4 学校のキャリア教育がすでにあるのではないか</h3>
+<p>学校には、職場体験や外部講師の講話がある。実施の状況は、表 3 のとおりである。</p>
+<table class="cards">
+<caption>表 3 : 職場体験・インターンシップの実施状況</caption>
+<thead>
+<tr><th>項目</th><th>数値</th><th>備考</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="項目">公立中学校 2 年生の職場体験の実施率</td><td data-label="数値">79.9%</td><td data-label="備考">令和 6 年度。令和元年度は 88.0% 、令和 3 年度は 28.5% <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup><sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></td></tr>
+<tr><td data-label="項目">「 5 日以上」の実施校の割合</td><td data-label="数値">10.0%</td><td data-label="備考">実施校のうちの割合 <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></td></tr>
+<tr><td data-label="項目">公立高校（全日制・定時制）のインターンシップ実施率</td><td data-label="数値">75.2%</td><td data-label="備考">令和元年度は 85.0% <sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup></td></tr>
+<tr><td data-label="項目">在学中に 1 回でも体験した高校生の割合</td><td data-label="数値">25.7%</td><td data-label="備考">普通科は 15.0% 、職業に関する学科は 60.1% <sup id="fnref-6-4"><a href="#ref-6">[6]</a></sup></td></tr>
+</tbody>
+</table>
+<p>中学校の職場体験は、広く実施されている。ただし、 5 日以上の実施校は 1 割にとどまり、高校の普通科で在学中に体験する生徒は 15.0% である。体験した中学生の 90.3% は、有意義だったと振り返り、 68.6% が、将来の職業選択を考える上で役に立ったと答えた <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 。これは、生徒の自己評価である。職業の像が細かくなったか、視野が広がったかを、直接測ったものではない。</p>
+<p>反論の側の最も強い根拠は、体験した中学生の 62.2% が「多様な働き方があることを知ることができた」、 54.3% が「自分の適性や向き・不向きを理解することができた」と答えたことである <sup id="fnref-7-3"><a href="#ref-7">[7]</a></sup> 。視野の広がりに直結する回答である。ただし、どれも自己評価で、像が細かくなったかを直接測ったものではない。表 3 の実施率も、実施校の全生徒が参加しているとは限らない数字である <sup id="fnref-6-5"><a href="#ref-6">[6]</a></sup> 。</p>
+<p>以上を踏まえると、効果は、単発の点の体験に終わるのか、中縮尺の地図へつながるのかで変わる可能性がある。この点を直接確かめた実証は、今後の課題である。</p>
+
+<h3 id="sec5-5">5.5 職業は変わるのだから、細かく考えても無駄ではないか</h3>
+<p>職業の名前は、時代とともに変わる。そのため、職業名ではなく、仕事の要素で像を作る意味がある、と筆者は考える。何をする仕事か、どのような力を使うのかという粒度は、名前が変わっても通用する可能性がある。ただし、これは推論で、検証した資料は確認できなかった。 OECD の分析にある自動化のリスクは、生徒が希望する職業についてのもので、仕事の要素ごとの寿命を示すものではない <sup id="fnref-3-5"><a href="#ref-3">[3]</a></sup> 。</p>
+
+<h2 id="sec6">6. 解像度を上げるために</h2>
+
+<h3 id="sec6-1">6.1 方法の裏づけ</h3>
+<p>まず、方法に裏づけがあるかを確かめる。 OECD の分析によると、インターンシップに加え、ジョブシャドウイングやジョブフェア（合同の職業説明会）への参加も、職業に対する広い視野を持つことと関連していた <sup id="fnref-3-6"><a href="#ref-3">[3]</a></sup> 。ジョブシャドウイングとは、働く人に影のように同行して、仕事の様子を観察する活動である。一方、多くの生徒が行うのは、インターネットで職業を調べることと、興味や能力のアンケートに答えることだった。ジョブフェアへの参加者やキャリアアドバイザーへの相談者は、半数に満たない <sup id="fnref-3-7"><a href="#ref-3">[3]</a></sup> 。</p>
+<p>日本の中学生でも、体験の意味づけに差がある。職場体験で「自分の働き方や生き方を考えることができた」と答えた生徒の群では、事前に学んだことを体験に関連づける指導を受けた割合が 65.1% で、そうでない生徒の群の 43.2% より高かった。社会人講話で理解を深める指導も、 45.4% 対 24.7% だった。事後に「経験をこれからの生き方につなげて考えた」割合は、 61.5% 対 31.3% だった <sup id="fnref-7-4"><a href="#ref-7">[7]</a></sup> 。</p>
+<p>これらは、参加や指導との関連であり、因果を示したものではない。生徒の自己評価でもある。報告書は、事前・事後の指導の充実が教育効果に与える影響は大きいと考えている。筆者は、有望な手がかりだが、確定した効果ではないと読む。なお、英国で、学校に来た仕事の人から職業を知った子が 1% 未満だったこと <sup id="fnref-4-5"><a href="#ref-4">[4]</a></sup> は、まだ使われていない経路があることの材料にとどまる。</p>
+<div class="caution"><p>以下の二つの節は、筆者の提案である。効果は検証されていない。</p></div>
+
+<h3 id="sec6-2">6.2 本人にできること</h3>
+<div class="try">
+<p>気になる職業を一つ選び、次の四つを紙に書き出す方法がある。一日の流れ、必要な力、同じ現場で働く別の職種、その仕事に就いた人の学びの道筋である。書けない箇所が、いまの像の粗いところを示すと考えられる。</p>
+</div>
+
+<h3 id="sec6-3">6.3 周囲の大人にできること</h3>
+<ul>
+<li>自分の仕事を、職業名ではなく、一日の流れで話す。</li>
+<li>子どもの憧れを否定せず、その周辺にある職種を一緒に調べる。</li>
+<li>「会社員になる」と言われたら、どの部署で何をする人かを、興味をもって尋ねる。</li>
+</ul>
+<p>いずれも、特別な設備や費用を要しない。大人が自分の仕事を言葉にすることが、子どもにとっては、見えない仕事の地図を一枚増やすことになる、と筆者は考える。第一生命の資料は、小学生男子の「会社員」の選択を、父母の働く背中の影響と解釈している <sup id="fnref-1-10"><a href="#ref-1">[1]</a></sup> 。そうだとすれば、背中の向こうにある仕事の中身を言葉にすることが、像を細かくする手がかりになる可能性がある。</p>
+
+<h2 id="sec7">7. 結論と限界</h2>
+<p>冒頭の三つの問いに、確かさの程度を付けて答える。まず、題名の問いにあたる、両極端になるのかについては、両極という形は、数値からは支持されなかった。縮尺の欠如は、未検証の仮説にとどまる。</p>
+<table class="cards">
+<caption>表 4 : 主張の区分</caption>
+<thead>
+<tr><th>区分</th><th>主張</th><th>根拠</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="区分">確立した事実</td><td data-label="主張">職業の希望は、一部の職業に集まる</td><td data-label="根拠">第一生命の調査と、 OECD の分析 <sup id="fnref-1-11"><a href="#ref-1">[1]</a></sup><sup id="fnref-3-8"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="区分">単一の資料による事実</td><td data-label="主張">「会社員」は、小学生男子と中高生で 6 年連続の 1 位である。英国の小学生では、職業を知る経路が親・家族とテレビ等に偏る</td><td data-label="根拠">第一生命の調査と、英国を中心とする調査。それぞれ単独の資料 <sup id="fnref-1-12"><a href="#ref-1">[1]</a></sup><sup id="fnref-4-6"><a href="#ref-4">[4]</a></sup></td></tr>
+<tr><td data-label="区分">未確定の仮説</td><td data-label="主張">職業を知る経路の偏りが、中間の像を乏しくする。事前・事後の指導が、体験の効果を高める</td><td data-label="根拠">英国の調査は、経路の偏りを確認したが、中間の像への影響は未検証。日本の生徒の自己評価は、関連であり、因果ではない <sup id="fnref-4-7"><a href="#ref-4">[4]</a></sup><sup id="fnref-7-5"><a href="#ref-7">[7]</a></sup></td></tr>
+<tr><td data-label="区分">投機的な理論</td><td data-label="主張">生活圏に現れない仕事が、像を粗くする。職業名の粒度の不揃いが、思考の粒度を決める。二つの極は、同じ一つの欠落から生じる</td><td data-label="根拠">推論のみ。検証した資料を確認できなかった</td></tr>
+</tbody>
+</table>
+<p>問 1 の、偏りがあるかについては、集中があることは確かである。ただし、形は「両極」とは言えない。「会社員」、人前に出る仕事、身近な専門職の三つ組という読みもできるが、上位の数値だけからの読みである。問 2 の、原因については、見える仕事の偏りに部分的な裏づけがあり、ほかは仮説か推論である。問 3 の、解像度を上げる方法については、体験の活動と広い視野の関連が報告されているが、日本で職業像の細かさを測った調査は確認できなかった。</p>
+<p>以上から、筆者の見立てのうち、二つの極が同じ欠落の表れだという主張は、支持も反証もされていない。補うべきなのは、夢を小さくすることではなく、地図を広げることだという主張は、価値判断であり、調査の結果ではない。</p>
+<p>本稿には限界がある。第一に、日本の 18 歳未満について、職業の認知の幅や、像の細かさを直接測った調査を確認できなかった。第二に、 OECD の日本だけの値と、第一生命の調査の選択肢の全体は、確認していない。第三に、英国の調査は、対象も調査主体も、日本と異なる。次に問うべきことは、職業の像の細かさを、聞き取りや調査で測ること、そして、体験の前後で、その細かさが変わるかを比べることである。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> <sup><a href="#fnref-1-8">h</a></sup> <sup><a href="#fnref-1-9">i</a></sup> <sup><a href="#fnref-1-10">j</a></sup> <sup><a href="#fnref-1-11">k</a></sup> <sup><a href="#fnref-1-12">l</a></sup> 第一生命保険株式会社「第 37 回『大人になったらなりたいもの』調査結果を発表」 2026 年 3 月 26 日。 <a href="https://www.dai-ichi-life.co.jp/company/news/pdf/2025_049.pdf">第一生命保険（ PDF ）</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> 総務省「日本標準職業分類（平成 21 年 12 月告示）分類項目名」。 <a href="https://www.soumu.go.jp/toukei_toukatsu/index/seido/shokgyou/kou_h21.htm">総務省</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> <sup><a href="#fnref-3-4">d</a></sup> <sup><a href="#fnref-3-5">e</a></sup> <sup><a href="#fnref-3-6">f</a></sup> <sup><a href="#fnref-3-7">g</a></sup> <sup><a href="#fnref-3-8">h</a></sup> 労働政策研究・研修機構（ JILPT ）「デジタル時代の子どもたちの職業願望―― OECD 報告書『将来の夢： 10 代の若者のキャリアへの期待と仕事の未来』」『海外労働情報 国別労働トピック』 2020 年 4 月。 OECD, <em>Dream Jobs? Teenagers' Career Aspirations and the Future of Work</em>, 2020 の紹介記事であり、本稿は原文でなく、この紹介記事によった。 <a href="https://www.jil.go.jp/foreign/jihou/2020/04/oecd_01.html">JILPT</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> <sup><a href="#fnref-4-3">c</a></sup> <sup><a href="#fnref-4-4">d</a></sup> <sup><a href="#fnref-4-5">e</a></sup> <sup><a href="#fnref-4-6">f</a></sup> <sup><a href="#fnref-4-7">g</a></sup> Chambers, N., Kashefpakdel, E. T., Rehill, J., &amp; Percy, C., 2018, <em>Drawing the Future: Exploring the Career Aspirations of Primary School Children from around the World</em>. Education and Employers. <a href="https://www.educationandemployers.org/research/drawing-the-future/">Education and Employers</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> Education and Employers, &quot;Drawing The Future published&quot; （報告書の発表ページ）。 <a href="https://www.educationandemployers.org/drawing-the-future-report-published/">Education and Employers</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> <sup><a href="#fnref-6-3">c</a></sup> <sup><a href="#fnref-6-4">d</a></sup> <sup><a href="#fnref-6-5">e</a></sup> 国立教育政策研究所 生徒指導・進路指導研究センター「令和 6 年度職場体験・インターンシップ実施状況等結果（概要）」。 <a href="https://www.nier.go.jp/_uploads/2025/12/r06i-ship_1.pdf">国立教育政策研究所（ PDF ）</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> <sup><a href="#fnref-7-3">c</a></sup> <sup><a href="#fnref-7-4">d</a></sup> <sup><a href="#fnref-7-5">e</a></sup> 国立教育政策研究所「令和 7 年度キャリア教育に関する総合的研究」第二次報告書、テーマ 2 「職業に関する体験活動」。 <a href="https://www.nier.go.jp/shido/centerhp/R7sogotekikenkyu2_jh_theme2.pdf">国立教育政策研究所（ PDF ）</a></li>
+</ol>
+<p class="endnote">本稿は、公開された調査資料の読み直しと筆者の推論による考察であり、査読を経た論文ではない。各資料の閲覧日は、 2026 年 12 月 2 日である。</p>
+</div>
+</main>
+
+</body>
+</html>
