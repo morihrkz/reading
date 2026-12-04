@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 継続利用者のための実践ガイド（2026 年 12 月版）</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3f4ee;
+    --bg-grad: radial-gradient(900px 500px at 85% -10%, rgba(120,170,60,.14), transparent 60%);
+    --surface: #ffffff;
+    --surface-2: #eef0e6;
+    --fg: #1b211c;
+    --muted: #5d6a60;
+    --accent: #2c6e3f;
+    --accent-ink: #ffffff;
+    --accent-soft: rgba(44,110,63,.10);
+    --border: #d5dac9;
+    --panel: #f6f8ef;
+    --panel-bar: #2c6e3f;
+    --ph-bg: rgba(196,120,0,.13);
+    --ph-fg: #8a5200;
+    --shadow: 0 1px 2px rgba(20,30,20,.06), 0 8px 24px -12px rgba(20,30,20,.18);
+    --side: 300px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0b0f0d;
+      --bg-grad: radial-gradient(900px 520px at 85% -10%, rgba(190,255,90,.09), transparent 60%);
+      --surface: #131916;
+      --surface-2: #19211d;
+      --fg: #e4ebe6;
+      --muted: #8c9c93;
+      --accent: #c4f26a;
+      --accent-ink: #10190a;
+      --accent-soft: rgba(196,242,106,.10);
+      --border: #26312b;
+      --panel: #0e1411;
+      --panel-bar: #c4f26a;
+      --ph-bg: rgba(255,184,76,.14);
+      --ph-fg: #ffc46b;
+      --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 12px 28px -14px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0b0f0d;
+    --bg-grad: radial-gradient(900px 520px at 85% -10%, rgba(190,255,90,.09), transparent 60%);
+    --surface: #131916;
+    --surface-2: #19211d;
+    --fg: #e4ebe6;
+    --muted: #8c9c93;
+    --accent: #c4f26a;
+    --accent-ink: #10190a;
+    --accent-soft: rgba(196,242,106,.10);
+    --border: #26312b;
+    --panel: #0e1411;
+    --panel-bar: #c4f26a;
+    --ph-bg: rgba(255,184,76,.14);
+    --ph-fg: #ffc46b;
+    --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 12px 28px -14px rgba(0,0,0,.7);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body {
+    background: var(--bg) var(--bg-grad) no-repeat;
+    background-attachment: fixed;
+    color: var(--fg);
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 0;
+    padding: 56px clamp(20px, 4vw, 56px) 140px;
+    max-width: 980px;
+    margin-inline: auto;
+  }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 見出し */
+  .eyebrow {
+    display: inline-block; margin: 0 0 .8em;
+    font-weight: 700; font-size: .72rem; letter-spacing: .22em; color: var(--muted);
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4.6vw, 2.9rem);
+    line-height: 1.25;
+    letter-spacing: .01em;
+    margin: 0 0 .5em;
+    background: linear-gradient(100deg, var(--fg) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--fg); font-size: 1.05rem; margin: 0 0 1.2em; }
+  .stats { display: flex; flex-wrap: wrap; gap: .5em; margin: 0 0 1.8em; padding: 0; list-style: none; }
+  .stats li {
+    margin: 0; font-size: .85rem; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 999px; padding: .15em .9em; background: var(--surface);
+  }
+  .stats b { color: var(--accent); font-size: 1.05rem; margin-right: .2em; }
+
+  h2 {
+    font-size: 1.45rem;
+    line-height: 1.45;
+    margin: 2.6em 0 .8em;
+    padding: 0 0 .45em;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    scroll-margin-top: 20px;
+  }
+  h2::after {
+    content: ""; position: absolute; left: 0; bottom: -1px;
+    width: 72px; height: 3px; background: var(--accent); border-radius: 3px;
+  }
+  h3 { margin: 2em 0 .6em; font-size: 1.15rem; color: var(--accent); }
+  h3::before { content: "▍"; margin-right: .3em; opacity: .7; }
+  p { margin: .7em 0; }
+  ul, ol { padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  hr { border: 0; border-top: 1px dashed var(--border); margin: 3em 0; }
+
+  /* グループ見出し */
+  .group-head {
+    display: grid; grid-template-columns: auto 1fr; column-gap: .9em; align-items: center;
+    margin: 4.2em 0 0; padding: 1em 1.2em;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border));
+    scroll-margin-top: 20px;
+  }
+  .group-head .gtag { grid-row: span 2; }
+  .group-head b { font-size: 1.25rem; line-height: 1.4; }
+  .group-head small { color: var(--muted); font-size: .88rem; line-height: 1.5; }
+  .group-head + h2 { margin-top: 1.4em; }
+  .gtag {
+    display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+
+  /* コード */
+  code {
+    font-size: .88em;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: .08em .45em;
+    border-radius: 5px;
+  }
+  :not(pre) > code { overflow-wrap: anywhere; }
+  kbd {
+    font: inherit; font-weight: 700; font-size: .78em; color: var(--muted);
+    border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: .05em .45em;
+    background: var(--surface);
+  }
+
+  /* カード */
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 22px 20px;
+    margin: 1.2em 0;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: border-color .2s;
+  }
+  .card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+
+  .label {
+    display: inline-block;
+    font-weight: 700;
+    font-size: .88rem;
+    line-height: 1.6;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    border-radius: 999px;
+    padding: .1em .9em;
+    margin: .6em 0 .5em;
+  }
+  .card > .label:first-child { margin-top: 0; }
+  .label.new::after {
+    content: "NEW"; margin-left: .6em; font-size: .68rem; letter-spacing: .12em;
+    color: var(--ph-fg); vertical-align: .08em;
+  }
+  .source { color: var(--muted); font-size: .85rem; margin-top: .8em; }
+  .tip {
+    font-size: .9rem; line-height: 1.75; color: var(--fg);
+    border-left: 3px solid var(--ph-fg); padding: .2em 0 .2em .9em; margin: 1em 0 .4em;
+  }
+  .tip b { color: var(--ph-fg); }
+  .addon { font-weight: 700; font-size: .82rem; color: var(--muted); letter-spacing: .04em; margin: 1.1em 0 0; }
+
+  /* プロンプト（ blockquote ）= ターミナルパネル */
+  blockquote {
+    margin: .8em 0;
+    padding: 2.4em 1.1em .9em 1.2em;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--panel-bar);
+    border-radius: 10px;
+    color: var(--fg);
+    line-height: 1.85;
+    position: relative;
+  }
+  blockquote::before {
+    content: "PROMPT";
+    position: absolute; top: .55em; left: 1.2em;
+    font-weight: 700; font-size: .68rem; line-height: 1;
+    letter-spacing: .18em;
+    color: var(--muted);
+  }
+  blockquote.short { padding-top: 2.2em; }
+  .prompt-wrap { position: relative; }
+  .prompt-tools { position: absolute; top: .5em; right: .6em; display: flex; gap: .35em; }
+  .tool-btn {
+    font: inherit; font-weight: 600; font-size: .78rem; line-height: 1.4;
+    padding: .25em .85em;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--accent);
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .tool-btn:hover, .tool-btn.copied { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .tool-btn.reset { color: var(--ph-fg); display: none; }
+  .tool-btn.reset:hover { background: var(--ph-fg); color: var(--surface); border-color: var(--ph-fg); }
+  .prompt-wrap.dirty .tool-btn.reset { display: inline-block; }
+
+  /* [入力欄] チップ（クリックで書き換え） */
+  .ph {
+    background: var(--ph-bg); color: var(--ph-fg);
+    border-radius: 5px; padding: .02em .35em; margin: 0 .05em;
+    font-weight: 600;
+    cursor: text;
+    outline: 1px dashed transparent; outline-offset: 1px;
+    transition: outline-color .15s, background .15s;
+  }
+  .ph:hover { outline-color: var(--ph-fg); }
+  .ph:focus { outline: 2px solid var(--ph-fg); background: var(--surface); }
+  .ph.filled { background: var(--accent-soft); color: var(--accent); }
+  .ph.filled:hover { outline-color: var(--accent); }
+  mark.hit { background: var(--accent); color: var(--accent-ink); border-radius: 3px; padding: 0 .1em; }
+
+  /* 冒頭 : 使い方 */
+  .howto {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    list-style: none; padding: 0; margin: 0 0 1.6em; counter-reset: step;
+  }
+  .howto li {
+    margin: 0; padding: 14px 16px 14px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    font-size: .9rem; line-height: 1.7; color: var(--muted);
+    counter-increment: step; position: relative;
+  }
+  .howto li::before {
+    content: counter(step, decimal-leading-zero);
+    display: block; font-weight: 800; font-size: .75rem; letter-spacing: .15em; color: var(--accent);
+  }
+  .howto b { display: block; color: var(--fg); font-size: 1.02rem; margin: .1em 0 .2em; }
+
+  /* 冒頭 : 目的から探す */
+  .intro h2 { margin-top: 1.2em; }
+  .tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .tile {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 16px 12px; box-shadow: var(--shadow);
+    transition: border-color .2s, transform .2s;
+  }
+  .tile:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); transform: translateY(-2px); }
+  .tile-h { display: flex; align-items: center; gap: .6em; font-weight: 700; margin-bottom: .3em; }
+  .tile-h a { color: var(--fg); text-decoration: none; }
+  .tile-h .gtag { width: 1.8em; height: 1.8em; font-size: .85rem; border-radius: 7px; }
+  .tile ul { list-style: none; padding: 0; margin: 0; font-size: .88rem; line-height: 1.55; }
+  .tile li { margin: 0; }
+  .tile li a {
+    display: flex; gap: .6em; align-items: baseline;
+    color: var(--fg); text-decoration: none; padding: .32em .4em; border-radius: 6px;
+  }
+  .tile li a:hover { background: var(--accent-soft); color: var(--accent); }
+  .tile li a .n { flex: none; min-width: 1.6em; font-weight: 700; font-size: .78rem; color: var(--accent); text-align: right; }
+
+  /* 共通注意 */
+  aside.card {
+    border-left: 3px solid var(--ph-fg);
+    background: color-mix(in srgb, var(--ph-bg) 60%, var(--surface));
+  }
+  aside.card strong { color: var(--ph-fg); }
+
+  /* 目次 */
+  nav.toc {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em;
+    box-shadow: var(--shadow);
+  }
+  nav.toc h2 {
+    font-size: .8rem; letter-spacing: .2em; color: var(--muted);
+    border: 0; padding: 0; margin: 0 0 .6em;
+  }
+  nav.toc h2::after { display: none; }
+  .toc-group > p {
+    margin: .9em 0 .2em; font-weight: 700; font-size: .78rem; letter-spacing: .08em; color: var(--muted);
+    display: flex; align-items: center; gap: .5em;
+  }
+  .toc-group > p .gtag { width: 1.6em; height: 1.6em; font-size: .72rem; border-radius: 5px; }
+  nav.toc ol { margin: 0; padding-left: 1.9em; font-size: .9rem; line-height: 1.55; }
+  nav.toc li { margin: .1em 0; padding-left: .1em; }
+  nav.toc li::marker { color: var(--muted); font-size: .85em; }
+  nav.toc a { color: var(--fg); text-decoration: none; display: block; padding: .28em .5em; border-radius: 6px; }
+  nav.toc a:hover { background: var(--accent-soft); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+  .hide { display: none !important; }
+
+  /* 検索 */
+  .search { position: relative; margin: 0 0 .5em; }
+  .search input {
+    width: 100%; font: inherit; font-size: .92rem; color: var(--fg);
+    background: var(--panel); border: 1px solid var(--border); border-radius: 9px;
+    padding: .55em 2.6em .55em .9em;
+  }
+  .search input::placeholder { color: var(--muted); }
+  .search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search kbd { position: absolute; right: .6em; top: 50%; transform: translateY(-50%); pointer-events: none; }
+  .search-status { color: var(--muted); font-size: .8rem; margin: .3em 0 0; min-height: 1.2em; }
+  .no-result { display: none; text-align: center; color: var(--muted); padding: 2em 0; }
+  .no-result.show { display: block; }
+
+  /* 事前許可の組み立て */
+  .builder { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45em; margin: .4em 0 1em; }
+  .builder .row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .5em .8em;
+    padding: .5em .8em; border: 1px solid var(--border); border-radius: 10px; background: var(--panel);
+    transition: border-color .15s, background .15s;
+  }
+  .builder .row:has(input[type=checkbox]:checked) {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    background: var(--accent-soft);
+  }
+  .builder label.chk { display: flex; align-items: center; gap: .55em; font-weight: 600; cursor: pointer; flex: 1 1 14em; }
+  .builder input[type=checkbox] { width: 1.1em; height: 1.1em; accent-color: var(--accent); }
+  .builder select, .builder input[type=text] {
+    font: inherit; font-size: .88rem; color: var(--fg);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: .25em .5em;
+    flex: 0 1 20em; min-width: 0; max-width: 100%;
+  }
+  .builder select:disabled, .builder input[type=text]:disabled { opacity: .45; }
+
+  /* 固定 UI */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40;
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface); color: var(--fg);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #theme-btn { top: 16px; }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+  #toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); z-index: 60;
+    background: var(--fg); color: var(--bg); font-size: .88rem; font-weight: 600;
+    padding: .55em 1.2em; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity .2s, transform .2s;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* 広い画面 : 目次を左に固定 */
+  @media (min-width: 1240px) {
+    body { max-width: none; margin: 0; padding-left: calc(var(--side) + 64px); padding-right: 96px; }
+    body > * { max-width: 920px; }
+    nav.toc {
+      position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side);
+      margin: 0; overflow-y: auto; z-index: 10; max-width: none;
+    }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; }
+  }
+  @media (max-width: 720px) {
+    .howto { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    body { padding: 40px 14px 100px; font-size: 15px; }
+    .card { padding: 14px 14px 16px; border-radius: 12px; }
+    blockquote { padding-top: 2.8em; }
+    .group-head { padding: .9em 1em; }
+  }
+  @media print {
+    body { background: #fff; color: #000; padding: 0; max-width: none; }
+    nav.toc, .fab, #progress, #toast, .search, .prompt-tools, .howto, .builder { display: none !important; }
+    .card { box-shadow: none; break-inside: avoid; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+  }
+  /* 追加 : コードブロックと表 */
+  pre {
+    margin: .8em 0; padding: 1em 1.1em;
+    background: var(--panel); border: 1px solid var(--border); border-left: 3px solid var(--panel-bar);
+    border-radius: 10px; overflow-x: auto; line-height: 1.7; font-size: .85rem;
+  }
+  pre code { border: 0; background: none; padding: 0; font-size: 1em; }
+  .tbl { overflow-x: auto; margin: 1em 0; }
+  .tbl table { border-collapse: collapse; width: 100%; font-size: .9rem; line-height: 1.6; min-width: 560px; }
+  .tbl th, .tbl td { border: 1px solid var(--border); padding: .5em .7em; text-align: left; vertical-align: top; }
+  .tbl th { background: var(--surface-2); font-size: .82rem; color: var(--muted); }
+  .st { display: inline-block; font-size: .72rem; font-weight: 700; border-radius: 999px; padding: 0 .7em; margin-right: .4em; border: 1px solid var(--border); color: var(--muted); background: var(--surface); }
+  .st.ok { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); background: var(--accent-soft); }
+  .st.old { color: var(--ph-fg); border-color: var(--ph-fg); background: var(--ph-bg); }
+  a, blockquote { overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    h1, h2 { padding-right: 44px; }
+    .tbl { overflow-x: visible; }
+    .tbl table, .tbl tbody, .tbl tr, .tbl td { display: block; min-width: 0; width: 100%; }
+    .tbl thead { display: none; }
+    .tbl tr { border: 1px solid var(--border); border-radius: 10px; margin: 0 0 .7em; background: var(--surface); overflow: hidden; }
+    .tbl td { border: 0; border-top: 1px solid var(--border); padding: .45em .8em; }
+    .tbl td:first-child { border-top: 0; background: var(--surface-2); font-weight: 700; }
+    .tbl td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+<p class="eyebrow">CLAUDE CODE FIELD GUIDE</p>
+<h1>Claude Code 継続利用者のための実践ガイド</h1>
+<p class="subtitle">
+毎日のように Claude Code を使っている人が、すでに使っている機能を「設計」として一段引き上げるための手引き。<br>
+公式ドキュメントと更新履歴を 2026 年 12 月 4 日に確かめ、まとめています。</p>
+<ul class="stats" id="stats" aria-label="収録数">
+<li><b>6</b>グループ</li>
+<li><b>16</b>場面</li>
+</ul>
+</header>
+
+<ol class="howto" aria-label="使い方">
+<li><b>探す</b>下の「目的から探す」か、 <kbd>/</kbd> キーで開く検索で、場面を絞り込む。</li>
+<li><b>確かめる</b>各項の <span class="st ok">確認済</span> は 12 月 4 日に公式で確かめた事項、 <span class="st old">8 月確認</span> は 2026 年 8 月 9 日に公式で確かめ、 12 月には再確認していない事項。</li>
+<li><b>写す</b>橙色の <span class="ph" style="cursor:default">[入力欄]</span> を書き換え、「コピー」で Claude Code に貼り付ける。</li>
+</ol>
+
+<section class="intro" id="quick-index" aria-labelledby="qi-h">
+<h2 id="qi-h">目的から探す</h2>
+<div class="tile-grid">
+  <div class="tile">
+    <div class="tile-h"><span class="gtag">A</span><a href="#grp-now">現状を整理する</a></div>
+    <ul>
+      <li><a href="#case-diff"><span class="n">1</span>最近の主な変化</a></li>
+      <li><a href="#case-fix"><span class="n">2</span>誤解しやすい点と未確認事項</a></li>
+    </ul>
+  </div>
+  <div class="tile">
+    <div class="tile-h"><span class="gtag">B</span><a href="#grp-env">環境を設計する</a></div>
+    <ul>
+      <li><a href="#case-memory"><span class="n">3</span>指示・規則・スキルを棚卸しする</a></li>
+      <li><a href="#case-hooks"><span class="n">4</span>お願いと仕組みを分ける</a></li>
+    </ul>
+  </div>
+  <div class="tile">
+    <div class="tile-h"><span class="gtag">C</span><a href="#grp-auto">自律度を設計する</a></div>
+    <ul>
+      <li><a href="#case-perm"><span class="n">5</span>権限モードを選び直す</a></li>
+      <li><a href="#case-model"><span class="n">6</span>モデルと effort を使い分ける</a></li>
+      <li><a href="#case-goal"><span class="n">7</span>終わりの条件を渡して任せる</a></li>
+    </ul>
+  </div>
+  <div class="tile">
+    <div class="tile-h"><span class="gtag">D</span><a href="#grp-par">並列と委譲</a></div>
+    <ul>
+      <li><a href="#case-sub"><span class="n">8</span>サブエージェント・ fork ・ worktree</a></li>
+      <li><a href="#case-bg"><span class="n">9</span>背景で走らせ、あとで見る</a></li>
+      <li><a href="#case-check"><span class="n">10</span>作る係と確かめる係を分ける</a></li>
+    </ul>
+  </div>
+  <div class="tile">
+    <div class="tile-h"><span class="gtag">E</span><a href="#grp-kata">情報収集と文書化の型</a></div>
+    <ul>
+      <li><a href="#case-research"><span class="n">11</span>調べて、根拠つきでまとめる</a></li>
+      <li><a href="#case-chrome"><span class="n">12</span>ブラウザで集め、止まるときを決める</a></li>
+      <li><a href="#case-skill"><span class="n">13</span>繰り返す依頼をスキルにする</a></li>
+    </ul>
+  </div>
+  <div class="tile">
+    <div class="tile-h"><span class="gtag">F</span><a href="#grp-ops">運用と診断</a></div>
+    <ul>
+      <li><a href="#case-cost"><span class="n">14</span>文脈とコストを見る</a></li>
+      <li><a href="#case-trouble"><span class="n">15</span>調子が悪いときの切り分け</a></li>
+      <li><a href="#case-update"><span class="n">16</span>更新を追い、設定を見直す</a></li>
+    </ul>
+  </div>
+  <div class="tile">
+    <div class="tile-h"><span class="gtag">G</span><a href="#grp-prop">あなたの環境への提案</a></div>
+    <ul>
+      <li><a href="#case-ask"><span class="n">17</span>「削除は承認」を ask ルールで固定する</a></li>
+      <li><a href="#case-mode"><span class="n">18</span>auto 既定のもとで確認の流儀を決める</a></li>
+      <li><a href="#case-move"><span class="n">19</span>CLAUDE.md の手順をスキルやフックへ</a></li>
+      <li><a href="#case-heavy"><span class="n">20</span>重い読み込みは別の文脈で行う</a></li>
+      <li><a href="#case-checker"><span class="n">21</span>文書の検査を「確かめる係」に任せる</a></li>
+      <li><a href="#case-mobile"><span class="n">22</span>スマホ幅の確認手順を型にする</a></li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<aside class="card">
+<strong>この文書の読み方 :</strong> 機能名・設定名・バージョン番号は、公式ドキュメント（ code.claude.com ）の 2026 年 12 月 4 日時点の記載です。 Claude Code は更新が速いため、手元のバージョン（ <code>claude --version</code> ）と食い違うことがあります。<br>
+<span class="st ok">確認済</span> は今回、公式ページで確かめた事項、 <span class="st old">8 月確認</span> は 2026 年 8 月 9 日に公式で確かめたまま、 12 月には再確認していない事項です。<br>
+筆者の見解や運用上の工夫は、「 <b>工夫</b> 」と明記した囲みに分けています。公式の記載とは区別してください。</aside>
+
+<nav class="toc" aria-label="目次">
+<h2>目次</h2>
+<div class="toc-group" data-group="now"><p><span class="gtag">A</span>現状を整理する</p>
+<ol start="1">
+<li><a href="#case-diff">最近の主な変化</a></li>
+<li><a href="#case-fix">誤解しやすい点と未確認事項</a></li>
+</ol></div>
+<div class="toc-group" data-group="env"><p><span class="gtag">B</span>環境を設計する</p>
+<ol start="3">
+<li><a href="#case-memory">指示・規則・スキルの棚卸し</a></li>
+<li><a href="#case-hooks">お願いと仕組みの分離（ Hooks と権限）</a></li>
+</ol></div>
+<div class="toc-group" data-group="auto"><p><span class="gtag">C</span>自律度を設計する</p>
+<ol start="5">
+<li><a href="#case-perm">権限モードの選び直し</a></li>
+<li><a href="#case-model">モデルと effort の使い分け</a></li>
+<li><a href="#case-goal">終わりの条件を渡す（ <code>/goal</code> ）</a></li>
+</ol></div>
+<div class="toc-group" data-group="par"><p><span class="gtag">D</span>並列と委譲</p>
+<ol start="8">
+<li><a href="#case-sub">サブエージェント・ fork ・ worktree</a></li>
+<li><a href="#case-bg">背景セッションと agent view</a></li>
+<li><a href="#case-check">作る係と確かめる係の分離</a></li>
+</ol></div>
+<div class="toc-group" data-group="kata"><p><span class="gtag">E</span>情報収集と文書化の型</p>
+<ol start="11">
+<li><a href="#case-research">根拠つきの調査と文書化</a></li>
+<li><a href="#case-chrome">ブラウザでの収集と打ち切りの規則</a></li>
+<li><a href="#case-skill">繰り返す依頼のスキル化</a></li>
+</ol></div>
+<div class="toc-group" data-group="ops"><p><span class="gtag">F</span>運用と診断</p>
+<ol start="14">
+<li><a href="#case-cost">文脈とコストの確認</a></li>
+<li><a href="#case-trouble">調子が悪いときの切り分け</a></li>
+<li><a href="#case-update">更新の追い方と設定の見直し</a></li>
+</ol></div>
+<div class="toc-group" data-group="prop"><p><span class="gtag">G</span>あなたの環境への提案</p>
+<ol start="17">
+<li><a href="#case-ask">「削除は承認」の ask ルール化</a></li>
+<li><a href="#case-mode">auto 既定のもとでの確認の流儀</a></li>
+<li><a href="#case-move">手順のスキル・フックへの移管</a></li>
+<li><a href="#case-heavy">重い読み込みの別文脈化</a></li>
+<li><a href="#case-checker">文書検査の「確かめる係」化</a></li>
+<li><a href="#case-mobile">スマホ幅の確認手順</a></li>
+</ol></div>
+<div class="toc-group" data-group="src"><p><span class="gtag">H</span>出典</p>
+<ol start="23">
+<li><a href="#sources">出典と未確認事項</a></li>
+</ol></div>
+</nav>
+
+<!-- ===================== A 現状を整理する ===================== -->
+<div class="group-head" id="grp-now" data-group="now"><span class="gtag">A</span><b>現状を整理する</b><small>いまの仕様と、最近の変化を押さえる</small></div>
+
+<h2 id="case-diff">1. 2026 年 12 月時点の現状と、最近の主な変化（現行版 v2.1.336 ）</h2>
+<p>Claude Code は、 2026 年の春から秋にかけて大きく動いた。<br>
+現行版は 2.1.336（ 2026 年 12 月 3 日公開）。公式の週次ダイジェストは 9 月第 2 週（ v2.1.269 ）までで、それ以降は更新履歴（ changelog ）にだけ残っている。</p>
+
+<div class="card">
+<span class="label">変化の一覧 <span class="st ok">確認済</span></span>
+<div class="tbl"><table>
+<thead><tr><th>領域</th><th>2026 年 8 月ごろまで</th><th>12 月 4 日の公式の記載</th></tr></thead>
+<tbody>
+<tr><td>権限モード</td><td>auto は 8 月 14 日から Pro/Max/Team の既定になる予定</td><td>v2.1.283 以降、ターミナルと VS Code の既定は auto 。 <code>claude -p</code> は v2.1.302 以降、モード未指定なら default （ manual ）</td></tr>
+<tr><td>モデル</td><td>Opus ・ Sonnet ・ Haiku ・ Fable の位置づけ</td><td>別名 <code>opus</code> ・ <code>sonnet</code> ・ <code>haiku</code> は Anthropic API で Opus 5.5 ・ Sonnet 5.5 ・ Haiku 5.5 に解決。 <code>fable</code> は Fable 5.2 を指し、どのプランでも既定にはならない（明示選択）</td></tr>
+<tr><td>委譲・並列</td><td>サブエージェントは背景実行。 Agent Teams は実験的</td><td>サブエージェントが別のサブエージェントを呼べる（背景の連鎖は 5 段まで）。 fork モードが対話セッションの既定。 <code>/fork</code> 、 <code>/goal</code> 、 dynamic workflows 、セッション間メッセージ（ macOS/Linux ）</td></tr>
+<tr><td>診断・計測</td><td><code>/doctor</code> 、 <code>/usage</code> 、 <code>/context</code></td><td><code>/doctor</code> は設定全体の点検（別名 <code>/checkup</code> ）。 <code>/skill-doctor</code> はスキルごとの文脈コストと使用頻度。 <code>/usage</code> はスキル・サブエージェント・プラグイン・ MCP 別の内訳</td></tr>
+<tr><td>拡張</td><td>Skills ・ Hooks ・ Plugins ・ MCP</td><td>mods（ UI や挙動の拡張）、 <code>claude plugin eval</code> 、 MCP サーバー由来のスキル（ベータ）、 <code>PreSkillShellCommand</code> ・ <code>Interrupt</code> フック、 <code>claude mcp add --web</code></td></tr>
+<tr><td>レビュー・定期実行</td><td>（なし）</td><td><code>/code-review</code> （ <code>REVIEW.md</code> に対応）、 <code>/ultrareview</code> （クラウド）、 Routines 、クラウドの定期タスク（単発・ cron ）</td></tr>
+<tr><td>文脈の管理</td><td>自動圧縮、 <code>/compact</code> 、 <code>/clear</code></td><td><code>/autocompact</code> と <code>/config</code> の Auto-compact window で圧縮の閾値を変えられる。多くの 1M モデルで 40 万トークン付近が自動設定（展開中）。圧縮後は、アップロード済みファイルなどを自動では再添付しない</td></tr>
+</tbody></table></div>
+<p class="source">出典 : <a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode</a> ・ <a href="https://code.claude.com/docs/en/model-config">Model configuration</a> ・ <a href="https://code.claude.com/docs/en/whats-new">What's new</a> ・ <a href="https://code.claude.com/docs/en/changelog">Changelog</a> （いずれも 2026 年 12 月 4 日に閲覧）。</p>
+</div>
+
+<p class="tip"><b>工夫 :</b> 週次ダイジェストの「 Also this week 」の段に、日々の作業に効く小さな変更が多い。更新のたびに changelog 全文を読むのは非現実的なので、 <a href="#case-update">16 の方法</a>で「自分の使い方に関係する項目だけ」を拾わせる。</p>
+
+<h2 id="case-fix">2. 誤解しやすい点と、確認できなかった点</h2>
+<p>公式の記載を読み直すと、古い解説や記憶のままでは取り違えやすい点がいくつかある。<br>
+自分の CLAUDE.md や設定、手元のメモを見直すときの確認項目として並べる。</p>
+
+<div class="card">
+<span class="label">誤解しやすい点 <span class="st ok">確認済</span></span>
+<ul>
+<li><strong>auto はすでに既定である</strong> : v2.1.283 以降、ターミナルと VS Code の新規セッションは auto で始まる。 <code>~/.claude/settings.json</code> の <code>permissions.defaultMode</code> に auto 以外の値を置いていれば、その値が保たれる。</li>
+<li><strong>プロジェクトの設定では auto を指定できない</strong> : <code>.claude/settings.json</code> や <code>settings.local.json</code> に <code>defaultMode: "auto"</code> や <code>"bypassPermissions"</code> を書いても効かない。 auto は個人の設定か、起動時のフラグで指定する。</li>
+<li><strong><code>-p</code> は manual で始まる</strong> : v2.1.302 以降、モード未指定の <code>claude -p</code> と Agent SDK は manual で始まる。承認が要る呼び出しは、許可ルール・フック・ <code>--permission-mode auto</code> などで通さない限り拒否される。</li>
+<li><strong>ネスト（入れ子）は機能ごとに違う</strong> : サブエージェントは、 6 月（ v2.1.166 〜 ）から別のサブエージェントを生成でき、背景の連鎖は 5 段までと公式ダイジェストにある。一方、 Agent Teams のチームメイトは、さらにチームメイトを生成できない <span class="st old">8 月確認</span> 。両者は別の機能なので、混同しない。</li>
+</ul>
+<p class="source">出典 : <a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode</a> ・ <a href="https://code.claude.com/docs/en/whats-new">What's new</a> Week 24 ・ <a href="https://code.claude.com/docs/en/agent-teams">Agent teams</a> 。</p>
+</div>
+
+<div class="card">
+<span class="label">確認できなかった点（未確認として扱う）</span>
+<ul>
+<li><strong>Agent Teams の現在の位置づけ</strong> : 2026 年 8 月 9 日に公式で確かめた時点では、実験的機能で、既定では無効（ <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code> で有効化）だった。 12 月の確認範囲（週次ダイジェストと changelog の冒頭）では、この位置づけが変わったかどうかを断定できなかった。 changelog には 12 月 3 日の版に「 in-process の agent teammate の許可プロンプトに Remote Control から答える」という項目があり、機能自体は更新が続いている。利用前に <a href="https://code.claude.com/docs/en/agent-teams">公式ページ</a> を確認すること。</li>
+<li><strong>Hooks の全イベント一覧</strong> : 12 月の changelog で <code>Interrupt</code> と <code>PreSkillShellCommand</code> の追加は確認したが、全イベントの網羅的な一覧は取得していない。</li>
+<li><strong>npm 経由で導入するときの Node.js の要件</strong> : 公式ドキュメントの本文から、断定できる記載を確認できていない。導入には、公式が推奨するネイティブインストールが使える。</li>
+</ul>
+</div>
+
+<!-- ===================== B 環境を設計する ===================== -->
+<div class="group-head" id="grp-env" data-group="env"><span class="gtag">B</span><b>環境を設計する</b><small>毎回の指示を短くし、守らせたいことを仕組みに移す</small></div>
+
+<h2 id="case-memory">3. 指示・規則・スキルの棚卸し</h2>
+<p>5 か月使い込むと、グローバルの CLAUDE.md ・プロジェクトの CLAUDE.md ・スキルが育ち、どれかが肥大して互いに重なる。<br>
+公式は CLAUDE.md を 1 ファイル 200 行未満に収めることを目安とし、肥大すると指示が無視されやすくなると注意している <span class="st old">8 月確認</span> 。<br>
+CLAUDE.md は起動のたびに全文が読み込まれるのに対し、スキルは使うときだけ本文が読み込まれる。置き場所の選び方が、毎回の文脈コストになる。</p>
+
+<div class="card">
+<span class="label">置き場所の判断</span>
+<div class="tbl"><table>
+<thead><tr><th>書く内容</th><th>置き場所</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>どの作業でも守る前提・禁止事項</td><td>CLAUDE.md （短く）</td><td>毎回読まれる。短いほど効く</td></tr>
+<tr><td>手順書に育った項目</td><td>スキル（ <code>SKILL.md</code> ）</td><td>使うときだけ読まれる。公式も「項目が事実でなく手順書に育ったら移す」と説明 <span class="st old">8 月確認</span></td></tr>
+<tr><td>特定の場面だけの規則</td><td>規則ファイルに分割</td><td>関係する作業のときだけ読み込ませ、ほかの作業へのノイズを減らす</td></tr>
+<tr><td>例外なく守らせたいこと</td><td>Hooks ・権限の deny ルール</td><td>文章の「お願い」ではなく、仕組みとして止める（ <a href="#case-hooks">4</a> ）</td></tr>
+</tbody></table></div>
+<p class="tip"><b>工夫 :</b> 同じ内容を複数の階層（グローバル・プロジェクト・個人）に書くと、全部が連結して読み込まれ、文脈を圧迫する。重複は一か所に寄せる。</p>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : スキルの文脈コストと使用頻度を調べる</span>
+<p><code>/skill-doctor</code> は、各スキルが文脈をどれだけ使い、どれだけ使われているかを示す（ 2026 年 9 月に追加） <span class="st ok">確認済</span> 。<br>
+使われていないのに説明文が重いスキルは、統合・削除の候補になる。実行後は、結果を踏まえて整理案を作らせる。</p>
+<blockquote>
+<code>/skill-doctor</code> の結果を読み、使用頻度が低いのに文脈コストが大きいスキルを一覧にしてください。<br>
+各スキルについて、残す・統合する・削除する、のどれが適切かを理由つきで示してください。<br>
+実際の削除・統合は行わず、候補の一覧までで止めてください。削除はわたしの承認を得てから行います。</blockquote>
+<p class="source">候補の一覧までで止め、削除は承認を得てから行う型。</p>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : CLAUDE.md の肥大を点検する</span>
+<blockquote>
+[CLAUDE.md のパス] を読み、次の観点で点検してください。<br>
+1. 全体の行数と、内容を分類した結果（前提・禁止事項・手順・環境情報・個別案件）<br>
+2. 手順書に育っていて、スキルに移したほうがよい項目<br>
+3. ほかの階層の CLAUDE.md や規則と重複している項目<br>
+4. 互いに矛盾している、または古くなった可能性のある項目<br>
+ファイルは変更せず、移す・削る・直す案を一覧で示してください。</blockquote>
+</div>
+
+<h2 id="case-hooks">4. お願いと仕組みを分ける（ Hooks と権限）</h2>
+<p>CLAUDE.md に「消さないで」と書くのは、お願いである。守らせる努力はされるが、保証はない。<br>
+Hooks と権限の deny ルールは、 Claude の判断を介さず、決まったタイミングで確実に作用する。<br>
+深刻な事故につながる操作ほど、後者に移す。</p>
+
+<h3>4.1 仕組みとして効くもの <span class="st ok">確認済</span></h3>
+<ul>
+<li><strong>deny ルール</strong> : あらゆるモードで効く。 bypassPermissions でも止まる。 allow ルールは bypassPermissions では無効。</li>
+<li><strong>どのモードでも自動承認されない操作</strong> : ask ルールに合致するツール、 AskUserQuestion などユーザーとの対話が要るツール、 <code>rm</code> ・ <code>rmdir</code> の重要パスの削除、セッション間メッセージの安全装置、など。</li>
+<li><strong>作業ディレクトリ外の保護</strong> : <code>permissions.blockWritesOutsideWorkingDirectories</code> （ v2.1.314 以降）で外への書き込みを拒否、 <code>permissions.blockReadsOutsideWorkingDirectories</code> （ v2.1.257 以降）で外の読み取りを確認に回せる。シェルコマンドや MCP ツールの書き込みは前者の対象外なので、サンドボックスで補う。</li>
+<li><strong>パラメータ指定の規則</strong> : deny と ask は <code>Tool(param:value)</code> の形で引数まで見て合致できる（例 : <code>Agent(model:opus)</code> ）。</li>
+</ul>
+
+<h3>4.2 Hooks の書き方（要点） <span class="st old">8 月確認</span></h3>
+<p><code>settings.json</code> の <code>hooks</code> に、イベント名をキーとして、 matcher と処理を持つ 3 階層で書く。終了コードは、 0 が成功、 2 がほとんどのイベントで行動のブロック、それ以外の非ゼロは続行しつつエラーを記録、という扱い（ 1 はブロックにならない）。</p>
+<pre><code>{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-rm.sh" }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+<p>処理の種類は <code>command</code> ・ <code>http</code> ・ <code>mcp_tool</code> ・ <code>prompt</code> ・ <code>agent</code> （実験的）。<br>
+その後の追加として、 3 月に条件つきの <code>if</code> フック、 5 月にフックが現在の effort を <code>effort.level</code> と <code>$CLAUDE_EFFORT</code> で見られる機能、 11 月にスキルや命令の埋め込みシェルコマンドを止める <code>PreSkillShellCommand</code> 、 12 月に中断時に発火する <code>Interrupt</code> が加わっている <span class="st ok">確認済</span> 。</p>
+
+<div class="card">
+<span class="label">使う場面 : 守らせたい規則を、仕組みに移す</span>
+<blockquote>
+わたしの CLAUDE.md [CLAUDE.md のパス] のうち、「必ず守らせたい」性質の規則を洗い出してください（例 : 削除・上書き・外部への送信・公開など、取り返しがつきにくい操作に関するもの）。<br>
+それぞれについて、 Hooks ・ deny ルール・サンドボックスのどれで強制できるかを検討し、設定案を示してください。<br>
+強制できずお願いのまま残すものは、その理由を書いてください。<br>
+設定ファイルは変更せず、案を一覧にして、まず見せてください。</blockquote>
+<p class="tip"><b>工夫 :</b> 最初の Hooks は、止める用途ではなく、失敗しても作業が止まらない用途（記録・通知・整形）から試すと、挙動をつかみやすい <span class="st old">8 月確認</span> 。</p>
+</div>
+
+<!-- ===================== C 自律度を設計する ===================== -->
+<div class="group-head" id="grp-auto" data-group="auto"><span class="gtag">C</span><b>自律度を設計する</b><small>どこまで任せ、どこで止めるかを、場面ごとに決める</small></div>
+
+<h2 id="case-perm">5. 権限モードの選び直し</h2>
+<p>auto が既定になったことで、「承認を求められる回数」ではなく「何を auto に任せ、何を手で止めるか」を設計する段階に入った。<br>
+auto は、別のモデル（分類器）が各行動をレビューし、定型的な確認を省く。</p>
+
+<div class="card">
+<span class="label">モードと使いどころ <span class="st ok">確認済</span></span>
+<div class="tbl"><table>
+<thead><tr><th>モード</th><th>確認なしで動くもの</th><th>向く場面</th></tr></thead>
+<tbody>
+<tr><td><code>default</code> （ manual ）</td><td>作業ディレクトリ内の読み取りなど</td><td>機微な作業、見慣れないコード</td></tr>
+<tr><td><code>acceptEdits</code></td><td>読み取り、編集、 <code>mkdir</code> ・ <code>mv</code> ・ <code>cp</code> など</td><td>編集内容を見ながら進めるとき</td></tr>
+<tr><td><code>plan</code></td><td>読み取り（ auto が使えれば、分類器が通したコマンドも）</td><td>変更の前に調べて計画を立てる</td></tr>
+<tr><td><code>auto</code></td><td>すべて（背景で安全確認）</td><td>長い作業、確認疲れの軽減</td></tr>
+<tr><td><code>dontAsk</code></td><td>事前許可したツールだけ。ほかは拒否</td><td>閉じた CI やスクリプト</td></tr>
+<tr><td><code>bypassPermissions</code></td><td>すべて</td><td>隔離したコンテナ・ VM のみ</td></tr>
+</tbody></table></div>
+<p><kbd>Shift</kbd>+<kbd>Tab</kbd> で切り替える。 auto から押すと、まず default になり、 default → acceptEdits → plan と進む。状態表示は画面下のバーに出る。<br>
+CLI では <code>--permission-mode</code> で起動時に指定できる（ <code>manual</code> は <code>default</code> の別名）。</p>
+<p class="source">出典 : <a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode</a> 。</p>
+</div>
+
+<div class="card">
+<span class="label">場面別の組み合わせ（公式の「 Common setups 」から） <span class="st ok">確認済</span></span>
+<ul>
+<li><strong>調べるだけ</strong> : <code>claude --permission-mode plan</code> 。承認するまで編集を止める。</li>
+<li><strong>分類器なしで確認を減らす</strong> : default のまま <code>/sandbox</code> で auto-allow を選ぶ（ macOS ・ Linux ・ WSL2 ）。 deny ルールと、コマンド名つきの ask ルールは効いたまま。</li>
+<li><strong>長い作業を任せる</strong> : <code>claude --permission-mode auto</code> 。対応モデルが必要で、組織が無効にしている場合もある。</li>
+<li><strong>CI で厳密に絞る</strong> : <code>claude -p "…" --permission-mode dontAsk --allowedTools "Bash(npm test)" "Read"</code> 。</li>
+<li><strong>無人で隔離環境</strong> : <code>claude -p "…" --dangerously-skip-permissions</code> 。コンテナ・ VM ・サンドボックス実行環境が必須。</li>
+</ul>
+<p class="tip"><b>注意 :</b> auto は「承認を省く」モードであり、「何をしてもよい」モードではない。削除・上書き・公開など元に戻しにくい操作は、 <a href="#case-hooks">4 の仕組み</a>で止める設計と併用する。自分の環境規則（バックアップを取る、削除は承認を得る、など）は、モードに関わらず依頼文や CLAUDE.md で明示しておく。</p>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : 作業の性質に合うモードを選ばせる</span>
+<blockquote>
+これから [作業の内容] を行います。<br>
+作業の性質（読み取りだけか、編集・削除・外部送信を含むか）を整理し、 plan ・ acceptEdits ・ auto ・ default のどれで始めるのが適切かを、理由とともに提案してください。<br>
+元に戻しにくい操作が含まれる場合は、その一覧と、確認を挟むべき箇所を示してください。実行はまだしないでください。</blockquote>
+</div>
+
+<h2 id="case-model">6. モデルと effort の使い分け</h2>
+<p>別名（ alias ）で指定すると、最新版に追従する。固定したいときは完全なモデル名（例 : <code>claude-opus-5-5</code> ）か環境変数で指定する。</p>
+
+<div class="card">
+<span class="label">別名と解決先（ Anthropic API ） <span class="st ok">確認済</span></span>
+<div class="tbl"><table>
+<thead><tr><th>別名</th><th>解決先・性格</th></tr></thead>
+<tbody>
+<tr><td><code>opus</code> （ <code>best</code> も同じ）</td><td>Opus 5.5 。複雑な推論向け</td></tr>
+<tr><td><code>sonnet</code></td><td>Sonnet 5.5 。日常のコーディング向け。ネイティブで 1M トークンの窓</td></tr>
+<tr><td><code>haiku</code></td><td>Haiku 5.5 。軽い作業向け</td></tr>
+<tr><td><code>fable</code></td><td>Fable 5.2 （ゲートウェイ経由の一部では Fable 5 ）。最も難しく長い作業向け。既定にはならず、明示選択</td></tr>
+<tr><td><code>opusplan</code></td><td>plan モード中は Opus 、実行は Sonnet</td></tr>
+</tbody></table></div>
+<p>プロバイダによって解決先が古い版になる場合がある。 Sonnet 5.5 は v2.1.284 以降、 Opus 5.5 は v2.1.280 以降、 Fable 5.2 は v2.1.321 以降が必要。<br>
+プランによっては、 Fable の利用が利用枠ではなく usage credits に課金され、 <code>/model</code> の選択肢に「 Requires usage credits 」と出る。</p>
+<p class="source">出典 : <a href="https://code.claude.com/docs/en/model-config">Model configuration</a> 。</p>
+</div>
+
+<div class="card">
+<span class="label">指定の仕方と優先順位 <span class="st ok">確認済</span></span>
+<ol>
+<li>セッション中 : <code>/model</code> 。 Enter で切り替えて既定として保存、 <kbd>s</kbd> でそのセッションだけ切り替え。</li>
+<li>起動時 : <code>claude --model fable</code> 。そのセッションだけに効く。</li>
+<li>環境変数 : <code>ANTHROPIC_MODEL</code> 。そのセッションだけに効く。</li>
+<li>設定ファイルの <code>model</code> 。</li>
+<li>新規セッションの既定 : <code>ANTHROPIC_DEFAULT_MODEL</code> 。</li>
+</ol>
+<p>端末ごとに別のモデルで走らせたいときは、 <code>/model</code> で切り替えず、それぞれ <code>--model</code> で起動する。<br>
+サブエージェントは、定義に <code>model</code> を書かない限り、会話のモデルを引き継ぐ。軽い作業の委譲先には <code>model: haiku</code> を書いておくと、コストを抑えられる。</p>
+</div>
+
+<div class="card">
+<span class="label">Fable の使いどころ（公式の助言） <span class="st ok">確認済</span></span>
+<ul>
+<li>手順ではなく、得たい結果を伝える。計画は任せる。</li>
+<li>あいまいな問題（原因調査、障害の切り分け、設計判断）に向く。</li>
+<li>検証をしつこく促さなくても、自分で確かめる傾向がある。</li>
+<li>通常は分割して頼む大きさの仕事を、まとめて渡せる。</li>
+<li>目標を持たせ続けたいときは <code>/goal</code> を使う（ <a href="#case-goal">7</a> ）。</li>
+</ul>
+<p class="tip"><b>工夫 :</b> 「知識が足りない」と感じたら上のモデルへ、「粘りが足りない」と感じたら effort を上げる、という切り分けが公式ブログにある <span class="st old">8 月確認</span> 。 effort は <code>/effort</code> で調整でき、 Opus 4.7 以降に <code>xhigh</code> がある（ 4 月・ 5 月のダイジェスト）。</p>
+</div>
+
+<h2 id="case-goal">7. 終わりの条件を渡して任せる（ <code>/goal</code> ・ plan ）</h2>
+<p><code>/goal</code> は、完了条件が満たされるまで、複数のターンにわたって作業を続けさせる（ 5 月に追加） <span class="st ok">確認済</span> 。<br>
+これまでの「一回ごとに指示し、結果を見て次を指示する」使い方に対し、「終わりの条件」を先に決めて渡す使い方である。<br>
+条件を機械的に判定できる形にしておくと、途中で止まりにくく、暴走もしにくい。</p>
+
+<div class="card">
+<span class="label">使う場面 : 完了条件つきで長い作業を任せる</span>
+<blockquote>
+<code>/goal</code> [完了条件：例 指定フォルダの全 HTML で括弧の食い違いが 0 件になり、検出結果の CSV が保存されている]<br>
+作業の範囲は [対象フォルダ] だけです。範囲外のファイルは読むだけで、変更しないでください。<br>
+各段階の終わりに、条件に対する現在の達成状況を一行で報告してください。<br>
+条件を満たせない見込みになったら、続けずに止めて、理由と、条件を緩める案を示してください。</blockquote>
+<p class="tip"><b>書くときの注意 :</b> 完了条件は「良い文書になっている」のような主観ではなく、件数・存在・一致など、あとから確かめられる形で書く。確かめられない条件は、 Claude 自身が満たしたと判断して終わりにしやすい。</p>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : 大きな変更の前に、計画だけを出させる</span>
+<blockquote>
+[作業の内容] について、まず計画だけを示してください（ plan モードで構いません）。<br>
+触るファイル、順序、元に戻す方法、確認の方法、承認が必要になる箇所を含めてください。<br>
+わたしが承認するまで、ファイルの変更・作成・削除は行わないでください。</blockquote>
+</div>
+
+<!-- ===================== D 並列と委譲 ===================== -->
+<div class="group-head" id="grp-par" data-group="par"><span class="gtag">D</span><b>並列と委譲</b><small>メインの会話を汚さず、複数の作業を同時に進める</small></div>
+
+<h2 id="case-sub">8. サブエージェント・ fork ・ worktree</h2>
+<p>委譲の手段は増えた。何を、どの手段で任せるかを選べるようにしておく。</p>
+
+<div class="card">
+<span class="label">手段の比較</span>
+<div class="tbl"><table>
+<thead><tr><th>手段</th><th>文脈</th><th>向く作業</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td>サブエージェント</td><td>独立した窓。結果の要約だけが戻る</td><td>大量の出力を生む調査、自己完結した作業</td><td><span class="st ok">確認済</span> 背景実行が既定（ 6 月〜）。ネスト可</td></tr>
+<tr><td>fork モード</td><td>会話全体を引き継いだ子</td><td>調べものや副次的な作業を横に逃がす</td><td><span class="st ok">確認済</span> 対話セッションで既定（ 8 月〜）</td></tr>
+<tr><td><code>/fork</code></td><td>会話を新しい背景セッションに複製</td><td>手元で続けながら、別案を並行して進める</td><td><span class="st ok">確認済</span> 7 月に追加</td></tr>
+<tr><td>worktree</td><td>編集の場所を分離</td><td>複数セッションの編集が衝突しない</td><td><span class="st old">8 月確認</span></td></tr>
+<tr><td>dynamic workflows</td><td>スクリプトで多数のサブエージェントを統率</td><td>大規模な一括作業</td><td><span class="st ok">確認済</span> 5 月に追加</td></tr>
+<tr><td>Agent Teams</td><td>複数の独立セッションが相互に連絡</td><td>協調が必要な大きな作業</td><td><span class="st old">8 月確認</span> 実験的・既定で無効</td></tr>
+</tbody></table></div>
+<p>サブエージェントの定義は、 YAML のフロントマターと本文からなる Markdown ファイルで、配置は <code>.claude/agents/</code> （プロジェクト）または <code>~/.claude/agents/</code> （個人）。必須項目は <code>name</code> と <code>description</code> で、 <code>tools</code> ・ <code>model</code> ・ <code>permissionMode</code> ・ <code>maxTurns</code> などで絞れる <span class="st old">8 月確認</span> 。</p>
+<p class="tip"><b>注意 :</b> 並列に走らせるほど、トークン消費は掛け算で増える。公式のコスト管理ページも、複数のセッションやサブエージェントの同時実行で使用量が倍々になると明記している <span class="st old">8 月確認</span> 。</p>
+<p class="source">出典 : <a href="https://code.claude.com/docs/en/whats-new">What's new</a> Week 22 ・ 24 ・ 27 ・ 29 ・ 33 、<a href="https://code.claude.com/docs/en/sub-agents">Create custom subagents</a> ・ <a href="https://code.claude.com/docs/en/worktrees">Run parallel sessions with worktrees</a> （ 8 月）。</p>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : 複数案を並行して検証する</span>
+<blockquote>
+[検討したい課題] について、切り口の異なる [案の数] 案を立ててください。<br>
+それぞれの案を、別々のサブエージェントに同時に検証させてください。調べる範囲は [調査範囲] とし、各サブエージェントの結果は、結論・根拠・未確認事項に分けて返させてください。<br>
+最後に、比較表（長所・短所・根拠の強さ・確認が必要な点）にまとめ、推奨とその理由を示してください。<br>
+サブエージェントには、ファイルの変更・削除をさせないでください。</blockquote>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : 横道の調査を、本流を止めずに逃がす</span>
+<blockquote>
+作業はこのまま続けてください。並行して、 [調べたいこと] をサブエージェントに調べさせ、結論だけを短く報告させてください。<br>
+調査の過程や長い出力は、この会話に取り込まないでください。</blockquote>
+</div>
+
+<h2 id="case-bg">9. 背景で走らせ、あとで見る</h2>
+<p>長い作業は、手元を空けたまま走らせ、結果だけを見る使い方ができる。</p>
+<ul>
+<li><code>claude agents</code> : すべてのセッションを一画面に並べる agent view （ 5 月）。走っているもの・あなた待ちのもの・終わったものが分かる <span class="st ok">確認済</span> 。</li>
+<li><code>claude --bg "指示"</code> 、セッション内の <code>/bg</code> 、 <code>claude attach &lt;id&gt;</code> ・ <code>claude logs &lt;id&gt;</code> ・ <code>claude stop &lt;id&gt;</code> <span class="st old">8 月確認</span> 。</li>
+<li>背景のサブエージェントの許可プロンプトは、 6 月以降、自動拒否ではなくメインのセッションに表示される <span class="st ok">確認済</span> 。</li>
+<li>セッション間メッセージ : 同じマシンの別セッションへ、所見や決定を渡せる（ macOS ・ Linux のみ、 8 月）。プロンプトで <code>@</code> を打つと、別のセッションを名前で指せる <span class="st ok">確認済</span> 。</li>
+<li><code>/loop</code> （間隔を省くと自己ペース）、 Monitor ツール（背景の出力を会話に流す）、 Routines ・クラウドの定期タスク（スケジュールや GitHub イベントで起動） <span class="st ok">確認済</span> 。</li>
+</ul>
+<p class="tip"><b>工夫 :</b> 背景に出す作業は、完了条件（ <a href="#case-goal">7</a> ）と、「承認が要る場面では止まって知らせる」条件を、依頼に含めておく。承認待ちで止まったまま気づかない、という事態を避けられる。</p>
+
+<h2 id="case-check">10. 作る係と確かめる係を分ける</h2>
+<p>自分で作ったものを自分で採点すると、甘くなる。これは人間も AI も同じである。<br>
+作った会話の中の Claude に「ミスはないか」と聞くより、別の文脈（別のサブエージェントや別のセッション）に確かめさせるほうが、指摘が具体的になる。 <code>/code-review</code> は、その役割を担う標準の道具である。</p>
+
+<div class="card">
+<span class="label">使う場面 : 成果物を、別の目で検品させる</span>
+<blockquote>
+[成果物のファイル] を、これを作った会話とは別のサブエージェントに、厳しめに検品させてください。<br>
+観点は [検品の観点：例 事実の誤り・出典の欠落・用語の不統一・論理の飛躍] です。<br>
+指摘は、該当箇所・内容・根拠・修正案の順に一覧にし、検品者は文書を直さず、報告だけを返してください。<br>
+その一覧を受けて、採用・一部採用・見送りの判断を、理由とともに示してください。修正はわたしの承認のあとで行います。</blockquote>
+</div>
+
+<div class="card">
+<span class="label">コードの差分には <code>/code-review</code></span>
+<p><code>/code-review</code> は、正しさに関する不具合を報告する（ 5 月に追加。 7 月以降は背景のサブエージェントとして動く）。リポジトリのルートの <code>REVIEW.md</code> を読み、 12 月の版からは、変更箇所より上位のフォルダの <code>REVIEW.md</code> にも従う <span class="st ok">確認済</span> 。<br>
+クラウドで大規模に走らせる <code>/ultrareview</code> もあるが、これは利用者が自分で起動する機能で、課金の扱いは公式の案内で確かめること。</p>
+</div>
+
+<!-- ===================== E 情報収集と文書化の型 ===================== -->
+<div class="group-head" id="grp-kata" data-group="kata"><span class="gtag">E</span><b>情報収集と文書化の型</b><small>調べ、根拠を確かめ、文書にする作業を、型にして繰り返す</small></div>
+
+<h2 id="case-research">11. 調べて、根拠つきでまとめる</h2>
+<p>調査から文書化までを、一つの型にしておく。型の要点は三つ。<br>
+<strong>範囲を絞る</strong>（無限に調べない）、 <strong>根拠の強さを区別する</strong>（確認済・未確認・解釈）、 <strong>古い情報を日付で縛る</strong>（確認日を明記する）。<br>
+公式を一次資料とし、裏付けが取れなければ「未確認」と書く、という方式が、そのまま型になる。</p>
+
+<div class="card">
+<span class="label">使う場面 : 調べて、確認状況つきの文書にする</span>
+<blockquote>
+[調べたいテーマ] について調査し、 [出力ファイル名] として、 HTML 形式の文書にまとめてください。<br>
+調査の範囲は [範囲：例 公式ドキュメントと、日付が 2026 年以降の一次資料] に限り、範囲を広げる必要が出たら、広げる前に報告してください。<br>
+事実の主張には出典 URL と確認日を付け、各主張を「確認済」「未確認」「解釈・見解」に分けて書いてください。<br>
+裏付けが取れない点は推測で補わず、「未確認」と本文に明記してください。<br>
+複数の妥当な見方がある論点は、一方だけを正解として断定せず、併記してください。</blockquote>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : 前に作った文書を、最新情報で更新する</span>
+<blockquote>
+[既存の文書] は [作成した時期] にまとめた文書です。<br>
+その内容と、最新の情報（ [情報源の範囲] ）を照らし合わせ、古くなった記述・まだ有効な記述・確認できなくなった記述に分けた一覧を、 [報告書名].md として保存してください。<br>
+既存の文書は変更せず、更新案を別ファイルにしてください。更新案では、変わった点が一目で分かるよう、変更前後を対比してください。</blockquote>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : 書いた文書の主張を、別の目で確かめる</span>
+<blockquote>
+[対象ファイル] の、検証可能な主張を確認してください。公式・一次資料を優先して調べ、各主張に判定（確認済／誤り／未確認／解釈）、根拠と URL 、修正案を対応づけてください。<br>
+情報の基準日が重要な主張は、いつ時点の情報かを必ず示してください。<br>
+報告書を [報告書名].md として保存し、文書本体は変更しないでください。</blockquote>
+</div>
+
+<h2 id="case-chrome">12. ブラウザで集め、止まるときを決める</h2>
+<p>ウェブからの収集は、可能なかぎりブラウザ拡張（ Claude in Chrome ）で行う、という運用を採る場合、止まったときの扱いを先に決めておくと、作業が宙に浮かない。<br>
+Claude in Chrome は、 6 月末〜 7 月初め（ Week 27 ）に、 Anthropic の直接のプランで一般提供になった <span class="st ok">確認済</span> 。</p>
+
+<div class="card">
+<span class="label">使う場面 : ブラウザで集め、接続できないときの扱いを決めておく</span>
+<blockquote>
+次のページを Claude in Chrome で読み、 [抽出する内容] を [出力ファイル名] にまとめてください。<br>
+[URL 1]<br>
+[URL 2]<br>
+ブラウザに接続できないときは、ほかの手段（検索ツールや curl など）に自分の判断で切り替えず、状況を報告して、わたしの指示を待ってください。<br>
+人間確認（ CAPTCHA など）が出たときは、自分で操作せず、ページ名と URL を示して、手動での対応を待ってください。<br>
+待っても反応がないときは、そのページの取得を打ち切り、残りの作業を進めて、最後に、打ち切ったページと理由を報告してください。</blockquote>
+<p class="tip"><b>工夫 :</b> 「勝手に別の手段へ切り替えない」を明記する意図は、取得元や取得方法が変わると、文書の出典の質が変わるのを防ぐこと。同じ規則は、グローバルの CLAUDE.md に書いておくこともできる。</p>
+</div>
+
+<h2 id="case-skill">13. 繰り返す依頼をスキルにする</h2>
+<p>「 2 回やった作業は、 3 回目までに仕組みにする」を目安にするとよい。<br>
+5 か月使っていれば、依頼文を毎回コピーして貼る場面が必ずある。それがスキルの候補になる。</p>
+
+<div class="card">
+<span class="label">スキルの要点 <span class="st old">8 月確認</span></span>
+<ul>
+<li>置き場所は <code>~/.claude/skills/</code> （個人）か <code>.claude/skills/</code> （プロジェクト）。 <code>SKILL.md</code> を入口とするフォルダ。</li>
+<li>フロントマターの <code>description</code> が、 Claude が自動で使う判断に使われる。実質必須。</li>
+<li><code>disable-model-invocation: true</code> は、 Claude の自動起動を止め、利用者が <code>/名前</code> と打ったときだけ動かす。副作用のある作業向け。 <code>user-invocable: false</code> は、メニューに出さず背景知識として使わせる。</li>
+<li>カスタムコマンドはスキルに統合された。 <code>.claude/commands/</code> の旧来のファイルも動く。</li>
+</ul>
+<p>その後の動き : MCP サーバー由来のスキル（ <code>サーバー名:スキル名</code> ・ベータ）が 11 月に加わり、 9 月には <code>claude plugin eval</code> で、プラグインを試験項目に対して採点し、プラグインなしの場合と比較できるようになった <span class="st ok">確認済</span> 。</p>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : いまやった作業を、スキルにする</span>
+<blockquote>
+いま行った一連の作業を、スキルとして登録できる形にしてください。<br>
+1. 作業の手順と、入力として毎回変わる部分（入力欄にする部分）を整理して示す<br>
+2. <code>SKILL.md</code> の案（フロントマター： name ・ description ・呼び出しの制御）を書く<br>
+3. 副作用のある手順（削除・上書き・公開など）がある場合は、自動起動させず、利用者が名前を打ったときだけ動く設定にする<br>
+保存先は [個人／プロジェクト] とします。ファイルの作成は、案をわたしが承認してからにしてください。</blockquote>
+<p class="source">公式は、スキルを作る目安を「同じ指示やチェックリストを、何度もチャットに貼っているとき」と説明している <span class="st old">8 月確認</span> 。</p>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : 作ったスキルが、意図どおり動いたかを確かめる</span>
+<blockquote>
+スキル [スキル名] が、意図どおりに動くかを確かめてください。<br>
+入力例を [件数] 件用意して実際に実行し、出力が期待に合っているか、スキルが起動する条件（ description ）が狭すぎたり広すぎたりしないかを報告してください。<br>
+スキルのファイルは変更せず、直す案を一覧で示してください。</blockquote>
+<p class="tip"><b>注意 :</b> スキルが起動したことは、「 Claude がそれを見つけた」ことの証明であって、「意図どおり動いた」ことの証明ではない、と公式も述べている <span class="st old">8 月確認</span> 。出力まで確かめる。</p>
+</div>
+
+<!-- ===================== F 運用と診断 ===================== -->
+<div class="group-head" id="grp-ops" data-group="ops"><span class="gtag">F</span><b>運用と診断</b><small>見えないものを見えるようにし、不調の原因を切り分ける</small></div>
+
+<h2 id="case-cost">14. 文脈とコストの確認</h2>
+<p>長い作業ほど、文脈の中身とコストが気になる。まず「見る」ことから始める。</p>
+
+<div class="card">
+<span class="label">見るための道具</span>
+<ul>
+<li><code>/context</code> : 文脈の窓に、何がどれだけ入っているかを可視化する <span class="st old">8 月確認</span> 。</li>
+<li><code>/usage</code> : 使用量と、何が使用量を押し上げているか。 5 月以降は、スキル・サブエージェント・プラグイン・ MCP サーバー別の内訳が出る <span class="st ok">確認済</span> 。旧 <code>/cost</code> は別名として動く <span class="st old">8 月確認</span> 。</li>
+<li><code>/skill-doctor</code> : スキルごとの文脈コストと使用頻度 <span class="st ok">確認済</span> （ 3 の棚卸しに使う）。</li>
+<li><code>/autocompact</code> ・ <code>/config</code> の Auto-compact window : 自動圧縮が始まる大きさの確認と変更。多くの 1M モデルで 40 万トークン付近が自動設定（展開中）、 <code>-p</code> や SDK の実行にも及ぶ <span class="st ok">確認済</span> 。</li>
+</ul>
+<p>圧縮の挙動は、 8 月以降も細かく変わっている。圧縮後に、アップロード済みファイルやダウンロード、保存済みのツール結果を自動では再添付しなくなった（ 11 月）。必要なら Claude が読み直す。自動圧縮が諦めたときは、その旨の行が出る（ 12 月）<span class="st ok">確認済</span> 。</p>
+<p class="tip"><b>工夫 :</b> 圧縮で消えて困る指示は、 CLAUDE.md か規則に書いておく。会話の序盤の細かい指示は、要約で失われうる <span class="st old">8 月確認</span> 。区切りのよい所では、積極的に <code>/clear</code> する。関係のない作業を一つの会話に詰め込まない。</p>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : 文脈の使われ方を点検させる</span>
+<blockquote>
+<code>/context</code> と <code>/usage</code> の結果を読み、このセッションで文脈やコストを大きく使っている要因を、上位から順に挙げてください。<br>
+それぞれについて、減らす方法（ CLAUDE.md の整理、使っていない MCP サーバーの停止、サブエージェントへの委譲、 <code>/clear</code> など）を、効果の大きい順に提案してください。<br>
+設定の変更は行わず、提案までにしてください。</blockquote>
+</div>
+
+<h2 id="case-trouble">15. 調子が悪いときの切り分け</h2>
+
+<div class="card">
+<span class="label">まず見るもの</span>
+<ol>
+<li><code>/doctor</code> （別名 <code>/checkup</code> ）: インストール、設定、拡張、文脈の使用量を点検し、直せるものはその場で直す。 7 月に「設定全体の点検」へ拡張された <span class="st ok">確認済</span> 。起動すらしないときは、シェルから <code>claude doctor</code> 。</li>
+<li>MCP の不調は <code>/mcp</code> で状態を見る <span class="st old">8 月確認</span> 。認証は <code>claude mcp login &lt;名前&gt;</code> でシェルから行える（ 6 月） <span class="st ok">確認済</span> 。</li>
+<li>拡張が原因かを切り分けるには、 <code>claude --safe-mode</code> 。すべてのカスタマイズを無効にして起動する（ 6 月） <span class="st ok">確認済</span> 。</li>
+<li>コマンドがハングしたら <kbd>Ctrl</kbd>+<kbd>C</kbd> で中断し、 <code>claude --resume</code> で再開 <span class="st old">8 月確認</span> 。</li>
+<li>操作を取り消したいときは <code>/rewind</code> 。「 Summarize up to here 」で、そこまでの文脈を圧縮できる（ 5 月）。 <code>/clear</code> より前の状態から再開もできる（ 6 月） <span class="st ok">確認済</span> 。</li>
+</ol>
+<p>自動圧縮が「スラッシング」でエラーになるのは、巨大な単一ファイルなどが原因で、圧縮しても窓が埋まる場合。 <code>/compact</code> に焦点を指定する、サブエージェントに委譲する、 <code>/clear</code> でやり直す、が回避策 <span class="st old">8 月確認</span> 。</p>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : 不調の原因を、順を追って切り分けさせる</span>
+<blockquote>
+[症状：例 最近、同じ指示を何度も無視される／応答が遅い／ MCP サーバーが接続できない] が起きています。<br>
+原因の候補を、可能性の高い順に挙げ、それぞれを確かめる方法（ <code>/doctor</code> ・ <code>/context</code> ・ <code>/mcp</code> ・ <code>--safe-mode</code> など）を示してください。<br>
+確かめる操作は、設定やファイルを変更しないものから順に行い、変更が必要になった時点で、わたしに確認してください。</blockquote>
+</div>
+
+<h2 id="case-update">16. 更新を追い、設定を見直す</h2>
+<p>更新は速く、 changelog 全体は数十万字ある。全部を読む必要はない。<br>
+自分の使い方に関係する項目を拾い、設定に反映する習慣を持つ。</p>
+
+<div class="card">
+<span class="label">追い方の例</span>
+<ul>
+<li><code>claude --version</code> で現行版を確かめ、更新するときは <code>claude update</code> 。</li>
+<li>公式の <a href="https://code.claude.com/docs/en/whats-new">What's new</a> は、週ごとの要点（実行例つき）。ただし、 12 月 4 日時点では 9 月第 2 週までで止まっている。</li>
+<li>細かい変更は <a href="https://code.claude.com/docs/en/changelog">changelog</a> 。「 Added 」「 Changed 」の見出しの下の行が要点。</li>
+<li>モデルの追従は、別名（ <code>opus</code> など）に任せるか、完全なモデル名で固定するかを、用途で選ぶ（ <a href="#case-model">6</a> ）。固定した場合は、旧モデルの退役に注意。 12 月 3 日の版で、 <code>/model</code> は退役したモデルを一覧から外すようになった <span class="st ok">確認済</span> 。</li>
+</ul>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : 更新履歴から、自分の使い方に関係する項目だけを拾わせる</span>
+<blockquote>
+Claude Code の公式 changelog （ https://code.claude.com/docs/en/changelog ）で、 [前回確認した版] から現行版までの変更を調べてください。<br>
+わたしの主な使い方は [使い方：例 コンソールで起動し、情報収集と文書化を依頼する] です。<br>
+この使い方に関係する項目だけを、「設定の見直しが要るもの」「新しく使えるようになったもの」「挙動が変わって注意が要るもの」に分けて一覧にしてください。各項目に版番号を付けてください。<br>
+読めなかった範囲があれば、その旨を明記し、推測で補わないでください。</blockquote>
+</div>
+
+<!-- ===================== G あなたの環境への提案 ===================== -->
+<div class="group-head" id="grp-prop" data-group="prop"><span class="gtag">G</span><b>あなたの環境への提案</b><small>この文書の作成セッションで見えたことから、 Claude Code が出す提案</small></div>
+
+<aside class="card">
+<strong>この章の前提 :</strong> 提案の根拠は二つだけです。<br>
+(1) 作成セッションで読んだ、グローバルの <code>CLAUDE.md</code> の内容。<br>
+(2) この文書を作る過程で、実際に起きたこと。<br>
+5 か月間の利用履歴は見ていません。そのため、当てはまらない提案があるかもしれません。<br>
+公式の仕様として確かめた事実には <span class="st ok">確認済</span> を付け、提案そのもの（見解・工夫）とは区別しています。</aside>
+
+<h2 id="case-ask">17. 「削除は承認を得てから」を ask ルールで固定する</h2>
+<p>グローバルの <code>CLAUDE.md</code> には、「削除は承認を得てから」「上書きの前にバックアップを取る」という、最優先の規則がある。<br>
+これは、文章による「お願い」である（ <a href="#case-hooks">4</a> ）。 auto が既定になった今は、権限の確認プロンプトに頼れない場面も増える。<br>
+その規則のうち、機械的に判定しやすい部分は、 ask ルールに移せる。</p>
+
+<div class="card">
+<span class="label">根拠となる仕様 <span class="st ok">確認済</span></span>
+<ul>
+<li>ask ルールに合致するツールは、 auto を含むどのモードでも、自動承認されない。</li>
+<li>deny ルールは、 bypassPermissions を含むあらゆるモードで効く。</li>
+<li>Bash の <code>rm</code> ・ <code>rmdir</code> による重要パスの削除は、どのモードでも自動承認されない。ただし、これは認識されたコマンドに限られる。</li>
+<li>コマンド名を含む ask ルール（例 : <code>Bash(git push *)</code> ）は、サンドボックスの auto-allow のもとでも確認が出る。</li>
+</ul>
+<p class="source">出典 : <a href="https://code.claude.com/docs/en/permission-modes">Choose a permission mode</a> 。</p>
+</div>
+
+<div class="card">
+<span class="label">提案 <span class="st old">工夫</span></span>
+<p>削除に当たるコマンドを ask ルールに並べる。設定ファイルでの形は、次のとおり。</p>
+<pre><code>{
+  "permissions": {
+    "ask": ["Bash(rm *)"]
+  }
+}</code></pre>
+<p><strong>注意 :</strong> Windows では、主に PowerShell を使っている。 <code>Remove-Item</code> を対象にするルールの書式は、今回、公式ページで確かめていない。書く前に、公式の設定のページ（ <a href="https://code.claude.com/docs/en/settings">settings</a> ）などで書式を確認し、捨ててよい試験用のファイルを削除させて、確認が出ることを実際に確かめる。<br>
+ルールで止まらない削除（ <code>del</code> 、スクリプト経由の削除など）は残る。それらは、 <code>CLAUDE.md</code> の規則と、 Hooks（ <a href="#case-hooks">4</a> ）で補う。</p>
+<blockquote>
+わたしの環境（ [OS とシェル] ）で、ファイルの削除を、どのモードでも必ず確認に回すための ask ルール（または deny ルールと Hooks の組み合わせ）を提案してください。<br>
+書式は、公式の権限のページを読んで確認し、確認できなかった書式は、推測で書かず、その旨を示してください。<br>
+設定ファイルは変更せず、案を一覧で示してください。<br>
+そのあと、わたしの承認を得て、捨ててよい試験用のファイルで、確認が出ることを一緒に確かめます。</blockquote>
+</div>
+
+<h2 id="case-mode">18. auto 既定のもとで、確認の流儀を決める</h2>
+<p><code>CLAUDE.md</code> には、「小さい増分で進め、各ステップで確認を取る」「コマンドや変更の前に、理由を説明する」とある。<br>
+この流儀は、承認プロンプトが頻繁に出る manual を暗黙の前提にしても成り立つ。しかし、 v2.1.283 以降は auto が既定で、承認プロンプトは出にくい <span class="st ok">確認済</span> 。<br>
+「確認」を、権限の仕組みではなく、会話の側（依頼文）で担保する設計に、決め直す余地がある。</p>
+
+<div class="card">
+<span class="label">提案 : 作業の性質ごとに、モードを決めておく <span class="st old">工夫</span></span>
+<div class="tbl"><table>
+<thead><tr><th>作業の性質</th><th>モードの案</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>調べて、新しいファイルを作る（情報収集・文書化）</td><td>auto ＋ 削除の ask ルール（ <a href="#case-ask">17</a> ）</td><td>元のファイルを壊さない。確認疲れを避けられる</td></tr>
+<tr><td>既存ファイルの上書き・修正</td><td>default （ manual ）、または先に plan</td><td>acceptEdits は編集を確認なしで通す。バックアップの規則を守らせるには、一度止まるほうが安全</td></tr>
+<tr><td>同期・設定・環境の変更（ <code>~/.claude</code> など）</td><td>plan で案を見てから default</td><td>複数の PC に影響する。元に戻しにくい</td></tr>
+</tbody></table></div>
+<p>自分のセッションが、いまどのモードかは、画面下のバーで分かる。確かめるには、新しいセッションを開き、 <kbd>Shift</kbd>+<kbd>Tab</kbd> を押して、モードの表示が変わるのを見る。<br>
+既定を変えるなら、 <code>~/.claude/settings.json</code> の <code>permissions.defaultMode</code> に、 auto 以外の値を置く（値が保たれることは確認済）。</p>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : 確認の仕方を、依頼文で指定する</span>
+<blockquote>
+[作業の内容] を行います。<br>
+この作業は [新規作成のみ／既存ファイルの変更を含む／削除を含む] です。<br>
+既存ファイルの変更・削除・上書きが必要になったら、実行の前に、対象の一覧と理由を示して、わたしの承認を待ってください。<br>
+新しいファイルの作成と、読み取りだけの調査は、承認を待たずに進めて構いません。</blockquote>
+</div>
+
+<h2 id="case-move">19. CLAUDE.md の手順を、スキルやフックへ移す</h2>
+<p>グローバルの <code>CLAUDE.md</code> は、規則の集まりであると同時に、手順書も含んでいる。<br>
+たとえば、「情報収集（ Claude in Chrome ）」の節（接続できないとき・人間確認・ 10 分の打ち切り）や、「一時ファイルの後始末」の節がそうである。<br>
+<code>CLAUDE.md</code> は毎回全文が読まれ、スキルは使うときだけ読まれる（ <a href="#case-memory">3</a> ）。手順書に育った節は、移す候補になる。</p>
+
+<div class="card">
+<span class="label">提案 : 何を残し、何を移すか <span class="st old">工夫</span></span>
+<ul>
+<li><strong>残す（どの作業でも守る規則）</strong> : 非破壊を優先する、バックアップはスクラッチパッドへ、削除は承認を得てから、最後に報告する。</li>
+<li><strong>移す候補（特定の場面でだけ使う手順）</strong> : ブラウザ収集の手順と打ち切りの規則（ <a href="#case-chrome">12</a> ）、一時ファイルの後始末、単体 HTML の保存時の確認。</li>
+<li><strong>仕組みに移す候補</strong> : 「セッション開始時に、最新の <code>INSTRUCTIONS-*.html</code> を読む」は、毎回同じ手順で、判断を要しない。セッション開始時に走る Hooks （ <code>SessionStart</code> ）で、最新の指示書の名前を文脈に渡す形にできるかを試す価値がある。</li>
+</ul>
+<p class="tip"><b>代償 :</b> スキルに移すと、「その場面でスキルが起動しなかった」ときに、規則が適用されない危険がある。公式も、スキルが起動したことと、意図どおり動いたことは別だと述べている（ <a href="#case-skill">13</a> ）。移したあとは、実際の依頼で、起動することと、出力を確かめる。<br>
+<code>SessionStart</code> の出力を文脈に渡す方法は、今回確かめていない。 Hooks のリファレンス（ <a href="https://code.claude.com/docs/en/hooks">hooks</a> ）で、書式を確認すること。</p>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : 移管の影響を確かめてから、移す</span>
+<blockquote>
+グローバルの <code>CLAUDE.md</code> [CLAUDE.md のパス] の節のうち、 [移す候補の節] を、スキルまたは Hooks に移す案を作ってください。<br>
+移したあとに、元の記述が果たしていた役割（いつ、どの場面で適用されていたか）が失われないかを、節ごとに検討してください。<br>
+スキルにする場合は、 description （起動の条件）の案も示してください。<br>
+ファイルの変更・作成は行わず、案と、試験の方法（どんな依頼で、起動と出力を確かめるか）を示してください。<br>
+移す前に、元の <code>CLAUDE.md</code> のバックアップを、スクラッチパッドに取ってください。</blockquote>
+<p class="tip"><b>注意 :</b> <code>CLAUDE.md</code> と <code>~/.claude/skills</code> は、 3 台の間で同期している。編集は 1 台でまとめて行い、終わったら速やかに同期する。同じファイルを複数の PC で並行して編集しない。</p>
+</div>
+
+<h2 id="case-heavy">20. 重い読み込みは、別の文脈で行う</h2>
+<p>この文書の作成中に、公式の changelog （ 49 万字）と、権限・モデルの各ページを、ブラウザ拡張で読んだ。<br>
+一回の取得で、文脈に入った量は、最大で約 3 万字だった。そのうち、実際に使ったのは、ごく一部である。<br>
+調査のたびに、主文脈が、使わない文章で埋まっていく。</p>
+
+<div class="card">
+<span class="label">提案 : 「読んで、必要な部分だけ返す」を、サブエージェントに任せる <span class="st old">工夫</span></span>
+<p>公式は、サブエージェントの使いどころを、「大量の出力を生む調査」「自己完結していて、要約だけ返せばよい作業」としている（ <a href="#case-sub">8</a> ） <span class="st old">8 月確認</span> 。長いページの読み取りは、その典型である。</p>
+<blockquote>
+[調べたいこと] について、次のページを読んでください。 [URL 1]、 [URL 2]<br>
+ページの読み取りは、サブエージェントに行わせ、この会話には、次の形式の要約だけを返させてください。<br>
+- 該当する記述（短い引用は 1 つまで。それ以外は言い換え）<br>
+- 該当箇所の見出し・版番号・日付<br>
+- 読めなかった範囲<br>
+ページ全文を、この会話に取り込まないでください。</blockquote>
+<p class="tip"><b>確かめること :</b> サブエージェントから、ブラウザ拡張（ Claude in Chrome ）の操作ができるかは、今回確かめていない。小さな依頼で試し、使えない場合は、 <a href="#case-chrome">12 の打ち切りの規則</a>に従う（別の手段に自分で切り替えない）。<br>
+効果は、 <code>/context</code> の使用量を、前後で見比べて確かめられる（ <a href="#case-cost">14</a> ）。</p>
+</div>
+
+<h2 id="case-checker">21. 文書の検査を「確かめる係」に任せる</h2>
+<p><code>CLAUDE.md</code> には、「意匠と表記の検査、リンク確認は、最後に 1 回にする」とある。<br>
+その検査は、作った本人（同じ会話の Claude ）がやると甘くなる（ <a href="#case-check">10</a> ）。この文書でも、私は作成後に構造の検査（リンクの宛先、タグの対応）をしたが、スマホ幅で見つかった 3 件の問題は、あなたの指示で表示するまで見落としていた。<br>
+検査の項目を決め、読み取り専用の「確かめる係」に任せる形が考えられる。</p>
+
+<div class="card">
+<span class="label">提案 : 読み取り専用の検品サブエージェント <span class="st old">工夫</span></span>
+<p>定義は、 <code>.claude/agents/</code> （プロジェクト）か <code>~/.claude/agents/</code> （個人）に置く Markdown ファイル。必須項目は <code>name</code> と <code>description</code> で、使えるツールを <code>tools</code> で絞れる <span class="st old">8 月確認</span> 。</p>
+<pre><code>---
+name: doc-checker
+description: 完成した HTML 文書を、表記・意匠・リンクの観点で検査し、報告だけを返す。文書は直さない。
+tools: Read, Glob, Grep
+model: sonnet
+---
+
+あなたは文書の検査係です。指定された HTML を読み、次の観点で問題を一覧にしてください。
+1. 括弧・数字・ダッシュなどの表記の不統一
+2. 見出し・目次・内部リンクの不整合
+3. 出典のない断定、確認日のない時事的な記述
+文書を変更せず、該当箇所・内容・修正案の順に報告してください。</code></pre>
+<p>ツールを <code>Read</code> ・ <code>Glob</code> ・ <code>Grep</code> に絞るのは、検査係が文書を直せないようにするため。表示（ブラウザ）の確認は、別の手順になる（ <a href="#case-mobile">22</a> ）。</p>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : 検査係に、作った文書を確かめさせる</span>
+<blockquote>
+[文書のファイル名] を作り終えました。検査係のサブエージェント（ doc-checker ）に、この文書を検査させてください。<br>
+検査係は文書を変更せず、報告だけを返します。<br>
+その報告を受けて、採用・一部採用・見送りの判断を、理由とともに示してください。修正は、わたしの承認のあとで行います。</blockquote>
+</div>
+
+<h2 id="case-mobile">22. スマホ幅の確認手順を型にする</h2>
+<p>スマホで読む文書が多いなら、表示の確認は、作成後の定番の工程になる。<br>
+この文書の確認で、うまくいった手順と、つまずいた点がある。次回から同じ手間をかけないよう、型にしておく。</p>
+
+<div class="card">
+<span class="label">この文書の確認で分かったこと</span>
+<ul>
+<li><strong>ブラウザ拡張から <code>file://</code> のページは開けない</strong> : 「ブラウザの内部 URL は操作できない」と拒否された。</li>
+<li><strong>ローカルサーバーで開く</strong> : 確認用のコピーだけを置いたフォルダを、 <code>python -m http.server 8765 --bind 127.0.0.1</code> で配信すると、 <code>http://localhost:8765/</code> で開けた。 <code>127.0.0.1</code> でエラーページになり、 <code>localhost</code> で開けた。</li>
+<li><strong>窓の幅は、 500px より狭くできなかった</strong> : 390px を指定しても、実際は 500px だった。幅 390px の <code>iframe</code> に文書を入れて表示すると、スマホ用の CSS が実際に効いた。</li>
+<li><strong>横のはみ出しは、数値で検出できる</strong> : 文書の <code>scrollWidth</code> が画面幅を超えていないかを調べ、超えている要素を特定する。</li>
+</ul>
+<p class="tip"><b>注意 :</b> これは、このセッションの環境（ Windows ・ Chrome 拡張）で通った手順である。サーバーは確認が済んだら止め、確認用のコピーは削除の承認を得てから消す。</p>
+</div>
+
+<div class="card">
+<span class="label">使う場面 : スマホ幅で、表示を確かめさせる</span>
+<blockquote>
+[HTML ファイル名] を、ブラウザ（ Claude in Chrome ）で表示し、スマホ幅（ 320・360・390・430px ）で確認してください。<br>
+作業ディレクトリのファイルを直接公開せず、確認用のコピーだけを置いた新しいフォルダを、 127.0.0.1 のみで配信してください。<br>
+各幅で、横のはみ出し（ scrollWidth が画面幅を超える要素）、文字の大きさ、表と図の収まり、固定ボタンと文字の重なりを確認し、見つけた問題は、直す前に一覧で報告してください。<br>
+確認が済んだら、サーバーを止め、タブを閉じ、確認用のコピーの削除は、わたしの承認を得てから行ってください。</blockquote>
+</div>
+
+<!-- ===================== 出典 ===================== -->
+<h2 id="sources">出典と未確認事項</h2>
+
+<div class="card">
+<span class="label">一次資料（確認日 : 2026 年 12 月 4 日）</span>
+<ul>
+<li>Anthropic, Claude Code changelog. <a href="https://code.claude.com/docs/en/changelog">https://code.claude.com/docs/en/changelog</a> （現行版 2.1.336 を確認。本文の全量は読んでいない）</li>
+<li>Anthropic, What's new. <a href="https://code.claude.com/docs/en/whats-new">https://code.claude.com/docs/en/whats-new</a> （ Week 13 〜 37 ）</li>
+<li>Anthropic, Choose a permission mode. <a href="https://code.claude.com/docs/en/permission-modes">https://code.claude.com/docs/en/permission-modes</a> （冒頭から約 14,000 字）</li>
+<li>Anthropic, Model configuration. <a href="https://code.claude.com/docs/en/model-config">https://code.claude.com/docs/en/model-config</a> （冒頭から約 11,000 字）</li>
+</ul>
+</div>
+
+<div class="card">
+<span class="label">一次資料（ 2026 年 8 月 9 日に確認し、 12 月には再確認していないもの）</span>
+<ul>
+<li>Anthropic, Claude Code Docs: <a href="https://code.claude.com/docs/en/overview">overview</a> ・ <a href="https://code.claude.com/docs/en/how-claude-code-works">how-claude-code-works</a> ・ <a href="https://code.claude.com/docs/en/memory">memory</a> ・ <a href="https://code.claude.com/docs/en/best-practices">best-practices</a> ・ <a href="https://code.claude.com/docs/en/skills">skills</a> ・ <a href="https://code.claude.com/docs/en/sub-agents">sub-agents</a> ・ <a href="https://code.claude.com/docs/en/hooks">hooks</a> ・ <a href="https://code.claude.com/docs/en/agent-teams">agent-teams</a> ・ <a href="https://code.claude.com/docs/en/worktrees">worktrees</a> ・ <a href="https://code.claude.com/docs/en/agent-view">agent-view</a> ・ <a href="https://code.claude.com/docs/en/costs">costs</a> ・ <a href="https://code.claude.com/docs/en/troubleshooting">troubleshooting</a></li>
+<li>本文の「 8 月確認 」の印の事項は、上のページの 8 月 9 日時点の記載に基づく。</li>
+</ul>
+</div>
+
+<div class="card">
+<span class="label">考え方の参考</span>
+<ul>
+<li>銀次｜ AI×効率化（ @ginji_aihack ）『【保存版】 Claude Code 活用法 50 選』 <a href="https://x.com/ginji_aihack/article/2078046468661973042">https://x.com/ginji_aihack/article/2078046468661973042</a> （ 2026 年 7 月 18 日に保存）。個人の運用事例であり、公式の仕様ではない。本文では、お願いと仕組みの分離、作る係と確かめる係の分離、計画を先に見る、候補の一覧までで止める、繰り返す手順をスキルにする、という考え方を参考にした。</li>
+</ul>
+</div>
+
+<div class="card">
+<span class="label">この文書の限界</span>
+<ul>
+<li>公式の changelog は約 49 万字あり、今回は冒頭の数版と、週次ダイジェストを読んだ。 9 月第 3 週以降の変更で、見落とした重要な項目がありうる。</li>
+<li>Hooks ・サブエージェント・スキル・ worktree ・ Agent Teams などは、 2026 年 8 月 9 日の公式の記載のまま、 12 月には再確認していない部分を含む（ <span class="st old">8 月確認</span> の印）。</li>
+<li>モデルの別名の解決先は、プロバイダによって異なる。本文の表は Anthropic API の場合。</li>
+<li>料金・利用枠・課金の扱いは、プランによって異なる。本文では数値を記していない。</li>
+</ul>
+</div>
+
+<hr>
+
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+
+  /* ---------- トースト ---------- */
+  var toast = doc.createElement('div');
+  toast.id = 'toast'; toast.setAttribute('role', 'status');
+  doc.body.appendChild(toast);
+  var toastTimer;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1600);
+  }
+
+  /* ---------- コピー ---------- */
+  function fallbackCopy(text) {
+    var ta = doc.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    doc.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = doc.execCommand('copy'); } catch (e) { ok = false; }
+    doc.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, btn) {
+    function done(ok) {
+      btn.textContent = ok ? 'コピーしました' : '失敗しました';
+      btn.classList.toggle('copied', ok);
+      if (ok) say('クリップボードに写しました');
+      setTimeout(function () { btn.textContent = 'コピー'; btn.classList.remove('copied'); }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  /* ---------- [入力欄] をチップ化し、その場で書き換え可能に ---------- */
+  var editable = 'plaintext-only';
+  (function () { var t = doc.createElement('span'); t.contentEditable = 'plaintext-only'; if (t.contentEditable !== 'plaintext-only') editable = 'true'; })();
+
+  function chipify(el) {
+    var walker = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) { if (/\[[^\[\]\n]+\]/.test(n.nodeValue)) nodes.push(n); }
+    nodes.forEach(function (t) {
+      var frag = doc.createDocumentFragment(), s = t.nodeValue, last = 0, m;
+      var re = /\[[^\[\]\n]+\]/g;
+      while ((m = re.exec(s))) {
+        frag.appendChild(doc.createTextNode(s.slice(last, m.index)));
+        var sp = doc.createElement('span');
+        sp.className = 'ph';
+        sp.textContent = m[0];
+        sp.dataset.orig = m[0];
+        sp.contentEditable = editable;
+        sp.spellcheck = false;
+        sp.setAttribute('role', 'textbox');
+        sp.setAttribute('aria-label', '入力欄 ' + m[0] + ' を書き換える');
+        frag.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      frag.appendChild(doc.createTextNode(s.slice(last)));
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+
+  function refreshDirty(wrap) {
+    wrap.classList.toggle('dirty', !!wrap.querySelector('.ph.filled'));
+  }
+
+  function wrapPrompt(bq) {
+    var wrap = doc.createElement('div');
+    wrap.className = 'prompt-wrap';
+    bq.parentNode.insertBefore(wrap, bq);
+    wrap.appendChild(bq);
+
+    var tools = doc.createElement('div');
+    tools.className = 'prompt-tools';
+
+    var reset = doc.createElement('button');
+    reset.type = 'button'; reset.className = 'tool-btn reset'; reset.textContent = '戻す';
+    reset.setAttribute('aria-label', '入力欄を元の文面に戻す');
+    reset.addEventListener('click', function () {
+      bq.querySelectorAll('.ph').forEach(function (p) { p.textContent = p.dataset.orig; p.classList.remove('filled'); });
+      refreshDirty(wrap);
+    });
+
+    var btn = doc.createElement('button');
+    btn.type = 'button'; btn.className = 'tool-btn'; btn.textContent = 'コピー';
+    btn.setAttribute('aria-label', 'このプロンプトをコピー');
+    btn.addEventListener('click', function () {
+      copyText(bq.innerText.replace(/^PROMPT\s*/, '').trim(), btn);
+    });
+
+    tools.appendChild(reset);
+    tools.appendChild(btn);
+    wrap.appendChild(tools);
+  }
+
+  doc.querySelectorAll('blockquote').forEach(function (bq) {
+    if (bq.id !== 'preauth-out') chipify(bq);
+    wrapPrompt(bq);
+  });
+
+  /* チップの編集 */
+  doc.addEventListener('focusin', function (e) {
+    var p = e.target;
+    if (!p.classList || !p.classList.contains('ph') || !p.dataset.orig) return;
+    if (!p.classList.contains('filled')) {
+      var r = doc.createRange(); r.selectNodeContents(p);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+  });
+  doc.addEventListener('keydown', function (e) {
+    var p = e.target;
+    if (!p.classList || !p.classList.contains('ph')) return;
+    if (e.key === 'Enter') { e.preventDefault(); p.blur(); }
+    if (e.key === 'Escape') { p.textContent = p.dataset.orig; p.blur(); }
+  });
+  doc.addEventListener('focusout', function (e) {
+    var p = e.target;
+    if (!p.classList || !p.classList.contains('ph') || !p.dataset.orig) return;
+    var v = p.textContent.replace(/\s+/g, ' ').trim();
+    if (!v) v = p.dataset.orig;
+    p.textContent = v;
+    p.classList.toggle('filled', v !== p.dataset.orig);
+    var wrap = p.closest('.prompt-wrap');
+    if (wrap) refreshDirty(wrap);
+  });
+  doc.addEventListener('paste', function (e) {
+    var p = e.target;
+    if (!p.classList || !p.classList.contains('ph') || editable === 'plaintext-only') return;
+    e.preventDefault();
+    var t = (e.clipboardData || window.clipboardData).getData('text');
+    doc.execCommand('insertText', false, t.replace(/\s+/g, ' '));
+  });
+
+  /* ---------- 事前許可の組み立て ---------- */
+  var form = doc.getElementById('preauth-form');
+  var out = doc.getElementById('preauth-out');
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function buildPreauth() {
+    var f = form.elements, lines = [];
+    f.browserKind.disabled = !f.browser.checked;
+    f.indexTarget.disabled = !f.index.checked;
+    if (f.browser.checked) {
+      lines.push({
+        chrome: 'ブラウザ拡張 (Claude in Chrome) を用いた確認',
+        headless: 'ヘッドレスの Chrome / Edge を用いた確認（幅 390 ・ 480 ・ 800 ・ 1600px ）',
+        webkit: 'WebKit で見た目を確かめること'
+      }[f.browserKind.value]);
+    }
+    if (f.parens.checked) lines.push('括弧の統一化');
+    if (f.temp.checked) lines.push('作業途中で作成された一時ファイルの削除');
+    if (f.index.checked) lines.push((f.indexTarget.value.trim() || 'index.html') + ' ほかへの反映');
+    if (f.push.checked) lines.push('（最終的に）コミットおよび push');
+    out.innerHTML = lines.length
+      ? '下記のことを、承認を得ることなく、実行してください。<br>' + lines.map(function (l) { return '- ' + esc(l); }).join('<br>')
+      : '（任せる作業に印を付けてください）';
+  }
+  if (form) {
+    form.addEventListener('input', buildPreauth);
+    form.addEventListener('change', buildPreauth);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    buildPreauth();
+  }
+
+  /* ---------- 章ごとにまとめる（検索用） ---------- */
+  var cases = [], groups = {}, curGroup = null;
+  function isStop(el, start) {
+    return el !== start && (el.tagName === 'H2' || el.tagName === 'HR' || el.tagName === 'SCRIPT' || el.classList.contains('group-head'));
+  }
+  Array.prototype.slice.call(doc.body.children).forEach(function (h) {
+    if (h.classList.contains('group-head')) {
+      curGroup = h.dataset.group;
+      groups[curGroup] = { head: h, cases: [] };
+      return;
+    }
+    if (h.tagName !== 'H2' || !/^case-/.test(h.id)) return;
+    var sec = doc.createElement('section');
+    sec.className = 'case';
+    sec.setAttribute('aria-labelledby', h.id);
+    h.parentNode.insertBefore(sec, h);
+    var cur = h;
+    while (cur && !isStop(cur, h)) {
+      var next = cur.nextElementSibling;
+      sec.appendChild(cur);
+      cur = next;
+    }
+    var c = { el: sec, id: h.id, group: curGroup, text: sec.textContent.toLowerCase() };
+    cases.push(c);
+    if (groups[curGroup]) groups[curGroup].cases.push(c);
+  });
+
+  /* 収録数 */
+  var stats = doc.getElementById('stats');
+  if (stats) {
+    var nPrompts = doc.querySelectorAll('.case blockquote').length;
+    var nPh = doc.querySelectorAll('.case .ph').length;
+    stats.innerHTML =
+      '<li><b>' + Object.keys(groups).length + '</b>グループ</li>' +
+      '<li><b>' + cases.length + '</b>場面</li>' +
+      '<li><b>' + nPrompts + '</b>文例</li>' +
+      '<li><b>' + nPh + '</b>か所の入力欄</li>';
+  }
+
+  /* ---------- 検索 ---------- */
+  var toc = doc.querySelector('nav.toc');
+  var tocItems = {};
+  toc.querySelectorAll('li').forEach(function (li) {
+    var a = li.querySelector('a');
+    if (a) tocItems[a.getAttribute('href').slice(1)] = li;
+  });
+
+  var box = doc.createElement('div');
+  box.className = 'search';
+  box.innerHTML = '<input type="search" id="q" placeholder="文例・見出しを検索" aria-label="文書内を検索" autocomplete="off"><kbd>/</kbd>';
+  var status = doc.createElement('p');
+  status.className = 'search-status';
+  status.setAttribute('aria-live', 'polite');
+  toc.querySelector('h2').after(box);
+  box.after(status);
+  var input = box.querySelector('input');
+
+  var empty = doc.createElement('p');
+  empty.className = 'no-result';
+  empty.textContent = '該当する項目がありません。語句を変えてみてください。';
+  doc.body.insertBefore(empty, doc.querySelector('body > hr'));
+
+  function clearMarks() {
+    doc.querySelectorAll('mark.hit').forEach(function (m) {
+      var p = m.parentNode;
+      m.replaceWith(doc.createTextNode(m.textContent));
+      p.normalize();
+    });
+  }
+  function markText(el, term) {
+    var walker = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        return n.parentNode.closest('script,style,button,mark,.ph,select,option') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var hits = [], n;
+    while ((n = walker.nextNode())) { if (n.nodeValue.toLowerCase().indexOf(term) > -1) hits.push(n); }
+    hits.forEach(function (t) {
+      var s = t.nodeValue, low = s.toLowerCase(), frag = doc.createDocumentFragment(), i = 0, j;
+      while ((j = low.indexOf(term, i)) > -1) {
+        frag.appendChild(doc.createTextNode(s.slice(i, j)));
+        var mk = doc.createElement('mark');
+        mk.className = 'hit';
+        mk.textContent = s.slice(j, j + term.length);
+        frag.appendChild(mk);
+        i = j + term.length;
+      }
+      frag.appendChild(doc.createTextNode(s.slice(i)));
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+
+  var introBlocks = [doc.getElementById('quick-index'), doc.querySelector('aside.card'), doc.querySelector('.howto')];
+  function applyFilter() {
+    var term = input.value.trim().toLowerCase();
+    clearMarks();
+    var shown = 0;
+    cases.forEach(function (c) {
+      var ok = !term || c.text.indexOf(term) > -1;
+      c.el.classList.toggle('hide', !ok);
+      if (tocItems[c.id]) tocItems[c.id].classList.toggle('hide', !ok);
+      c.visible = ok;
+      if (ok) { shown++; if (term) markText(c.el, term); }
+    });
+    Object.keys(groups).forEach(function (g) {
+      var any = groups[g].cases.some(function (c) { return c.visible; });
+      groups[g].head.classList.toggle('hide', !any);
+      var tg = toc.querySelector('.toc-group[data-group="' + g + '"]');
+      if (tg) tg.classList.toggle('hide', !any);
+    });
+    empty.classList.toggle('show', shown === 0);
+    status.textContent = term ? (shown + ' / ' + cases.length + ' 場面が該当（ Esc で解除）') : '';
+    introBlocks.forEach(function (e) { if (e) e.classList.toggle('hide', !!term); });
+  }
+  input.addEventListener('input', applyFilter);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { input.value = ''; applyFilter(); input.blur(); }
+  });
+  doc.addEventListener('keydown', function (e) {
+    var t = e.target, tag = (t.tagName || '').toLowerCase();
+    if (e.key === '/' && tag !== 'input' && tag !== 'textarea' && tag !== 'select' && !t.isContentEditable) {
+      e.preventDefault();
+      input.focus();
+      input.select();
+    }
+  });
+
+  /* ---------- 目次の現在位置追従 ---------- */
+  var links = {};
+  toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var current = null;
+  function setActive(id) {
+    if (current === id) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (a && getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    cases.forEach(function (c) { io.observe(c.el.querySelector('h2')); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る・テーマ ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var top = doc.createElement('button');
+  top.id = 'top-btn'; top.className = 'fab'; top.type = 'button';
+  top.textContent = '↑'; top.setAttribute('aria-label', 'ページの先頭へ戻る');
+  top.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(top);
+
+  var tb = doc.createElement('button');
+  tb.id = 'theme-btn'; tb.className = 'fab'; tb.type = 'button';
+  tb.setAttribute('aria-label', 'ライト／ダークを切り替え');
+  doc.body.appendChild(tb);
+
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function paintTheme() { tb.textContent = isDark() ? '☀' : '☾'; }
+  try {
+    var saved = localStorage.getItem('cc-guide-theme');
+    if (saved) root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  paintTheme();
+  tb.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('cc-guide-theme', next); } catch (e) {}
+    paintTheme();
+  });
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      top.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+<script>
+/* スマホ幅で表をカードにするための見出しの写し */
+document.querySelectorAll('.tbl table').forEach(function (tb) {
+  var heads = Array.prototype.map.call(tb.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+  tb.querySelectorAll('tbody tr').forEach(function (tr) {
+    Array.prototype.forEach.call(tr.children, function (td, i) { if (heads[i]) td.setAttribute('data-label', heads[i]); });
+  });
+});
+</script>
+
+</body>
+</html>
