@@ -4,14 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>DJI Goggles 3 に PC の画面を映す――Shramko Goggles Link</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
+  /* 配色(白地に黒を基本に、色は意味を決めて使う)。色はここだけで決め、以降は var() で参照する
+     紺 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#fff;--text:#000;--muted:#3b4350;--accent:#00205b;--line:#6b7480;--box:#e9edf2;--mark:#ffd400;--note-bg:#fff7c2;--note:#ffd400;--must-bg:#fff0f1;--must:#a80019}
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -52,7 +50,7 @@
   .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
   .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
   /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
+     要点 = 紺の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 紺の破線 */
   .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
   .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
   .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
@@ -64,7 +62,7 @@
   .must::before { content: "★ 必須"; color: var(--must); }
   .try { border: 2px dashed var(--accent); }
   .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
+  /* 手順(ol.steps)。番号は紺の縁の丸。最後の項目に li.goal を付けると、紺で塗った ★ になる */
   ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
   ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
   ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
@@ -83,7 +81,7 @@
   dl.words { margin: 1rem 0; }
   dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
   dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
+  /* 年表(ul.tl)。紺の縦の線と丸印。年は .yr か .tag */
   ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
   ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
   ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
@@ -94,8 +92,7 @@
   .quiz details[open] summary { border-bottom: 1px solid var(--line); }
   .quiz details p { margin: 0; padding: .6rem 1rem; }
   .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない) */
   figure { margin: 1.2rem 0; }
   /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
   figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
@@ -106,14 +103,14 @@
   svg .t.white { fill: #fff; }
   svg .nf { fill: none; }
   svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-accent { fill: var(--accent); }
   svg .f-yellow { fill: var(--mark); }
   svg .f-red { fill: var(--must); }
   svg .f-gray { fill: var(--box); }
   svg .f-bg { fill: var(--bg); }
   svg .f-white { fill: #fff; }
   svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-accent { stroke: var(--accent); stroke-width: 2; }
   svg .s-red { stroke: var(--must); stroke-width: 2; }
   svg .s-rule { stroke: var(--line); stroke-width: 2; }
   svg .s-thick { stroke-width: 3; }
