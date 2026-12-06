@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>GG EZ という AI 生成曲――ダンスチャレンジからミームへの経緯と、 Suno で似た曲を作る指示文</title>
+<style>
+  /* 配色(白地に黒を基本に、色は意味を決めて使う)。色はここだけで決め、以降は var() で参照する
+     紺 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#fff;--text:#000;--muted:#3b4350;--accent:#00205b;--line:#6b7480;--box:#e9edf2;--mark:#ffd400;--note-bg:#fff7c2;--note:#ffd400;--must-bg:#fff0f1;--must:#a80019}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 紺の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 紺の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は紺の縁の丸。最後の項目に li.goal を付けると、紺で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。紺の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">音楽・生成 AI ・ネット文化</p>
+<h1>GG EZ という AI 生成曲<br>――ダンスチャレンジからミームへの経緯と、 Suno で似た曲を作る指示文</h1>
+<p class="subtitle">“GG EZ”: How an AI-Generated Song Became a K-Pop Dance Trend and an Internet Meme, with a Prompting Approach for a Similar Track in Suno</p>
+<div class="lede">
+<p>「 GG EZ 」は、 2026 年 5 月に匿名の日本のクリエイター M.Sasuke が公開した、英語の AI 生成曲である。 K-pop の踊りの流行に乗って広まり、 8 月下旬に出た人間版が、 9 月にミームになった。本稿は、この曲の経緯と、確認できる事実の範囲を整理する。そのうえで、 Suno で似た雰囲気の曲を作るための指示文を、案として示す。先に断っておくと、元の曲に使われたツールと指示文は公表されていない。本稿の指示文は、公開情報から組み立てた仮説である。</p>
+</div>
+<div class="meta"><strong>【方法と限界】</strong>調べたのは 2026 年 12 月 6 日である。報道は Forbes と Pitchfork の本文を読んだ。チャートの記事、テンポの集計、出版日の記載は、検索結果の見出しと抜粋だけを確認した（参考文献に明記した）。テンポとキーは、配信音源から機械が推定した値である。 Suno の指示文は、筆者が実際に生成して確かめたものではない。曲の歌詞は引用せず、要約にとどめた。</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">分かっていること、分かっていないこと</a></li>
+<li><a href="#sec2">経緯――公開から人間版まで</a></li>
+<li><a href="#sec3">曲の特徴</a>
+<ol>
+<li><a href="#sec3-1">音の特徴</a></li>
+<li><a href="#sec3-2">題材と言葉</a></li>
+<li><a href="#sec3-3">AI の使い方の開示</a></li>
+</ol>
+</li>
+<li><a href="#sec4">なぜ議論になったか</a></li>
+<li><a href="#sec5">Suno で似た曲を作る指示文</a>
+<ol>
+<li><a href="#sec5-1">前提――再現ではなく、近づける試み</a></li>
+<li><a href="#sec5-2">入力欄ごとの役割</a></li>
+<li><a href="#sec5-3">スタイル欄の案</a></li>
+<li><a href="#sec5-4">除外欄と歌詞欄の案</a></li>
+<li><a href="#sec5-5">試し方の手順</a></li>
+</ol>
+</li>
+<li><a href="#sec6">使う前の注意</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 分かっていること、分かっていないこと</h2>
+<p>「 GG EZ 」は、ゲームの用語を曲名にした曲である。 GG は good game （良い試合だった）の略で、 EZ は easy （楽勝）の略だ。対戦ゲームで、勝った側が相手に投げる言葉として知られる。曲が話題になった理由は、人気歌手が踊り、そのあとで AI 製だと知られたことにある。まず、確認できる事実と、確認できない点を分けて並べる。</p>
+<table class="cards">
+<caption>表 1 : 「 GG EZ 」について確認できること</caption>
+<thead>
+<tr><th>項目</th><th>確認できること</th><th>確認できないこと</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="項目">作者</td><td data-label="確認できること">日本の匿名のクリエイター M.Sasuke 。顔と本名を出していない <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup></td><td data-label="確認できないこと">実名、経歴</td></tr>
+<tr><td data-label="項目">AI の使い方</td><td data-label="確認できること">歌声と楽曲は AI が生成した。歌詞、編曲、指示文は本人が書いたと説明している <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup></td><td data-label="確認できないこと">編曲にどこまで手を入れたか</td></tr>
+<tr><td data-label="項目">使用ツール</td><td data-label="確認できること">本人は、どの生成ツールかを明かしていない <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup></td><td data-label="確認できないこと">Suno か、ほかのツールか</td></tr>
+<tr><td data-label="項目">公開日</td><td data-label="確認できること">2026 年 5 月 27 日 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></td><td data-label="確認できないこと">―</td></tr>
+<tr><td data-label="項目">広まり方</td><td data-label="確認できること">K-pop の歌手が次々に踊った。 BTS の Jung Kook の投稿が最大の転機になった <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> 。日本の Billboard の Heatseekers Songs （新人・新興向けの週間チャート）に入った <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></td><td data-label="確認できないこと">チャートの順位の細部（ 1 位との報道は、本稿では裏を取れていない）</td></tr>
+<tr><td data-label="項目">人間版</td><td data-label="確認できること">8 月下旬、 Kaien Nuen と Angelina “Sugar” Zhang が、作者の許可を得て歌い直した版を公開した <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup></td><td data-label="確認できないこと">許可の条件</td></tr>
+</tbody>
+</table>
+<div class="note">「 Inkigayo （韓国の音楽番組）で AI 曲が 1 位になった」という話題もあるが、検索結果の抜粋を見るかぎり、 1 位の曲は「 GG EZ 」ではなく別の曲である。混同しないよう、ここで断っておく。</div>
+
+<h2 id="sec2">2. 経緯――公開から人間版まで</h2>
+<p>流行は二段階で起きた。第一段は、 K-pop の踊りとしての広まりである。第二段は、人間版の動画がミームになったことだ。二つは別の現象で、広まった層も反応も違う。</p>
+<ul class="tl">
+<li><span class="yr">5 月 27 日</span><strong>公開</strong><br>M.Sasuke が「 GG EZ 」を公開する <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。</li>
+<li><span class="yr">6 月</span><strong>踊りの流行</strong><br>日本のダンサーが振り付けた踊りが、 K-pop の歌手に広がる。 Jung Kook が踊ると、再生は世界規模になった。二つのアカウントの合計で 9,160 万回を超えたと、 Forbes は書く <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> 。</li>
+<li><span class="yr">6 〜 7 月</span><strong>正体の発覚とチャート入り</strong><br>歌手のファンが、声に機械的な響きがあると気づく。作者は、 AI で作っていると認めた <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup> 。日本のチャートにも入る <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> 。</li>
+<li><span class="yr">8 月下旬</span><strong>人間版と MV</strong><br>人間が歌い直した版と、ミュージックビデオが出る <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 。</li>
+<li><span class="yr">9 月</span><strong>ミーム化</strong><br>ビデオの冒頭 7 秒の切り抜きが、 X で 7,000 万回以上見られた。リミックスや便乗の動画が相次ぐ <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup> 。</li>
+</ul>
+<p>この流れで目を引くのは、順序が逆だった点である。多くの AI 曲は、先に AI だと知られ、それから聴かれる。この曲は、先に人気歌手に踊られ、あとから AI だと知られた。 Forbes は、歌手たちが、誰の曲かをよく知らずに踊っている面があると指摘する <sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup> 。</p>
+
+<h2 id="sec3">3. 曲の特徴</h2>
+<h3 id="sec3-1">3.1 音の特徴</h3>
+<p>配信音源から機械が推定した値では、原曲は 128 BPM で、キーは B マイナー（ロ短調）である。加速版（ Speed Up ）は 139 BPM 、同じ B マイナーとされる <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。 BPM は 1 分間の拍の数で、数字が大きいほど速い。 128 は、クラブ向けのダンス曲でよくある速さだ。長さは約 2 分 50 秒である。</p>
+<p>音の質感は、 Forbes が、軽い電子ポップで、耳に残るフックがあり、振り付けしやすい音だと評している <sup id="fnref-1-8"><a href="#ref-1">[1]</a></sup> 。 Pitchfork は、人間版の音を、控えめなシンセサイザーと、マウスのクリックのようなドラムが続くものと描く。途中で Jersey club （弾むようなクラブ音楽の一種）の要素が入り、終盤で盛り上がるという <sup id="fnref-4-4"><a href="#ref-4">[4]</a></sup> 。人間版は、原曲を作り直した曲である。したがって、これを原曲の記述として読むのは、筆者の推測にとどまる。</p>
+<div class="point"><p>踊りの流行に必要な条件は、速すぎず、拍がはっきりし、同じ言葉が何度も戻ってくることである。「 GG EZ 」は、この条件を満たしている。これは筆者の見立てで、報道が因果を示したわけではない。</p></div>
+
+<h3 id="sec3-2">3.2 題材と言葉</h3>
+<p>言葉は、ゲームの俗語が中心である。原曲の歌詞も、ゲームの俗語と恋愛の話を混ぜたものだという紹介がある。ただし、筆者は歌詞の全文を確認していない。人間版は、対戦ゲームに明け暮れる男性が、強気な女性に振り回される物語で、「英雄の旅」の型に沿って 153 秒で進む <sup id="fnref-4-5"><a href="#ref-4">[4]</a></sup> 。人間版の歌の掛け合いと、息を吐くような合いの手は、ゲームで素早く動くときの高揚を思わせる <sup id="fnref-4-6"><a href="#ref-4">[4]</a></sup> 。</p>
+<p>この題材は、軽くて短い。ゲームの俗語は、国をまたいで若い聴き手に通じる。英語の曲が、日本と韓国の流行から世界へ広がった背景には、この通じやすさがあると考えられる。これは筆者の推測である。</p>
+
+<h3 id="sec3-3">3.3 AI の使い方の開示</h3>
+<p>作者の説明によれば、制作は主に文章の指示文から行い、一部は、自作の簡単な曲や下書きを AI で膨らませたものである。映像にも AI を使った。作者は、曲をほかの制作で使うことは歓迎するが、音声を再編集する、リミックスを作る、 AI の学習に使う、商用の二次創作を作る場合は、事前に相談してほしいと求めている <sup id="fnref-1-9"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>もう一つ重要な点がある。作者は、法規制や配信の事情により、配信が予告なく止まる可能性があると述べ、その場合は、自分で編曲し直した版を出す予定だと書いている <sup id="fnref-1-10"><a href="#ref-1">[1]</a></sup> 。原曲が公式の場から消える可能性は、作者自身が認めている。</p>
+
+<h2 id="sec4">4. なぜ議論になったか</h2>
+<p>議論の中心は、「何を隠していたか」ではなく、「確かめる手段が乏しい」ことにある。ファンは、声の機械的な響きから AI だと見抜いた <sup id="fnref-4-7"><a href="#ref-4">[4]</a></sup> 。だが、多くの聴き手には見分けがつかない。 Forbes は、 AI 曲の多くが、 AI の使用を明かさないまま配信や短い動画で広がると指摘する <sup id="fnref-1-11"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>制度の側でも、動きがある。韓国の音楽著作権協会は、 AI の曲に著作権料を分配しない方針をとり、制作者に、 100% 人の手で作ったという誓約書を求めたと、 Forbes は伝える <sup id="fnref-1-12"><a href="#ref-1">[1]</a></sup> 。 Suno については、全米レコード協会（ RIAA ）が 2024 年に、著作物を学習に使ったとして訴えた。 Suno は、フェアユースだと主張しており、裁判は続いている <sup id="fnref-1-13"><a href="#ref-1">[1]</a></sup> 。したがって、 Suno で作る場合は、法的な状況がまだ定まっていることを、頭に置く必要がある。</p>
+<p>人間版は、この議論への、一つの答えと見なせる。 Pitchfork は、人気の AI 曲を、人間が歌い直して「より倫理的」で、人間味のあるものにする試みと見ている <sup id="fnref-4-8"><a href="#ref-4">[4]</a></sup> 。一方で、人間版への反応は、曲そのものの評価だけでなく、出演者への中傷も含んでいた。同誌は、反発の一部が、人種差別的で女性蔑視的だったと書く <sup id="fnref-4-9"><a href="#ref-4">[4]</a></sup> 。曲の良し悪しと、人に向けられる悪意は、分けて考える必要がある。</p>
+
+<h2 id="sec5">5. Suno で似た曲を作る指示文</h2>
+<h3 id="sec5-1">5.1 前提――再現ではなく、近づける試み</h3>
+<p>最初に、できることの範囲を決める。「 GG EZ 」の作者は、使ったツールも、指示文も公表していない <sup id="fnref-1-14"><a href="#ref-1">[1]</a></sup> 。したがって、同じ曲を Suno で再現することはできない。できるのは、公開されている特徴（テンポ、キー、音の質感、題材、構成）に合わせた、雰囲気の近い曲を作ることである。</p>
+<p>以下の指示文は、筆者が Suno で試して確かめたものではない。公開情報と、一般に知られる Suno の使い方から組み立てた案である。結果は、生成のたびに変わる。案は、出発点として使い、後述の手順で調整してほしい。</p>
+
+<h3 id="sec5-2">5.2 入力欄ごとの役割</h3>
+<p>Suno の「カスタム」の作成画面には、役割の違う欄がある。名前は、版や画面によって変わることがある。実際の画面で確かめてほしい。</p>
+<table class="cards">
+<caption>表 2 : 指示文を入れる欄と、書く内容</caption>
+<thead>
+<tr><th>欄</th><th>役割</th><th>この曲での書く内容</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="欄">スタイル（ Style of Music ）</td><td data-label="役割">ジャンル、速さ、楽器、歌声、音の質感を英語で指定する</td><td data-label="この曲での書く内容">128 BPM 、 B マイナー、軽い電子ポップ、弾むビート、明るい歌声</td></tr>
+<tr><td data-label="欄">除外（ Exclude Styles ）</td><td data-label="役割">入れたくない要素を指定する</td><td data-label="この曲での書く内容">ロックのギター、バラード、オーケストラなど</td></tr>
+<tr><td data-label="欄">歌詞（ Lyrics ）</td><td data-label="役割">歌詞と、 [Verse] や [Chorus] のような構成の札（メタタグ）を書く</td><td data-label="この曲での書く内容">ゲームの俗語を使った、短い掛け合いの歌詞</td></tr>
+</tbody>
+</table>
+<p>文字数の上限は、解説の記事によって数字が割れている。スタイル欄を 200 字とするものと、 1,000 字とするものがあり、歌詞欄も 3,000 字から 5,000 字まで幅がある。 Suno 自身は数字を公表していないと書く記事も複数ある <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。画面に出る残りの文字数に従うのが確実である。以下のスタイル欄の案は、 200 字に収まるように作った。</p>
+
+<h3 id="sec5-3">5.3 スタイル欄の案</h3>
+<p>スタイル欄は、大事な語を前に置く。先頭ほど効くという説明が多いためだ。そこで、ジャンルと速さを前に、質感と歌声を後ろに並べる。</p>
+<pre><code>K-pop style electronic dance pop, 128 BPM, B minor, light playful synths, clicky percussion, Jersey club bounce, catchy repeated chant hook, bright youthful vocal, call and response, clean glossy mix</code></pre>
+<p>各語句の根拠は、次のとおりである。</p>
+<ul>
+<li><strong>128 BPM, B minor</strong><br>集計サイトの推定値に合わせた <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> 。生成後に、実際のテンポを確かめるとよい。</li>
+<li><strong>light playful synths, clicky percussion</strong><br>人間版の評で出た、控えめなシンセサイザーと、マウスのクリックのようなドラムに寄せた <sup id="fnref-4-10"><a href="#ref-4">[4]</a></sup> 。</li>
+<li><strong>Jersey club bounce</strong><br>人間版で目立つ要素を、弾みとして足した <sup id="fnref-4-11"><a href="#ref-4">[4]</a></sup> 。強すぎるときは、削る。</li>
+<li><strong>catchy repeated chant hook, call and response</strong><br>踊りやすい、繰り返す短い言葉と、掛け合いの構造である <sup id="fnref-1-15"><a href="#ref-1">[1]</a></sup> 。</li>
+<li><strong>bright youthful vocal</strong><br>声の性別と年齢は、公表されていない。この語は、明るさだけを指定する。</li>
+</ul>
+<div class="caution"><p>歌手の名前や、 M.Sasuke の名前を、指示文に入れない。似せたい対象の特定の声を狙うことになり、権利と信義の両面で問題を招く。ジャンルと音の質感の語で足りる。</p></div>
+
+<h3 id="sec5-4">5.4 除外欄と歌詞欄の案</h3>
+<p>除外欄には、雰囲気を壊す要素を書く。</p>
+<pre><code>rock guitar, heavy distortion, ballad, orchestral strings, spoken intro, rap verse</code></pre>
+<p>歌詞欄には、構成の札を入れる。札のあとに、短い説明を添えると、その区間の歌い方を指示できるとされる。以下は、筆者が新しく書いた歌詞で、原曲の歌詞とは無関係である。ゲームの俗語と、短い掛け合いだけを借りている。</p>
+<pre><code>[Intro: whispered, mouse-click percussion only]
+
+[Verse 1: playful, half-spoken, tight rhythm]
+Lobby lights are blue, headset on tight
+You ping me twice, I'm ready to fight
+Low on HP but my heart is high
+One clean shot and the round is mine
+
+[Pre-Chorus: rising, handclaps]
+Count it down, three, two, one
+Don't blink, the game's begun
+
+[Chorus: catchy chant, call and response, bright]
+Good game, good game, say it with me (Easy!)
+Good game, good game, one, two, three (E-Z!)
+Good game, good game, never lose (Easy!)
+Good game, good game, you can't refuse (E-Z!)
+
+[Verse 2: playful, half-spoken]
+You talk big but I read the map
+Every corner, every trap
+Call me lucky, call me late
+Still I'm winning, it's my fate
+
+[Bridge: half-time, filtered vocal, building]
+Pause the match, hold your breath
+One more round, no regret
+
+[Final Chorus: bigger, stacked vocals, gang shouts]
+
+[Outro: short, clicks fade out]</code></pre>
+<p>この歌詞は、短い掛け合いを三度繰り返す作りで、踊りの流行に必要な「同じ言葉が戻ってくる」構造を意識した。最後の合唱を前より大きくする指示は、人間版の終盤の盛り上がりに合わせた <sup id="fnref-4-12"><a href="#ref-4">[4]</a></sup> 。</p>
+
+<h3 id="sec5-5">5.5 試し方の手順</h3>
+<p>一度の生成で、狙いに当たることは少ない。要素を一つずつ変えて、比べる。</p>
+<ol class="steps">
+<li><strong>案をそのまま入れる</strong>スタイル欄、除外欄、歌詞欄に、上の案を貼り、 2 曲ほど生成する。</li>
+<li><strong>速さを確かめる</strong>生成した曲の BPM を、テンポの解析サイトで調べる。 128 から大きく外れていたら、スタイル欄の BPM の数字を変えるか、 tempo の語を足す。</li>
+<li><strong>一度に一つだけ変える</strong>たとえば、 Jersey club bounce を外す、歌声の語を変える、のように、変更を一つに絞る。変えた点と結果を、メモに残す。</li>
+<li><strong>掛け合いを確かめる</strong>サビで、歌詞欄の掛け合いが、実際に応答の形で歌われているかを聴く。崩れたら、札の説明を短くする。</li>
+<li class="goal"><strong>完了</strong>踊りやすい速さ、繰り返す短い言葉、軽い質感がそろった一曲が得られれば、近づけられたといえる。</li>
+</ol>
+
+<h2 id="sec6">6. 使う前の注意</h2>
+<p>生成した曲を公開するときは、三つを確認する。</p>
+<ul>
+<li><strong>原曲に似せすぎない</strong><br>歌詞の流用と、特定の歌手の声を狙う指示は避ける。作者は、原曲の再編集や二次創作について、事前の相談を求めている <sup id="fnref-1-16"><a href="#ref-1">[1]</a></sup> 。</li>
+<li><strong>利用条件を確かめる</strong><br>生成した曲の商用利用が許されるかは、契約の種類や時期によって変わる。 Suno の最新の規約で確認する。</li>
+<li><strong>AI で作ったと明記する</strong><br>この曲の議論の根は、 AI だと分からないまま広がった点にあった <sup id="fnref-1-17"><a href="#ref-1">[1]</a></sup> 。自分で公開するなら、最初から明記するのが誠実である。</li>
+</ul>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> <sup><a href="#fnref-1-8">h</a></sup> <sup><a href="#fnref-1-9">i</a></sup> <sup><a href="#fnref-1-10">j</a></sup> <sup><a href="#fnref-1-11">k</a></sup> <sup><a href="#fnref-1-12">l</a></sup> <sup><a href="#fnref-1-13">m</a></sup> <sup><a href="#fnref-1-14">n</a></sup> <sup><a href="#fnref-1-15">o</a></sup> <sup><a href="#fnref-1-16">p</a></sup> <sup><a href="#fnref-1-17">q</a></sup> Sirikul, Laura. “How AI-Generated Songs Like ‘GG EZ’ Are Taking Over K-Pop Dance Challenges.” <em>Forbes</em>, July 18, 2026. <a href="https://www.forbes.com/sites/laurasirikul/2026/07/18/how-ai-generated-songs-like-gg-ez-are-taking-over-k-pop-dance-challenges/">Forbes の記事</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> 公開日（ 2026 年 5 月 27 日）の記載。検索結果の抜粋で確認した。個別ページの URL は取得していないため、サイトのトップへのリンクを示す。 <a href="https://genius.com/">Genius</a> ・ <a href="https://www.aimusicpreneur.com/">The AI Musicpreneur</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> Billboard JAPAN の Heatseekers Songs を伝える記事（ 2026 年 7 月 15 日）。見出しと抜粋だけを確認した。個別ページの URL は取得していない。 <a href="https://news.yahoo.co.jp/">Yahoo! ニュース</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> <sup><a href="#fnref-4-3">c</a></sup> <sup><a href="#fnref-4-4">d</a></sup> <sup><a href="#fnref-4-5">e</a></sup> <sup><a href="#fnref-4-6">f</a></sup> <sup><a href="#fnref-4-7">g</a></sup> <sup><a href="#fnref-4-8">h</a></sup> <sup><a href="#fnref-4-9">i</a></sup> <sup><a href="#fnref-4-10">j</a></sup> <sup><a href="#fnref-4-11">k</a></sup> <sup><a href="#fnref-4-12">l</a></sup> Press-Reynolds, Kieran. “The Unbearable Ubiquity of ‘GG EZ’.” <em>Pitchfork</em>, September 18, 2026. <a href="https://pitchfork.com/story/the-unbearable-ubiquity-of-gg-ez/">Pitchfork の記事</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> テンポとキーの推定値（ 128 BPM 、 B マイナー。加速版は 139 BPM ）。検索結果の抜粋で確認した。 <a href="https://songbpm.com/@msasuke">SongBPM</a> ・ <a href="https://tunebat.com/">Tunebat</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> Suno の入力欄の文字数についての解説。記事ごとに数字が異なる。検索結果の抜粋で確認した。個別ページの URL は取得していない。 <a href="https://shift-ai.co.jp/">SHIFT AI</a> ・ <a href="https://aimusicapi.ai/">AIMusicAPI</a></li>
+</ol>
+<p class="endnote">本稿は、公開された報道と集計サイトの情報に基づく整理である。作者の意図や、使われたツールの内部は、確認できていない。 Suno の指示文は、筆者が生成して検証したものではなく、結果を保証しない。</p>
+</div>
+</main>
+</body>
+</html>
