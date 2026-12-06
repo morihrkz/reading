@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>電圧・電流・電力・電力量――水の流れで読み解く電気代の仕組み</title>
+<style>
+  /* 配色(白地に黒を基本に、色は意味を決めて使う)。色はここだけで決め、以降は var() で参照する
+     紺 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#fff;--text:#000;--muted:#3b4350;--accent:#00205b;--line:#6b7480;--box:#e9edf2;--mark:#ffd400;--note-bg:#fff7c2;--note:#ffd400;--must-bg:#fff0f1;--must:#a80019}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 紺の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 紺の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は紺の縁の丸。最後の項目に li.goal を付けると、紺で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。紺の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">電気の基礎・暮らしの物理</p>
+<h1>電圧・電流・電力・電力量<br>――水の流れで読み解く電気代の仕組み</h1>
+<p class="subtitle">Voltage, Current, Power and Energy: Understanding Electricity Bills Through a Water-Flow Analogy</p>
+<div class="lede">
+<p>電気の用語は、目に見えないうえに、 W と Wh のように似た記号が並ぶため、区別がつきにくい。本稿は、水の流れの例えを使って、電圧・電流・電力・電力量の関係を、電気代の計算まで一続きで説明する。要点は一つである。 W はその瞬間の強さを表し、 Wh は使った量の合計を表す。電気代を決めるのは、後者である。</p>
+</div>
+<div class="meta"><strong>【前提と限界】</strong>数値は理解のための概算であり、電気料金の単価は 1kWh あたり 30 円と仮定した。実際の単価や家電の消費電力は、契約や使い方によって変わる。水の例えは、考え方をつかむための道具であり、電気の振る舞いを完全に写したものではない。</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">全体像――五つの量と三つの公式</a></li>
+<li><a href="#sec2">水の流れで考える電圧・電流・電力</a>
+<ol>
+<li><a href="#sec2-1">電圧――水を押し出す力</a></li>
+<li><a href="#sec2-2">電流――流れる水の量</a></li>
+<li><a href="#sec2-3">電力――水車がする仕事の強さ</a></li>
+</ol>
+</li>
+<li><a href="#sec3">公式「電力＝電圧×電流」を使う</a></li>
+<li><a href="#sec4">時間を加える――電気量と電力量</a>
+<ol>
+<li><a href="#sec4-1">電気量――流れた水の合計</a></li>
+<li><a href="#sec4-2">電力量――使ったエネルギーの合計</a></li>
+<li><a href="#sec4-3">二つの公式は同じ形をしている</a></li>
+</ol>
+</li>
+<li><a href="#sec5">電気代で確かめる――ドライヤーと電球</a></li>
+<li><a href="#sec6">取り違えやすい三つの点</a></li>
+<li><a href="#sec7">家電の電気代を自分で求める手順</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 全体像――五つの量と三つの公式</h2>
+<p>本稿で扱う量は五つである。電圧、電流、電力、電気量、電力量だ。名前が似ており、単位の記号も V ・ A ・ W ・ Wh と一文字ほどしか違わないので、混同しやすい。まず全体を表にまとめ、以降の節で一つずつ水の例えと対応させる。</p>
+<table class="cards">
+<caption>表 1 : 五つの量の早見表</caption>
+<thead>
+<tr><th>用語</th><th>単位</th><th>水に例えると</th><th>意味</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="用語">電圧</td><td data-label="単位">V （ボルト）</td><td data-label="水に例えると">水を押し出す圧力</td><td data-label="意味">電気を流そうとする力</td></tr>
+<tr><td data-label="用語">電流</td><td data-label="単位">A （アンペア）</td><td data-label="水に例えると">1 秒間に流れる水の量</td><td data-label="意味">1 秒あたりに流れる電気の量</td></tr>
+<tr><td data-label="用語">電力</td><td data-label="単位">W （ワット）</td><td data-label="水に例えると">水車を回す力の強さ</td><td data-label="意味">その瞬間に使っているエネルギーの速さ</td></tr>
+<tr><td data-label="用語">電気量</td><td data-label="単位">C （クーロン）、 Ah</td><td data-label="水に例えると">流れた水の合計</td><td data-label="意味">流れた電気の総量</td></tr>
+<tr><td data-label="用語">電力量</td><td data-label="単位">Wh （ワット時）</td><td data-label="水に例えると">水車がした仕事の合計</td><td data-label="意味">使ったエネルギーの総量</td></tr>
+</tbody>
+</table>
+<p>これらを結ぶ公式は、次の三つである。</p>
+<div class="box">
+<ul>
+<li>電力 W ＝ 電圧 V × 電流 A</li>
+<li>電気量 Ah ＝ 電流 A × 時間 h</li>
+<li>電力量 Wh ＝ 電力 W × 時間 h</li>
+</ul>
+</div>
+<p>一つ目は、同じ瞬間の量どうしを掛け合わせる式である。二つ目と三つ目は、時間を掛けて合計に変える式である。この区別が、本稿全体の骨格になる。では、一つ目の式は、水の流れではどう見えるのか。</p>
+
+<h2 id="sec2">2. 水の流れで考える電圧・電流・電力</h2>
+<p>ここでは、ポンプ・パイプ・水車を輪の形につないだ装置を思い浮かべる。ポンプが水を押し出し、水はパイプを通って水車を回し、ポンプへ戻る。この装置は、電池・導線・電球のつながりに、そのまま対応する。ポンプが電池にあたり、水車が電球や家電にあたる。</p>
+
+<h3 id="sec2-1">2.1 電圧――水を押し出す力</h3>
+<p>電圧は、電気を押し出す力である。単位はボルトで、記号は V と書く。乾電池は約 1.5V であり、日本の家庭用コンセントは 100V である。</p>
+<p>水の例えでは、ポンプが水を押し出す圧力にあたる。高い場所に置いたタンクから水を落とす場面の、水面の高さと考えてもよい。高さが大きいほど、水は強い勢いで押し出される。</p>
+
+<h3 id="sec2-2">2.2 電流――流れる水の量</h3>
+<p>電流は、電気が流れる量である。単位はアンペアで、記号は A と書く。水の例えでは、パイプの断面を 1 秒間に通り抜ける水の量にあたる。パイプを通る水が多いほど、電流は大きい。</p>
+<p>同じ圧力で押しても、パイプが細くて通りにくければ、流れる量は減る。この通りにくさを、電気では抵抗と呼ぶ。本稿では、抵抗には立ち入らない。</p>
+
+<h3 id="sec2-3">2.3 電力――水車がする仕事の強さ</h3>
+<p>水車を回す場面を考える。押す力が強くても、水がほとんど流れなければ、水車は回らない。逆に、水が大量に流れても、押す力が弱ければ同じである。水車を力強く回すには、押す力と水の量の両方が要る。</p>
+<p>この両方の積が、水車がする仕事の強さであり、電気では電力と呼ぶ。単位はワットで、記号は W と書く。電力は、いままさに発揮されているパワーを表す。</p>
+<figure>
+<svg viewBox="0 0 480 370" role="img" aria-label="電圧と電流を掛け合わせると電力になることを示す図">
+<rect class="f-gray s-accent" x="40" y="10" width="400" height="80" rx="3"/>
+<text class="t" x="240" y="45" text-anchor="middle">電圧 V</text>
+<text class="t" x="240" y="76" text-anchor="middle">水を押す力</text>
+<text class="t" x="240" y="128" text-anchor="middle">×</text>
+<rect class="f-gray s-accent" x="40" y="145" width="400" height="80" rx="3"/>
+<text class="t" x="240" y="180" text-anchor="middle">電流 A</text>
+<text class="t" x="240" y="211" text-anchor="middle">流れる水の量</text>
+<text class="t" x="240" y="262" text-anchor="middle">＝</text>
+<rect class="f-accent s-accent" x="40" y="280" width="400" height="80" rx="3"/>
+<text class="t white" x="240" y="315" text-anchor="middle">電力 W</text>
+<text class="t white" x="240" y="346" text-anchor="middle">水車がする仕事の強さ</text>
+</svg>
+<figcaption><span class="cap">図 1 : 電圧・電流・電力の関係</span>押す力（電圧）と流れる量（電流）を掛け合わせたものが、水車を回す強さ（電力）になる。</figcaption>
+</figure>
+<div class="note">
+<p>電流は、使い切られて減るものではない。輪の形の装置では、水は水車を通ったあとも同じ量でポンプへ戻る。水車を通ると小さくなるのは、押す力のほうである。その分のエネルギーが、電球では光と熱になる。</p>
+</div>
+
+<h2 id="sec3">3. 公式「電力＝電圧×電流」を使う</h2>
+<p>公式は、「電力 W ＝ 電圧 V × 電流 A 」である。たとえば、 100V の電圧で 2A の電流が流れるとき、電力は 100 × 2 ＝ 200W になる。</p>
+<p>式は、逆向きにも使える。家電のラベルに 1000W と書かれていれば、 100V のコンセントでは、 1000 ÷ 100 ＝ 10A の電流が流れる。ラベルの W と家庭の V が分かれば、流れる A が求まる。</p>
+<p>式からは、もう一つ分かることがある。掛け算なので、どちらかが 0 なら、電力も 0 になる。コンセントには常に 100V がかかっているが、何もつながなければ電流は流れず、電力は 0W である。蛇口まで水圧がかかっていても、栓を閉じていれば水車は回らない。</p>
+<div class="caution">
+<p>電源タップには、使える合計の上限が書かれている。多くは 1500W であり、 100V × 15A に由来する。この上限を超える家電をつなぐと、タップや壁の配線が熱を持つおそれがある。</p>
+</div>
+
+<h2 id="sec4">4. 時間を加える――電気量と電力量</h2>
+<p>ここまでの量は、すべてその瞬間の値である。しかし、電気代や電池の持ちは、一定の時間にわたる合計で決まる。そこで、時間を掛けた量が登場する。</p>
+
+<h3 id="sec4-1">4.1 電気量――流れた水の合計</h3>
+<p>電流は、 1 秒あたりの流れる量である。これに時間を掛ければ、流れた量の合計が求まる。この合計を電気量と呼ぶ。式は「電気量 ＝ 電流 A × 時間」である。</p>
+<p>電気量の本来の単位は、クーロン（ C ）である。 1A の電流が 1 秒間流れたときの量が、 1C にあたる。日常では、電流を 1 時間流したときの量を 1Ah と書くことが多く、 1Ah は 3600C に等しい。たとえば、 2A の電流を 3 時間流し続けると、電気量は 2 × 3 ＝ 6Ah になる。</p>
+<p>電気量は、主にバッテリーの容量を表すときに使われる。スマートフォンの電池に 5000mAh とあれば、これは 5Ah のことで、 1A なら約 5 時間流し続けられる量を意味する。なお、電気量は電気の量を指す一般的な呼び名で、「電荷」とも呼ばれる。</p>
+
+<h3 id="sec4-2">4.2 電力量――使ったエネルギーの合計</h3>
+<p>電力にも、同じ操作ができる。電力は、その瞬間に使っているエネルギーの速さである。これに時間を掛ければ、使ったエネルギーの合計が求まる。この合計を電力量と呼ぶ。式は「電力量 Wh ＝ 電力 W × 時間 h 」である。</p>
+<p>自動車の速さと走った距離に置き換えると、関係がつかみやすい。時速 60km で 2 時間走れば、距離は 120km である。同じように、 200W で 3 時間使えば、電力量は 600Wh である。電力は速さにあたり、電力量は距離にあたる。</p>
+<p>Wh の読み方にも注意が要る。これは「ワット時」と読み、 W に h を掛けたものを意味する。 W を h で割ったものではない。</p>
+<div class="note">
+<p>電力量の本来の単位は、ジュール（ J ）である。 1W は、 1 秒に 1J のエネルギーを使う速さであり、 1Wh は 3600J に等しい。電気料金の請求では、 Wh の 1000 倍である kWh （キロワット時）が使われる。</p>
+</div>
+
+<h3 id="sec4-3">4.3 二つの公式は同じ形をしている</h3>
+<p>電気量の式と電力量の式を並べると、同じ形をしていることが分かる。どちらも、「毎秒あたりの量」に時間を掛けて、合計を求めている。</p>
+<div class="box">
+<ul>
+<li>流れる水の量（毎秒）× 時間 ＝ 流れた水の合計</li>
+<li>電流 × 時間 ＝ 電気量</li>
+<li>電力 × 時間 ＝ 電力量</li>
+</ul>
+</div>
+<p>二つの合計は、電圧を介してつながる。電気量に電圧を掛けると、電力量になるからである。電圧 3.7V の電池に 10Ah の電気量が蓄えられていれば、電力量は 3.7 × 10 ＝ 37Wh である。電池の容量は、 Ah で表されることが多い。しかし、電圧が異なる製品どうしを比べるには、電圧まで含めた Wh のほうが適している。</p>
+
+<h2 id="sec5">5. 電気代で確かめる――ドライヤーと電球</h2>
+<p>電気代は、電力量に比例する。ここでは、 1kWh の単価を 30 円と仮定する。 1kWh は 1000Wh のことである。</p>
+<table class="cards">
+<caption>表 2 : 電力量と電気代の計算例</caption>
+<thead>
+<tr><th>機器</th><th>電力</th><th>使う時間</th><th>電力量</th><th>電気代</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="機器">ドライヤー</td><td data-label="電力">1000W</td><td data-label="使う時間">10 分</td><td data-label="電力量">約 167Wh</td><td data-label="電気代">約 5 円</td></tr>
+<tr><td data-label="機器">白熱電球</td><td data-label="電力">100W</td><td data-label="使う時間">10 時間</td><td data-label="電力量">1000Wh</td><td data-label="電気代">約 30 円</td></tr>
+<tr><td data-label="機器">100W 形相当の LED 電球</td><td data-label="電力">13W</td><td data-label="使う時間">10 時間</td><td data-label="電力量">130Wh</td><td data-label="電気代">約 4 円</td></tr>
+<tr><td data-label="機器">エアコン（平均値を仮定）</td><td data-label="電力">500W</td><td data-label="使う時間">8 時間</td><td data-label="電力量">4000Wh</td><td data-label="電気代">約 120 円</td></tr>
+</tbody>
+</table>
+<p>ドライヤーの瞬間の強さは、白熱電球の 10 倍ある。しかし、使う時間が短いため、合計は電球のほうが約 6 倍大きい。強さの W だけを見ても、電気代は分からない。</p>
+<p>ドライヤーを 1 時間使い続ければ、消費は 1000Wh になる。これは、 100W の電球を 10 時間つけた場合と同じである。瞬間のインパクトは 10 倍違うが、電気代に直結する合計は等しい。また、同じ明るさの LED 電球に替えると、電力が約 8 分の 1 になるので、電気代も同じ割合で下がる。</p>
+
+<h2 id="sec6">6. 取り違えやすい三つの点</h2>
+<p>最後に、混同しやすい点を三つ挙げる。</p>
+<div class="box">
+<ul>
+<li><strong>Wh は「 W ÷ 時間」ではない</strong><br>Wh は、 W に時間を掛けたものである。割り算と読むと、電力量の意味が逆になる。</li>
+<li><strong>W が大きい家電が、いつも電気代が高いとは限らない</strong><br>合計を決めるのは、 W と時間の積である。冷蔵庫の平均が 35W 程度でも、 1 か月は約 720 時間なので、合計は約 25kWh になる。毎日 10 分ドライヤーを使った場合の約 5kWh より大きい。</li>
+<li><strong>mAh だけでは、電池の大きさを比べられない</strong><br>mAh は電気量であり、電圧を含まない。電圧が異なる製品を比べるときは、電圧を掛けた Wh で比べる必要がある。</li>
+</ul>
+</div>
+
+<h2 id="sec7">7. 家電の電気代を自分で求める手順</h2>
+<p>ここまでの内容を使えば、手元の家電の電気代を、おおよそ見積もれる。手順は次のとおりである。</p>
+<ol class="steps">
+<li><strong>消費電力を探す</strong>家電の本体のラベルや取扱説明書で、消費電力の W を確認する。実際の値は、動作の状態で変わるため、目安として扱う。</li>
+<li><strong>使う時間を時間単位にそろえる</strong> 30 分なら 0.5 時間、 10 分なら約 0.17 時間である。</li>
+<li><strong>W と時間を掛ける</strong>電力量 Wh が求まる。 1000 で割れば、 kWh になる。</li>
+<li><strong>単価を掛ける</strong> kWh に、 1kWh あたりの単価を掛ける。単価は、毎月の請求書や契約のページで確認できる。</li>
+<li class="goal"><strong>完了</strong>求まった金額が、その使い方の電気代の目安である。</li>
+</ol>
+<p class="endnote">本稿の数値は、概算である。電気料金の単価、家電の実際の消費電力、日本の家庭用電圧の厳密な値などは、契約や機器によって異なる。</p>
+</main>
+</body>
+</html>
