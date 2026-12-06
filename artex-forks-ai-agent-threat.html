@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>取り下げても止まらない AI 攻撃ツール―― ARTEX の改造・派生版と、企業の備え</title>
+<style>
+  /* 配色(白地に黒を基本に、色は意味を決めて使う)。色はここだけで決め、以降は var() で参照する
+     紺 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#fff;--text:#000;--muted:#3b4350;--accent:#00205b;--line:#6b7480;--box:#e9edf2;--mark:#ffd400;--note-bg:#fff7c2;--note:#ffd400;--must-bg:#fff0f1;--must:#a80019}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 紺の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 紺の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は紺の縁の丸。最後の項目に li.goal を付けると、紺で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。紺の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">情報セキュリティ・脅威動向</p>
+<h1>取り下げても止まらない AI 攻撃ツール<br>―― ARTEX の改造・派生版と、企業の備え</h1>
+<p class="subtitle">ARTEX After Its Withdrawal: Forks, Modified Builds, and Defensive Priorities for Organizations</p>
+
+<div class="lede">
+<p>国内の不正アクセスに悪用されたとされる AI エージェント型の侵入テストツール ARTEX は、 2026 年 10 月 8 日に開発者が公開を打ち切った。だが、止まったのは公式の配布だけである。公開されていた間に取られた写しが、改名、翻訳、商用化、改造を経て、いまも出回っている <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>本稿は、この改造と派生版の広がりを公開資料から整理し、企業が何を備えるべきかを検討する。結論は三つある。第一に、派生版は数が多いだけでなく、原作者の手を離れて保守され続けている。第二に、写しの中には裏口を仕込まれたものがあり、拾った側も被害に遭う。第三に、備えの軸は道具の名前ではなく、入口、権限、振る舞いに置くべきである。</p>
+</div>
+
+<div class="meta"><strong>【方法と限界】</strong> 本稿は、 2026 年 12 月 6 日までに公開された資料の整理である。 Google 、 Microsoft 、 FBI などの一次の報告書は全文を読んでおらず、解説記事や研究ノートを通して確かめた箇所がある。そうした箇所は、本文で出典の名を挙げて断った。日本経済新聞の記事は会員限定で、冒頭と専門家の解説しか読めていない。改造で攻撃力がどれだけ上がったかを測った公開の検証は、確かめた範囲では見つからなかった。攻撃の手順や設定は書かない。</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">何が起きたか――公開から取り下げまで</a></li>
+<li><a href="#sec2">改造と派生版の実態</a>
+<ol>
+<li><a href="#sec2-1">1 万 2,000 件のフォークと、 49 の系統</a></li>
+<li><a href="#sec2-2">名前のある派生版</a></li>
+<li><a href="#sec2-3">改造で攻撃力は上がったのか</a></li>
+</ol>
+</li>
+<li><a href="#sec3">拾った側が狙われる――裏口つきの写し</a></li>
+<li><a href="#sec4">なぜ取り下げでは止まらないのか</a>
+<ol>
+<li><a href="#sec4-1">公開済みの写しは回収できない</a></li>
+<li><a href="#sec4-2">特定の道具ではなく、能力の種類である</a></li>
+<li><a href="#sec4-3">見える台数をどう読むか</a></li>
+<li><a href="#sec4-4">開発者の国と、攻撃者は別である</a></li>
+</ol>
+</li>
+<li><a href="#sec5">企業の備え――道具の名前ではなく、入口・権限・振る舞い</a></li>
+<li><a href="#sec6">確認できていないこと</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 何が起きたか――公開から取り下げまで</h2>
+<p>ARTEX は、複数の AI エージェントが係を分けて侵入テストを自動で進める、オープンソースのツールである。人が目標を自然な言葉で渡すと、エージェントが計画を立て、既存のセキュリティツールを動かし、結果を次の計画に生かす。自前の AI モデルは持たず、外部の AI 会社のモデルにつなぐ <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。</p>
+<div class="note">侵入テストとは、依頼主の許可を得て、攻撃者と同じ手口でシステムに入り、弱点を報告する仕事である。道具も手口も攻撃と同じで、違いは許可、範囲、記録の有無だけである <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。</div>
+
+<ul class="tl">
+<li><span class="yr">2026 年 7 月</span><strong>公開</strong><br>開発者が GitHub で ARTEX を公開した。 GitHub 上の名義は Autumn-27 である。 10 週で、推定 1,500 〜 2,000 のスター（気に入った人が付ける印）を集めた <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> 。</li>
+<li><span class="yr">8 月下旬</span><strong>悪用の始まり</strong><br>Google と Mandiant が対応した侵入事例で、攻撃者による利用が確認され始めた <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。</li>
+<li><span class="yr">9 月下旬</span><strong>韓国の金融機関で被害</strong><br>韓国の金融機関で侵入が相次ぎ、のちに CrowdStrike が ARTEX の管理画面と結びつけた <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。 FBI は、約 6 万 7,000 人の個人情報が盗まれた事例を紹介している <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> 。</li>
+<li><span class="yr">10 月 8 日</span><strong>開発者が公開を打ち切る</strong><br>開発者は、悪用を非難し、一般公開を終えると声明を出した。リポジトリと公式の Docker イメージも、間もなく見られなくなった <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 。</li>
+<li><span class="yr">10 月 24 日</span><strong>改造の広がりを報道</strong><br>日本経済新聞が、公開停止後も第三者が ARTEX を改造し、攻撃力を高めていると報じた <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。</li>
+<li><span class="yr">10 月末〜 11 月 13 日</span><strong>各社と FBI の報告</strong><br>Google 、 Microsoft 、 AWS 、 Cloudflare が悪用を相次いで報告し、 11 月 13 日に FBI が注意喚起を出した <sup id="fnref-3-4"><a href="#ref-3">[3]</a></sup> 。</li>
+<li><span class="yr">11 月 5 日</span><strong>裏口つきの写しを削除</strong><br>Docker が、裏口を仕込まれた模倣イメージを削除した（第 3 章） <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> 。</li>
+<li><span class="yr">11 月 7 日</span><strong>管理画面 1,554 台</strong><br>Censys の検索で、 ARTEX の管理画面が世界で 1,554 台、日本で 56 台見えていた <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。</li>
+</ul>
+
+<p>日本を狙う攻撃に AI が関わっているのは、 ARTEX だけではない。トレンドマイクロは、攻撃者のサーバーに残ったファイルから三つの攻撃基盤を解析した。いずれも、 GMO サイバーセキュリティ by イエラエや CrowdStrike が報じた ARTEX の事案とは別系統で、うち一つは別のオープンソースのツール CyberStrikeAI を使っていた <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。 ARTEX は、その中で最もよく知られた例である。</p>
+
+<h2 id="sec2">2. 改造と派生版の実態</h2>
+
+<h3 id="sec2-1">2.1 1 万 2,000 件のフォークと、 49 の系統</h3>
+<p>取り下げの時点で、 ARTEX のフォーク（公開された写しを元に、別の人が作り替えたもの）は 1 万 2,000 件を超えていた。セキュリティ企業 Wiz の報告で、 Cloud Security Alliance （ CSA ）の研究ノートが引いている <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>ただし、この数は GitHub 上でフォークの操作が行われた回数の総数である。独立した現場ガイドは、区別できる系統として 49 の写しを挙げ、保守が続く後継版、翻訳版、ミラー、保存版、派生版、攻撃用の改造版、再構築版に分けている <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup> 。二つの数は別のものを数えており、食い違ってはいない。</p>
+<p>数よりも重いのは、版の進み方である。公開が止まった時点の最後の上流版は v0.3.15 だった。いま動いているフォークには、 v0.3.29 、 v0.4.5 、 v0.5.1 まで進んだものがあり、 2026 年 11 月にも更新が入っている <sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup> 。 CSA は、原作者の手を離れた分散した共同体が、コードを保守する状態になったと評価している。</p>
+
+<h3 id="sec2-2">2.2 名前のある派生版</h3>
+<p>各社の報告に名前が出てくる派生版を、次の表にまとめる。</p>
+<table class="cards">
+<caption>表 1 ： 名前の挙がった ARTEX の派生版</caption>
+<thead><tr><th>名称</th><th>種類</th><th>分かっていること</th></tr></thead>
+<tr><td data-label="名称">ScopeWeaver</td><td data-label="種類">英語化した別名</td><td data-label="分かっていること">Google が名指しし、 Censys が管理画面を、 ExtraHop が実験で通信の特徴を観測した <sup id="fnref-1-8"><a href="#ref-1">[1]</a></sup> 。</td></tr>
+<tr><td data-label="名称">ARTEX PRO</td><td data-label="種類">商用版</td><td data-label="分かっていること">有料で提供される版である。 Google が報告し、 FBI も挙げている <sup id="fnref-1-9"><a href="#ref-1">[1]</a></sup> <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup> 。</td></tr>
+<tr><td data-label="名称">ARTEX MX 、 ARTEX v2 ・ Agent Security Workbench</td><td data-label="種類">別名の管理画面</td><td data-label="分かっていること">Censys が、この名前の管理画面を観測した <sup id="fnref-1-10"><a href="#ref-1">[1]</a></sup> 。</td></tr>
+<tr><td data-label="名称">AntiFox</td><td data-label="種類">ARTEX 0.1.1 から分かれたフォーク</td><td data-label="分かっていること">版 2.0 に達し、 AWS の認証情報を盗む侵入に使われたという。 Ostorlab の整理で、 CSA が引いている <sup id="fnref-1-11"><a href="#ref-1">[1]</a></sup> 。</td></tr>
+</table>
+<p>FBI は、出回り方を、フォーク、各国語の版、保存された写し、商用版の四つに分けている <sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup> 。</p>
+
+<h3 id="sec2-3">2.3 改造で攻撃力は上がったのか</h3>
+<p>日本経済新聞は、第三者が ARTEX を改造して攻撃力を高めていると報じた <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 。筆者が公開資料で確かめられたのは、その土台にあたる事実である。派生版の保守が続いていること、商用版が売られていること、分かれた版が実際の侵入に使われたことである。</p>
+<p>一方、改造によって攻撃の成功率や速さがどれだけ変わったかを、版ごとに測った公開の検証は、確かめた範囲では見つからなかった。「攻撃力が上がった」は、報道が伝える状況認識として受け取り、数字で裏づけられた事実とは区別しておく。</p>
+<p>数字で裏づけられるのは、むしろ組み合わせの方である。 Censys の調べでは、管理画面が見えた ARTEX のホストの 10.6% で、別の攻撃ツールも動いていた。 ExtraHop は、 3,447 のホストの 9.5% で、別のエージェント型フレームワークのファイルを確認している <sup id="fnref-1-12"><a href="#ref-1">[1]</a></sup> 。 Microsoft は、金銭目的の攻撃者 Storm-3358 が、 ARTEX と従来の自動化ツールを組み合わせ、公開システムの走査から遠隔操作用マルウェアの導入まで進めたと報告している <sup id="fnref-3-5"><a href="#ref-3">[3]</a></sup> 。</p>
+<div class="box"><strong>筆者の解釈</strong><br>改造そのものより、複数の道具を交換できる部品として組み合わせる運用の広がりが、攻撃側の実質的な強化になっている可能性がある。ただし、これは上の数字からの推測であり、確かめられた事実ではない。</div>
+
+<h2 id="sec3">3. 拾った側が狙われる――裏口つきの写し</h2>
+<p>派生版の氾濫は、使う側にも危険を持ち込んだ。 Ostorlab の報告によれば、模倣された Docker イメージのうち最も星を集めた <code>tomicdd/artex</code> に、認証なしで呼べるログインの処理が足されていた。その処理は、受け取った命令を root 権限で実行した。 Docker は 11 月 5 日にこのイメージを削除したが、同じ日にも 637 の GitHub リポジトリが参照していた <sup id="fnref-1-13"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>「 artex 」の名でイメージを置いていた Docker Hub の名前空間は約 34 あり、取得回数は合計で約 6 万回である。そのうち悪意のあるイメージの取得が何回かは、報告に書かれていない <sup id="fnref-1-14"><a href="#ref-1">[1]</a></sup> 。 CSA は、裏口つきのイメージから作った環境は、完全に侵害されたものとして作り直すよう勧めている <sup id="fnref-1-15"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>この話は、攻撃者の自業自得として片づけられない。正規のレッドチームやセキュリティ事業者、社内の担当者も、エージェント型の侵入テストツールを試している。上流の公開が止まったいま、「 ARTEX 」で検索した人は、検索結果の上位に出た写しにたどり着く。その出所は分からない。侵入テストの道具は、広い通信範囲と、試験のための強い権限と、 AI の API への外向きの通信を持つ。しかも、正規の試験として警告の対象から外されやすい。乗っ取られたときの足場としての価値は高い <sup id="fnref-1-16"><a href="#ref-1">[1]</a></sup> 。</p>
+<div class="point"><p>自社で攻撃的な AI ツールを使うなら、入手元、版、イメージの出所を記録する。出所を確かめられない写しは、検証済みの源から作り直す。</p></div>
+
+<h2 id="sec4">4. なぜ取り下げでは止まらないのか</h2>
+
+<h3 id="sec4-1">4.1 公開済みの写しは回収できない</h3>
+<p>ARTEX は AGPL-3.0 のライセンスで公開され、誰でも写し、直し、使える <sup id="fnref-1-17"><a href="#ref-1">[1]</a></sup> 。オープンソースの良さである、誰でも読めて直せる性質は、そのまま止められなさでもある <sup id="fnref-2-6"><a href="#ref-2">[2]</a></sup> 。国立情報学研究所の佐藤一郎教授は、一度公開されたソフトウェアは第三者による提供や改変を止めにくく、 ARTEX と同様の機能を持つソフトも出てくるだろうと述べている。同種のツールは、模擬ハッキングによる安全性評価の自動化にも役立つため、制限も難しいという <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup> 。</p>
+<p>取り下げによって、公式の更新と配布は止まった。しかし CSA は、取り下げが入手のしやすさをほとんど減らさなかったと評価している <sup id="fnref-1-18"><a href="#ref-1">[1]</a></sup> 。</p>
+
+<h3 id="sec4-2">4.2 特定の道具ではなく、能力の種類である</h3>
+<p>ARTEX は、特定の AI モデルに依存しない。 FBI が挙げる接続先は、 Anthropic の Claude 、 OpenAI の GPT 、 DeepSeek 、 GLM 、 Grok 、 Kimi である <sup id="fnref-2-7"><a href="#ref-2">[2]</a></sup> 。同類の道具も多い。 CAIRN 、 PentAGI 、 CyberStrikeAI 、 HexStrike などがあり、 ExtraHop が引く GitGuardian の数え方では、オープンソースのエージェント型攻撃フレームワークは、ほかに約 45 ある <sup id="fnref-1-19"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>改造して使う動きも、 ARTEX だけのものではない。 Google は、 8 月下旬から 10 月上旬に追跡した攻撃者が、 PentAGI を改変して、アジアの幅広い組織の調査と脆弱性の走査に使っていたと報告している <sup id="fnref-3-6"><a href="#ref-3">[3]</a></sup> 。</p>
+<p>したがって、 ARTEX という名前を手がかりに探すだけでは足りない。 CSA は、 ARTEX を個別の道具ではなく、ありふれた能力の種類として扱うよう勧めている <sup id="fnref-1-20"><a href="#ref-1">[1]</a></sup> 。</p>
+
+<h3 id="sec4-3">4.3 見える台数をどう読むか</h3>
+<p>Censys の調べでは、 ARTEX の管理画面は、 2026 年 11 月 7 日時点で 1,554 台がインターネットから見えた。日本は 56 台である <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> 。 Censys の最初の集計（ 1,465 台）では、約 650 台が、同じ構成のサーバーが並ぶ二つのホスティングのネットワークにあった。別々の導入として数えられるのは約 815 である <sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup> 。</p>
+<p>この数字は、そのまま攻撃者の数ではない。管理画面には、許可を得て試験をしている人のものも含まれる。ページのタイトルで探す方法は、名前を変えた版を数え落とす <sup id="fnref-1-21"><a href="#ref-1">[1]</a></sup> 。日本の 56 台は、日本の IP アドレスを持つ借りたサーバーの上にあり、日本の組織が使っている、または狙われているとは限らない <sup id="fnref-5-4"><a href="#ref-5">[5]</a></sup> 。管理画面は公開しなくても使えるため、実際に使われている数は、これより多くなる <sup id="fnref-5-5"><a href="#ref-5">[5]</a></sup> 。</p>
+
+<h3 id="sec4-4">4.4 開発者の国と、攻撃者は別である</h3>
+<p>開発者は中国語を話すと報じられ、攻撃にも中国と結びつけられる攻撃者が使っている。だが、二つを同一視してはならない。 GMO サイバーセキュリティ by イエラエは、 10 月 21 日の追記で、開発者の国籍と、そのソフトで誰が攻撃しているかは関係がないと書いた <sup id="fnref-2-8"><a href="#ref-2">[2]</a></sup> 。 Microsoft が報告した Storm-3358 は、カンボジアを拠点とする金銭目的の攻撃者である <sup id="fnref-3-7"><a href="#ref-3">[3]</a></sup> 。 CSA は、利用者に、中国との関係が疑われる諜報の集団と、金銭目的の集団の両方が含まれると整理している <sup id="fnref-1-22"><a href="#ref-1">[1]</a></sup> 。</p>
+
+<h2 id="sec5">5. 企業の備え――道具の名前ではなく、入口・権限・振る舞い</h2>
+<p>ここまでの事実は、一つの方針に収まる。派生版がいくら増えても、攻撃者が探すのは、鍵のかかっていない扉である。トレンドマイクロは、 AI が攻撃の規模と速度を押し上げたが、侵入口は旧式の公開システムと設定の不備のままだと分析した <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup> 。 Google も、盗んだ認証情報や未修正の脆弱性を突く手口は従来と同じで、変わったのは速度と規模だと指摘している <sup id="fnref-3-8"><a href="#ref-3">[3]</a></sup> 。</p>
+<p>次の表に、各社と FBI が勧める備えを、優先して取り組む順にまとめる。</p>
+<table class="cards">
+<caption>表 2 ： 公開資料が勧める備え</caption>
+<thead><tr><th>備え</th><th>内容</th><th>根拠</th></tr></thead>
+<tr><td data-label="備え">公開システムの棚卸しと更新</td><td data-label="内容">外から見える旧式のシステムを洗い出し、更新するか隔離する。取引先向けのポータル、従業員向けのアプリ、古いサービス、外部サービスとの連携部分も対象に含める。</td><td data-label="根拠">トレンドマイクロ <sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup> 、 FBI <sup id="fnref-3-9"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="備え">既定の認証情報と管理画面の点検</td><td data-label="内容">初期設定のままの認証情報と、認証なしで開く管理画面を探して塞ぐ。 AI サービスの外部への公開も確かめる。</td><td data-label="根拠">トレンドマイクロ <sup id="fnref-6-4"><a href="#ref-6">[6]</a></sup> 、 CSA <sup id="fnref-1-23"><a href="#ref-1">[1]</a></sup></td></tr>
+<tr><td data-label="備え">認証情報の短命化と権限の絞り込み</td><td data-label="内容">期限のない CI/CD のトークンをなくす。管理用 API の接続元を信頼できるネットワークに限り、権限を必要最小限にする。</td><td data-label="根拠">Google 、 Cloudflare <sup id="fnref-3-10"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="備え">漏れた秘密情報の失効</td><td data-label="内容">公開リポジトリに載せた認証情報は、記述を消しても履歴に残る。漏れたものとして失効または更新し、過去の利用を調べる。</td><td data-label="根拠">Microsoft <sup id="fnref-3-11"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="備え">振る舞いと量の監視</td><td data-label="内容">認証元の変化、 API 呼び出しの集中、短時間の大量の操作を見る。道具に固有の文字列は、派生版で変えられるため、頼りにしない。</td><td data-label="根拠">Google <sup id="fnref-3-12"><a href="#ref-3">[3]</a></sup> 、 CSA <sup id="fnref-1-24"><a href="#ref-1">[1]</a></sup></td></tr>
+<tr><td data-label="備え">自動で止める仕組み</td><td data-label="内容">攻撃は速く進み、人が警告を見て判断する時間は限られる。メール送信などの業務用 API には、回数や宛先数の上限を置く。</td><td data-label="根拠">FBI 、 Google <sup id="fnref-3-13"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="備え">攻撃的な AI ツールの出所の確認</td><td data-label="内容">自社で使うなら、入手元と版を記録し、出所を確かめられない写しは作り直す。</td><td data-label="根拠">CSA <sup id="fnref-1-25"><a href="#ref-1">[1]</a></sup></td></tr>
+</table>
+<p>速さは、攻撃側の強みであると同時に、検知の手がかりでもある。 Google によれば、 ARTEX を使う攻撃は速い反面、痕跡を多く残す。一つの侵入で 240 件のログが残った例がある <sup id="fnref-3-14"><a href="#ref-3">[3]</a></sup> 。 Microsoft は、攻撃側のエージェントをおとりのシステムへ誘導し、偽の成功を返して作業を止める対策も紹介している <sup id="fnref-3-15"><a href="#ref-3">[3]</a></sup> 。</p>
+
+<div class="checklist">
+<ul>
+<li><input type="checkbox" id="c1-1"><label for="c1-1">外部から見える資産の一覧があり、取引先向けと古いものを含んでいる</label></li>
+<li><input type="checkbox" id="c1-2"><label for="c1-2">既定の認証情報と、認証なしの管理画面が残っていない</label></li>
+<li><input type="checkbox" id="c1-3"><label for="c1-3">期限のない鍵とトークンの一覧があり、失効の手順が決まっている</label></li>
+<li><input type="checkbox" id="c1-4"><label for="c1-4">管理用の API と画面の接続元を絞っている</label></li>
+<li><input type="checkbox" id="c1-5"><label for="c1-5">攻撃的な AI ツールを使う場合は、入手元と版を記録している</label></li>
+</ul>
+</div>
+
+<h2 id="sec6">6. 確認できていないこと</h2>
+<ul>
+<li><strong>改造による攻撃力の変化</strong><br>版ごとに成功率や速さを測った公開の検証は、確かめた範囲では見つからなかった。日本経済新聞の報道を、状況認識として扱った。</li>
+<li><strong>日本経済新聞の本文</strong><br>会員限定のため、冒頭と専門家の解説だけを確認した。同紙が別に報じた、中国政府に関係するハッカー集団の利用に関する記事は、題しか確かめておらず、本稿では扱わない。</li>
+<li><strong>著作権者を名乗る声明</strong><br>ある中国のセキュリティ企業が、 11 月に、自社を ARTEX の著作権者だとする声明を出したという報道がある。二次情報しか確かめられなかったため、扱わない。</li>
+<li><strong>被害の実数</strong><br>攻撃の試行と侵害の成立は別である。本稿は、国内の被害の規模を扱わない。</li>
+</ul>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> <sup><a href="#fnref-1-8">h</a></sup> <sup><a href="#fnref-1-9">i</a></sup> <sup><a href="#fnref-1-10">j</a></sup> <sup><a href="#fnref-1-11">k</a></sup> <sup><a href="#fnref-1-12">l</a></sup> <sup><a href="#fnref-1-13">m</a></sup> <sup><a href="#fnref-1-14">n</a></sup> <sup><a href="#fnref-1-15">o</a></sup> <sup><a href="#fnref-1-16">p</a></sup> <sup><a href="#fnref-1-17">q</a></sup> <sup><a href="#fnref-1-18">r</a></sup> <sup><a href="#fnref-1-19">s</a></sup> <sup><a href="#fnref-1-20">t</a></sup> <sup><a href="#fnref-1-21">u</a></sup> <sup><a href="#fnref-1-22">v</a></sup> <sup><a href="#fnref-1-23">w</a></sup> <sup><a href="#fnref-1-24">x</a></sup> <sup><a href="#fnref-1-25">y</a></sup> Cloud Security Alliance AI Safety Initiative. “ARTEX and Its Forks: Agentic Pentest Frameworks as Attack Infrastructure.” <em>CSA Labs</em>, 2026-11-16, 2026-12-06 確認。 Wiz 、 Censys 、 Ostorlab などの報告をまとめた英語の研究ノートで、改造と派生版の記述の主な出典である。孫引きの箇所は、本文で断った。 <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-artex-agentic-pentest-frameworks-in-the-wi/">CSA の研究ノート</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <sup><a href="#fnref-2-5">e</a></sup> <sup><a href="#fnref-2-6">f</a></sup> <sup><a href="#fnref-2-7">g</a></sup> <sup><a href="#fnref-2-8">h</a></sup> Data is CITY Media 編集部「 ARTEX は、侵入テストの道具として生まれた。攻撃と違うのは、許可があるかどうかだけだ」 . <em>Data is CITY</em>, 2026-11-29 。 FBI の警告（ FLASH-20261113-001 ）、 Censys 、 CSA 、 GMO サイバーセキュリティ by イエラエの発表を引く連載の第 1 回で、一次資料は読んでいない。 <a href="https://teleport.jp/dataiscity/artex-pentest/">Data is CITY の記事</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> <sup><a href="#fnref-3-4">d</a></sup> <sup><a href="#fnref-3-5">e</a></sup> <sup><a href="#fnref-3-6">f</a></sup> <sup><a href="#fnref-3-7">g</a></sup> <sup><a href="#fnref-3-8">h</a></sup> <sup><a href="#fnref-3-9">i</a></sup> <sup><a href="#fnref-3-10">j</a></sup> <sup><a href="#fnref-3-11">k</a></sup> <sup><a href="#fnref-3-12">l</a></sup> <sup><a href="#fnref-3-13">m</a></sup> <sup><a href="#fnref-3-14">n</a></sup> <sup><a href="#fnref-3-15">o</a></sup> 「 Google 、 Microsoft 、 AWS 、 Cloudflare が AI 侵入テストツール ARTEX の悪用を報告、 FBI も注意喚起」 . <em>gihyo.jp</em>, 2026 年 10 月公開、 11 月 17 日まで追記。各社の報告と FBI の注意喚起を要約した解説記事で、各社の原文は読んでいない。 <a href="https://gihyo.jp/article/2026/10/artex-ai-agent-abuse">gihyo.jp の記事</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> <sup><a href="#fnref-4-3">c</a></sup> 日本経済新聞「中国系 AI の ARTEX 、悪質改造が横行 公開停止後もサイバー攻撃に悪用か」 . <em>日本経済新聞</em> , 2026-10-24 。会員限定の記事で、冒頭と専門家の「ひとこと解説」だけを確認した。 <a href="https://www.nikkei.com/article/DGXZQOUC2361W0T21C26A0000000/">日本経済新聞の記事</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> <sup><a href="#fnref-5-3">c</a></sup> <sup><a href="#fnref-5-4">d</a></sup> <sup><a href="#fnref-5-5">e</a></sup> アンカーテクノロジーズ「 AI ペンテストツール「 ARTEX 」を Censys で追う：日本の 56 台と、別名で広がる派生版の見つけ方」 . <em>アンカーテクノロジーズ</em> , 2026-11-08 掲載、 2026-12-05 更新。 Censys の調査と Google の報告を引いた解説で、台数は 2026 年 11 月 7 日時点である。 <a href="https://anchor-u.com/censys-artex-threat-hunting/">アンカーテクノロジーズの記事</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> <sup><a href="#fnref-6-3">c</a></sup> <sup><a href="#fnref-6-4">d</a></sup> トレンドマイクロ「 ARTEX だけではない：日本を狙う 3 つの攻撃基盤に見る AI 関与の実態」 . <em>Security GO</em>, 2026-10-23 。 Joseph C Chen 、松川博英の署名がある。 <a href="https://www.trendmicro.com/ja_jp/jp-security/26/j/expertview-20261023-01.html">トレンドマイクロの記事</a></li>
+</ol>
+<p class="endnote">本稿の情報は、 2026 年 12 月 6 日までに公開された資料に基づく。 ARTEX とその派生版をめぐる状況は動きが速いため、対策を決める前に、各社の最新の報告を確かめること。本稿は、攻撃の手順や設定を扱わず、防御に必要な範囲にとどめた。</p>
+</div>
+</main>
+</body>
+</html>
