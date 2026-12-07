@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>病原体はなぜ宿主を殺すのか――毒性の進化と、共生という別の道</title>
+<style>
+  /* 配色(白地に黒を基本に、色は意味を決めて使う)。色はここだけで決め、以降は var() で参照する
+     紺 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#fff;--text:#000;--muted:#3b4350;--accent:#00205b;--line:#6b7480;--box:#e9edf2;--mark:#ffd400;--note-bg:#fff7c2;--note:#ffd400;--must-bg:#fff0f1;--must:#a80019}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 紺の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 紺の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は紺の縁の丸。最後の項目に li.goal を付けると、紺で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。紺の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">進化生物学・感染症</p>
+<h1>病原体はなぜ宿主を殺すのか<br>――毒性の進化と、共生という別の道</h1>
+<p class="subtitle">The Evolution of Virulence and the Alternative Path of Mutualism</p>
+<div class="lede">
+<p>感染した宿主が死ねば、病原体も行き場を失う。それでも O157 やコロナウイルスのように、宿主を重く病ませる微生物は多い。一方、ビフィズス菌のように、宿主の益になる細菌もいる。この違いは、微生物の「善意」ではなく、増殖と伝播の取引、感染経路、宿主との付き合いの長さで説明される。</p>
+</div>
+<div class="meta"><strong>【方法と限界】</strong>百科事典（ Wikipedia ）の概説を調べてまとめた簡潔な記事である。一次論文は確かめていない。「筆者の整理」と記した箇所は、出典の事実から導いた推論であり、定説ではない。</div>
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">「宿主を殺すのは損だ」という考え――毒性逓減の法則</a></li>
+<li><a href="#sec2">毒性は「取引」で決まる</a>
+<ol>
+<li><a href="#sec2-1">増殖と伝播のあいだの取引</a></li>
+<li><a href="#sec2-2">感染経路が毒性を左右する</a></li>
+</ol>
+</li>
+<li><a href="#sec3">殺すことが「ねらい」ではない場合</a>
+<ol>
+<li><a href="#sec3-1">増える力の副産物</a></li>
+<li><a href="#sec3-2">偶然の宿主――破傷風菌</a></li>
+<li><a href="#sec3-3">ウシの保菌者―― O157</a></li>
+</ol>
+</li>
+<li><a href="#sec4">コロナウイルス――殺さずに広がる</a></li>
+<li><a href="#sec5">共生に向かう場合――ビフィズス菌</a></li>
+<li><a href="#sec6">まとめ――毒性の高さと益の大きさ</a></li>
+</ol>
+</nav>
+<h2 id="sec1">1. 「宿主を殺すのは損だ」という考え――毒性逓減の法則</h2>
+<p>病原体が宿主に与える害の大きさを、毒性（ virulence ）と呼ぶ。生態学では、寄生者が宿主の適応度、つまり子孫を残す力を下げる度合いである。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup></p>
+<p>宿主が死ねば、中にいる病原体も行き場を失う。この発想から、約 100 年のあいだ、病原体と宿主は時間とともに穏やかな関係に向かうと考えられた。米国の疫学者セオバルド・スミスに由来し、「毒性逓減の法則」とまで呼ばれた。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></p>
+<p>しかし、これは法則ではなく仮説にとどまった。 1980 年代から疑問が出され、現在は否定されている。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></p>
+<div class="point"><p>毒性が下がる方向に進むという一般則はない。結核や淋病のように古くから存在する病気は、昔と同じ程度に重いとみられる。 HIV や MERS のように新しく現れた病気にも、重いものがある。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></p></div>
+
+<h2 id="sec2">2. 毒性は「取引」で決まる</h2>
+<h3 id="sec2-1">2.1 増殖と伝播のあいだの取引</h3>
+<p>病原体にとっての成功は、子孫を別の宿主へ送り込むことである。宿主の資源を多く使って速く増える株は、同じ宿主の中での競争に勝つ。ところが、宿主を早く死なせすぎると、次の宿主に出会う前に行き場を失う。</p>
+<p>この板挟みの結果、子孫を最も残せる毒性の水準があると考えられている。これを最適毒性と呼ぶ。マラリア原虫を使ったネズミやニワトリの実験でも、伝播の成功と宿主の死亡率のあいだに取引があると確かめられた。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></p>
+<h3 id="sec2-2">2.2 感染経路が毒性を左右する</h3>
+<p>宿主が動けなくても伝わる経路では、重く病ませても損をしない。疫学者のポール・ユーワルドは、コレラ（水）やデング熱（蚊）が重いまま残りやすいと論じた。呼吸器の感染症は、歩き回れる宿主に頼るので、寝込ませすぎない方向に働く。 <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup></p>
+<p>ユーワルドは、 1918 年のインフルエンザの重さも、塹壕や野戦病院のように、動けない患者から周りの人へうつる環境が選んだと考えた。これは一つの仮説である。 <sup id="fnref-3-4"><a href="#ref-3">[3]</a></sup></p>
+
+<h2 id="sec3">3. 殺すことが「ねらい」ではない場合</h2>
+<h3 id="sec3-1">3.1 増える力の副産物</h3>
+<p>病原体は世代が短く、突然変異が多い。増殖や伝播を速める変異は、数世代で集団に広がる。同じ変異が、宿主への害も大きくすることがある。</p>
+<p>宿主を重く病ませても伝播が続くなら、選択は害を止めない。家族内や難民キャンプのように、感染から逃れにくい環境では、毒性が上がりやすいと説明される。 <sup id="fnref-3-5"><a href="#ref-3">[3]</a></sup></p>
+<h3 id="sec3-2">3.2 偶然の宿主――破傷風菌</h3>
+<p>破傷風菌は土にすむ。傷口から人体に入ると猛毒を出すが、この毒素は、土での暮らしの中で選ばれた性質である。人間に向けたものではなく、人体はたまたま入った場所にすぎない。 <sup id="fnref-3-6"><a href="#ref-3">[3]</a></sup></p>
+<h3 id="sec3-3">3.3 ウシの保菌者―― O157</h3>
+<p>腸管出血性大腸菌 O157 は、ウシなどの腸にすむ。ウシの消化管には、志賀毒素の受容体がない。そのため、菌を持っていても症状が出ない保菌者になりうる。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup></p>
+<p>一方、ヒトでは、少ない菌数で感染し、出血性の下痢を起こす。感染者の 2 〜 7% は、溶血性尿毒症症候群（ HUS ）という腎不全を伴う病気に進む。毒素の遺伝子は、細菌に感染するウイルス（バクテリオファージ）が運んだもので、祖先の菌に入ったのは比較的最近とみられる。 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup></p>
+<div class="box"><strong>筆者の整理</strong><br>O157 にとって、主な生息地はヒトではなくウシである。ヒトを重く病ませても、ウシからの経路が保たれる限り、菌は困らない。ヒトの重症化は、この菌の「戦略」というより、偶然の宿主で起きた事故に近い。これは出典の事実からの推論であり、確かめられた定説ではない。</div>
+
+<h2 id="sec4">4. コロナウイルス――殺さずに広がる</h2>
+<p>新型コロナウイルス（ SARS-CoV-2 ）は、症状が出る 4 〜 5 日前から、他の人にうつしうる。感染者の少なくとも 3 分の 1 は、最後まで目立つ症状が出ない。症状のない人も、同じ程度のウイルス量を持ちうる。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></p>
+<p>つまり、このウイルスは、宿主を寝込ませる前、あるいは寝込ませないまま広がる。宿主の死は、伝播に必要ではない。</p>
+<div class="box"><strong>筆者の整理</strong><br>重症化や死亡は、増える力の副産物や、宿主の免疫反応の行き過ぎから生じると考えるのが自然である。細菌の毒素と同じく、免疫の過剰な反応も、組織を傷つける原因になる。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> そのため、広まれば自然に弱毒化するとは限らない。宿主と病原体の組み合わせごとに、別々に考える必要がある。 <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup></div>
+
+<h2 id="sec5">5. 共生に向かう場合――ビフィズス菌</h2>
+<p>ビフィズス菌は、乳児の腸に最も多い細菌である。母乳には、乳児自身は消化できない糖（ヒトミルクオリゴ糖）が含まれ、そのまま大腸に届く。 B. longum ・ B. bifidum ・ B. breve などは、これを分解する遺伝子を持ち、母乳で育つ乳児の腸に多い。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></p>
+<p>母体が菌の餌を用意し、菌は餌と住みかを得る。宿主の側にも益がある。免疫の働きの改善、腸のバリアの強化、グラム陰性の病原菌の増殖の抑制などである。 <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></p>
+<div class="box"><strong>筆者の整理</strong><br>共生と病原性を分けるのは、微生物の「性格」ではない。宿主の益になることが、微生物自身の増殖にもつながる関係が成り立っているかどうかである。ビフィズス菌は、宿主が元気で、母乳を飲み続けるほど、餌と住みかを得る。宿主を害する理由がない。</div>
+<div class="caution"><p>効果は、菌の種や株によって異なる。たとえば過敏性腸症候群の腹痛への効果は、これまでの研究では結論が出ていない。 <sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup></p></div>
+
+<h2 id="sec6">6. まとめ――毒性の高さと益の大きさ</h2>
+<table class="cards">
+<caption>病原体・共生菌と宿主との関係の違い</caption>
+<thead><tr><th>例</th><th>宿主での姿</th><th>害や益が生じる理由</th></tr></thead>
+<tbody>
+<tr><td data-label="例">破傷風菌</td><td data-label="宿主での姿">本来の生息地は土で、ヒトは偶然の宿主</td><td data-label="害や益が生じる理由">毒素は土での暮らしで選ばれた性質で、ヒトに向けたものではない</td></tr>
+<tr><td data-label="例">O157</td><td data-label="宿主での姿">ウシの腸では無症状で、ヒトに入ると重い</td><td data-label="害や益が生じる理由">ウシの消化管には志賀毒素の受容体がなく、害が出ない</td></tr>
+<tr><td data-label="例">コレラ・デング熱</td><td data-label="宿主での姿">水や蚊で運ばれる</td><td data-label="害や益が生じる理由">宿主が動けなくても伝わるので、重くしても損をしにくい</td></tr>
+<tr><td data-label="例">新型コロナウイルス</td><td data-label="宿主での姿">発症前や無症状のまま他の人にうつす</td><td data-label="害や益が生じる理由">重症化は副産物とみられ、伝播に必要ではない（筆者の整理）</td></tr>
+<tr><td data-label="例">ビフィズス菌</td><td data-label="宿主での姿">乳児の腸に定着し、母乳の糖を食べる</td><td data-label="害や益が生じる理由">宿主の益と菌の増殖が重なるので、害する理由がない</td></tr>
+</tbody>
+</table>
+<p>冒頭の問いに戻る。病原体は、宿主を殺すことを目指してはいない。毒性は、増殖と伝播の取引の結果であり、感染経路や宿主との付き合いの長さで変わる。宿主が行き止まりである場合や、動けなくても伝わる場合は、重くなりやすい。宿主の元気が自分の利益になる場合は、共生に向かう。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Wikipedia contributors. “Virulence”. <em>Wikipedia</em>. 2026-12-07 閲覧 . <a href="https://en.wikipedia.org/wiki/Virulence">Wikipedia (Virulence)</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> Wikipedia contributors. “Theobald Smith”（節「 Law of declining virulence 」） . <em>Wikipedia</em>. 2026-12-07 閲覧 . <a href="https://en.wikipedia.org/wiki/Theobald_Smith">Wikipedia (Theobald Smith)</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> <sup><a href="#fnref-3-4">d</a></sup> <sup><a href="#fnref-3-5">e</a></sup> <sup><a href="#fnref-3-6">f</a></sup> Wikipedia contributors. “Optimal virulence”. <em>Wikipedia</em>. 2026-12-07 閲覧 . <a href="https://en.wikipedia.org/wiki/Optimal_virulence">Wikipedia (Optimal virulence)</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> Wikipedia contributors. “Escherichia coli O157:H7”. <em>Wikipedia</em>. 2026-12-07 閲覧 . <a href="https://en.wikipedia.org/wiki/Escherichia_coli_O157:H7">Wikipedia (E. coli O157:H7)</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> Wikipedia contributors. “Transmission of COVID-19”. <em>Wikipedia</em>. 2026-12-07 閲覧 . <a href="https://en.wikipedia.org/wiki/Transmission_of_COVID-19">Wikipedia (Transmission of COVID-19)</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> <sup><a href="#fnref-6-3">c</a></sup> Wikipedia contributors. “Bifidobacterium”. <em>Wikipedia</em>. 2026-12-07 閲覧 . <a href="https://en.wikipedia.org/wiki/Bifidobacterium">Wikipedia (Bifidobacterium)</a></li>
+</ol>
+<p class="endnote">本稿は、百科事典の概説を中心にまとめた。引用元の一次論文は確かめていない。個々の病原体の毒性がなぜその水準にあるかは、研究が続いている。</p>
+</div>
+</main>
+</body>
+</html>
