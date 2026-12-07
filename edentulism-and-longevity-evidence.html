@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>総入れ歯は不利なのか――歯の喪失と長寿をめぐる証拠の検討</title>
+<style>
+  /* 配色(白地に黒を基本に、色は意味を決めて使う)。色はここだけで決め、以降は var() で参照する
+     紺 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#fff;--text:#000;--muted:#3b4350;--accent:#00205b;--line:#6b7480;--box:#e9edf2;--mark:#ffd400;--note-bg:#fff7c2;--note:#ffd400;--must-bg:#fff0f1;--must:#a80019}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 紺の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 紺の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は紺の縁の丸。最後の項目に li.goal を付けると、紺で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。紺の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">口腔医学・疫学の検討</p>
+<h1>総入れ歯は不利なのか<br>――歯の喪失と長寿をめぐる証拠の検討</h1>
+<p class="subtitle">Edentulism, Dentures and Longevity: A Review of the Evidence on Whether Having No Natural Teeth Is Harmful</p>
+
+<div class="lede">
+<p>母方の祖父母は二人とも、 50 代で総入れ歯となり、 90 代後半まで健康に過ごした。この経験から、「歯が皆無のほうが、健康上のトラブルは少ないのではないか」という仮説が生まれた。一方で、世間では「少しでも自分の歯を保とう」と言われている。本稿は、国内外の研究を調べて、この仮説を支える主張や証拠があるかを確かめた記録である。</p>
+</div>
+
+<div class="meta"><strong>【方法と限界】</strong>米国国立医学図書館の文献データベース PubMed を、 2026 年 12 月 7 日に、英語の語句で検索した。読んだのは、おもに論文の要旨である。本文の全体、日本語の文献データベース（医中誌など）、学会の指針、一般向けの言説は調べていない。したがって、「見つからなかった」は「存在しない」の証明ではない。本稿は医療上の助言ではない。</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">結論――「歯が無いほうが望ましい」という主張は見つからなかった</a></li>
+<li><a href="#sec2">祖父母の事例をどう読むか</a>
+<ol>
+<li><a href="#sec2-1">一つの家系の記録として</a></li>
+<li><a href="#sec2-2">「総入れ歯」と「歯が無い」の違い</a></li>
+</ol>
+</li>
+<li><a href="#sec3">研究は何を示しているか</a>
+<ol>
+<li><a href="#sec3-1">死亡率</a></li>
+<li><a href="#sec3-2">認知症</a></li>
+<li><a href="#sec3-3">因果か、見かけの関連か</a></li>
+</ol>
+</li>
+<li><a href="#sec4">「歯が無いほうがよい」に近い主張と論点</a>
+<ol>
+<li><a href="#sec4-1">かつての病巣感染説と抜歯</a></li>
+<li><a href="#sec4-2">入れ歯と肺炎</a></li>
+<li><a href="#sec4-3">抜歯が選ばれる場面</a></li>
+<li><a href="#sec4-4">検索の範囲</a></li>
+</ol>
+</li>
+<li><a href="#sec5">「歯を残そう」という標語の根拠と限界</a></li>
+<li><a href="#sec6">祖父母の例から言えること</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 結論――「歯が無いほうが望ましい」という主張は見つからなかった</h2>
+<p>調べた範囲では、「歯が皆無のほうが健康に望ましい」と結論する研究は、一本も見つからなかった。逆に、歯を多く失った人や、歯が一本も無い状態（無歯顎）の人は、死亡や認知症の統計上の危険が高いと、複数のメタ分析が報告している。メタ分析とは、複数の研究の結果をまとめて計算し直す方法である。</p>
+<p>ただし、この関連は因果を証明していない。追跡して比べただけの観察研究であり、歯を残せば長生きするとまでは言えない。祖父母のように、総入れ歯で長寿を全うする人が現実にいることとも、矛盾しない。</p>
+<div class="point"><p>仮説を直接支える証拠は見つからなかった。一方で、仮説を決定的に否定する試験もない。統計の傾向は「歯が少ないほど不利」を指すが、その理由の多くは未解明である。</p></div>
+<p>「歯が無いほうがよい」に最も近い議論は、二つあった。一つは、約 100 年前の病巣感染説にもとづく抜歯の流行である。もう一つは、入れ歯の使用と肺炎の関連を調べた研究群である。どちらも、歯が皆無であることの利点を示すものではなかった。詳しくは第 4 章で述べる。</p>
+
+<h2 id="sec2">2. 祖父母の事例をどう読むか</h2>
+<h3 id="sec2-1">2.1 一つの家系の記録として</h3>
+<p>祖父母が総入れ歯で長寿を全うした事実は、貴重な観察である。ただし、これは一つの家系の記録にすぎない。人数は二人で、歯のある同年代の人との比較もない。</p>
+<p>長寿の例が目に付きやすい偏りもある。総入れ歯で早く亡くなった人は、家族の記憶に残りにくい。遺伝や食事、暮らしの条件も、歯の有無とは別に寿命へ働く。したがって、この経験は仮説の出発点にはなるが、仮説の証拠にはなりにくい。</p>
+
+<h3 id="sec2-2">2.2 「総入れ歯」と「歯が無い」の違い</h3>
+<p>研究が「無歯顎」と呼ぶのは、天然の歯が一本も無い状態である。入れ歯を使っているかどうかは、別の問題として扱われる。</p>
+<p>祖父母は総入れ歯であり、入れ歯で噛む機能を補っていた。歯が無いことと、歯が無いまま放置することは同じではない。総入れ歯の使用と死亡の関係を調べた系統的レビューは、条件に合う研究を 5 件しか見つけられなかった。そのうち 4 件では、入れ歯を使わない群で生存者の割合が低かった <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。ただし、使わない人が少なすぎて、結論は出せないと著者らは述べている <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>歯を補うことが死亡を減らすかを直接調べた研究は、別のレビューでも無かった <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。祖父母の例は、「歯が無いこと」ではなく、「歯が無くても入れ歯で補えたこと」の例として読むのが妥当である。</p>
+
+<h2 id="sec3">3. 研究は何を示しているか</h2>
+<h3 id="sec3-1">3.1 死亡率</h3>
+<p>歯の喪失と死亡の関連は、いくつもの系統的レビューが調べている。主なものを表に示す。</p>
+<table class="cards">
+<caption>表 1 　歯の喪失と死亡を調べた主なレビュー</caption>
+<thead><tr><th>レビュー</th><th>規模</th><th>主な結果</th></tr></thead>
+<tbody>
+<tr><td data-label="レビュー">無歯顎と死亡 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></td><td data-label="規模">57 研究・約 571 万人</td><td data-label="主な結果">無歯顎の人は全死亡の危険が 1.66 倍。心血管死亡は 2.03 倍、がん死亡は 1.55 倍、肺炎死亡は 1.72 倍</td></tr>
+<tr><td data-label="レビュー">失った歯の本数と死亡 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup></td><td data-label="規模">前向き研究 18 件</td><td data-label="主な結果">失った歯が 10 本で全死亡 1.15 倍、 32 本で 1.57 倍。心血管死亡との関連は一貫しない</td></tr>
+<tr><td data-label="レビュー">歯の喪失と心血管死亡 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></td><td data-label="規模">12 研究</td><td data-label="主な結果">無歯顎または歯が 10 本未満で、心血管死亡が 1.66 倍</td></tr>
+<tr><td data-label="レビュー">歯数と死亡のコホート研究の総説 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></td><td data-label="規模">コホート研究の総説</td><td data-label="主な結果">歯数と循環器死亡の関連を示す質の高い研究が 3 件。置き換えた歯が死亡を防ぐかは、調べた研究が無い</td></tr>
+</tbody>
+</table>
+<p>全死亡については、傾向が一致している。歯が少ない、または皆無の人ほど、統計上は死亡の危険が高い。一方で、心血管死亡との関連は、レビューによって結論が分かれた。用量反応分析の著者らは、歯の喪失は全死亡の「危険の目印」かもしれないが、原因と決めるには大規模な追跡が要ると述べている <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 。</p>
+
+<h3 id="sec3-2">3.2 認知症</h3>
+<p>認知症との関連も、複数のメタ分析で示されている。 2026 年 9 月に公表された最新のレビューは、 59 研究を集め、うち 28 研究を統合した。無歯顎の人の認知症・軽度認知障害の危険は 1.26 倍、歯の本数が少ない人は 1.27 倍だった <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。 2023 年のメタ分析でも、歯の喪失で認知症の危険は 1.15 倍だった <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。</p>
+<p>注目したいのは、入れ歯の使用者では、この関連が有意でなかった点である。無歯顎の人の認知症の危険は 1.40 倍だったが、入れ歯を使う人に限ると、有意な差が出なかった <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。入れ歯が危険を下げるのか、入れ歯を使える人が元々健康なのかは、この分析からは分からない。</p>
+
+<p>祖父母の二人は、百歳の直前に亡くなる間際まで、認知症の症状が全く無かったという。これは、上の結果と矛盾しない。「 1.26 倍」は、集団での危険の比であり、無歯顎の人が必ず認知症になるという意味ではない。危険が高い群でも、認知症にならずに生涯を終える人は多数いる。一方で、二人の例は、「歯が無いほうが認知症になりにくい」ことの証拠にもならない。人数が二人にすぎないためである。</p>
+
+<h3 id="sec3-3">3.3 因果か、見かけの関連か</h3>
+<p>これらの数字は観察研究から得たものである。歯の少ない人と多い人を追跡して比べただけで、歯を抜く人と抜かない人を無作為に分けたものではない。そのため、因果を読み取るときには、次の問題が残る。</p>
+<ul>
+<li><strong>隠れた共通原因</strong><br>喫煙、糖尿病、低い所得、歯科の受診の少なさは、歯の喪失と早い死の両方に関わりうる。認知症のレビューでも、結果をゆがめる別の要因の調整が不十分な研究が多かった。質の高い研究ほど、関連は弱くなっていた <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup> 。</li>
+<li><strong>逆向きの因果（筆者の推論）</strong><br>認知症や重い病気になると、歯磨きや通院が難しくなり、歯を失いやすい。この場合は、歯の喪失が病気の結果であり、原因ではない。</li>
+</ul>
+<p>今回の検索では、抜歯の有無を無作為に割り当てた試験は見つからなかった。歯を残すことが寿命を延ばすかは、現時点では、観察研究から推測するしかない。</p>
+
+<h2 id="sec4">4. 「歯が無いほうがよい」に近い主張と論点</h2>
+<h3 id="sec4-1">4.1 かつての病巣感染説と抜歯</h3>
+<p>歯が無いほうがよいという発想に最も近いのは、 20 世紀初めの病巣感染説である。歯や扁桃などの局所の感染が、関節炎や心臓病など離れた病気の原因になるという説で、約 100 年前には歯の大量の抜去が行われた。歯科医のなかには、これを止めようとした人もいた <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。</p>
+<p>この説は議論を呼んだが、近年は形を変えて再評価されている。口の中の感染が全身の病気と関わるという研究が増え、歯周病の治療が全身の病気の発生を減らす可能性も論じられている <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。この変遷は、「振り子が振れた」と形容される歴史として整理されている <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。</p>
+<p>要するに、歯に原因を求めた過去の発想は、「歯を無くす」ではなく、「口の炎症を管理する」方向へ戻ってきた。歯が皆無であることの利点が確かめられたわけではない。</p>
+
+<h3 id="sec4-2">4.2 入れ歯と肺炎</h3>
+<p>入れ歯が肺炎の危険を高めるという研究は、日本を含めて複数ある。「入れ歯があるくらいなら、歯も入れ歯も無いほうが安全だ」と読めるものがあるとすれば、これらである。主な研究を表に示す。</p>
+<table class="cards">
+<caption>表 2 　入れ歯と肺炎・死亡を調べた主な研究</caption>
+<thead><tr><th>研究</th><th>対象</th><th>主な結果</th></tr></thead>
+<tbody>
+<tr><td data-label="研究">夜間の入れ歯の装着 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup></td><td data-label="対象">日本、 85 歳以上の 524 人、 3 年追跡</td><td data-label="主な結果">入れ歯を着けたまま寝る人は、外して寝る人より肺炎の危険が 2.38 倍</td></tr>
+<tr><td data-label="研究">介護施設の入居者 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup></td><td data-label="対象">日本、 70 歳超の 156 人、 1 年追跡</td><td data-label="主な結果">誤嚥の危険がある人でも、入れ歯を使う人では肺炎の危険の上昇が有意でなかった</td></tr>
+<tr><td data-label="研究">着脱式の入れ歯の使用 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup></td><td data-label="対象">米国、 65 歳超の 2,364 人</td><td data-label="主な結果">使う人の肺炎の危険が 7.68 倍。著者は因果関係を示すものではないと注記</td></tr>
+<tr><td data-label="研究">入れ歯の清掃の頻度 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup></td><td data-label="対象">日本、入れ歯を使う 65 歳以上の 71,227 人</td><td data-label="主な結果">毎日洗わない人は、肺炎の経験が 1.30 倍</td></tr>
+<tr><td data-label="研究">入れ歯の清掃と死亡 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup></td><td data-label="対象">日本、入れ歯を使う 65 歳以上の 45,301 人、 6 年追跡</td><td data-label="主な結果">毎日洗わない人は、全死亡の危険が 1.18 倍</td></tr>
+<tr><td data-label="研究">入れ歯表面の細菌 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup></td><td data-label="対象">英国、肺炎で入院した 26 人と、肺炎のない 35 人</td><td data-label="主な結果">肺炎の患者の入れ歯では、呼吸器の病原菌が 20 倍超</td></tr>
+</tbody>
+</table>
+<p>これらの研究から、三点が読み取れる。第一に、肺炎の危険は、入れ歯の使い方に左右される。夜間に外すことと、毎日洗うことが、危険を下げる行動として浮かび上がる。第二に、研究の結果は割れている。施設の入居者では、入れ歯が肺炎の危険の上昇を和らげていた。第三に、比べているのは、入れ歯を使う人と、歯がある人など使わない人である。「歯も入れ歯も無い人」の安全性を示した研究ではない。</p>
+<p>祖父母が長寿だった理由の一つに、入れ歯の扱いが良かったことを挙げることはできる。ただし、これは筆者の推測であり、確かめる材料はない。</p>
+
+<h3 id="sec4-3">4.3 抜歯が選ばれる場面</h3>
+<p>医療の現場では、感染源を除く目的で抜歯が選ばれることがある。人工関節の手術の前に、歯科の問題を片付ける「歯科的な清掃」は、その例である。しかし、すべての患者に必要だとする証拠は、不十分と評価されている <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。</p>
+<p>全部の歯を抜いた 1,829 人を追った米国の研究では、約 10 人に 1 人が 5 年以内に亡くなった。ただし、この人々は重い持病や社会的な困難を抱えていた。死亡の危険を高めていたのは、重い全身状態や介護施設での生活などであり、抜歯が死を招いたという結論ではない <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。</p>
+<p>なお、動物では、歯が無いほうが楽になる例がある。重い口内炎などで犬の全部の歯を抜いた飼い主へのアンケートでは、 92.7% が術後の口の快適さが改善したと答えた <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 。ただし、返答は 168 頭のうち 55 頭分にとどまり、犬は入れ歯を使わない。人間にそのまま当てはめることはできない。</p>
+
+<h3 id="sec4-4">4.4 検索の範囲</h3>
+<p>今回の検索の範囲を、表 3 に示す。「歯が無いほうが望ましい」と主張する査読論文は、どの検索にも現れなかった。</p>
+<table class="cards">
+<caption>表 3 　 PubMed の検索の範囲</caption>
+<thead><tr><th>主題</th><th>該当</th><th>要旨を読んだ数</th></tr></thead>
+<tbody>
+<tr><td data-label="主題">無歯顎・歯の喪失と死亡のレビュー</td><td data-label="該当">6</td><td data-label="要旨を読んだ数">6</td></tr>
+<tr><td data-label="主題">入れ歯と肺炎</td><td data-label="該当">6</td><td data-label="要旨を読んだ数">6</td></tr>
+<tr><td data-label="主題">日本の入れ歯と死亡・認知症</td><td data-label="該当">2</td><td data-label="要旨を読んだ数">2</td></tr>
+<tr><td data-label="主題">歯の喪失と認知症・食事・遺伝</td><td data-label="該当">20</td><td data-label="要旨を読んだ数">6</td></tr>
+<tr><td data-label="主題">病巣感染説の歴史</td><td data-label="該当">16</td><td data-label="要旨を読んだ数">4</td></tr>
+<tr><td data-label="主題">全部抜歯・歯科的な清掃</td><td data-label="該当">107</td><td data-label="要旨を読んだ数">4</td></tr>
+</tbody>
+</table>
+<p>該当した全件は読んでいない。双子や遺伝を使った研究は、読んだ範囲には無かった。医中誌のような日本語の文献や、論文でない言説に「歯は無いほうがよい」という主張があるかは、確かめていない。</p>
+
+<h2 id="sec5">5. 「歯を残そう」という標語の根拠と限界</h2>
+<p>歯を残す運動の根拠は、前章までの観察研究である。歯が多い人ほど、死亡も認知症も統計上は少ない。関連は複数のレビューで一致していて、無視できない。</p>
+<p>一方で、限界も明らかである。第一に、因果は未証明である。歯の数は、健康状態や生活習慣の「目印」にすぎない可能性がある。第二に、歯を残す介入が寿命や認知機能を改善するかを試した研究は、見つからなかった。第三に、考えられる仕組み（栄養、炎症、咀嚼による脳への刺激）は、多くが仮説の段階にある <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 。</p>
+<div class="note">日本の 8020 運動（ 80 歳で 20 本の歯を残す運動）が、どの研究を根拠にしているかは、今回確認していない。</div>
+<p>もう一つ、見落としやすい点がある。「歯を残す」と「歯が健康である」は同じではない。むし歯や歯周病が放置された歯は、感染源になりうる。病巣感染説の歴史が示すとおり、問題の核心は歯の本数ではなく、口の中の炎症の管理にある可能性が高い <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup> 。これも仮説であり、証明された事実ではない。</p>
+
+<h2 id="sec6">6. 祖父母の例から言えること</h2>
+<p>調べた結果を、祖父母の例に戻して整理する。</p>
+<ul>
+<li>統計は集団の傾向であり、個々の人の経過とは矛盾しない。総入れ歯で長寿を全うし、認知症の症状もないまま過ごす人がいても、不思議ではない。</li>
+<li>「総入れ歯だったから健康だった」とは言えない。むしろ、入れ歯で噛む機能を補い、清潔に使えたことが効いた可能性がある。</li>
+<li>入れ歯を使う人にとって、確かな対策は二つある。夜間に外すことと、毎日洗うことである <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup><sup id="fnref-15-2"><a href="#ref-15">[15]</a></sup> 。</li>
+</ul>
+<div class="caution"><p>健康な歯を、将来の問題を避ける目的で抜いて総入れ歯にする選択を支える証拠は、見つからなかった。抜歯は元に戻せない。歯の治療や抜歯の判断は、歯科医と相談して決めること。</p></div>
+<p>今後さらに調べるなら、日本語の文献、国内の長期追跡研究、そして総入れ歯の使用の有無で死亡を比べた大規模な研究が、次の候補になる。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Gupta A, Felton DA, Jemt T, Koka S. Rehabilitation of edentulism and mortality: a systematic review. <em>J Prosthodont</em>. 2019;28(5):526-535. <a href="https://pubmed.ncbi.nlm.nih.gov/29573048/">PubMed</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> Polzer I, Schwahn C, Völzke H, Mundt T, Biffar R. The association of tooth loss with all-cause and circulatory mortality. Is there a benefit of replaced teeth? A systematic review and meta-analysis. <em>Clin Oral Investig</em>. 2012;16(2):333-351. <a href="https://pubmed.ncbi.nlm.nih.gov/22086361/">PubMed</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> Romandini M, Baima G, Antonoglou G, Bueno J, Figuero E, Sanz M. Periodontitis, edentulism, and risk of mortality: a systematic review with meta-analyses. <em>J Dent Res</em>. 2021;100(1):37-49. <a href="https://pubmed.ncbi.nlm.nih.gov/32866427/">PubMed</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> Peng J, Song J, Han J, et al. The relationship between tooth loss and mortality from all causes, cardiovascular diseases, and coronary heart disease in the general population: systematic review and dose-response meta-analysis of prospective cohort studies. <em>Biosci Rep</em>. 2019;39(1):BSR20181773. <a href="https://pubmed.ncbi.nlm.nih.gov/30530864/">PubMed</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> Aminoshariae A, Nosrat A, Jakovljevic A, et al. Tooth loss is a risk factor for cardiovascular disease mortality: a systematic review with meta-analyses. <em>J Endod</em>. 2024;50(10):1370-1380. <a href="https://pubmed.ncbi.nlm.nih.gov/38945200/">PubMed</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> Demmer RT, Watson D, Goh CE, et al. Periodontitis, tooth loss, and risk of cognitive impairment and dementia: a systematic review with meta-analysis. <em>J Periodontal Res</em>. 2026 (online ahead of print, 16 Sep). <a href="https://pubmed.ncbi.nlm.nih.gov/42747062/">PubMed</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> Li L, Zhang Q, Yang D, et al. Tooth loss and the risk of cognitive decline and dementia: a meta-analysis of cohort studies. <em>Front Neurol</em>. 2023;14:1103052. <a href="https://pubmed.ncbi.nlm.nih.gov/37139053/">PubMed</a></li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> Qi X, Zhu Z, Plassman BL, Wu B. Dose-response meta-analysis on tooth loss with the risk of cognitive impairment and dementia. <em>J Am Med Dir Assoc</em>. 2021;22(10):2039-2045. <a href="https://pubmed.ncbi.nlm.nih.gov/34579934/">PubMed</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> Hatch D, Gutmann JL. Meyer L. Rhein and mortarization: controlling the root apex during focal infection. <em>J Hist Dent</em>. 2020;68(2):93-100. <a href="https://pubmed.ncbi.nlm.nih.gov/32852271/">PubMed</a></li>
+<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> Goymerac B, Woollard G. Focal infection: a new perspective on an old theory. <em>Gen Dent</em>. 2004;52(4):357-361. <a href="https://pubmed.ncbi.nlm.nih.gov/15366304/">PubMed</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> Focal infection revisited: the swinging of the pendulum. <em>Br Dent J</em>. 2017;223(7):499. <a href="https://pubmed.ncbi.nlm.nih.gov/29026228/">PubMed</a></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> Iinuma T, Arai Y, Abe Y, et al. Denture wearing during sleep doubles the risk of pneumonia in the very elderly. <em>J Dent Res</em>. 2015;94(3 Suppl):28S-36S. <a href="https://pubmed.ncbi.nlm.nih.gov/25294364/">PubMed</a></li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> Takeuchi K, Izumi M, Furuta M, et al. Denture wearing moderates the association between aspiration risk and incident pneumonia in older nursing home residents: a prospective cohort study. <em>Int J Environ Res Public Health</em>. 2019;16(4):554. <a href="https://pubmed.ncbi.nlm.nih.gov/30769876/">PubMed</a></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> Alzamil H, Wu TT, van Wijngaarden E, et al. Removable denture wearing as a risk predictor for pneumonia incidence and time to event in older adults. <em>JDR Clin Trans Res</em>. 2021;8(1):23800844211049406. <a href="https://pubmed.ncbi.nlm.nih.gov/34693793/">PubMed</a></li>
+<li id="ref-15">^ <sup><a href="#fnref-15-1">a</a></sup> <sup><a href="#fnref-15-2">b</a></sup> Kusama T, Aida J, Yamamoto T, Kondo K, Osaka K. Infrequent denture cleaning increased the risk of pneumonia among community-dwelling older adults: a population-based cross-sectional study. <em>Sci Rep</em>. 2019;9(1):13734. <a href="https://pubmed.ncbi.nlm.nih.gov/31551442/">PubMed</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> Kusama T, Aida J, Osaka K, Takeuchi K. Association between infrequent denture cleaning and all-cause mortality risk among community-dwelling older adults: findings from a six-year cohort study. <em>J Prosthet Dent</em>. 2025;134(4):1171.e1-1171.e7. <a href="https://pubmed.ncbi.nlm.nih.gov/40713288/">PubMed</a></li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> Twigg JA, Smith A, Haury C, et al. Compositional shifts within the denture-associated bacteriome in pneumonia: an analytical cross-sectional study. <em>J Med Microbiol</em>. 2023;72(6). <a href="https://pubmed.ncbi.nlm.nih.gov/37341468/">PubMed</a></li>
+<li id="ref-18"><a href="#fnref-18-1">^</a> Frey C, Navarro SM, Blackwell T, Lidner C, Del Schutte H Jr. Impact of dental clearance on total joint arthroplasty: a systematic review. <em>World J Orthop</em>. 2019;10(12):416-423. <a href="https://pubmed.ncbi.nlm.nih.gov/31908990/">PubMed</a></li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> Rabinowitz YA, Hooker KJ, Hanseman DJ, et al. What happens to full mouth extraction patients? A retrospective review of patient mortality at an academic medical center. <em>J Oral Maxillofac Surg</em>. 2022;80(11):1827-1835. <a href="https://pubmed.ncbi.nlm.nih.gov/35922012/">PubMed</a></li>
+<li id="ref-20"><a href="#fnref-20-1">^</a> DeRose D, Hale F. Owner survey of 55 dogs that underwent full mouth extraction procedures in a referral practice. <em>J Vet Dent</em>. 2023;40(2):125-133. <a href="https://pubmed.ncbi.nlm.nih.gov/36464681/">PubMed</a></li>
+</ol>
+<p class="endnote">本稿は、 PubMed に掲載された論文の要旨にもとづく整理であり、各論文の本文は読んでいない。数値は、要旨に記された値をそのまま用いた。医療上の助言を目的としない。</p>
+</div>
+</main>
+</body>
+</html>
