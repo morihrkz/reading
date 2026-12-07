@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>買い取りの商売はなぜ成り立つのか――買取専門店・質屋・電話勧誘型の回収業を並べて</title>
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<style>
+  /* 配色(白地に黒を基本に、色は意味を決めて使う)。色はここだけで決め、以降は var() で参照する
+     紺 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#fff;--text:#000;--muted:#3b4350;--accent:#00205b;--line:#6b7480;--box:#e9edf2;--mark:#ffd400;--note-bg:#fff7c2;--note:#ffd400;--must-bg:#fff0f1;--must:#a80019}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 紺の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 紺の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は紺の縁の丸。最後の項目に li.goal を付けると、紺で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。紺の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">調査まとめ</p>
+<h1>買い取りの商売はなぜ成り立つのか<br>――買取専門店・質屋・電話勧誘型の回収業を並べて</h1>
+<p class="subtitle">Why Buy-Back Businesses Work: Franchise Shops, Pawnshops and Telephone-Solicited Collection</p>
+<div class="lede">
+<p>「持ち物を現金に換えたい」という需要に応える商売は、店で待つ買取専門店、品物を担保に貸す質屋、電話で約束を取り付けて訪ねる回収業の三つに分けられる。成り立つ仕組みは、それぞれ違う。買取専門店は出口の確かさと小さな固定費で、質屋は担保つきの貸付で稼ぐ。電話勧誘型の回収業は、不用品の回収を入口にして、貴金属を安く仕入れることで採算が決まっていると読める。この型は、法の隙間と断りにくい高齢の客に支えられている面があり、行政が繰り返し注意を呼びかけている。</p>
+</div>
+
+<div class="meta"><strong>【方法と限界】</strong>公開されている行政の注意喚起、法令の解説、報道、企業発表、統計をもとにした。初版は 2026 年 11 月 10 日、全面改稿は 2026 年 12 月 7 日である。店舗数と売上高は、出典ごとに時点と定義が違い、そのまま比べられない。電話勧誘型の回収業は、売上や利益率を示す資料が確認できなかった。その仕組みは、行政が公表した相談事例と業界記事から組み立てたもので、推測を含む。推測の箇所には、そう書いた。</div>
+
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">三つの商売と、成り立ちを見る視点</a>
+<ol>
+<li><a href="#sec1-1">三つの商売の違い</a></li>
+<li><a href="#sec1-2">成り立つ条件を四つに分ける</a></li>
+</ol>
+</li>
+<li><a href="#sec2">買取専門店――店で待つ商売</a>
+<ol>
+<li><a href="#sec2-1">増えた理由</a></li>
+<li><a href="#sec2-2">収益の仕組み</a></li>
+<li><a href="#sec2-3">主な FC チェーンの規模と収益</a></li>
+</ol>
+</li>
+<li><a href="#sec3">質屋――貸す商売</a>
+<ol>
+<li><a href="#sec3-1">数の変化と、減った理由</a></li>
+<li><a href="#sec3-2">質屋と買取専門店の違い</a></li>
+</ol>
+</li>
+<li><a href="#sec4">電話勧誘型の回収業――訪ねて行く商売</a>
+<ol>
+<li><a href="#sec4-1">行政が注意を呼びかけている流れ</a></li>
+<li><a href="#sec4-2">稼ぎの柱は三つ</a></li>
+<li><a href="#sec4-3">なぜ成り立つか（ 1 ）――貴金属が採算を決める</a></li>
+<li><a href="#sec4-4">なぜ成り立つか（ 2 ）――電話を使う理由と、費用の小ささ</a></li>
+</ol>
+</li>
+<li><a href="#sec5">電話勧誘型が成り立つ、法の隙間と客の事情</a>
+<ol>
+<li><a href="#sec5-1">規制はあるが、入口が空いている</a></li>
+<li><a href="#sec5-2">訪問購入に課される主なルール</a></li>
+<li><a href="#sec5-3">客の事情が、商売を支える</a></li>
+<li><a href="#sec5-4">限界とリスク</a></li>
+</ol>
+</li>
+<li><a href="#sec6">身を守る方法と、業界の現状</a>
+<ol>
+<li><a href="#sec6-1">電話や訪問を受けたとき</a></li>
+<li><a href="#sec6-2">相談件数の推移</a></li>
+<li><a href="#sec6-3">店の側の現状</a></li>
+</ol>
+</li>
+<li><a href="#sec7">まとめ――何が商売を成り立たせているか</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 三つの商売と、成り立ちを見る視点</h2>
+
+<h3 id="sec1-1">1.1 三つの商売の違い</h3>
+<p>物を現金に換える商売は、客との出会い方で三つに分かれる。店で客を待つ買取専門店、品物を預かって金を貸す質屋、電話で訪問の約束を取り付けて客の家へ出向く回収業である。三つ目は、行政が注意を呼びかけている型を指す。</p>
+
+<table class="cardrow">
+<caption>三つの商売の比べ</caption>
+<thead><tr><th>項目</th><th>買取専門店</th><th>質屋</th><th>電話勧誘型の回収業</th></tr></thead>
+<tbody>
+<tr><th>客との出会い</th><td data-label="買取専門店">客が店に来る。広告と立地で集める</td><td data-label="質屋">客が店に来る</td><td data-label="電話勧誘型の回収業">業者が電話をかけ、承諾を得て客の家へ出向く</td></tr>
+<tr><th>取引の中身</th><td data-label="買取専門店">品物を買う（売買）</td><td data-label="質屋">品物を預かって貸す（担保つきの貸付）</td><td data-label="電話勧誘型の回収業">不用品を回収し、貴金属などを買う</td></tr>
+<tr><th>稼ぎ方</th><td data-label="買取専門店">買値と売値の差</td><td data-label="質屋">質料と、流質した品物の販売</td><td data-label="電話勧誘型の回収業">回収料、再販とスクラップ、貴金属の買値と売値の差</td></tr>
+<tr><th>主な規制</th><td data-label="買取専門店">古物営業法</td><td data-label="質屋">質屋営業法と古物営業法</td><td data-label="電話勧誘型の回収業">特定商取引法（訪問購入）と、市町村の一般廃棄物処理業の許可</td></tr>
+<tr><th>本稿の章</th><td data-label="買取専門店">第 2 章</td><td data-label="質屋">第 3 章</td><td data-label="電話勧誘型の回収業">第 4 章・第 5 章</td></tr>
+</tbody>
+</table>
+
+<h3 id="sec1-2">1.2 成り立つ条件を四つに分ける</h3>
+<p>商売が続くには、次の四つのうち、いくつかが揃う必要がある。これは本稿が三つの商売を比べるために立てた見立てで、出典のある定義ではない。第 7 章で、三つの商売を四つの条件に当てはめ直す。</p>
+<ul>
+<li><strong>仕入れ値が低い</strong><br>客から買う（貸す）値段が、出口の値段より十分に安い。</li>
+<li><strong>出口が決まっている</strong><br>買った物を、短い日数で現金に戻せる売り先がある。</li>
+<li><strong>固定費が小さい</strong><br>大きな店舗や在庫を持たずに回せる。</li>
+<li><strong>客が比べない、または断れない</strong><br>ほかの店と値段を比べる機会が少なく、客の交渉力が弱い。</li>
+</ul>
+
+<h2 id="sec2">2. 買取専門店――店で待つ商売</h2>
+
+<h3 id="sec2-1">2.1 増えた理由</h3>
+<p>買取専門店が増えた背景には、売りたい人の増加、売り先の広がり、開業のしやすさの三つがある。</p>
+<ul>
+<li><strong>売りたい人が増えた</strong><br>田中貴金属の国内小売価格は、 2026 年 1 月末に 1 グラム 30,248 円（税込）の史上最高値を付けた。直後に約 20% 急落したが、 3 月には 3 万円前後へ戻っている <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。壊れたネックレスや片方だけのピアスでも、金なら重さに応じた値が付く。物価高で中古品を選ぶ人が増え、手持ちの品を現金に換えたい需要も高まった <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。国内のリユース市場は 2024 年に約 3.3 兆円で、 15 年連続で拡大した（リユース経済新聞社の推計） <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。推計の機関によって金額は異なるので、傾向をみる目安にとどめる。</li>
+<li><strong>売り先が広がった</strong><br>円安で、日本の中古ブランド品や貴金属は海外から見て割安になった。訪日客や海外の業者が買い求め、買取店にとって「高く売れる出口」が増えた <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。大手の中には、香港・中国・北米・ ASEAN に販路を広げる企業もある <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。</li>
+<li><strong>開業しやすくなった</strong><br>「急に」増えたように見える大きな理由は、フランチャイズ（ FC ）の広がりである。本部が査定の相談と研修を用意し、 AI による真贋判定や、貴金属を壊さずに成分を測る分析装置も使える。専門知識が乏しくても開業しやすい。大きな売り場や設備が要らず、少人数の小型店舗で回せるため、空き区画を埋めたい商業施設とも相性がよい <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> 。</li>
+</ul>
+<div class="point"><p>伸び方の例として、「おたからや」は 2014 年の 360 店から 2022 年 1 月の 1,227 店、 2025 年 12 月の約 1,630 店へ増えた <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。「買取大吉」は 2025 年 12 月 2 日時点で 1,623 店で、うち FC が 1,436 店（約 88% ）である <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。</p></div>
+
+<h3 id="sec2-2">2.2 収益の仕組み</h3>
+<p>売上の中心は、客から買った値段と、それを売った値段の差（粗利）である。金なら、その日の相場から手数料分を引いた価格で買い、相場に近い価格で売る。ブランド品なら、業者間の取引相場から利幅と手数料を引いた額を査定額にする。</p>
+<p>大事なのは、買取店の多くが「客に売る店」ではなく、<mark>「仕入れ専門の窓口」</mark>だという点である。買った物は別の場所で売る。</p>
+
+<figure>
+<svg viewBox="0 0 480 372" role="img" aria-label="お客さんから買取店、本部や自社の販路を経て、業者間市場、精錬業者、海外の業者へ品物が流れる図">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="f-ink" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="f-gray s-accent" x="100" y="8" width="280" height="50" rx="12"/>
+<text class="t" x="240" y="40" text-anchor="middle">お客さん（売りたい人）</text>
+<line class="s-ink" x1="240" y1="60" x2="240" y2="100" marker-end="url(#ah)"/>
+<text class="t" x="256" y="86">品物を渡す</text>
+<rect class="f-yellow s-ink" x="100" y="104" width="280" height="66" rx="12"/>
+<text class="t" x="240" y="132" text-anchor="middle">買取店（加盟店）</text>
+<text class="t" x="240" y="158" text-anchor="middle">買値＝相場−利幅</text>
+<line class="s-ink" x1="240" y1="172" x2="240" y2="212" marker-end="url(#ah)"/>
+<text class="t" x="256" y="198">まとめて出荷</text>
+<rect class="f-gray s-rule" x="100" y="216" width="280" height="50" rx="12"/>
+<text class="t" x="240" y="248" text-anchor="middle">本部・自社の販路</text>
+<line class="s-ink" x1="240" y1="268" x2="80" y2="306" marker-end="url(#ah)"/>
+<line class="s-ink" x1="240" y1="268" x2="240" y2="306" marker-end="url(#ah)"/>
+<line class="s-ink" x1="240" y1="268" x2="400" y2="306" marker-end="url(#ah)"/>
+<rect class="f-white s-rule" x="10" y="310" width="140" height="50" rx="12"/>
+<text class="t" x="80" y="341" text-anchor="middle">業者間市場</text>
+<rect class="f-white s-rule" x="170" y="310" width="140" height="50" rx="12"/>
+<text class="t" x="240" y="341" text-anchor="middle">精錬業者</text>
+<rect class="f-white s-rule" x="330" y="310" width="140" height="50" rx="12"/>
+<text class="t" x="400" y="341" text-anchor="middle">海外の業者</text>
+</svg>
+<figcaption><span class="cap">図 1 : 買取専門店が買い取った品物の流れ</span>店頭で客に売るのは、一部の大手や状態のよい品に限られる。</figcaption>
+</figure>
+
+<table class="cardrow">
+<caption>主な売り先</caption>
+<thead><tr><th>売り先</th><th>主に流れる物</th><th>特徴</th></tr></thead>
+<tbody>
+<tr><th>業者間オークション（古物市場）</th><td data-label="主に流れる物">ブランド品、時計、ジュエリー、家電など</td><td data-label="特徴">古物商どうしが売り買いする市場。出品すれば短期間で現金にできる <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup> 。</td></tr>
+<tr><th>地金商・精錬業者</th><td data-label="主に流れる物">金・プラチナの製品</td><td data-label="特徴">溶かして地金に戻すので、デザインや傷は関係ない。相場に連動した価格で売れる。</td></tr>
+<tr><th>海外の業者・バイヤー</th><td data-label="主に流れる物">ブランド品、時計、カメラなど</td><td data-label="特徴">円安で、国内より高く売れることがある <sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup> 。</td></tr>
+<tr><th>自社の店舗・ EC サイト</th><td data-label="主に流れる物">状態のよい品、人気の品</td><td data-label="特徴">小売まで自社でやれば利幅は大きいが、在庫と手間がかかる。大手チェーンの販路。</td></tr>
+<tr><th>FC 本部</th><td data-label="主に流れる物">加盟店が買い取った品全般</td><td data-label="特徴">チェーンによっては、本部が加盟店の仕入れ品を買い取る。加盟店の在庫リスクはさらに小さくなる <sup id="fnref-2-6"><a href="#ref-2">[2]</a></sup> 。</td></tr>
+</tbody>
+</table>
+
+<p>出口が決まっていて、買った物を早く現金に戻せるため、売れ残りの心配が小さい <sup id="fnref-2-7"><a href="#ref-2">[2]</a></sup> 。 1 件あたりの利幅は小さくても、「買う → 数日で売る → また買う」を繰り返して資金を回せば、利益が積み上がる。在庫を持たないから、小さな店で回る。</p>
+<div class="caution"><p>金は相場に連動して値が付くので、出口は確実である。ただし、相場は動く。 2026 年 1 月末の最高値の直後に約 20% 急落した例 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> のように、買ってから売るまでが長いほど、相場変動のリスクを負う。回転の速さは、利益だけでなく安全にも効く。</p></div>
+
+<p>FC チェーンでは、稼ぎ手は加盟店だけではない。一般的な FC の仕組みとして、本部は次の収入を得る。</p>
+<ul>
+<li>加盟金・研修費などの、開業時の収入</li>
+<li>毎月のロイヤリティ（定額、または売上・粗利に応じた額）</li>
+<li>加盟店から集めた品を、まとめて有利な条件で売りさばく差益</li>
+</ul>
+<p>店舗が増えるほど、本部の収入も集まる品の量も増える。大手が出店を急ぐのは、このためだと考えられる。ただし、加盟金やロイヤリティの具体額は、公式の資料から確認できなかった。本部ごとに異なり、資料請求などで確かめる必要がある。</p>
+<p>売り場も在庫も小さい代わりに、大きな費用になるのが集客である。買取店は、売りたい物がある人が来ないと仕入れができない。大手が大量の広告を打てることが、資金力の差になっている <sup id="fnref-2-8"><a href="#ref-2">[2]</a></sup> 。人通りの多い場所に小さな店を構えるのも、看板そのものが広告になるからだと考えられる。</p>
+
+<h3 id="sec2-3">2.3 主な FC チェーンの規模と収益</h3>
+<p>買取専門店で FC を展開する主な企業とブランドを、確認できた範囲で並べる。数字は出典と時点が揃っていない。</p>
+
+<div class="caution"><p>店舗数には、海外・催事・出店待機を含む数え方がある。売上高は、会社単体の値か、加盟店を含む全店売上かが、出典から読み取れないものがある。たとえば「おたからや」の売上は、 989 億円（ 2025 年 6 月期） <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> と 2,112 億円（ 27 期） <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> で 2 倍を超えて開く。この差の理由は確認できていない。順位や規模の比較には使わず、各社の公式資料で確かめてから使うこと。</p></div>
+
+<table class="cardrow">
+<caption>大手のブランドと、上場する関連企業</caption>
+<thead><tr><th>ブランド（運営会社）</th><th>店舗数（時点）</th><th>売上高</th><th>備考</th></tr></thead>
+<tbody>
+<tr><th>買取大吉<br>（エンパワー）</th><td data-label="店舗数（時点）">直営 187 + FC 1,436 = 1,623 店（ 2025 年 12 月 2 日） <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup> 。 2026 年秋には 2,200 店前後とする比較記事がある <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> が、数字は一定しない。</td><td data-label="売上高">464.7 億円（ 2023 年 9 月期）→ 810.1 億円（ 2024 年 9 月期）→ 977.6 億円（ 2025 年 9 月期） <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></td><td data-label="備考">店舗の約 88% が FC 。売上は会社の値で、加盟店の売上を含むかは確認できていない。</td></tr>
+<tr><th>おたからや<br>（いーふらん）</th><td data-label="店舗数（時点）">直営 410 （催事・海外含む） + 加盟約 1,220 = 約 1,630 店（ 2025 年 12 月） <sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup> 。会社は 2026 年 7 月に「世界 1,930 店舗突破」と発表 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。</td><td data-label="売上高">989 億円（ 2025 年 6 月期） <sup id="fnref-5-4"><a href="#ref-5">[5]</a></sup> 。会社概要は 2,112 億円（ 27 期） <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 、プレスリリースは 2,030 億円（取材時点） <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup> 。</td><td data-label="備考">『リユース経済新聞』の 2026 年のランキングで 3 位（前年は 4 位） <sup id="fnref-10-3"><a href="#ref-10">[10]</a></sup> 。売上の定義は上の注意を参照。</td></tr>
+<tr><th>大黒屋<br>（大黒屋ホールディングス）</th><td data-label="店舗数（時点）">285 店（ 2026 年 8 月） <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup></td><td data-label="売上高">連結 114.7 億円（ 2026 年 3 月期）。営業損失 6.5 億円 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup></td><td data-label="備考">直営と FC の内訳は確認できていない。</td></tr>
+<tr><th>買取王国<br>（買取王国）</th><td data-label="店舗数（時点）">87 店、うち FC 7 店（ 2026 年 4 月 10 日） <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup></td><td data-label="売上高">約 93 億円（ 2026 年 2 月期） <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup></td><td data-label="備考">上場企業。 FC は少数で、直営が中心。</td></tr>
+</tbody>
+</table>
+
+<table class="cardrow">
+<caption>売上高を確認できなかった中堅ブランド</caption>
+<thead><tr><th>ブランド</th><th>運営会社</th><th>店舗数（時点）</th></tr></thead>
+<tbody>
+<tr><th>エコリング</th><td data-label="運営会社">エコリング</td><td data-label="店舗数（時点）">341 店（ 2026 年 6 月 1 日） <sup id="fnref-8-3"><a href="#ref-8">[8]</a></sup></td></tr>
+<tr><th>WAKABA</th><td data-label="運営会社">フォーナイン</td><td data-label="店舗数（時点）">274 店以上（ 2026 年 1 月） <sup id="fnref-8-4"><a href="#ref-8">[8]</a></sup></td></tr>
+<tr><th>売るナビ</th><td data-label="運営会社">MTC</td><td data-label="店舗数（時点）">213 店（ 2026 年 1 月） <sup id="fnref-8-5"><a href="#ref-8">[8]</a></sup></td></tr>
+<tr><th>こやし屋</th><td data-label="運営会社">トリアイナ</td><td data-label="店舗数（時点）">206 店以上（ 2026 年 1 月） <sup id="fnref-8-6"><a href="#ref-8">[8]</a></sup></td></tr>
+<tr><th>さすがや</th><td data-label="運営会社">さすがや</td><td data-label="店舗数（時点）">133 店（ 2026 年 7 月） <sup id="fnref-8-7"><a href="#ref-8">[8]</a></sup></td></tr>
+<tr><th>いくらや</th><td data-label="運営会社">エニワン</td><td data-label="店舗数（時点）">98 店以上（ 2026 年 1 月） <sup id="fnref-8-8"><a href="#ref-8">[8]</a></sup></td></tr>
+<tr><th>キングラム</th><td data-label="運営会社">ベストバイ</td><td data-label="店舗数（時点）">95 店以上（ 2026 年 1 月） <sup id="fnref-8-9"><a href="#ref-8">[8]</a></sup></td></tr>
+<tr><th>質屋かんてい局</th><td data-label="運営会社">FTC</td><td data-label="店舗数（時点）">71 店以上（ 2026 年 1 月） <sup id="fnref-8-10"><a href="#ref-8">[8]</a></sup></td></tr>
+</tbody>
+</table>
+<p>参考として、買取専門店ではなく総合リユースの最大手であるセカンドストリート（ゲオホールディングスグループ）は、東京商工リサーチの調査対象 251 社の首位だった。売上高は 1,161.8 億円である（ 2025 年 3 月〜 2026 年 2 月期） <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。</p>
+
+<h2 id="sec3">3. 質屋――貸す商売</h2>
+
+<h3 id="sec3-1">3.1 数の変化と、減った理由</h3>
+<p>質屋は、 1950 〜 60 年代に全国で 2 万軒を超えていた <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。警察庁の統計で、 2017 年に営業許可を受けていた質屋は全国で 2,865 件だった。前年から 147 件が廃業し、約 60 年で規模は 8 割縮んだ <sup id="fnref-14-2"><a href="#ref-14">[14]</a></sup> 。全国質屋組合連合会（全質連）は、加盟店を「約 2,000 店」とする <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。これは加盟数で、全国の総数ではない。最新の全国の許可件数は、確認できなかった。</p>
+<ol>
+<li><strong>借りる手段が増えた</strong><br>日経 xtech は、消費者金融やカードローンなど借金の手段が多様化したことを、減少の理由に挙げる <sup id="fnref-14-3"><a href="#ref-14">[14]</a></sup> 。質屋は、品物を預けないと借りられない。品物が要らず、速く借りられる手段が広がるほど、質屋に行く理由は薄れる。</li>
+<li><strong>物を手放す手段が増えた（推測）</strong><br>品物を売る側の選択肢として、買取専門店、リサイクルショップ、フリマアプリが広がった。「預けて借りる」より「売って現金にする」ほうが簡単な場面が増えたと考えられる。この点は、出典を確認していない。</li>
+<li><strong>業態が変わった（推測）</strong><br>質屋は買取サービスと質入れの両方を行う業種で <sup id="fnref-15-2"><a href="#ref-15">[15]</a></sup> 、看板だけでは買取店と区別がつきにくい。「質屋」の名で見かけなくなったことと、店そのものが消えたことは、完全には一致しない可能性がある。</li>
+</ol>
+<div class="point"><p>買取専門店の増加と質屋の減少は、「持ち物を現金に換えたい」という同じ需要に対する、応え方の交代だと見ることができる。質屋は「貸す」、買取店は「買う」。ただし、これは本稿の解釈であり、両者の増減の因果関係を示す資料は確認できていない。</p></div>
+
+<h3 id="sec3-2">3.2 質屋と買取専門店の違い</h3>
+<table class="cardrow">
+<thead><tr><th>項目</th><th>質屋</th><th>買取専門店</th></tr></thead>
+<tbody>
+<tr><th>取引の性格</th><td data-label="質屋">品物（質草）を預けて、お金を借りる。担保つきの貸付</td><td data-label="買取専門店">品物を売る売買。所有権は店に移る</td></tr>
+<tr><th>品物の行方</th><td data-label="質屋">期限内に元金と質料を払えば、取り戻せる。払わなければ品物は店のものになる（流質）。流質期限は、質契約の成立から 3 か月以上とされる <sup id="fnref-15-3"><a href="#ref-15">[15]</a></sup></td><td data-label="買取専門店">売った品物は、原則として戻らない</td></tr>
+<tr><th>費用</th><td data-label="質屋">質料（利息に当たる）。質屋営業法の上限は年 109.5% とされ、店頭の表示は月利で 0.95 〜 8% の例がある。質草の保管料を含むので、貸金業者の金利より高く見える <sup id="fnref-15-4"><a href="#ref-15">[15]</a></sup></td><td data-label="買取専門店">利息はない。代わりに、買値が相場より低く抑えられる（店の利幅）</td></tr>
+<tr><th>返済</th><td data-label="質屋">借りた金を返さなくても、質草を手放せばよい。審査はなく、品物の価値で貸す <sup id="fnref-15-5"><a href="#ref-15">[15]</a></sup></td><td data-label="買取専門店">借金ではないので、返済はない。売った時点で取引は終わる</td></tr>
+<tr><th>主な法律</th><td data-label="質屋">質屋営業法（都道府県公安委員会の許可）と古物営業法 <sup id="fnref-15-6"><a href="#ref-15">[15]</a></sup> 。貸金業者とは別の法律で規制される</td><td data-label="買取専門店">古物営業法（古物商の許可）</td></tr>
+<tr><th>店の収益</th><td data-label="質屋">質料と、流質した品物の販売</td><td data-label="買取専門店">買値と売値の差</td></tr>
+<tr><th>店の数の目安</th><td data-label="質屋">2,865 件（ 2017 年） <sup id="fnref-14-4"><a href="#ref-14">[14]</a></sup></td><td data-label="買取専門店">買取大吉だけで 1,623 店（ 2025 年 12 月） <sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup></td></tr>
+</tbody>
+</table>
+<p>質料の上限と流質期限は、価格 .com マガジンの解説による。質屋営業法の条文そのものは確認できなかったので、数字を使う前に最新の条文を見ること。</p>
+<div class="box">
+<strong>要するに、どこが違うか</strong><br>質屋は、品物を担保にした「お金を貸す商売」で、戻せる可能性が残る。買取専門店は、品物を買い取る「仕入れの商売」で、売ったら終わりである。借りたいのか、売りたいのかで、選ぶ店が変わる。迷う品物は、まず買取価格を調べてから、質入れという選択肢も比べるとよい。
+</div>
+
+<h2 id="sec4">4. 電話勧誘型の回収業――訪ねて行く商売</h2>
+<p>ここまでの二つは、客が店に来る商売だった。この章と次の章では、不特定多数の固定電話などに電話をかけ、「不用品を回収・買い取りする」と持ちかけて、軽トラックで客の家へ出向く型を扱う。なぜ採算が合うのかを、公表された資料から読み解く。</p>
+<div class="caution"><p>軽トラックと電話を使う回収業のすべてが、問題のある業者というわけではない。許可を得て回収料と再販で稼ぐ業者は多い <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。本稿が扱うのは、国民生活センターや自治体が注意を呼びかけている型である。業者の収益を直接示す資料は確認できず、仕組みは公表された事例からの推論である。</p></div>
+
+<h3 id="sec4-1">4.1 行政が注意を呼びかけている流れ</h3>
+<p>流山市は、「粗大ごみや不用品を安く回収する」という電話勧誘を承諾したところ、来訪した業者に居座られ、家の中を物色されて、強引に買い取られたという相談を紹介している <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。国民生活センターの事例も、同じ形をとる。相談事例に共通する流れは、次のとおりである。</p>
+<ol class="steps">
+<li><strong>電話で訪問の承諾を得る</strong>「不用品を安く回収する」と電話をかける。「不用品を買い取って、貧しい国に寄付する」と話し、断りにくくした例もある <sup id="fnref-18-2"><a href="#ref-18">[18]</a></sup> <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。</li>
+<li><strong>軽トラックで訪ねる</strong>流山市は、注意すべき業者として、電話で勧誘する業者と、軽トラックで廃品回収をする業者を挙げる <sup id="fnref-18-3"><a href="#ref-18">[18]</a></sup> 。</li>
+<li><strong>「ほかに貴金属はないか」と持ちかける</strong>皿だけを売るはずが、売るつもりのない貴金属まで買い取られた例がある。とにかく家に上がろうとする、断ってもしつこく居座る、という事例もある <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 。</li>
+<li><strong>貴金属を安く買い取る</strong>二束三文で貴金属を買い取られた例がある。業者名や買い取る物品の種類を告げない、物品名や価格を書いた書面を渡さない、という問題が指摘されている <sup id="fnref-20-2"><a href="#ref-20">[20]</a></sup> 。</li>
+<li><strong>品物を持ち去る</strong>金のネックレスやダイヤの指輪が、目を離した隙になくなった、という相談もある <sup id="fnref-19-2"><a href="#ref-19">[19]</a></sup> 。クーリング・オフで返品されても、指輪が足りなかった例がある <sup id="fnref-20-3"><a href="#ref-20">[20]</a></sup> 。</li>
+</ol>
+
+<h3 id="sec4-2">4.2 稼ぎの柱は三つ</h3>
+<p>ダイヤモンド・オンラインは、不用品回収業の収益を、二つに整理する。お金をもらって引き取り廃棄すること、無償で（あるいは金を払って）引き取って転売することである <sup id="fnref-17-2"><a href="#ref-17">[17]</a></sup> 。これに、相談事例から見える貴金属の買い取りを加えると、柱は三つになる。</p>
+<table class="cards">
+<caption>電話勧誘型の回収業の稼ぎの柱</caption>
+<thead><tr><th>柱</th><th>中身</th><th>根拠と限界</th></tr></thead>
+<tbody>
+<tr><td data-label="柱">回収料</td><td data-label="中身">不用品を引き取る対価。見積より高い額を、荷物を積んだあとに請求する例がある</td><td data-label="根拠と限界">ダイヤモンド・オンラインが、許可のない業者による詐欺的な請求を指摘する <sup id="fnref-17-3"><a href="#ref-17">[17]</a></sup> 。家庭の廃棄物の回収には、市町村の許可が要る <sup id="fnref-18-4"><a href="#ref-18">[18]</a></sup> 。</td></tr>
+<tr><td data-label="柱">再販とスクラップ</td><td data-label="中身">引き取った物を転売し、金属を売る</td><td data-label="根拠と限界">海外転売の需要は、かつてほど旺盛でない。すべてを無料で回収して採算が合うほどではない、と同記事は述べる <sup id="fnref-17-4"><a href="#ref-17">[17]</a></sup> 。</td></tr>
+<tr><td data-label="柱">貴金属などの買い取り</td><td data-label="中身">回収の場で持ちかけて安く買い、転売する</td><td data-label="根拠と限界">相談事例から読み取れる柱で、金額を示す資料はない（推測）。</td></tr>
+</tbody>
+</table>
+
+<h3 id="sec4-3">4.3 なぜ成り立つか（ 1 ）――貴金属が採算を決める</h3>
+<p>回収と再販だけでは、 1 件ごとの訪問に見合う利益が出にくい。前の表のとおり、再販は、すべてを無料で引き取って採算が合うほどではないからである。だとすると、訪問を利益に変える品物が要る。相談事例で、不用品の話が入口になり、本命が貴金属に移っていることは、この読みと合う。入口の品物は、客を家に入れる口実の役割を持つと読める（推測）。</p>
+<p>貴金属は、小さく軽いのに価値が高い。金には相場があり、出口が確実である。 1 回の訪問で、軽トラックの荷台の不用品より、ポケットに入る指輪のほうが大きく稼げる、という計算が成り立つ。下の表は、その差を示す仮の試算である。</p>
+
+<table class="cards">
+<caption>金のネックレス（純金換算で 10 グラム）を買い取る場合の仮の試算</caption>
+<thead><tr><th>買値の割合</th><th>客への支払い</th><th>相場で転売できた場合の差額</th></tr></thead>
+<tbody>
+<tr><td data-label="買値の割合">相場の 9 割</td><td data-label="客への支払い">約 27 万円</td><td data-label="相場で転売できた場合の差額">約 3 万円</td></tr>
+<tr><td data-label="買値の割合">相場の 5 割</td><td data-label="客への支払い">約 15 万円</td><td data-label="相場で転売できた場合の差額">約 15 万円</td></tr>
+<tr><td data-label="買値の割合">相場の 2 割</td><td data-label="客への支払い">約 6 万円</td><td data-label="相場で転売できた場合の差額">約 24 万円</td></tr>
+</tbody>
+</table>
+<p>金の相場を 1 グラム 3 万円前後とした <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 。 10 グラムの市場価値は約 30 万円になる。買値の割合は、説明のために置いた仮定で、実際の取引で確認した値ではない。転売の手数料と品位の違い（ 18 金など）は考えていない。訪問 1 回の燃料費と人件費は、資料がなく含めていない。</p>
+
+<p>この表が示すのは、買値を相場から離すほど、 1 件の差額が大きくなるという算術である。店で待つ買取専門店は、複数の店の査定を比べられるので、買値が相場に近づきやすいと考えられる（推測）。客の家では、比べる相手がいない。仕入れ値の低さと、客が比べないという二つの条件が、ここで同時に満たされる。</p>
+<div class="point"><p>電話勧誘型の回収業が成り立つ鍵は、不用品の回収そのものより、回収を口実に家へ入り、貴金属を安く仕入れる点にある。これは相談事例からの推論で、業者の収益を直接示す資料は確認できていない。</p></div>
+
+<h3 id="sec4-4">4.4 なぜ成り立つか（ 2 ）――電話を使う理由と、費用の小ささ</h3>
+<p>電話をかけて約束を取る方法は、固定費がごく小さい。店舗が要らず、軽トラック 1 台と電話があれば始められる。ダイヤモンド・オンラインも、軽トラックの移動型ビジネスは固定費を削減でき、個人でも高収益な事業を築ける、と述べる <sup id="fnref-17-5"><a href="#ref-17">[17]</a></sup> 。訪問先を事前に決められるので、当てのない巡回より、燃料と時間の無駄も減ると考えられる（推測）。</p>
+<p>固定電話を選ぶ理由を述べた公的な資料は、確認できなかった。ただし、相談の当事者は偏っている。 2023 年の国民生活センターは、訪問購入の相談で、契約当事者が 60 歳以上の割合が全体の 8 割近くを占めるとした <sup id="fnref-20-4"><a href="#ref-20">[20]</a></sup> 。 2024 年には、犯罪まがいの事例の当事者が主に 80 歳以上の女性だとした <sup id="fnref-19-3"><a href="#ref-19">[19]</a></sup> 。高齢の世帯との相性が、固定電話に電話をかける理由の一つだと推測できるが、確かめる資料はない。</p>
+
+<h2 id="sec5">5. 電話勧誘型が成り立つ、法の隙間と客の事情</h2>
+<p>貴金属を安く仕入れる商売が、なぜ規制をくぐって回るのか。規制の中身と、現場で守られない理由を見る。</p>
+
+<h3 id="sec5-1">5.1 規制はあるが、入口が空いている</h3>
+<ul>
+<li><strong>電話の勧誘そのものは、禁止されていない</strong><br>東京くらし WEB は、「飛び込み勧誘」は禁止だが、勧誘のための電話をかけることは禁止されていない、と説明する。事業者は、消費者の同意を得てから訪問しなければならない <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 。</li>
+<li><strong>入口の品物の多くは、訪問購入の規制の外にある</strong><br>自動車（二輪を除く）、家具、家電（洗濯機・冷蔵庫など）、本・ CD ・ DVD ・ゲームソフト、有価証券は、訪問購入の適用除外である <sup id="fnref-21-2"><a href="#ref-21">[21]</a></sup> 。不用品と聞いて思い浮かぶ品の多くが、この除外に当たる。</li>
+<li><strong>貴金属は規制の対象である</strong><br>貴金属の強引な買い取りの被害が増えたことが、規制のきっかけだった <sup id="fnref-21-3"><a href="#ref-21">[21]</a></sup> 。承諾を得た品物と異なる貴金属の勧誘は、不招請勧誘として禁止される。消費者が電話で同意した内容が「呉服の買い取り」「見積依頼」でも、同意と異なる貴金属の勧誘は禁止である <sup id="fnref-21-4"><a href="#ref-21">[21]</a></sup> 。</li>
+</ul>
+<p>つまり、入口（電話と不用品の回収）は規制が緩く、本命（貴金属）は規制が厳しい。規制が厳しい部分は、客の家の中という、第三者のいない場で行われる。</p>
+
+<h3 id="sec5-2">5.2 訪問購入に課される主なルール</h3>
+<table class="cards">
+<caption>訪問購入に課される主なルール（特定商取引法）</caption>
+<thead><tr><th>ルール</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td data-label="ルール">事業者名などの明示</td><td data-label="内容">勧誘に先立って、事業者の氏名（名称）、勧誘の目的、買い取る物品の種類を告げる <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 。</td></tr>
+<tr><td data-label="ルール">不招請勧誘の禁止</td><td data-label="内容">勧誘の要請をしていない者に、自宅で勧誘したり、勧誘を受ける意思を確認したりしてはいけない <sup id="fnref-22-2"><a href="#ref-22">[22]</a></sup> 。</td></tr>
+<tr><td data-label="ルール">再勧誘の禁止</td><td data-label="内容">契約する意思がないと示した相手を、その場で勧誘し続けることも、あとで改めて勧誘することも禁止される <sup id="fnref-22-3"><a href="#ref-22">[22]</a></sup> 。</td></tr>
+<tr><td data-label="ルール">書面の交付</td><td data-label="内容">申込みを受けたときと契約したときに、物品の種類、購入価格、クーリング・オフの事項などを書いた書面を渡す <sup id="fnref-22-4"><a href="#ref-22">[22]</a></sup> 。</td></tr>
+<tr><td data-label="ルール">クーリング・オフ</td><td data-label="内容">法定の書面を受け取った日から 8 日以内なら、書面か電磁的記録で、申込みの撤回や契約の解除ができる <sup id="fnref-22-5"><a href="#ref-22">[22]</a></sup> 。</td></tr>
+<tr><td data-label="ルール">物品の引渡しの拒絶</td><td data-label="内容">クーリング・オフ期間内は、物品の引渡しを拒める。事業者は、そのことを客に告げなければならない <sup id="fnref-22-6"><a href="#ref-22">[22]</a></sup> 。</td></tr>
+</tbody>
+</table>
+<p>相談事例の問題点は、これらがほぼそのまま破られた形になっている。業者名や物品の種類を告げず、書面を渡さず、クーリング・オフ期間中は物品の引渡しを拒める旨も伝えていない <sup id="fnref-20-5"><a href="#ref-20">[20]</a></sup> 。ルールがあっても、現場の一対一の場面で守られなければ、客は気づけない。</p>
+
+<h3 id="sec5-3">5.3 客の事情が、商売を支える</h3>
+<ul>
+<li><strong>断りにくくされる</strong><br>国民生活センターは、消費者の親切心に訴えかけるなどして断りにくくした上で勧誘する点を、問題として挙げる <sup id="fnref-19-4"><a href="#ref-19">[19]</a></sup> 。</li>
+<li><strong>判断力の低下を狙う形になる</strong><br>一人暮らしの認知症の母親が、記念硬貨を安値で買い取られていた例がある <sup id="fnref-19-5"><a href="#ref-19">[19]</a></sup> 。</li>
+<li><strong>取り戻しにくい</strong><br>品物は、引き渡してしまうと手元にない。クーリング・オフで返品されても、一部が足りなかった例がある <sup id="fnref-20-6"><a href="#ref-20">[20]</a></sup> 。</li>
+</ul>
+
+<h3 id="sec5-4">5.4 限界とリスク</h3>
+<p>この型が、安定して儲かる商売だとは言えない。理由は三つある。</p>
+<ol>
+<li><strong>出口の旨味が薄れた</strong><br>海外転売の需要は、他国が豊かになった関係で、かつてほど旺盛でない。すべてを無料で回収しても採算が合うほどではない <sup id="fnref-17-6"><a href="#ref-17">[17]</a></sup> 。</li>
+<li><strong>許可が要る</strong><br>家庭の廃棄物を収集・運搬・処分するには、市町村の一般廃棄物処理業の許可が要る。無許可の事業者は違法である <sup id="fnref-18-5"><a href="#ref-18">[18]</a></sup> 。</li>
+<li><strong>行政処分がある</strong><br>2026 年 8 月、九州経済産業局は、福岡市の訪問購入業者 3 社に、勧誘・申込受付・契約締結を 9 か月間停止するよう命じた。 3 社の代表取締役にも、同期間、同じ範囲の業務を新たに始めることの禁止を命じている <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 。これは宝石・貴金属・時計などを購入する業者への処分で、不用品回収と組み合わせた型かどうかは、公表ページから読み取れない。</li>
+</ol>
+
+<h2 id="sec6">6. 身を守る方法と、業界の現状</h2>
+
+<h3 id="sec6-1">6.1 電話や訪問を受けたとき</h3>
+<p>国民生活センターのアドバイスを、順に並べる。</p>
+<ol class="steps">
+<li><strong>電話では、安易に訪問を承諾しない</strong>承諾した内容と異なる勧誘は禁止されているが、守られるとは限らない <sup id="fnref-20-7"><a href="#ref-20">[20]</a></sup> <sup id="fnref-19-6"><a href="#ref-19">[19]</a></sup> 。</li>
+<li><strong>突然訪ねてきた業者は、家に入れない</strong>購入業者を家に入れないことが、最も確実である <sup id="fnref-19-7"><a href="#ref-19">[19]</a></sup> 。</li>
+<li><strong>承諾する場合も、一人で対応しない</strong>事前に、業者の名称と、買い取る物品の対象を確かめる <sup id="fnref-20-8"><a href="#ref-20">[20]</a></sup> <sup id="fnref-19-8"><a href="#ref-19">[19]</a></sup> 。</li>
+<li><strong>承諾していない貴金属を迫られたら、きっぱり断る</strong>交付された書面を確かめる。クーリング・オフ期間内は、物品の引渡しを拒める <sup id="fnref-20-9"><a href="#ref-20">[20]</a></sup> 。</li>
+<li class="goal"><strong>困ったら相談する</strong>消費者ホットライン 188 で、最寄りの消費生活センターにつながる。緊急でない警察への相談は #9110 である <sup id="fnref-19-9"><a href="#ref-19">[19]</a></sup> 。家族やヘルパーからの相談も受け付けられる。</li>
+</ol>
+
+<h3 id="sec6-2">6.2 相談件数の推移</h3>
+<p>国民生活センターが集計する、訪問購入に関する年度別の相談件数は、次のとおりである。出典の時点が違う値を、続けて並べている。</p>
+<table class="cards">
+<caption>訪問購入に関する相談件数（ PIO-NET ）</caption>
+<thead><tr><th>年度</th><th>件数</th><th>集計の時点</th></tr></thead>
+<tbody>
+<tr><td data-label="年度">2018 年度</td><td data-label="件数">6,603 件</td><td data-label="集計の時点">2023 年 8 月 31 日 <sup id="fnref-20-10"><a href="#ref-20">[20]</a></sup></td></tr>
+<tr><td data-label="年度">2019 年度</td><td data-label="件数">5,220 件</td><td data-label="集計の時点">2023 年 8 月 31 日 <sup id="fnref-20-11"><a href="#ref-20">[20]</a></sup></td></tr>
+<tr><td data-label="年度">2020 年度</td><td data-label="件数">6,018 件</td><td data-label="集計の時点">2023 年 8 月 31 日 <sup id="fnref-20-12"><a href="#ref-20">[20]</a></sup></td></tr>
+<tr><td data-label="年度">2021 年度</td><td data-label="件数">6,924 件</td><td data-label="集計の時点">2023 年 8 月 31 日 <sup id="fnref-20-13"><a href="#ref-20">[20]</a></sup></td></tr>
+<tr><td data-label="年度">2022 年度</td><td data-label="件数">7,722 件</td><td data-label="集計の時点">2023 年 8 月 31 日 <sup id="fnref-20-14"><a href="#ref-20">[20]</a></sup></td></tr>
+<tr><td data-label="年度">2023 年度</td><td data-label="件数">8,623 件</td><td data-label="集計の時点">2026 年 5 月 31 日 <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup></td></tr>
+<tr><td data-label="年度">2024 年度</td><td data-label="件数">7,909 件</td><td data-label="集計の時点">2026 年 5 月 31 日 <sup id="fnref-24-2"><a href="#ref-24">[24]</a></sup></td></tr>
+<tr><td data-label="年度">2025 年度</td><td data-label="件数">7,523 件</td><td data-label="集計の時点">2026 年 5 月 31 日 <sup id="fnref-24-3"><a href="#ref-24">[24]</a></sup></td></tr>
+</tbody>
+</table>
+<p>件数には、特定商取引法の訪問購入に当たらないものが含まれ、消費生活センター等からの経由相談は含まれない <sup id="fnref-20-15"><a href="#ref-20">[20]</a></sup> 。数字は後から更新されるので、時点の違う値を厳密には比べられない。店頭買取ではなく、自宅への訪問型の相談である点にも注意する。</p>
+
+<h3 id="sec6-3">6.3 店の側の現状</h3>
+<ul>
+<li><strong>大手と中小の二極化</strong><br>東京商工リサーチの調査（ 2026 年 5 月発表、対象 251 社）では、売上高 100 億円以上の企業は 15 社で、 4 期前の 7 社から 2 倍以上に増えた。一方、 2025 年のリユース業の休廃業・解散は 122 件（前年比 29.7% 増）で、 10 年間で最多だった <sup id="fnref-13-2"><a href="#ref-13">[13]</a></sup> 。数えているのは企業で、店舗ではない。調査対象も、業界全体ではない。</li>
+<li><strong>比べない客が多い</strong><br>消費者庁の調査では、店頭買取を利用した人の 74.1% が、複数の店で査定額を比べていなかった <sup id="fnref-2-9"><a href="#ref-2">[2]</a></sup> 。比べられにくいことが買取店の利幅を支えている可能性があるが、これは推測である。</li>
+</ul>
+<p>訪問購入のクーリング・オフは、飛び込みの場合も、契約書面を受け取った日から 8 日以内なら、原則としてできる <sup id="fnref-2-10"><a href="#ref-2">[2]</a></sup> 。</p>
+
+<h2 id="sec7">7. まとめ――何が商売を成り立たせているか</h2>
+<p>1.2 で立てた四つの条件に、三つの商売を当てはめる。</p>
+<table class="cardrow">
+<caption>三つの商売の成り立ち</caption>
+<thead><tr><th>条件</th><th>買取専門店</th><th>質屋</th><th>電話勧誘型の回収業</th></tr></thead>
+<tbody>
+<tr><th>仕入れ値が低い</th><td data-label="買取専門店">相場から利幅と手数料を引いた値で買う。 1 件の利幅は小さい</td><td data-label="質屋">品物の価値をもとに貸す。質料が収益になる</td><td data-label="電話勧誘型の回収業">貴金属を、相場よりかなり安く買えるかが採算を分ける（推測）</td></tr>
+<tr><th>出口が決まっている</th><td data-label="買取専門店">業者間市場、精錬業者、海外、本部。数日で現金に戻る</td><td data-label="質屋">返済されなければ、流質した品物を売る</td><td data-label="電話勧誘型の回収業">貴金属は相場があり確実。再販は、かつてほど旨味がない</td></tr>
+<tr><th>固定費が小さい</th><td data-label="買取専門店">小型店舗と FC の支援で抑える。集客の広告費は大きい</td><td data-label="質屋">店舗と質草の保管が要る（推測）</td><td data-label="電話勧誘型の回収業">軽トラックと電話で始められる</td></tr>
+<tr><th>客が比べない、断れない</th><td data-label="買取専門店">店頭の客の 74.1% は比べない</td><td data-label="質屋">質屋を選ぶ客は、借りることが目的</td><td data-label="電話勧誘型の回収業">高齢の客が中心で、家の中で断りにくい</td></tr>
+</tbody>
+</table>
+<div class="box">
+<strong>なぜ成り立つか</strong><br>買取専門店は、出口の確かさと小さな店で、薄い利幅を回転で稼ぐ。質屋は、担保つきの貸付で、返済か流質かのどちらでも収益が出る。電話勧誘型の回収業は、不用品の回収を入口にして、貴金属を安く仕入れる点に、採算の核がある。三つ目だけが、客の側の事情（高齢、断りにくさ、比べる相手の不在）と、規制が現場で守られにくいことに、強く依存している。この依存が、行政の注意喚起と処分が続く理由だと考えられる。
+</div>
+
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> Business Insider Japan の金の売買に関する記事、 2026 年 3 月 10 日。田中貴金属の国内小売価格が 2026 年 1 月末に 30,248 円の史上最高値を付け、直後に約 20% 急落したと述べる。 <a href="https://www.businessinsider.jp/article/2603-5-key-points-to-remember-when-buying-and-selling-physical-gold/">Business Insider Japan</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <sup><a href="#fnref-2-5">e</a></sup> <sup><a href="#fnref-2-6">f</a></sup> <sup><a href="#fnref-2-7">g</a></sup> <sup><a href="#fnref-2-8">h</a></sup> <sup><a href="#fnref-2-9">i</a></sup> <sup><a href="#fnref-2-10">j</a></sup> J-CAST ニュース「なぜ『買取専門店』が不気味なほど増えているのか　素人でも簡単に開業できる買取ビジネスのカラクリ」、 2026 年 7 月。記事末尾に、引用元の確認ミスで一部を削除した旨の追記がある。 <a href="https://www.j-cast.com/2026/07/18516379.html?p=all">J-CAST ニュース</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> リユース経済新聞社『リユース市場データブック 2025 』の発刊を伝えるプレスリリース（ 2025 年 10 月）。 <a href="https://netshop.impress.co.jp/r/prtimes/items/000000005.000167741">ネットショップ担当者フォーラム（ PR TIMES 転載）</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> 日本貿易振興機構（ JETRO ）「インバウンドデータと AI を活用、日本型リユースの海外展開」地域・分析レポート、 2026 年 10 月 13 日。コメ兵ホールディングスへの取材に基づく。 <a href="https://www.jetro.go.jp/biz/areareports/2026/44569f34646f064b.html">JETRO 地域・分析レポート</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> <sup><a href="#fnref-5-3">c</a></sup> <sup><a href="#fnref-5-4">d</a></sup> Wikipedia 「いーふらん」。売上高 989 億円（ 2025 年 6 月期）、直営店 410 店（催事・海外含む）、加盟店約 1,220 店（ 2025 年 12 月現在）。過去の店舗数は 2014 年 360 店、 2020 年 900 店、 2022 年 1 月 1,227 店。個別の出典注記がない項目が多い二次資料。 <a href="https://ja.wikipedia.org/wiki/%E3%81%84%E3%83%BC%E3%81%B5%E3%82%89%E3%82%93">Wikipedia</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> <sup><a href="#fnref-6-3">c</a></sup> 『ビジネスチャンス』 2026 年 2 月号の抜粋「【エンパワー】買取 FC ナンバーワンの 1500 店舗超えを達成」、 2026 年 2 月 2 日掲載。直営 187 店・ FC 1,436 店の計 1,623 店（「 12 月 2 日時点」。年は記事にないため、掲載日から 2025 年と推定した）。 <a href="https://www.bc01.net/topinterview/enpower_202602/">ビジネスチャンス</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> 株式会社いーふらん 会社概要。売上高 2,112 億円（ 27 期）、従業員 2,236 名（ 2026 年 9 月 30 日時点）。決算月は記載がなく、店舗数の記載もない。 <a href="https://e-fran.jp/company/">いーふらん 会社概要</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> <sup><a href="#fnref-8-3">c</a></sup> <sup><a href="#fnref-8-4">d</a></sup> <sup><a href="#fnref-8-5">e</a></sup> <sup><a href="#fnref-8-6">f</a></sup> <sup><a href="#fnref-8-7">g</a></sup> <sup><a href="#fnref-8-8">h</a></sup> <sup><a href="#fnref-8-9">i</a></sup> <sup><a href="#fnref-8-10">j</a></sup> 買取フランチャイズの比較記事（ web-repo ）、 2026 年 9 月 2 日公開。各ブランドの店舗数と時点を一覧にした二次資料で、同じブランドでも記事内で数字が一定しない。 <a href="https://web-repo.jp/articles/1011">web-repo 比較記事</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> マイナビ 2028 の企業情報「株式会社エンパワー」。売上高は 2023 年 9 月期が 464 億 7,378 万円、 2024 年 9 月期が 810 億 765 万円、 2025 年 9 月期が 977 億 5,831 万円。同ページには店舗数 2,400 店ともあるが、ページの最終更新日（ 2026 年 5 月 1 日）と記載の時期が合わず、店舗数には使っていない。 <a href="https://job.mynavi.jp/28/pc/search/corp295635/outline.html">マイナビ 2028 企業情報</a></li>
+<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> <sup><a href="#fnref-10-3">c</a></sup> いーふらん プレスリリース「リユース売上ランキング 2026 にて初の TOP3 入り」、 2026 年 7 月 31 日。ランキングは『リユース経済新聞』 2026 年 7 月 25 日号。取材時点の売上高は 2,030 億円、店舗数は 1,780 店で、 7 月 28 日時点では「世界 1,930 店舗突破」とする。直営と FC の内訳は記載がない。 <a href="https://prtimes.jp/main/html/rd/p/000000302.000080252.html">PR TIMES</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> 大黒屋ホールディングス 2026 年 3 月期 決算短信（連結）、 2026 年 5 月 15 日。連結売上高 114 億 7,200 万円、営業損失 6 億 5,200 万円。 <a href="https://www2.jpx.co.jp/disc/69930/081220260515537665_tse-acedjpsm-69930-20260515369930-ixbrl.htm">決算短信</a></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> 買取王国 IR ニュース、 2026 年 4 月 9 日。 2026 年 4 月 10 日時点で 87 店（うち FC 7 店）、 2026 年 2 月期の売上高は約 93 億円。 PDF の本文を直接は読めず、検索結果の要約で確認した。 <a href="https://okoku.co.jp/company/ir/pdf/irnews_20260409.pdf">買取王国 IR</a></li>
+<li id="ref-13">^ <sup><a href="#fnref-13-1">a</a></sup> <sup><a href="#fnref-13-2">b</a></sup> 東京商工リサーチ「リユース業の売上高 100 億円以上の企業が 15 社」データインサイト、 2026 年 5 月 25 日発表。対象は 251 社（最新期は 2025 年 3 月期〜 2026 年 2 月期）。 <a href="https://www.tsr-net.co.jp/data/detail/1202885_1527.html">東京商工リサーチ</a></li>
+<li id="ref-14">^ <sup><a href="#fnref-14-1">a</a></sup> <sup><a href="#fnref-14-2">b</a></sup> <sup><a href="#fnref-14-3">c</a></sup> <sup><a href="#fnref-14-4">d</a></sup> 日経 xtech 「『質屋』はどこに消えた？シェア社会で我々が失うもの」、 2019 年 4 月 4 日。警察庁の統計として、 2017 年の営業許可は 2,865 件で前年から 147 件の廃業とする。 <a href="https://xtech.nikkei.com/atcl/nxt/column/18/00138/040200262/">日経 xtech</a></li>
+<li id="ref-15">^ <sup><a href="#fnref-15-1">a</a></sup> <sup><a href="#fnref-15-2">b</a></sup> <sup><a href="#fnref-15-3">c</a></sup> <sup><a href="#fnref-15-4">d</a></sup> <sup><a href="#fnref-15-5">e</a></sup> <sup><a href="#fnref-15-6">f</a></sup> 価格 .com マガジンの質屋の解説記事、 2019 年 4 月 21 日。質料の例は 2019 年 4 月 19 日時点の紹介店舗のもの。法令の原文ではなく、質屋営業法の条文は今回確認していない。 <a href="https://kakakumag.com/money/?id=13680">価格 .com マガジン</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> 全国質屋組合連合会（全質連）の公式サイト。「全国約 2,000 店の質屋さんを統括する」とする。加盟店の数であり、全国の質屋の総数ではない。 <a href="https://www.zenshichi.gr.jp/">全質連</a></li>
+<li id="ref-17">^ <sup><a href="#fnref-17-1">a</a></sup> <sup><a href="#fnref-17-2">b</a></sup> <sup><a href="#fnref-17-3">c</a></sup> <sup><a href="#fnref-17-4">d</a></sup> <sup><a href="#fnref-17-5">e</a></sup> <sup><a href="#fnref-17-6">f</a></sup> 坂口孝則「参入障壁が低いのになぜ儲かる？焼き芋と不用品回収に共通する軽トラビジネスの“仕組み”」ダイヤモンド・オンライン、 2025 年 9 月 5 日。 3 ページ目と 4 ページ目だけを読んだ。 <a href="https://diamond.jp/articles/-/371030">ダイヤモンド・オンライン</a></li>
+<li id="ref-18">^ <sup><a href="#fnref-18-1">a</a></sup> <sup><a href="#fnref-18-2">b</a></sup> <sup><a href="#fnref-18-3">c</a></sup> <sup><a href="#fnref-18-4">d</a></sup> <sup><a href="#fnref-18-5">e</a></sup> 流山市「『廃品回収』とあわせた『訪問買取り』にご注意を！」、 2021 年 9 月 29 日配信（ 2021 年 10 月 19 日更新）。 <a href="https://www.city.nagareyama.chiba.jp/life/1001891/1001935/1032358/1032380/1032388.html">流山市消費生活センター</a></li>
+<li id="ref-19">^ <sup><a href="#fnref-19-1">a</a></sup> <sup><a href="#fnref-19-2">b</a></sup> <sup><a href="#fnref-19-3">c</a></sup> <sup><a href="#fnref-19-4">d</a></sup> <sup><a href="#fnref-19-5">e</a></sup> <sup><a href="#fnref-19-6">f</a></sup> <sup><a href="#fnref-19-7">g</a></sup> <sup><a href="#fnref-19-8">h</a></sup> <sup><a href="#fnref-19-9">i</a></sup> 国民生活センター「きっかけは訪問購入？犯罪まがいの深刻なトラブルにご注意を！――大切な貴金属が持ち去られたなどの事例が寄せられています」、 2024 年 9 月 18 日公表。報告書の PDF 本文は読んでいない。 <a href="https://www.kokusen.go.jp/news/data/n-20240918_1.html">国民生活センター（ 2024 年）</a></li>
+<li id="ref-20">^ <sup><a href="#fnref-20-1">a</a></sup> <sup><a href="#fnref-20-2">b</a></sup> <sup><a href="#fnref-20-3">c</a></sup> <sup><a href="#fnref-20-4">d</a></sup> <sup><a href="#fnref-20-5">e</a></sup> <sup><a href="#fnref-20-6">f</a></sup> <sup><a href="#fnref-20-7">g</a></sup> <sup><a href="#fnref-20-8">h</a></sup> <sup><a href="#fnref-20-9">i</a></sup> <sup><a href="#fnref-20-10">j</a></sup> <sup><a href="#fnref-20-11">k</a></sup> <sup><a href="#fnref-20-12">l</a></sup> <sup><a href="#fnref-20-13">m</a></sup> <sup><a href="#fnref-20-14">n</a></sup> <sup><a href="#fnref-20-15">o</a></sup> 国民生活センター「不用なお皿の買い取りのはずが、大切な貴金属も強引に買い取られた！――訪問購入のトラブルが増えています」、 2023 年 9 月 27 日公表。 PIO-NET の年度別相談件数（ 2018 年度〜 2023 年度 8 月 31 日まで）と、相談事例 5 件を載せる。報告書の PDF 本文は読んでいない。 <a href="https://www.kokusen.go.jp/news/data/n-20230927_1.html">国民生活センター（ 2023 年）</a></li>
+<li id="ref-21">^ <sup><a href="#fnref-21-1">a</a></sup> <sup><a href="#fnref-21-2">b</a></sup> <sup><a href="#fnref-21-3">c</a></sup> <sup><a href="#fnref-21-4">d</a></sup> 東京都消費生活総合センター「基礎知識『訪問購入』」東京くらし WEB 、 2023 年 6 月 20 日更新。 <a href="https://www.shouhiseikatu.metro.tokyo.lg.jp/sodan/s_faq/kiso/k_homonkonyu.html">東京くらし WEB</a></li>
+<li id="ref-22">^ <sup><a href="#fnref-22-1">a</a></sup> <sup><a href="#fnref-22-2">b</a></sup> <sup><a href="#fnref-22-3">c</a></sup> <sup><a href="#fnref-22-4">d</a></sup> <sup><a href="#fnref-22-5">e</a></sup> <sup><a href="#fnref-22-6">f</a></sup> 消費者庁「訪問購入」特定商取引法ガイド。法第 58 条の 4 から第 58 条の 24 までの規制の概要。 <a href="https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/">特定商取引法ガイド</a></li>
+<li id="ref-23"><a href="#fnref-23-1">^</a> 消費者庁「訪問購入業者【株式会社 R-group 、株式会社キャピタルリンク及び株式会社 Two-call 】に対する行政処分について」、 2026 年 8 月 5 日。九州経済産業局が 2026 年 8 月 4 日に実施した処分の公表。公表資料の PDF 本文は読んでいない。 <a href="https://www.caa.go.jp/notice/entry/047077/">消費者庁</a></li>
+<li id="ref-24">^ <sup><a href="#fnref-24-1">a</a></sup> <sup><a href="#fnref-24-2">b</a></sup> <sup><a href="#fnref-24-3">c</a></sup> 国民生活センター「訪問購入」の相談トピックス。 PIO-NET に登録された年度別の相談件数。 2026 年 7 月 31 日更新、集計は 2026 年 5 月 31 日時点で、消費生活センター等からの経由相談は含まない。 <a href="https://www.kokusen.go.jp/soudan_topics/data/doorstep_purchase.html">国民生活センター</a></li>
+</ol>
+<p class="endnote">店舗数・売上高の一部は、比較記事や百科事典などの二次資料による。消費者庁の調査（ 74.1% ）は、一次資料を確認できず、 J-CAST の記述に拠った。電話勧誘型の回収業の収益構造は、公表された事例からの推論であり、個々の業者の実態を示すものではない。同じ軽トラックと電話を使っていても、許可を得て回収と再販で稼ぐ業者は多い。企業の最新の数字は、各社の決算資料・公式発表で確かめること。</p>
+</div>
+
+</main>
+</body>
+</html>
