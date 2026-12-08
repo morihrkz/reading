@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>年末の一日で、来年の自分を決め直す――日本の暮らしに合わせた一日の実践手順</title>
+<style>
+  /* 配色(白地に黒を基本に、色は意味を決めて使う)。色はここだけで決め、以降は var() で参照する
+     紺 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
+  :root{color-scheme:only light;--bg:#fff;--text:#000;--muted:#3b4350;--accent:#00205b;--line:#6b7480;--box:#e9edf2;--mark:#ffd400;--note-bg:#fff7c2;--note:#ffd400;--must-bg:#fff0f1;--must:#a80019}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
+  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
+  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
+  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
+  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 1rem; }
+  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
+  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
+  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
+  /* 段落・箇条書き(font-size は書かず、body から継承) */
+  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
+  li { margin-bottom: .4em; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  /* 表。横スクロールを作らないため、見出しも折り返す */
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
+  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
+  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  th { background: var(--box); }
+  /* コード。長い行は折り返す */
+  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
+  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
+  pre code { background: none; padding: 0; }
+  /* ターミナルに打つ文字列は黒地に白文字 */
+  pre.term { background: #000; color: #fff; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; }
+  /* 情報ボックス・注記・印 */
+  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  .box strong { color: var(--accent); }
+  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
+  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+     要点 = 紺の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 紺の破線 */
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
+  .point::before { content: "要点"; color: var(--accent); }
+  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .caution::before { content: "▲ 留意事項"; }
+  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
+  /* 手順(ol.steps)。番号は紺の縁の丸。最後の項目に li.goal を付けると、紺で塗った ★ になる */
+  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
+  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
+  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
+  ol.steps > li > strong:first-child { display: block; }
+  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
+  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
+  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
+  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
+  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
+  dl.spec > div:last-child { border-bottom: 0; }
+  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
+  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
+  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
+  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  /* ことば集(dl.words) */
+  dl.words { margin: 1rem 0; }
+  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
+  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
+  /* 年表(ul.tl)。紺の縦の線と丸印。年は .yr か .tag */
+  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
+  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
+  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  /* クイズ(div.quiz)。開くと答えが出る */
+  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
+  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
+  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
+  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
+  .quiz details p { margin: 0; padding: .6rem 1rem; }
+  .quiz .ans { font-weight: bold; color: var(--accent); }
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: #fff; }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: #fff; }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
+  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
+  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
+  .checklist ul { list-style: none; padding: 0; margin: 0; }
+  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .checklist label { cursor: pointer; }
+  /* 目次(nav.toc) */
+  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
+  .toc>ol{columns:2;column-gap:2rem;margin:0}
+  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
+  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
+  .toc li li{color:var(--muted)}
+  .toc a{color:var(--text);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  @media (max-width:640px){
+    .toc>ol{columns:1}
+    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  }
+  /* 脚注の参照番号 */
+  sup{font-size:.72em;line-height:0}
+  sup a{text-decoration:none}
+  sup a:hover{text-decoration:underline}
+  /* 参考文献欄(div.refs) */
+  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
+  .refs h2{margin-top:0}
+  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
+  .refs em{font-style:italic}
+  .refs li>a:first-child{font-weight:700;text-decoration:none}
+  .refs sup a{font-style:italic;font-weight:700}
+  .refs li:target,sup:target{background:var(--mark)}
+  /* 末尾の注記 */
+  .endnote { font-size: 1.05rem; color: var(--muted); }
+  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  @media (max-width: 640px) {
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
+    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardspan td:last-child { border-bottom: 0; }
+    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
+    table.cardspan td[rowspan] { display: none; }
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
+    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">実践ガイド・行動変容と自己像</p>
+<h1>年末の一日で、来年の自分を決め直す<br>――日本の暮らしに合わせた一日の実践手順</h1>
+<p class="subtitle">A One-Day Reset Protocol for Japanese Work and Family Life, Adapted from Dan Koe’s “How to Fix Your Entire Life in 1 Day”</p>
+
+<div class="lede">
+<p>新年の抱負が三日で止まるのは、意志が弱いからではない。目標を支えるはずの自己像が、去年のままだからである。本稿は、その自己像を一日で点検し、一年・一か月・一日の三つの単位に落とす手順を示す。読み終えたら、まず休みの一日を手帳に書き込む。</p>
+</div>
+
+<div class="meta">
+<strong>【原書と本稿の関係】</strong>原書は Dan Koe 氏の “How to fix your entire life in 1 day” である。同じ題で、ニュースレター版 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> と X 記事版 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> の二つがある。本稿は翻訳でも要約でもない。両版に共通する骨格（自己像、行動の目的、一日の手順、六項目の整理）を取り出し、問い・例・文章は日本の暮らしに合わせて書き直した。原書の手法は、実験で効果が確かめられたものではない。著者・出版元との関係もない。
+</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">先に結論――必要なものは、一日と一枚の紙</a></li>
+<li><a href="#sec2">なぜ抱負は三日で止まるのか</a>
+<ol>
+<li><a href="#sec2-1">行動の前に、自己像が決めている</a></li>
+<li><a href="#sec2-2">「やらない」ことにも目的がある</a></li>
+<li><a href="#sec2-3">日本の暮らしで強く働く力</a></li>
+</ol>
+</li>
+<li><a href="#sec3">前日までの準備</a></li>
+<li><a href="#sec4">一日の手順</a>
+<ol>
+<li><a href="#sec4-1">朝の前半――避けたい人生を具体的に描く</a></li>
+<li><a href="#sec4-2">朝の後半――暫定の理想像を置く</a></li>
+<li><a href="#sec4-3">日中――通知で習慣の自動運転を止める</a></li>
+<li><a href="#sec4-4">夜――洞察を三つの視点に落とす</a></li>
+</ol>
+</li>
+<li><a href="#sec5">六項目を一枚にまとめる</a></li>
+<li><a href="#sec6">翌日からの七日間</a></li>
+<li><a href="#sec7">つまずきやすい点と対処</a></li>
+<li><a href="#sec8">原書との関係と、本稿が変えた点</a>
+<ol>
+<li><a href="#sec8-1">原書から借りた骨格</a></li>
+<li><a href="#sec8-2">二つの版の違いの扱い</a></li>
+<li><a href="#sec8-3">日本向けに変えた点</a></li>
+<li><a href="#sec8-4">原書を読む</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+
+<h2 id="sec1">1. 先に結論――必要なものは、一日と一枚の紙</h2>
+<p>続く変化は、行動の工夫より先に、「自分は何者か」の書き換えから始まる。そのための道具は、ノートと、予定のない一日である。一日の終わりに、 A4 一枚の「六項目」が手元に残る。</p>
+
+<dl class="spec">
+<div><dt>所要時間</dt><dd>朝に 45 分、日中は通知六回、夜に 45 分。合計は約 2 時間半で、一日に分散させる</dd></div>
+<div><dt>準備物</dt><dd>ノート、ペン、通知を設定できるスマホ</dd></div>
+<div><dt>適した日</dt><dd>年末年始の休み、または予定のない休日。仕事納めの翌日でもよい</dd></div>
+<div class="hot"><dt>注意</dt><dd>答えは自分の手で書く。 AI に代筆させない</dd></div>
+</dl>
+
+<p>一日の流れは次のとおりである。細部は 4 章で述べる。</p>
+
+<ol class="steps">
+<li><strong>朝　現状を直視する</strong>慣れてしまった我慢を掘り起こし、何も変えない未来を描く。次に、暫定の理想像を置く。</li>
+<li><strong>日中　自動運転を止める</strong>六回の通知で、自分の行動が何を望んでいるかを確かめる。</li>
+<li><strong>夜　洞察を整理する</strong>止まっていた原因に名前を付け、一年・一か月・一日の三つの視点を決める。</li>
+<li class="goal"><strong>完了</strong>六項目が一枚に揃い、明日の予定表に、新しい自分がやる行動が入っている。</li>
+</ol>
+
+<h2 id="sec2">2. なぜ抱負は三日で止まるのか</h2>
+<p>手順に入る前に、原因を押さえる。原因が分かると、手順の一つひとつの問いが、何のためにあるかが見えてくる。</p>
+
+<h3 id="sec2-1">2.1 行動の前に、自己像が決めている</h3>
+<p>毎朝走っている人にとって、走らない朝のほうが落ち着かない。食事の管理が習慣になった人は、深夜の揚げ物に魅力を感じにくい。外から見ると「意志が強い」と映るが、本人は我慢していない。そうしない自分が、想像できないのである。</p>
+<p>ここから、次のことが導かれる。望む結果に至る生活は、結果が出る前から始めておく必要がある。「痩せたら普通の食事に戻る」と考えている人は、痩せた時点で元の体重へ向かう。習慣を支えているのが、目標ではなく自己像だからである。</p>
+<p>自己像が行動を決める仕組みは、次の循環で表せる。原書は、この循環を断つ場所を、自己像ができたあと、それを守り始める手前に置いている。</p>
+
+<figure>
+<svg viewBox="0 0 480 400" role="img" aria-label="目標、習慣、自己像、自己防衛が輪になってつながる循環図">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path class="f-accent" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="f-gray s-accent" x="40" y="15" width="360" height="50" rx="3"/>
+<text class="t" x="220" y="49" text-anchor="middle">目標が見え方を決める</text>
+<rect class="f-gray s-accent" x="40" y="95" width="360" height="50" rx="3"/>
+<text class="t" x="220" y="129" text-anchor="middle">行動を重ねて習慣になる</text>
+<rect class="f-gray s-accent" x="40" y="175" width="360" height="50" rx="3"/>
+<text class="t" x="220" y="209" text-anchor="middle">習慣が自己像になる</text>
+<rect class="f-yellow s-accent" x="40" y="255" width="360" height="50" rx="3"/>
+<text class="t" x="220" y="289" text-anchor="middle">自己像を守ろうとする</text>
+<rect class="f-gray s-accent" x="40" y="335" width="360" height="50" rx="3"/>
+<text class="t" x="220" y="369" text-anchor="middle">自己像が次の目標を決める</text>
+<path class="nf s-accent s-thick" d="M220 67 L220 91" marker-end="url(#ar)"/>
+<path class="nf s-accent s-thick" d="M220 147 L220 171" marker-end="url(#ar)"/>
+<path class="nf s-accent s-thick" d="M220 227 L220 251" marker-end="url(#ar)"/>
+<path class="nf s-accent s-thick" d="M220 307 L220 331" marker-end="url(#ar)"/>
+<path class="nf s-accent s-thick" d="M400 360 L452 360 L452 40 L404 40" marker-end="url(#ar)"/>
+</svg>
+<figcaption><span class="cap">図 1 : 自己像の循環</span>目標は物の見え方を決め、行動が習慣になり、習慣が「私は〜な人だ」という自己像になる。自己像は、脅かされると守られる（黄の箱）。守られた自己像が、次の目標を決める。古い自己像が不利なものなら、この循環が不利な暮らしを再生産する。</figcaption>
+</figure>
+
+<h3 id="sec2-2">2.2 「やらない」ことにも目的がある</h3>
+<p>原書の心理学の土台は、行動はすべて何らかの目的を持つ、という見方である。日本では、アドラー心理学の「目的論」として知られる考え方に近い。原因（過去の出来事）ではなく、目的（いまの狙い）から行動を読む。</p>
+<p>この見方に立つと、「先延ばし」の意味が変わる。資格の勉強を始められない人は、怠けているのではなく、結果を他人に見られて評価される場面を避けている可能性がある。転職しない人は、勇気がないのではなく、安定と、周囲に説明せずに済む楽さを選んでいる可能性がある。どちらも、本人にとっては理にかなった行動である。</p>
+<p>したがって、新しい目標を立てても、無意識の目的が変わらなければ、行動は元へ戻る。変えるべきなのは、目標の数字より先に、物の見方である。</p>
+
+<h3 id="sec2-3">2.3 日本の暮らしで強く働く力</h3>
+<p>自己像は、周囲との関係の中で形づくられる。日本の職場や家庭では、次のような力が自己像の守り手として強く働きやすいと、筆者は考える。</p>
+<ul>
+<li><strong>世間体</strong><br>「ちゃんとした」仕事と暮らしの型から外れることへの不安。</li>
+<li><strong>職場の空気</strong><br>周囲と違う動きをしない、という暗黙の了解。</li>
+<li><strong>家族の期待</strong><br>親や配偶者が思い描く「安定した人生」。</li>
+</ul>
+<div class="note"><p>これは筆者の見立てであり、すべての人に当てはまるものではない。ここでは、手順を進めるうえで、自分に当てはまる力があるかを探す手がかりとして使う。</p></div>
+<p>では、これらの力に気づくには、何を問えばよいのか。次章以降の手順は、その問いの集まりである。</p>
+
+<h2 id="sec3">3. 前日までの準備</h2>
+<p>一日の質は、前日までの準備でほぼ決まる。次の四つを済ませておく。</p>
+<ul>
+<li><strong>日を決める</strong><br>家族の行事や仕事の締切と重ならない日を選び、手帳に書く。年末年始の休みなら、元日以外の日がよい。</li>
+<li><strong>家族に伝える</strong><br>「一日だけ、自分の今後を考える時間がほしい」と、前もって話す。当日に突然始めると、中断されやすい。</li>
+<li><strong>場所を決める</strong><br>自宅の机で集中できなければ、図書館や喫茶店を使う。</li>
+<li><strong>通知を仕込む</strong><br>4.3 の六つの問いを、スマホのリマインダーに前日までに登録する。文面は、画面を見られても差し支えない短いものにする。</li>
+</ul>
+
+<div class="must"><p>答えは、紙に自分の手で書く。 AI は、書き終えたあとの整理にだけ使う。原書も、この部分を AI に任せないよう求めている。</p></div>
+
+<h2 id="sec4">4. 一日の手順</h2>
+<p>当日は、上から順に進める。答えられない問いは飛ばし、あとで戻る。</p>
+
+<h3 id="sec4-1">4.1 朝の前半――避けたい人生を具体的に描く</h3>
+<p>目的は、現状への不満を、はっきりした嫌悪にまで育てることである。不満が曖昧なうちは、人は現状に留まる。 30 分ほどかけて、次の八つに答える。</p>
+<ol>
+<li>慣れてしまって、もう不満とも感じなくなったことは何か。</li>
+<li>この一年、繰り返し口にした愚痴の上位三つは何か。それぞれについて、言葉ではなく行動だけを見た第三者は、本人が何を望んでいると判断するか。</li>
+<li>尊敬する人にだけは知られたくない、いまの暮らしの事実は何か。</li>
+<li>何も変えない場合の 5 年後の平日を、起床から就寝まで描く。目覚める場所、体の調子、朝いちばんの考え、通勤の様子、昼の過ごし方、日曜の夜の気分を含める。</li>
+<li>同じ日を 10 年後で描く。逃した機会と、離れていった人は何か。身近に、その未来をすでに生きている人はいるか。</li>
+<li>無難な道を選び通して、人生の終わりを迎えたとする。試さなかったこと、味わわなかったことは何か。</li>
+<li>変わるために手放す自己像（「私は〜な人だ」）は何か。手放すと、家族・職場・友人との関係に何が起こるか。</li>
+<li>変わらずにいる理由のうち、最も口にしにくいものは何か。その理由は、何を守っているのか。守ることの代償は何か。</li>
+</ol>
+<div class="point"><p>書いている途中で、気が重くなったり、いまの暮らしが嫌になったりするなら、狙いどおりである。ここで生まれた嫌悪が、次の「理想像」へ向かう力になる。</p></div>
+
+<h3 id="sec4-2">4.2 朝の後半――暫定の理想像を置く</h3>
+<p>続けて 15 分ほどで、向かう先の仮置きをする。ここでは、現実的かどうかを考えない。理想像は商品の試作と同じで、最初は粗くてよい。使いながら磨く。</p>
+<ol>
+<li>制約をすべて外して、 3 年後の平日を、 4.1 の 4 番と同じ細かさで描く。</li>
+<li>その暮らしが自然に感じられるには、自分をどういう人だと信じている必要があるか。「私は〜する人だ」の一文にする。</li>
+<li>その人なら、今週中に必ずやることを一つ書く。</li>
+</ol>
+
+<h3 id="sec4-3">4.3 日中――通知で習慣の自動運転を止める</h3>
+<p>朝に書いた内容は、放っておけば夕方には忘れる。そこで、一日を通じて、同じ問いを不意に差し込む。ふだんの行動を、自動運転から手動に切り替えるためである。時刻は、通勤・昼休み・退勤後に合わせて、次のように置く。</p>
+
+<table class="cards">
+<caption>表 1 : 通知の時刻と問い</caption>
+<thead>
+<tr><th>時刻</th><th>場面の目安</th><th>通知に入れる問い</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="時刻">8:00</td><td data-label="場面の目安">通勤中</td><td data-label="通知に入れる問い">いま向かっているのは、避けたい人生か、望む人生か。</td></tr>
+<tr><td data-label="時刻">10:30</td><td data-label="場面の目安">午前の作業中</td><td data-label="通知に入れる問い">いま、何から逃げるために、この作業をしているか。</td></tr>
+<tr><td data-label="時刻">12:30</td><td data-label="場面の目安">昼休み</td><td data-label="通知に入れる問い">この 2 時間を録画で見た人は、私が何を望んでいると判断するか。</td></tr>
+<tr><td data-label="時刻">15:15</td><td data-label="場面の目安">午後の作業中</td><td data-label="通知に入れる問い">大事ではないことにしている、本当は大事なことは何か。</td></tr>
+<tr><td data-label="時刻">18:30</td><td data-label="場面の目安">退勤・移動中</td><td data-label="通知に入れる問い">今日の行動のうち、自己像を守るためのものは、どれだけあったか。</td></tr>
+<tr><td data-label="時刻">21:30</td><td data-label="場面の目安">入浴後・就寝前</td><td data-label="通知に入れる問い">今日いちばん生き生きしていた瞬間と、いちばん無気力だった瞬間はいつか。</td></tr>
+</tbody>
+</table>
+
+<p>余力があれば、移動中や散歩中に、次の三つも考える。「その自己像を、人に認められるために保っていないか」。「安全と引き換えに、生き生きした時間を手放していないか」。「明日なら、なりたい自分の最も小さな版を、どう演じられるか」。</p>
+
+<div class="caution"><p>仕事中の通知が業務の妨げになるなら、休憩時間と移動時間に絞る。問いの文面は、画面が見えても差し支えない短いものにする。</p></div>
+
+<h3 id="sec4-4">4.4 夜――洞察を三つの視点に落とす</h3>
+<p>夜の 45 分で、一日の気づきを、明日から動ける形にまとめる。次の順に書く。</p>
+<ol>
+<li>今日いちばん腑に落ちたことは何か。自分が止まっていた理由として、最も真実に近いものを選ぶ。</li>
+<li>本当の敵に名前を付ける。状況や他人ではなく、内側の思い込みや癖である。</li>
+<li>「こうはなりたくない」を、読むと感情が動く一文にする。</li>
+<li>「こちらへ向かう」を一文にする。暫定でよい。</li>
+<li>次の三つの視点を、それぞれ一つ書く。
+<ul>
+<li><strong>1 年の視点</strong><br>古いパターンが破れたと分かるために、 1 年後に何が事実になっていなければならないか。具体的な一つ。</li>
+<li><strong>1 か月の視点</strong><br>1 年の視点を残すために、 1 か月後に何が事実になっていなければならないか。</li>
+<li><strong>一日の視点</strong><br>なりたい自分なら当たり前にやる行動を、 2 〜 3 個、明日の時間割に入れる。</li>
+</ul></li>
+</ol>
+<div class="point"><p>ここでいう「目標」は、達成すべきゴールではなく、物を見るためのレンズである。ゴールにすると、変わったときに自分を縛る。レンズなら、状況に合わせて掛け替えられる。</p></div>
+
+<h2 id="sec5">5. 六項目を一枚にまとめる</h2>
+<p>一日の成果を、 A4 一枚の六項目にまとめる。次の表が、書き込む欄と、その例である。例は、筆者が作った架空の人物（ 34 歳、会社員、営業職）のものである。</p>
+
+<table class="cards">
+<caption>表 2 : 六項目の問いと記入例</caption>
+<thead>
+<tr><th>項目</th><th>書く内容</th><th>記入例（架空）</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="項目">避けたい人生</td><td data-label="書く内容">二度と味わいたくない暮らし</td><td data-label="記入例（架空）">言われた数字だけを追い、日曜の夜に憂うつになる暮らしを、定年まで続ける。</td></tr>
+<tr><td data-label="項目">目指す人生</td><td data-label="書く内容">暫定の理想像。進めながら直す</td><td data-label="記入例（架空）">自分の専門を持ち、社内外から名指しで相談される。</td></tr>
+<tr><td data-label="項目">1 年の目標</td><td data-label="書く内容">1 年後の事実を一つ</td><td data-label="記入例（架空）">専門領域の資格に合格し、その知識で社内の企画を一件通す。</td></tr>
+<tr><td data-label="項目">1 か月のプロジェクト</td><td data-label="書く内容">1 年の目標に近づくために、学ぶことと作るもの</td><td data-label="記入例（架空）">過去問 3 年分を一周し、弱い分野を特定する。</td></tr>
+<tr><td data-label="項目">毎日の行動</td><td data-label="書く内容">プロジェクトを進める、 2 〜 3 個の行動</td><td data-label="記入例（架空）">朝 6:30 から 45 分の学習。通勤中に問題アプリを 10 問。</td></tr>
+<tr><td data-label="項目">制約</td><td data-label="書く内容">理想のために、犠牲にしないもの</td><td data-label="記入例（架空）">家族との夕食、睡眠 6 時間、就業規則の範囲。</td></tr>
+</tbody>
+</table>
+
+<p>六項目は、重なった円のように働く。いちばん外の「避けたい人生」が、やめたときに失うものを示す。その内側に、向かう先、 1 年の目標、 1 か月の課題、毎日の行動が並ぶ。原書は、これをゲームの構造になぞらえている。理想が勝利の条件、避けたい人生が敗北の代償、 1 年の目標が任務、 1 か月の課題が難所、毎日の行動が日課、制約が規則に当たる。</p>
+<p>制約の欄があるのは、生活を壊さずに進めるためである。家族との時間や睡眠を犠牲にする計画は、まず続かない。</p>
+
+<h2 id="sec6">6. 翌日からの七日間</h2>
+<p>一日の作業で洞察が生まれても、翌日の過ごし方が変わらなければ、元へ戻る。最初の七日間に、次のことを済ませる。</p>
+
+<div class="checklist">
+<span class="cl-title">七日間の確認項目</span>
+<ul>
+<li><input type="checkbox" id="c6-1"><label for="c6-1">六項目の紙を、毎日目に入る場所（手帳の表紙裏、スマホの壁紙など）に置いた</label></li>
+<li><input type="checkbox" id="c6-2"><label for="c6-2">「毎日の行動」を、会議と同じ扱いで、予定表に時間を確保して入れた</label></li>
+<li><input type="checkbox" id="c6-3"><label for="c6-3">「制約」の欄のうち、家族に関わるものを、本人たちに話した</label></li>
+<li><input type="checkbox" id="c6-4"><label for="c6-4">副業・兼業や学習支援に関わる計画なら、就業規則を確認した</label></li>
+<li><input type="checkbox" id="c6-5"><label for="c6-5">通知の問いを、二つに絞って、毎日続けた</label></li>
+<li><input type="checkbox" id="c6-6"><label for="c6-6">7 日目に 10 分取り、毎日の行動が現実的かを見直した</label></li>
+<li><input type="checkbox" id="c6-7"><label for="c6-7">1 か月後の日付を手帳に書き、プロジェクトの見直しを予約した</label></li>
+</ul>
+</div>
+
+<h2 id="sec7">7. つまずきやすい点と対処</h2>
+
+<div class="box">
+<strong>問いに答えられない</strong><br>
+飛ばしてよい。一晩置いてから戻ると、書けることが多い。原書も、すぐに答えられない問いは、あとで戻るよう勧めている。
+</div>
+
+<div class="box">
+<strong>「全部変えなければ」と思い詰める</strong><br>
+六項目の「制約」は、そのためにある。変えるのは、毎日の行動を二つか三つ、増やすことだけである。生活の全体を壊す必要はない。
+</div>
+
+<div class="box">
+<strong>周囲に反対される</strong><br>
+最初の 1 か月は、理想像を周囲に説明し続けなくてもよい。まず「毎日の行動」を、家族の時間と重ならない形で続ける。説明は、実績ができてからでも遅くない。
+</div>
+
+<div class="caution"><p>眠れない、食べられない、気分の落ち込みが何日も続くときは、手順を中断する。本稿は医療ではない。かかりつけ医や、自治体の相談窓口に相談する。</p></div>
+
+<h2 id="sec8">8. 原書との関係と、本稿が変えた点</h2>
+<p>この章では、本稿が原書のどこを借り、どこを変えたかを明らかにする。読者が、原書と本稿を区別して読めるようにするためである。</p>
+
+<h3 id="sec8-1">8.1 原書から借りた骨格</h3>
+<ul>
+<li>行動は自己像に従い、自己像は目標と習慣の循環で作られる、という見方。</li>
+<li>すべての行動が目的を持つ、という見方（目的論）。</li>
+<li>朝・日中・夜に分けた、一日の手順の骨組み。</li>
+<li>避けたい人生と理想像の対、および「六項目」の整理。</li>
+</ul>
+<p>これらの文章・問い・例は、本稿の筆者が日本語で書き直したものである。原書の英文を訳したものではない。</p>
+
+<h3 id="sec8-2">8.2 二つの版の違いの扱い</h3>
+<p>二つの版は、導入部と一部の言い回しで違う。本稿は、次のように扱った。</p>
+
+<table class="cards">
+<caption>表 3 : 版の違いと本稿の扱い</caption>
+<thead>
+<tr><th>論点</th><th>ニュースレター版</th><th>X 記事版</th><th>本稿の扱い</th></tr>
+</thead>
+<tbody>
+<tr><td data-label="論点">失敗率の数字</td><td data-label="ニュースレター版">80 〜 90% の失敗率に言及する</td><td data-label="X 記事版">数字なし</td><td data-label="本稿の扱い">採らない。本文に出典が示されていないため</td></tr>
+<tr><td data-label="論点">「どんな目標も達成できる」</td><td data-label="ニュースレター版">反証できない、と続ける</td><td data-label="X 記事版">この続きの一文なし</td><td data-label="本稿の扱い">採らない。言い切りが強すぎるため</td></tr>
+<tr><td data-label="論点">「目的論的」の語と、定義の限定</td><td data-label="ニュースレター版">なし</td><td data-label="X 記事版">あり</td><td data-label="本稿の扱い">採る。用語を補う限定は、正確さを増すため</td></tr>
+<tr><td data-label="論点">発達段階を診断する AI プロンプト</td><td data-label="ニュースレター版">なし</td><td data-label="X 記事版">案内あり</td><td data-label="本稿の扱い">採らない。日本語の読者が使える形で確認できていないため</td></tr>
+<tr><td data-label="論点">動画・購読への誘導</td><td data-label="ニュースレター版">あり</td><td data-label="X 記事版">配信・無料の本の案内あり</td><td data-label="本稿の扱い">採らない。原書の案内は 8.4 に書いた</td></tr>
+</tbody>
+</table>
+
+<h3 id="sec8-3">8.3 日本向けに変えた点</h3>
+<ul>
+<li><strong>時期</strong><br>抱負を立てる時期を、年末年始の休みか、予定のない休日に合わせた。</li>
+<li><strong>通知の時刻</strong><br>通勤、昼休み、退勤後という日本の勤務の流れに合わせた。</li>
+<li><strong>問いの書き直し</strong><br>日曜の夜の憂うつ、世間体、家族の期待といった、日本の生活で想起しやすい場面を加えた。</li>
+<li><strong>制約の欄</strong><br>就業規則と家族との時間を、例に入れた。</li>
+<li><strong>記入例</strong><br>架空の会社員の例を、筆者が新しく作った。</li>
+</ul>
+
+<h3 id="sec8-4">8.4 原書を読む</h3>
+<p>原書の全体は、次の二つで読める。本稿の手順より、原書の方が、考え方の背景を詳しく述べている。ニュースレター版 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> と X 記事版 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> は、どちらも英語である。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> Koe, D. “How to fix your entire life in 1 day.” <em>Dan Koe’s Letters</em>, December 23, 2025. <a href="https://letters.thedankoe.com/p/how-to-fix-your-entire-life-in-1">ニュースレター版</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> Koe, D. @thedankoe. “How to fix your entire life in 1 day.” <em>X</em>, January 13, 2026. <a href="https://x.com/thedankoe/status/2010751592346030461">X 記事版</a></li>
+</ol>
+<p class="endnote">本稿は、原書を基に、筆者が日本の読者向けに再構成した実践ガイドである。原書の著者の見解を代弁するものではない。手順の効果は保証しない。</p>
+</div>
+</main>
+</body>
+</html>

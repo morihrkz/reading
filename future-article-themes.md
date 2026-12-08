@@ -1,7 +1,7 @@
 # 「作成文書」次の文書テーマ
 
 **文書名** : `future-article-themes.md`
-**基準日** : 2026 年 12 月 7 日（前回は 12 月 2 日）
+**基準日** : 2026 年 12 月 7 日（前回は 12 月 2 日）。基準日以降に、 `one-day-life-reset-for-japan.html` （節 10 ）を足した。以下の本数は基準日時点のままである
 **対象** : 『作成文書――A Reading Room 』の、 portal に掲載された 96 点・ 13 節。内訳は、読み物・手順書などの文書が 89 本（節 1 〜 12 ）と、節 13 の 7 件（経路案内・店の案内・色見本・装飾ページの 4 件に、暮らしの手続きの 3 本 `tv-disposal-plan.html` ・ `ahamo-migration-guide.html` ・ `ntt-landline-name-transfer.html` を加えたもの）である。 `portal.html` は一覧そのもので、数に入れない。
 **前回からの変更** : 12 月 2 日以降に、文書を 7 本足した（ `dji-goggles-3-visor-beginners-guide.html` 、 `claude-code-advanced-guide.html` 、 `shramko-goggles-link-beginners-guide.html` 、 `artex-forks-ai-agent-threat.html` 、 `voltage-current-power-energy.html` 、 `gg-ez-ai-song-and-suno-prompt.html` 、 `edentulism-and-longevity-evidence.html` ）。 `kaitori-shop-fc-and-pawnshop.html` は全面改稿のうえ `buyback-business-models.html` に改名した。節 13 に 3 本を移した（上記の手続き 3 本）。
 **役割** : 作成文書の現状を診断し、次に書く・直す文書を優先順に提案する。新規の候補ごとに、執筆の前に決めておくこと（置き場所、入口、論点の分担、確度の見通し、接続先）を示す。
