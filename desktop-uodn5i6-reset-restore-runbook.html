@@ -234,8 +234,8 @@
 <p class="kicker">初期化の手順書 ・ デバイス名 : DESKTOP-UODN5I6</p>
 <h1>初期化から復元まで、上から順に実行する<br>―― DESKTOP-UODN5I6 の再セットアップ</h1>
 <p class="subtitle">A Step-by-Step Runbook for Resetting and Restoring DESKTOP-UODN5I6</p>
-<div class="lede"><p>この文書は、上から順に実行すれば、初期化した PC が、いまと同じ作業環境へ戻るように組んである。手順は 35 個。迷う箇所は、判断の分岐として、図に描いた。表や一覧は、手順の邪魔にならないよう、巻末の資料に下げた。初期化の前にいちばん大事なのは、退避である。いちばん落とし穴が多いのは、 Python を一つに絞る工程である。</p></div>
-<div class="meta"><p><strong>【取得の方法と確認の範囲】</strong> 棚卸しは、 MouseComputer Co.,Ltd. IStNXi-17FH045 の Microsoft Windows 11 Home （ビルド 26300 、 64 ビット）で、 2026-12-10 13:17 に、読み取りだけで取得した（レジストリ、 winget 、 Chocolatey 、 pip 、ストアアプリ）。設定・ライセンス・個人のデータ・ブラウザの拡張機能・手で置いただけのファイルは含まない。手順の根拠は、 2026-12-10 に、公式の資料と記事を読み直して確かめた（巻末の参考文献）。初期化のあとの実機では、まだ試していない。画面の文言やコマンドの結果が違うときは、その旨を各手順に書いた。</p></div>
+<div class="lede"><p>この文書は、上から順に実行すれば、初期化した PC が、いまと同じ作業環境へ戻るように組んである。手順は 36 個。迷う箇所は、判断の分岐として、図に描いた。表や一覧は、手順の邪魔にならないよう、巻末の資料に下げた。初期化の前にいちばん大事なのは、退避である。あわせて、保存してある Wi-Fi の名前とパスワードは、初期化の前に、この PC から消す。いちばん落とし穴が多いのは、 Python を一つに絞る工程である。</p></div>
+<div class="meta"><p><strong>【取得の方法と確認の範囲】</strong> 棚卸しは、 MouseComputer Co.,Ltd. IStNXi-17FH045 の Microsoft Windows 11 Home （ビルド 26300 、 64 ビット）で、 2026-12-10 13:17 に、読み取りだけで取得した（レジストリ、 winget 、 Chocolatey 、 pip 、ストアアプリ）。設定・ライセンス・個人のデータ・ブラウザの拡張機能・手で置いただけのファイルは含まない。手順の根拠は、 2026-12-10 に、公式の資料と記事を読み直して確かめた（巻末の参考文献）。 Wi-Fi の情報を消す手順（手順 12 ・ 13 ・ 16 ・ 19 ・ 21 ・ 36 ）の根拠は、 2026-12-11 に、公式の資料を読み直して確かめた（参考文献 [10] から [14] ）。初期化のあとの実機では、まだ試していない。画面の文言やコマンドの結果が違うときは、その旨を各手順に書いた。</p></div>
 <div class="must"><p><strong>初期化のあとは、この PC でこの文書を読めない。</strong>別の PC かスマホで、公開版を開けるようにしておく。 <a href="https://morihrkz.github.io/reading/desktop-uodn5i6-reset-restore-runbook.html">この文書の公開版（ GitHub Pages ）</a> 。 HTML ファイルそのものも、手順 1 で PC の外へ退避する。</p></div>
 <nav class="toc" aria-label="目次">
 <p class="toc-title">目次</p>
@@ -334,13 +334,13 @@
 py -m pip freeze &gt; requirements-314-4.txt</code></pre>
 <ul>
 <li>結果 : 二つのファイルができる。保存した先を、 OneDrive か USB メモリへ複製する。</li>
-<li>位置づけ : この二つは、そのまま入れ直すためでなく、手順 33 で、何を足すか決めるための記録である。</li>
+<li>位置づけ : この二つは、そのまま入れ直すためでなく、手順 34 で、何を足すか決めるための記録である。</li>
 </ul>
 </li>
 <li><strong>winget の一覧を確かめる。</strong>この文書の第 7 章に、 2026-12-10 時点の一覧が入っている。そのあとに入れたアプリがあれば、一覧を作り直す。
 <pre class="term"><code>winget export -o winget-export.json --include-versions</code></pre>
 <ul>
-<li>結果 : 作り直した一覧には、 Python の 2 件（ <code>Python.Python.3.14</code> と <code>Python.Launcher</code> ）が戻る。手で、この 2 行を消してから、第 7 章の内容と差し替える。 Python は、手順 29 で、別の方法で入れる。</li>
+<li>結果 : 作り直した一覧には、 Python の 2 件（ <code>Python.Python.3.14</code> と <code>Python.Launcher</code> ）が戻る。手で、この 2 行を消してから、第 7 章の内容と差し替える。 Python は、手順 30 で、別の方法で入れる。</li>
 <li>追加がなければ : 何もしない。</li>
 </ul>
 </li>
@@ -348,7 +348,7 @@ py -m pip freeze &gt; requirements-314-4.txt</code></pre>
 <pre class="term"><code>python $HOME/.claude/scripts/sync_dotclaude.py
 python $HOME/.claude/scripts/sync_dotclaude.py --apply</code></pre>
 <ul>
-<li>結果 : OneDrive の <code>00_inbox/dotclaude</code> に、 <code>scripts/requirements.txt</code> が届く。この一覧が、手順 32 の元になる。</li>
+<li>結果 : OneDrive の <code>00_inbox/dotclaude</code> に、 <code>scripts/requirements.txt</code> が届く。この一覧が、手順 33 の元になる。</li>
 <li>注意 : 同期の対象は、 <code>scripts</code> ・ <code>skills</code> ・ <code>commands</code> ・ <code>CLAUDE.md</code> だけである。 <code>settings.json</code> などは対象外なので、手順 7 で別に退避する。</li>
 </ul>
 </li>
@@ -372,6 +372,7 @@ git log --oneline @{u}..</code></pre>
 <ul>
 <li>Adobe 、 Microsoft 365 、 Obsidian などのアカウントとパスワードを、分かる状態にする。ブラウザの同期と、パスワードの管理も、確かめる。</li>
 <li>ローカルアカウントで設定するなら（第 4 章）、 PC のサインインに使うパスワードを、いま決めて控える。忘れると、サインインできなくなる。</li>
+<li>Wi-Fi の名前（ SSID ）とパスワードを、 PC の外に控える。手順 12 で、この PC からは消すので、初期化のあとにつなぎ直すときに要る。控えは、この PC の中に置かない。ルーターの本体のラベルや管理画面で確かめられる（ルーターによる）。</li>
 <li>BitLocker またはデバイスの暗号化を使っているなら、回復キーを控える。公式の資料は、 BitLocker が有効なとき、回復のほとんどの操作で回復キーが要ると述べる。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 初期化のあとは、この危険を避けるため、暗号化そのものを外す（第 4.4 節）。外すまでの間は、キーが必要である。</li>
 </ul>
 </li>
@@ -393,17 +394,31 @@ git log --oneline @{u}..</code></pre>
 
 <h2 id="sec3"><span class="gtag">3</span> 初期化する</h2>
 <p>Windows の「この PC をリセット」で、「すべて削除する」を選ぶ。公式の資料は、これを「 Windows を最初から入れ直す操作」とし、個人のファイルを残すか、すべて削除するかを、選ばせると述べる。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></p>
+<p>公式の資料には、「この PC をリセット」が、保存済みの Wi-Fi の名前とパスワードを消す、という明記は、見つからなかった。初期化のあとの PC へ、いまの Wi-Fi の情報を持ち越さないため、リセットの前に手順 12 で消し、リセットの直後に手順 16 で確かめる。</p>
 <ol start="11">
 <li><strong>電源を確かめる。</strong>ノート PC ではないが、 AC アダプターは、つないだままにする。途中で電源が落ちると、 Windows が壊れる。手順 8 の回復キーが、手元にあることも、もう一度確かめる。</li>
+<li><strong>保存してある Wi-Fi の情報を、この PC から消す。</strong>初期化の前に設定した Wi-Fi の名前（ SSID ）とパスワードを、初期化のあとの PC へ持ち越さないための手順である。リセットに任せず、先に自分で消し、消えたことを確かめる。管理者の PowerShell で、次を順に実行する。
+<pre class="term"><code>netsh wlan show profiles
+netsh wlan delete profile name=*
+netsh wlan show profiles</code></pre>
+<ul>
+<li>先に、 Windows Backup を使っているなら、 Wi-Fi の情報の保存を止める。 Windows Backup は、 Wi-Fi のプロファイル（ WPA のものだけ）を、 Microsoft アカウントへ保存する。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 「設定」→「アカウント」→「 Windows バックアップ」の「設定を記憶する」（ Remember my preferences ）にある、「アカウントとパスワード」のチェックを外す。 <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup> 日本語の画面の文言は、未確認である。使っていなければ、この項は飛ばす。</li>
+<li>結果 : 1 回目の一覧に出た Wi-Fi の名前が、 3 回目の一覧には、一つも出ない（英語の表示では、「 User profiles 」の下に、名前の行が無くなる）。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup></li>
+<li>違うとき : 消えない名前があれば、名前を指定して、一つずつ消す。 <code>name=*</code> で全件が消えることは、公式の資料に書かれていないので、 3 回目の一覧で、必ず確かめる。<pre class="term"><code>netsh wlan delete profile name="名前"</code></pre></li>
+<li>限界 : netsh で消えるのは、 Wi-Fi のプロファイルである。 netsh では、 Wi-Fi の名前の記録が、レジストリに残る、という利用者の報告がある（ Microsoft の質問掲示板への投稿で、公式の見解ではない。質問だけを読み、回答は確かめていない）。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 残りは、リセットが消すはずだが、確かめるのは、手順 16 である。</li>
+<li>範囲 : 消えるのは、この PC の中だけである。ルーターは、パスワードを覚えている。パスワードそのものを無効にしたいなら、ルーターで変える（この文書の範囲外）。</li>
+<li>注意 : 消したあとは、この PC は、リセットの途中で、ネットワークにつなげない。手順 13 では、ローカルでの再インストールを選ぶ。</li>
+</ul>
+</li>
 <li><strong>リセットを始める。</strong>「設定」→「システム」→「回復」を開き、「この PC をリセット」を選ぶ。「すべて削除する」を選び、画面の案内に従う。
 <ul>
 <li>画面の文言は、ビルドによって違う。選択肢が「個人用ファイルを保持する」と「すべて削除する」の二択に見えれば、合っている。</li>
-<li>再インストールの方法を問われたら、「クラウドからダウンロード」でも、「ローカルで再インストール」でも、よい。どちらが適するかは、未確認である。</li>
+<li>再インストールの方法を問われたら、手順 12 で Wi-Fi を消したので、「ローカルで再インストール」を選ぶ。「クラウドからダウンロード」には、ネットワークが要る。 Cloud rebuild の公式の資料は、 Wi-Fi なら、ネットワークを選んでパスワードを入れ、有線の LAN なら、自動でつながると述べる。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 「この PC をリセット」のクラウドからのダウンロードも、同じと推測する（未確認）。有線の LAN をつないであれば、クラウドを選んでも、パスワードの入力は要らない（推測）。</li>
 </ul>
 </li>
 <li><strong>地域の設定の画面まで、待つ。</strong>再起動が何度か入る。「国または地域」を選ぶ画面が出たら、初期化は終わっている。第 4 章へ進む。
 <ul>
-<li>違うとき : リセットが失敗するか、 Windows が起動しないときは、公式の資料にある、回復ドライブか、メーカーの回復メディアでの再インストールを使う。 <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> 「クラウド再構築」は、リセットで直らないときの手段で、個人のファイル・アプリ・設定を、すべて消し、新しい Windows とドライバーを入れ直す。</li>
+<li>違うとき : リセットが失敗するか、 Windows が起動しないときは、公式の資料にある、回復ドライブか、メーカーの回復メディアでの再インストールを使う。 <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> 「クラウド再構築」は、リセットで直らないときの手段で、個人のファイル・アプリ・設定を、すべて消し、新しい Windows とドライバーを入れ直す。この道でも、 Wi-Fi なら、ネットワークとパスワードを入れる必要がある。 <sup id="fnref-14-2"><a href="#ref-14">[14]</a></sup> このとき入れた Wi-Fi の情報が、再構築のあとの Windows に残るかは、未確認である。手順 16 で確かめる。</li>
 </ul>
 </li>
 </ol>
@@ -452,30 +467,33 @@ git log --oneline @{u}..</code></pre>
 </div>
 <div class="caution"><p>方法 A と B は、 Microsoft が公式に案内したものではない。 Microsoft は、 2025-03-28 に方法 B の <code>bypassnro.cmd</code> の削除を、 2025-10-06 に、初期設定中の既知のローカルアカウント作成手段の削除を、 Windows Insider の開発・テスト版（ビルド 26200.5516 と 26220.6772 など）で告知した。ただし、製品版のすべてで通らなくなったとは、確認されていない。 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 2026-08-08 に、実機で方法 A が通ったという報告もある。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> この PC は、ビルド 26300 である。通るかどうかは、やってみないと分からない。</p></div>
 <h3 id="sec4-2"><span class="ntag">4.2</span> 方法 A と方法 B</h3>
-<ol start="14">
+<ol start="15">
 <li><strong>最初のセットアップ画面まで進める。</strong>地域とキーボードを設定する。「 Microsoft アカウントでサインイン」などの、アカウントを求める画面が出るところで、止める。方法 B を使う可能性があるなら、ここで有線 LAN のケーブルを抜き、 Wi-Fi は、つながない。</li>
 <li><strong>コマンドプロンプトを開く。</strong>その画面で、 <code>Shift</code> + <code>F10</code> を押す。反応しないときは、 <code>Shift</code> + <code>Fn</code> + <code>F10</code> を押す。黒いウィンドウが開いたら、中を一度クリックする。
 <ul>
+<li>確認 : 黒いウィンドウが開いたら、 Wi-Fi をつなぐ前に、次を実行する。 Wi-Fi の名前が一つも出なければ、手順 12 で消した情報は、持ち越されていない。出たら、手順 12 の消し方で消す。セットアップの途中で、このコマンドが動くかは、未確認である。動かなければ、手順 36 で確かめる。
+<pre class="term"><code>netsh wlan show profiles</code></pre>
+</li>
 <li>違うとき : 開かなければ、方法 C へ進む。</li>
 </ul>
 </li>
 <li><strong>方法 A を試す。</strong>次のコマンドを入力して、 <code>Enter</code> を押す。
 <pre class="term"><code>start ms-cxh:localonly</code></pre>
 <ul>
-<li>結果 : 「この PC のユーザーを作成します」という画面が出れば、成功である。ユーザー名・パスワード・パスワードの確認・セキュリティの質問を入れて、手順 19 へ進む。</li>
-<li>違うとき : 何も起きないか、エラーが出たら、手順 17 へ進む。</li>
+<li>結果 : 「この PC のユーザーを作成します」という画面が出れば、成功である。ユーザー名・パスワード・パスワードの確認・セキュリティの質問を入れて、手順 20 へ進む。</li>
+<li>違うとき : 何も起きないか、エラーが出たら、手順 18 へ進む。</li>
 </ul>
 </li>
 <li><strong>方法 B を試す。</strong>次のコマンドを入力して、 <code>Enter</code> を押す。 PC が再起動し、セットアップが最初からやり直しになる。
 <pre class="term"><code>oobe\BypassNRO.cmd</code></pre>
 <ul>
-<li>結果 : 再起動のあと、ネットワークの設定の画面で、「インターネットに接続していません」を選べれば、成功である。選べないときは、「制限された設定で続行」を選ぶ。ユーザー名・パスワード・秘密の質問を入れて、手順 19 へ進む。</li>
+<li>結果 : 再起動のあと、ネットワークの設定の画面で、「インターネットに接続していません」を選べれば、成功である。選べないときは、「制限された設定で続行」を選ぶ。ユーザー名・パスワード・秘密の質問を入れて、手順 20 へ進む。</li>
 <li>違うとき : コマンドが見つからないか、選択肢が出なければ、方法 C へ進む。</li>
 </ul>
 </li>
 </ol>
 <h3 id="sec4-3"><span class="ntag">4.3</span> 方法 C （確実な道）</h3>
-<ol start="18">
+<ol start="19">
 <li><strong>Microsoft アカウントで、設定を終える。</strong>ネットワークにつなぎ、画面の案内に従って、 Microsoft アカウントでサインインし、デスクトップを出す。そのあと、次の順に、ローカルアカウントへ切り替える。
 <ul>
 <li>「設定」→「アカウント」→「ユーザーの情報」を開く。</li>
@@ -483,6 +501,7 @@ git log --oneline @{u}..</code></pre>
 <li>ユーザー名・パスワード・パスワードのヒントを入れる。「次へ」から、サインアウトして完了し、作ったアカウントで、サインインし直す。</li>
 </ul>
 <ul>
+<li>復元 : Microsoft アカウントでサインインすると、 Windows Backup から、アプリと設定を復元する選択肢が出ることがある。 <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> <sup id="fnref-14-3"><a href="#ref-14">[14]</a></sup> Wi-Fi の情報は、 Windows Backup に保存されるので、復元すると、手順 12 で消した Wi-Fi の情報が、戻る可能性がある（推測）。選択肢が出たら、復元せず、新しい PC として設定する（画面の文言は、未確認）。すでに Microsoft アカウントへ保存された分を消す方法は、この文書では確かめていない。</li>
 <li>注意 : この切り替えは、 Microsoft アカウント自体を削除する操作ではない。また、「最初から一度も Microsoft アカウントを使わない」という希望には、応えない。 <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup></li>
 </ul>
 </li>
@@ -492,19 +511,23 @@ git log --oneline @{u}..</code></pre>
 <li>パスワードを忘れると、サインインできなくなる。秘密の質問は、三つ求められる。</li>
 </ul>
 </li>
-<li><strong>ネットワークにつなぐ。</strong>ケーブルを挿すか、 Wi-Fi につなぐ。つながらないときは、手順 9 で用意したドライバーを入れる。</li>
+<li><strong>ネットワークにつなぐ。</strong>ケーブルを挿すか、 Wi-Fi につなぐ。つながらないときは、手順 9 で用意したドライバーを入れる。
+<ul>
+<li>この Wi-Fi は、初期化のあとに入れたものなので、 PC に残ってよい。手順 8 で控えた名前とパスワードを使う。方法 C では、手順 19 でつなぎ済みなので、ここでは何もしない。</li>
+</ul>
+</li>
 </ol>
 <p>方法 A の手順は、ある記事 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> と、別の記事 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> を、方法 B の手順は、大学の案内 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> と、ブログ <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> を、それぞれまとめたものである。どれも、 Microsoft の公式な案内ではない。</p>
 
 <h3 id="sec4-4"><span class="ntag">4.4</span> 暗号化を確かめて、外す</h3>
 <p>回復キーの行方が分からなくなり、 PC が使えなくなる事故を避けるため、初期化の直後に、デバイスの暗号化（ BitLocker ）を外す。暗号化の有無は、設定に使ったアカウントで決まる。公式の資料によれば、 Microsoft アカウント（または職場・学校のアカウント）で設定すると、デバイスの暗号化が自動でオンになり、回復キーがそのアカウントに紐づく。ローカルアカウントで設定したときは、自動ではオンにならない。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> つまり、方法 C を通ったときは、ほぼ確実にオンになっている。</p>
 <div class="caution"><p>暗号化を外すと、セキュリティが下がる。 PC を紛失したり、盗まれたりしたとき、ドライブの中身を、第三者に読まれやすくなる。この手順は、その点を承知のうえで、回復キーの紛失による締め出しを避ける方を選ぶ、という判断に基づく。</p></div>
-<ol start="21">
+<ol start="22">
 <li><strong>暗号化の状態を確かめる。</strong>管理者のアカウントで、「設定」→「プライバシーとセキュリティ」→「デバイスの暗号化」を開く。 PowerShell を「管理者として実行」で開き、次のコマンドでも確かめられる。
 <pre class="term"><code>manage-bde -status C:</code></pre>
 <ul>
-<li>結果（暗号化されていない） : 「デバイスの暗号化」が「オフ」になっているか、項目自体が出ない。コマンドの表示では、「変換状態」が「完全に暗号化解除」（英語の表示では Fully Decrypted ）である。この場合は、手順 22 を飛ばして、手順 23 へ進む。</li>
-<li>結果（暗号化されている） : 「オン」になっている。コマンドの表示では、「保護状態」が「保護はオン」（ Protection On ）である。手順 22 へ進む。</li>
+<li>結果（暗号化されていない） : 「デバイスの暗号化」が「オフ」になっているか、項目自体が出ない。コマンドの表示では、「変換状態」が「完全に暗号化解除」（英語の表示では Fully Decrypted ）である。この場合は、手順 23 を飛ばして、手順 24 へ進む。</li>
+<li>結果（暗号化されている） : 「オン」になっている。コマンドの表示では、「保護状態」が「保護はオン」（ Protection On ）である。手順 23 へ進む。</li>
 <li>注意 : 項目が出ないのは、暗号化がオフだからとは限らない。この機能が使えない端末か、標準ユーザーでサインインしている場合にも、出ない。 <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> コマンドで確かめるのが確実である。</li>
 </ul>
 </li>
@@ -512,7 +535,7 @@ git log --oneline @{u}..</code></pre>
 <pre class="term"><code>manage-bde -off C:</code></pre>
 <ul>
 <li>結果 : ドライブの復号が、裏で始まる。復号の間も、 PC は使える。進み具合は、 <code>manage-bde -status C:</code> の「暗号化の割合」（ Percentage Encrypted ）で見られ、 0.0% になれば、終わっている。</li>
-<li>復号が終わるのを待たずに、次の手順へ進んでよい。終わったことは、手順 35 で確かめる。復号の最中は、電源を切らない。</li>
+<li>復号が終わるのを待たずに、次の手順へ進んでよい。終わったことは、手順 36 で確かめる。復号の最中は、電源を切らない。</li>
 <li>あとで Microsoft アカウントでサインインし直すと、デバイスの暗号化が、再びオンになる可能性がある（公式の記述から導いた推測。未確認）。そのときは、この手順をもう一度行う。</li>
 <li>これらのコマンドと画面は、初期化のあとの実機では、まだ試していない。日本語の表示の文言は、記憶に基づくもので、環境で多少違う可能性がある。</li>
 </ul>
@@ -522,12 +545,12 @@ git log --oneline @{u}..</code></pre>
 <h2 id="sec5"><span class="gtag">5</span> 初期化のあとに環境を戻す</h2>
 <p>デスクトップが出てから、ここへ入る。順序には意味がある。 Windows Update が、 winget の部品を最新にする。 winget が、アプリを入れる。 Python を入れてから、ライブラリを入れる。入れ替えると、失敗する。</p>
 <h3 id="sec5-1"><span class="ntag">5.1</span>Windows Update</h3>
-<ol start="23">
+<ol start="24">
 <li><strong>Windows Update を、終わるまで繰り返す。</strong>「設定」→「 Windows Update 」で、「更新プログラムのチェック」を押し、再起動を求められたら再起動する。何も出なくなるまで、繰り返す。先に更新を終えると、 winget の部品（アプリ インストーラー）が最新になり、取り込みが失敗しにくい。</li>
 </ol>
 <h3 id="sec5-2"><span class="ntag">5.2</span>winget でアプリを戻す</h3>
 <div class="must"><p>再設定には、 winget だけを使い、 Chocolatey は入れない。 Chocolatey は Microsoft の製品ではなく、この PC では、 Python や Visual Studio Build Tools を入れたときに、付随して入ったものと見られる。同じソフトを二つの管理で入れると、更新のときに混乱する。</p></div>
-<ol start="24">
+<ol start="25">
 <li><strong>winget が動くことを確かめる。</strong>
 <pre class="term"><code>winget --version</code></pre>
 <ul>
@@ -544,7 +567,7 @@ git log --oneline @{u}..</code></pre>
 <li>なぜ <code>--ignore-versions</code> か : 一覧には、 2026-12-10 のバージョンが書いてある。このオプションがないと、 winget は、その古いバージョンを入れようとする。公式の仕様は、このオプションを、「一覧のバージョンを無視して、最新版を入れる」ものと述べる。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 以前のこの文書は、「通常は最新版を入れる」と書いたが、誤りだった。</li>
 <li>なぜ <code>--ignore-unavailable</code> か : 入手できないアプリがあっても、エラーで止めず、飛ばす。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></li>
 <li>結果 : アプリが一つずつ入る。時間がかかる。 <code>Microsoft.VCLibs.*</code> や <code>Microsoft.WindowsAppRuntime.*</code> など、 Windows が自動で入れる部品は、「すでにある」と出たり、失敗したりしても、問題ない。</li>
-<li>一覧に Python は入っていない。 Python は、手順 29 で入れる。</li>
+<li>一覧に Python は入っていない。 Python は、手順 30 で入れる。</li>
 </ul>
 </li>
 <li><strong>PowerShell を開き直す。</strong>入れた直後は、 <code>git</code> や <code>node</code> が見つからないことがある。開き直すと、パスが反映される。
@@ -588,8 +611,8 @@ node --version</code></pre>
 </svg>
 <p>図 3 : Python を一つにする。三つのコマンドが、同じ一つを指すのが、ゴールである。</p>
 </div>
-<ol start="28">
-<li><strong>Python Install Manager が入っていることを確かめる。</strong>手順 26 の取り込みで入る（ <code>Python.PythonInstallManager</code> ）。
+<ol start="29">
+<li><strong>Python Install Manager が入っていることを確かめる。</strong>手順 27 の取り込みで入る（ <code>Python.PythonInstallManager</code> ）。
 <pre class="term"><code>py --version</code></pre>
 <ul>
 <li>結果 : バージョンの表示か、ランタイムが無いことを知らせる案内が出る。どちらでも、 <code>py</code> が動いていれば、よい。</li>
@@ -613,10 +636,10 @@ py -c "import sys; print(sys.executable)"</code></pre>
 </ul>
 </li>
 </ol>
-<div class="note"><p>手順 28 から 30 は、 Python Install Manager の公式文書から書いたもので、初期化のあとの実機では、まだ確かめていない。 Chocolatey で入れた <code>C:\Python314</code> は、初期化で消える。 <code>Python.Python.3.14</code> と <code>Python.Launcher</code> は、一覧（第 7 章）から外してあるので、二つ目の Python が、再び入ることはない。</p></div>
+<div class="note"><p>手順 29 から 31 は、 Python Install Manager の公式文書から書いたもので、初期化のあとの実機では、まだ確かめていない。 Chocolatey で入れた <code>C:\Python314</code> は、初期化で消える。 <code>Python.Python.3.14</code> と <code>Python.Launcher</code> は、一覧（第 7 章）から外してあるので、二つ目の Python が、再び入ることはない。</p></div>
 <h3 id="sec5-4"><span class="ntag">5.4</span> ライブラリを戻す</h3>
-<ol start="31">
-<li><strong>OneDrive にサインインして、 <code>~/.claude</code> を戻す。</strong>手順 26 で入った OneDrive に、 Microsoft アカウントでサインインし、同期が済むのを待つ。そのあと、 OneDrive 側のスクリプトで、 <code>~/.claude</code> へ戻す。
+<ol start="32">
+<li><strong>OneDrive にサインインして、 <code>~/.claude</code> を戻す。</strong>手順 27 で入った OneDrive に、 Microsoft アカウントでサインインし、同期が済むのを待つ。そのあと、 OneDrive 側のスクリプトで、 <code>~/.claude</code> へ戻す。
 <pre class="term"><code>python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py
 python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py --apply</code></pre>
 <ul>
@@ -641,7 +664,7 @@ python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py --apply</code
 </ol>
 <h3 id="sec5-5"><span class="ntag">5.5</span> 手で入れるもの</h3>
 <p>次のものは、 winget の一覧にない。それぞれの配布元から、個別に入れる。</p>
-<ol start="34">
+<ol start="35">
 <li><strong>表のソフトを、必要に応じて入れる。</strong>
 <table class="cards">
 <caption>表 1 : 手で入れるもの</caption>
@@ -661,14 +684,15 @@ python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py --apply</code
 </li>
 </ol>
 <h3 id="sec5-6"><span class="ntag">5.6</span> 戻ったことを確かめる</h3>
-<ol start="35">
+<ol start="36">
 <li><strong>全体を、一度に確かめる。</strong>
 <pre class="term"><code>winget list
 python -m pip list
 git --version
-manage-bde -status C:</code></pre>
+manage-bde -status C:
+netsh wlan show profiles</code></pre>
 <ul>
-<li>結果 : 第 6 章の表 4 （ winget の再導入対象）の各行が、 <code>winget list</code> に出る。 Python のライブラリが、手順 32 と 33 で入れたものと一致する。 <code>manage-bde</code> の表示で、ドライブが「完全に暗号化解除」になっている（手順 22 で外したとき）。 <code>manage-bde</code> は、管理者の PowerShell で実行する。</li>
+<li>結果 : 第 6 章の表 4 （ winget の再導入対象）の各行が、 <code>winget list</code> に出る。 Python のライブラリが、手順 33 と 34 で入れたものと一致する。 <code>manage-bde</code> の表示で、ドライブが「完全に暗号化解除」になっている（手順 23 で外したとき）。 <code>manage-bde</code> は、管理者の PowerShell で実行する。 <code>netsh wlan show profiles</code> に出る Wi-Fi は、手順 21 （方法 C では手順 19 ）でつないだものだけである。ほかの名前が出たら、手順 12 の消し方で消す。</li>
 <li>違うとき : 抜けたものがあれば、該当する手順へ戻る。</li>
 </ul>
 </li>
@@ -1193,8 +1217,13 @@ manage-bde -status C:</code></pre>
 <li id="ref-7"><a href="#fnref-7-1">^</a> takeo_terazawa. 「【設定】ローカルアカウントによるセットアップ方法【 Windows 11 】」（ 2026-10-02 ）。 ThinkPad 1 台での確認である。初版の作成時（ 2026-12-10 ）に閲覧。 <a href="https://note.com/takeo_terazawa/n/n5da7e609428e">note</a></li>
 <li id="ref-8"><a href="#fnref-8-1">^</a> モノづくりの日々 . 「 Win11 セットアップ｜ローカルアカウントで初期化・設定する方法」。 2025 年 3 月末に方法 B が封じられたという追記がある。初版の作成時（ 2026-12-10 ）に閲覧。 <a href="https://ameblo.jp/ikegish188/entry-12887381478.html">Ameba ブログ</a></li>
 <li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> Microsoft サポート . <em>Device Encryption in Windows</em> 。 2026-12-10 に閲覧。 <a href="https://support.microsoft.com/en-us/windows/security/encryption/device-encryption-in-windows">Microsoft サポート</a></li>
+<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> Microsoft サポート . <em>Windows Backup Settings Catalog</em> 。 2026-12-11 に閲覧。 <a href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-backup-settings-catalog">Microsoft サポート</a></li>
+<li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> Microsoft サポート . <em>Back up and restore with Windows Backup</em> 。 2026-12-11 に閲覧。 <a href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup">Microsoft サポート</a></li>
+<li id="ref-12"><a href="#fnref-12-1">^</a> Microsoft. <em>netsh wlan</em> 。 Microsoft Learn 。 2026-12-11 に閲覧。 <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wlan">Microsoft Learn</a></li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> ADV-8837. 「 netsh wlan delete profile command does not delete registry keys for WiFi profile 」（ 2026-01-03 投稿）。 Microsoft Q&amp;A の利用者の質問で、公式の見解ではない。質問だけを読み、回答は確かめていない。 2026-12-11 に閲覧。 <a href="https://learn.microsoft.com/en-us/answers/questions/5690568/netsh-wlan-delete-profile-command-does-not-delete">Microsoft Q&amp;A</a></li>
+<li id="ref-14">^ <sup><a href="#fnref-14-1">a</a></sup> <sup><a href="#fnref-14-2">b</a></sup> <sup><a href="#fnref-14-3">c</a></sup> Microsoft サポート . <em>Cloud rebuild in Windows</em> 。 2026-12-11 に閲覧。 <a href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/cloud-rebuild">Microsoft サポート</a></li>
 </ol>
-<p class="endnote">この文書は、 2026-12-10 の時点で確かめた内容に基づく。 Windows の初期設定の挙動は、更新で変わりうる。初期化のあとの実機では、まだ試していない手順には、その旨を書いた。</p>
+<p class="endnote">この文書は、 2026-12-10 の時点で確かめた内容に基づく。ただし、 Wi-Fi の情報に関する [10] から [14] は、 2026-12-11 に確かめた。 Windows の初期設定の挙動は、更新で変わりうる。初期化のあとの実機では、まだ試していない手順には、その旨を書いた。</p>
 </div>
 </main>
 <script>
