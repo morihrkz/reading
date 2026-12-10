@@ -501,7 +501,8 @@ netsh wlan show profiles</code></pre>
 <li>ユーザー名・パスワード・パスワードのヒントを入れる。「次へ」から、サインアウトして完了し、作ったアカウントで、サインインし直す。</li>
 </ul>
 <ul>
-<li>復元 : Microsoft アカウントでサインインすると、 Windows Backup から、アプリと設定を復元する選択肢が出ることがある。 <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> <sup id="fnref-14-3"><a href="#ref-14">[14]</a></sup> Wi-Fi の情報は、 Windows Backup に保存されるので、復元すると、手順 12 で消した Wi-Fi の情報が、戻る可能性がある（推測）。選択肢が出たら、復元せず、新しい PC として設定する（画面の文言は、未確認）。すでに Microsoft アカウントへ保存された分を消す方法は、この文書では確かめていない。</li>
+<li>復元 : Microsoft アカウントでサインインすると、 Windows Backup から、アプリと設定を復元する選択肢が出ることがある。 <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> <sup id="fnref-14-3"><a href="#ref-14">[14]</a></sup> Wi-Fi の情報は、 Windows Backup に保存されるので、復元すると、手順 12 で消した Wi-Fi の情報が、戻る可能性がある（推測）。選択肢が出たら、復元を選ばず、新しい PC として設定する（画面の文言は、未確認）。これが、再セットアップで Windows Backup を使わないための、最初の明示である。すでに Microsoft アカウントへ保存された分は、手順 20 の「保存済みの分を消す」で消す。</li>
+<li>先に止める : Windows Backup は、 Microsoft アカウントでサインインしている間のものである。ローカルアカウントは、「アプリを記憶する」と「設定を記憶する」に対応しない。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 切り替えの前に、アプリや設定が保存されるのを避けたいときは、デスクトップが出た時点で、手順 20 の「 Windows Backup を使わない設定」を先に行ってから、切り替える。</li>
 <li>注意 : この切り替えは、 Microsoft アカウント自体を削除する操作ではない。また、「最初から一度も Microsoft アカウントを使わない」という希望には、応えない。 <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup></li>
 </ul>
 </li>
@@ -509,6 +510,17 @@ netsh wlan show profiles</code></pre>
 <ul>
 <li>ユーザー名は、半角の英数字にする。スペースと全角文字を避けると、プログラミングで扱いやすい。</li>
 <li>パスワードを忘れると、サインインできなくなる。秘密の質問は、三つ求められる。</li>
+</ul>
+<ul>
+<li>Windows Backup を使わない設定 : デスクトップが出たら、ほかの作業の前に、次の 1 から 3 を行う。 Microsoft は、条件を満たす PC（ Windows 11 の 26H2 以降で、 EU の DMA の対象外などで、バックアップのポリシーが未設定のもの）では、バックアップを既定でオンにする、と告知した。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 告知は、管理された PC 向けの「 Windows settings backup and restore 」についての記事で、この PC（ビルド 26300 ）に当てはまるかは、未確認である。同じ記事は、ポリシーを明示的に無効にした設定は、既定より優先される、と述べる。そこで、設定として「使わない」を明示しておく。</li>
+<li>1 画面で止める : 「設定」→「アカウント」→「 Windows バックアップ」（英語の表示では Accounts → Windows backup ）を開く。 <sup id="fnref-11-3"><a href="#ref-11">[11]</a></sup> 「アプリを記憶する」（ Remember my apps ）と「設定を記憶する」（ Remember my preferences ）を、オフにする。 OneDrive のフォルダーのバックアップは、「同期設定の管理」（ Manage sync settings ）で、すべてのフォルダーをオフにする。日本語の画面の文言は、未確認である。ローカルアカウントでは、この画面に、これらの項目が出ないことがある（推測）。出なければ、 2 へ進む。</li>
+<li>2 レジストリで固定する : 管理者の PowerShell で、次を実行する。この値は、この PC の、すべての Microsoft アカウントについて、「アプリを記憶する」と「設定を記憶する」を使えなくする。 <sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup>
+<pre class="term"><code>reg add "HKLM\SOFTWARE\Microsoft\PolicyManager\default\Experience\AllowSyncMySettings" /v value /t REG_DWORD /d 0 /f
+reg query "HKLM\SOFTWARE\Microsoft\PolicyManager\default\Experience\AllowSyncMySettings" /v value</code></pre>
+</li>
+<li>3 確かめる : 2 行目の結果に、「 value REG_DWORD 0x0 」と出れば、設定できている。再起動のあと、 1 の画面で、項目がオフか、操作できない状態になっていることも、確かめる（実機では、未確認）。</li>
+<li>出典の限り : 2 の値は、 Windows 11 のフォーラムの手順（ Microsoft の資料ではない）による。 <sup id="fnref-16-3"><a href="#ref-16">[16]</a></sup> Microsoft の公式な方法は、「同期しない」（ Do not sync ）のグループポリシーか、 MDM のポリシーで、この設定を無効にすることである。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> Home には、グループポリシーのエディターが、標準では無いので、この文書は、レジストリを使う。 Windows の更新で、値が効かなくなる可能性がある。</li>
+<li>保存済みの分を消す : 過去に Windows Backup を使っていて、保存した分を消したいときは、 Microsoft アカウントの「デバイス」のページを開き、下の「クラウドで同期された設定」（ Cloud synced settings ）で、「保存された設定を消去」（ Clear stored settings ）を選ぶ。 <sup id="fnref-11-4"><a href="#ref-11">[11]</a></sup> 日本語の画面の文言は、未確認である。対象は、そのアカウントの保存分であり、ほかの PC のものも含むと思われる（推測）。ほかの PC で、まだ復元に使うなら、この操作は、しない。</li>
 </ul>
 </li>
 <li><strong>ネットワークにつなぐ。</strong>ケーブルを挿すか、 Wi-Fi につなぐ。つながらないときは、手順 9 で用意したドライバーを入れる。
@@ -1218,12 +1230,15 @@ netsh wlan show profiles</code></pre>
 <li id="ref-8"><a href="#fnref-8-1">^</a> モノづくりの日々 . 「 Win11 セットアップ｜ローカルアカウントで初期化・設定する方法」。 2025 年 3 月末に方法 B が封じられたという追記がある。初版の作成時（ 2026-12-10 ）に閲覧。 <a href="https://ameblo.jp/ikegish188/entry-12887381478.html">Ameba ブログ</a></li>
 <li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> Microsoft サポート . <em>Device Encryption in Windows</em> 。 2026-12-10 に閲覧。 <a href="https://support.microsoft.com/en-us/windows/security/encryption/device-encryption-in-windows">Microsoft サポート</a></li>
 <li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> Microsoft サポート . <em>Windows Backup Settings Catalog</em> 。 2026-12-11 に閲覧。 <a href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-backup-settings-catalog">Microsoft サポート</a></li>
-<li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> Microsoft サポート . <em>Back up and restore with Windows Backup</em> 。 2026-12-11 に閲覧。 <a href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup">Microsoft サポート</a></li>
+<li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> <sup><a href="#fnref-11-3">c</a></sup> <sup><a href="#fnref-11-4">d</a></sup> Microsoft サポート . <em>Back up and restore with Windows Backup</em> 。 2026-12-11 に閲覧。 <a href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/back-up-and-restore-with-windows-backup">Microsoft サポート</a></li>
 <li id="ref-12"><a href="#fnref-12-1">^</a> Microsoft. <em>netsh wlan</em> 。 Microsoft Learn 。 2026-12-11 に閲覧。 <a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-wlan">Microsoft Learn</a></li>
 <li id="ref-13"><a href="#fnref-13-1">^</a> ADV-8837. 「 netsh wlan delete profile command does not delete registry keys for WiFi profile 」（ 2026-01-03 投稿）。 Microsoft Q&amp;A の利用者の質問で、公式の見解ではない。質問だけを読み、回答は確かめていない。 2026-12-11 に閲覧。 <a href="https://learn.microsoft.com/en-us/answers/questions/5690568/netsh-wlan-delete-profile-command-does-not-delete">Microsoft Q&amp;A</a></li>
 <li id="ref-14">^ <sup><a href="#fnref-14-1">a</a></sup> <sup><a href="#fnref-14-2">b</a></sup> <sup><a href="#fnref-14-3">c</a></sup> Microsoft サポート . <em>Cloud rebuild in Windows</em> 。 2026-12-11 に閲覧。 <a href="https://support.microsoft.com/en-us/windows/experience/backup-recovery/cloud-rebuild">Microsoft サポート</a></li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> Microsoft. <em>Windows settings backup and restore policy settings</em> 。 Microsoft Learn （ 2025-08-27 更新）。 2026-12-11 に閲覧。 <a href="https://learn.microsoft.com/en-us/windows/configuration/windows-backup/policy-settings">Microsoft Learn</a></li>
+<li id="ref-16">^ <sup><a href="#fnref-16-1">a</a></sup> <sup><a href="#fnref-16-2">b</a></sup> <sup><a href="#fnref-16-3">c</a></sup> Brink. <em>Enable or Disable Sync Apps and Preferences for Microsoft Accounts in Windows 11</em> 。 Windows 11 Forum （ 2024-03-03 投稿、 2026-11-02 更新）。利用者のフォーラムの手順で、 Microsoft の公式な案内ではない。 2026-12-11 に閲覧。 <a href="https://www.elevenforum.com/t/enable-or-disable-sync-apps-and-preferences-for-microsoft-accounts-in-windows-11.23144/">Windows 11 Forum</a></li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> Miranda Leschke. <em>Windows settings backup becoming a new resilience baseline</em> 。 Windows IT Pro Blog （ 2026-07-06 公開、 2026-10-19 更新）。 2026-12-11 に閲覧。 <a href="https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/windows-settings-backup-becoming-a-new-resilience-baseline/4530757">Windows IT Pro Blog</a></li>
 </ol>
-<p class="endnote">この文書は、 2026-12-10 の時点で確かめた内容に基づく。ただし、 Wi-Fi の情報に関する [10] から [14] は、 2026-12-11 に確かめた。 Windows の初期設定の挙動は、更新で変わりうる。初期化のあとの実機では、まだ試していない手順には、その旨を書いた。</p>
+<p class="endnote">この文書は、 2026-12-10 の時点で確かめた内容に基づく。ただし、 Wi-Fi の情報に関する [10] から [14] と、 Windows Backup を使わない設定に関する [15] から [17] は、 2026-12-11 に確かめた。 Windows の初期設定の挙動は、更新で変わりうる。初期化のあとの実機では、まだ試していない手順には、その旨を書いた。</p>
 </div>
 </main>
 <script>
