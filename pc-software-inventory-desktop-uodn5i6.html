@@ -256,7 +256,8 @@
 <li><a href="#sec9">初期化後の再設定の手順</a>
 <ol>
 <li><a href="#sec9-1">初期化の前にしておくこと</a></li>
-<li><a href="#sec9-2">初期化の後の手順</a></li>
+<li><a href="#sec9-2">ローカルアカウントでセットアップする</a></li>
+<li><a href="#sec9-3">初期化の後の手順</a></li>
 </ol>
 </li>
 <li><a href="#sec10">winget-export の内容（埋め込み）</a></li>
@@ -639,12 +640,42 @@ py -m pip freeze &gt; requirements-314-4.txt</code></pre>
 <li><strong>Git のリポジトリを確かめる。</strong>未コミットの変更と、未プッシュのコミットを、残さない。</li>
 <li><strong><code>~/.claude</code> を同期する。</strong> <code>sync_dotclaude.py</code> で、 3 台の間の同期を済ませる。</li>
 <li><strong>設定ファイルと鍵を退避する。</strong> Git の設定（ <code>.gitconfig</code> ）、 SSH 鍵（ <code>.ssh</code> ）、 PowerShell のプロファイル、 Windows Terminal の設定、 Obsidian の保管庫など。</li>
-<li><strong>アプリのサインインとライセンスを確かめる。</strong> Adobe 、 Microsoft 365 、 Obsidian などのアカウントとパスワードを、分かる状態にしておく。ブラウザの同期と、パスワードの管理も、確かめる。 BitLocker やデバイスの暗号化を使っているなら、回復キーも控える。</li>
+<li><strong>アプリのサインインとライセンスを確かめる。</strong> Adobe 、 Microsoft 365 、 Obsidian などのアカウントとパスワードを、分かる状態にしておく。ブラウザの同期と、パスワードの管理も、確かめる。ローカルアカウントでセットアップするなら（第 9.2 節）、 PC のサインインに使うパスワードを、先に決めて控えておく。忘れると、サインインできなくなる。 BitLocker やデバイスの暗号化を使っているなら、回復キーも控える。</li>
 <li><strong>PC メーカーのドライバーを入手しておく。</strong>初期化の直後は、 Wi-Fi などが動かないことがある。メーカー（マウスコンピューター）のサイトから、無線 LAN ・ LAN ・ Fn キーなどのドライバーを、先にダウンロードして、外付けのディスクに入れる。</li>
 <li><strong>第 8 章の「載っていないもの」を、もう一度確かめる。</strong>インストーラーを使わずに置いたソフトや、 VS Code の拡張機能など。</li>
 </ol>
 <div class="note"><p>項目 7 と 8 は、この PC の構成から推測した、一般的な備えである。実際に必要かどうかは、ご自身で判断する。</p></div>
-<h3 id="sec9-2"><span class="ntag">9.2</span> 初期化の後の手順</h3>
+<h3 id="sec9-2"><span class="ntag">9.2</span> ローカルアカウントでセットアップする</h3>
+<p>初期化のあとの最初のセットアップ画面で、 Microsoft アカウントを使わずに、この PC だけで使うローカルアカウントを作る手順である。 3 つの Web ページ（本節の末尾に挙げた）に書かれた方法をまとめた。</p>
+<div class="caution"><p>ここに書く方法は、どれも Microsoft が公式に案内したものではない。 Windows Update で画面や仕組みが変わると、通らなくなる。実際に、 <code>BypassNRO</code> を使う方法は、 2025 年 3 月末に Microsoft が封じたと、ある記事の追記にある。この PC の Windows は 11 （ビルド 26300 ）なので、方法 B は通らない可能性が高い。まず方法 A を試し、だめなら方法 B を試す。</p></div>
+<ol>
+<li><strong>ネットワークを切っておく。</strong>有線 LAN のケーブルは抜く。 Wi-Fi は、接続の画面になっても、つながない。ネットワークの設定は、セットアップが終わってからでよい。無線 LAN のドライバーは、第 9.1 節の項目 8 で用意しておく。</li>
+<li><strong>最初のセットアップ画面まで進める。</strong>地域とキーボードの設定を終えて、「 Microsoft アカウントを追加しましょう」などの、アカウントを求める画面が出るところまで進める。</li>
+<li><strong>コマンドプロンプトを開く。</strong>その画面のまま、 <code>Shift</code> + <code>F10</code> を押す。反応しないときは、 <code>Fn</code> + <code>Shift</code> + <code>F10</code> を押す（ ThinkPad など）。黒いウィンドウが開くので、中を一度クリックする。</li>
+<li><strong>方法 A : ローカルアカウントの作成画面を直接開く。</strong>次のコマンドを入力して、 <code>Enter</code> を押す。「このPCのユーザーを作成します」という画面が出れば、成功である。
+<pre class="term"><code>start ms-cxh:localonly</code></pre>
+ユーザー名、パスワード、パスワードの確認、セキュリティの質問を入れて、進める。→ 手順 6 へ。
+</li>
+<li><strong>方法 B : ネットワーク接続を省く（方法 A で画面が出ないとき）。</strong>次のコマンドを入力して、 <code>Enter</code> を押す。 PC が再起動し、セットアップが最初からやり直しになる。
+<pre class="term"><code>oobe\BypassNRO.cmd</code></pre>
+再起動後は、ネットワークの設定の画面で、「インターネットに接続していません」を選ぶ。選べないときは、再度接続を求められても、「制限された設定で続行」を選ぶ。そのあと、ユーザー名・パスワード・秘密の質問を入れる。
+<ul>
+<li>ユーザー名は、プログラミングなどに使うなら、スペースと全角文字を避けると、あとで扱いやすい。</li>
+<li>パスワードを忘れると、サインインできなくなる。秘密の質問は、 3 つ求められる。</li>
+</ul>
+</li>
+<li><strong>残りの設定を済ませる。</strong>プライバシーの設定を選び、「あと少しで終了」の表示が消えるまで待つ。デスクトップが出れば、ローカルアカウントでのセットアップは完了である。</li>
+<li><strong>ネットワークにつなぐ。</strong>ケーブルを挿すか、 Wi-Fi につなぐ。ドライバーが要るときは、用意しておいたものを入れる。そのあと、第 9.3 節の手順 1 （ Windows Update ）に進む。</li>
+</ol>
+<div class="note"><p>どちらの方法も通らないときは、いったん Microsoft アカウントでセットアップを終えてから、 Windows の設定でローカルアカウントへ切り替える方法がある。切り替えの手順は、 Microsoft のサポートページ「 Windows でローカル アカウントから Microsoft アカウントに変更する」に、逆向きの変更とともに説明されている（ 3 つの Web ページのうち note の記事が挙げている参考資料で、この文書の作成時には確かめていない）。</p></div>
+<p>参考にした Web ページ（どれも 2026-12-10 に読んだ）:</p>
+<ul>
+<li><a href="https://utelecon.adm.u-tokyo.ac.jp/microsoft/win-local/">Windows 11 でのローカルアカウントを用いたセットアップ方法（ utelecon ）</a> : 方法 B の手順。 Microsoft の公式手順ではないと明記している。</li>
+<li><a href="https://note.com/takeo_terazawa/n/n5da7e609428e">【設定】ローカルアカウントによるセットアップ方法【 Windows11 】（ takeo_terazawa 、 2026-10-02 ）</a> : 方法 A の手順。 ThinkPad 1 台での確認で、今後も使えるとは限らないと書いている。</li>
+<li><a href="https://ameblo.jp/ikegish188/entry-12887381478.html">Win11セットアップ｜ローカルアカウントで初期化・設定する方法（モノづくりの日々）</a> : 方法 B の別の書き方（ <code>cd oobe</code> のあとに <code>BypassNRO.cmd</code> ）と、 2025 年 3 月末にこの方法が封じられたという追記。</li>
+</ul>
+<h3 id="sec9-3"><span class="ntag">9.3</span> 初期化の後の手順</h3>
+<p>ローカルアカウントでセットアップするなら、先に第 9.2 節を済ませる。セットアップが終わってデスクトップが出てから、次の手順に入る。</p>
 <ol>
 <li><strong>Windows Update を済ませる。</strong>先に更新を終えると、 winget の部品（アプリ インストーラー）が最新になり、取り込みが失敗しにくい。</li>
 <li><strong>winget が動くことを確かめる。</strong>バージョンが表示されればよい。
