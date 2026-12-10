@@ -1,6 +1,6 @@
 # reading リポジトリの作業指示
 
-「作成文書」（ GitHub Pages で公開する静的サイト。副題 A Reading Room ）のリポジトリである。調査・手順書・資料など、 Claude と作った HTML 記事を保管する。構成は、一覧の `portal.html` 1 枚、記事の `*.html` 、公開サイトのトップに置く装飾ページ `index.html` （後述。触れない）、 `README.md` 、 `future-article-themes.md` （次に書く記事の計画）。ビルド工程と外部ライブラリは使わない。 JavaScript は、 `portal.html` の本文検索と画面操作の補助（後述）のほかには、 `ahamo-migration-guide.html` （チェック状態を保存）、 `plateau-ai-workflow-guide.html` （コード欄のコピーボタン）、 `color-palette.html` （色見本のカードの生成と、色コードのコピー）の 3 本だけが使う。ほかの記事には使わない。
+「作成文書」（ GitHub Pages で公開する静的サイト。副題 A Reading Room ）のリポジトリである。調査・手順書・資料など、 Claude と作った HTML 記事を保管する。構成は、一覧の `portal.html` 1 枚、記事の `*.html` 、公開サイトのトップに置く装飾ページ `index.html` （後述。触れない）、 `README.md` 、 `future-article-themes.md` （次に書く記事の計画）。ビルド工程と外部ライブラリは使わない。 JavaScript は、 `portal.html` の本文検索と画面操作の補助（後述）、 `html-article-style` の `article.js` （目次の追従・進捗バー・先頭へ戻るボタン。このスキルで作った記事が持つ）、 `ahamo-migration-guide.html` （チェック状態を保存）、 `plateau-ai-workflow-guide.html` （コード欄のコピーボタン）、 `color-palette.html` （色見本のカードの生成と、色コードのコピー）が使う。ほかの記事には、個別の理由なしに足さない。
 
 ## HTML 記事の意匠
 記事には、常にスキル `html-article-style` （ `~/.claude/skills/html-article-style/SKILL.md` ）を使う。 HTML 記事の新規作成、 Markdown → HTML 変換、既存記事の意匠の修正・検証のどれも同じである。
