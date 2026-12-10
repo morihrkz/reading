@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#00205b">
-<title>DESKTOP-UODN5I6 のソフトウェア一覧</title>
+<title>DESKTOP-UODN5I6 の初期化から復元までの手順書</title>
 <style>
 
   /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
@@ -231,55 +231,474 @@
 </head>
 <body>
 <main>
-<p class="kicker">環境の棚卸し ・ デバイス名 : DESKTOP-UODN5I6</p>
-<h1>DESKTOP-UODN5I6 のソフトウェア一覧<br>――初期化前の棚卸し</h1>
-<p class="subtitle">Inventory of Installed Software and Python Libraries on DESKTOP-UODN5I6</p>
-<div class="lede"><p>年末の初期化に備えて、いまこの PC に入っているソフトウェアと Python ライブラリを書き出した。再インストールのときに、「何を入れていたか」を見返すための控えである。</p></div>
-<div class="meta"><p><strong>【取得の方法と限界】</strong> MouseComputer Co.,Ltd. IStNXi-17FH045 の Microsoft Windows 11 Home （ビルド 26300 、 64 ビット）で、 2026-12-10 13:17 に取得した。レジストリ、 winget 、 Chocolatey 、 npm 、 pip 、ストアアプリの一覧を、読み取りだけで集めた。設定・ライセンス・個人のデータ・ブラウザの拡張機能・手で置いただけのファイルは、含まない。</p></div>
-<div class="must"><p><strong>初期化の前に、必ず Python ライブラリの一覧を作る。</strong>各 Python の環境で <code>python -m pip freeze</code> を実行し、結果をファイルに保存して、初期化しても消えない場所へ退避する。初期化のあとでは、 pip が使えないので、ライブラリの正確な一覧（バージョンつき）を作れない。このほかに、初期化の前にすることは、第 9.1 節にまとめた。</p></div>
+<p class="kicker">初期化の手順書 ・ デバイス名 : DESKTOP-UODN5I6</p>
+<h1>初期化から復元まで、上から順に実行する<br>―― DESKTOP-UODN5I6 の再セットアップ</h1>
+<p class="subtitle">A Step-by-Step Runbook for Resetting and Restoring DESKTOP-UODN5I6</p>
+<div class="lede"><p>この文書は、上から順に実行すれば、初期化した PC が、いまと同じ作業環境へ戻るように組んである。手順は 36 個。迷う箇所は、判断の分岐として、図に描いた。表や一覧は、手順の邪魔にならないよう、巻末の資料に下げた。初期化の前にいちばん大事なのは、退避である。いちばん落とし穴が多いのは、 Python を一つに絞る工程である。</p></div>
+<div class="meta"><p><strong>【取得の方法と確認の範囲】</strong> 棚卸しは、 MouseComputer Co.,Ltd. IStNXi-17FH045 の Microsoft Windows 11 Home （ビルド 26300 、 64 ビット）で、 2026-12-10 13:17 に、読み取りだけで取得した（レジストリ、 winget 、 Chocolatey 、 npm 、 pip 、ストアアプリ）。設定・ライセンス・個人のデータ・ブラウザの拡張機能・手で置いただけのファイルは含まない。手順の根拠は、 2026-12-10 に、公式の資料と記事を読み直して確かめた（巻末の参考文献）。初期化のあとの実機では、まだ試していない。画面の文言やコマンドの結果が違うときは、その旨を各手順に書いた。</p></div>
+<div class="must"><p><strong>初期化のあとは、この PC でこの文書を読めない。</strong>別の PC かスマホで、公開版を開けるようにしておく。 <a href="https://morihrkz.github.io/reading/desktop-uodn5i6-reset-restore-runbook.html">この文書の公開版（ GitHub Pages ）</a> 。 HTML ファイルそのものも、手順 1 で PC の外へ退避する。</p></div>
 <nav class="toc" aria-label="目次">
 <p class="toc-title">目次</p>
 <ol>
-<li><a href="#sec1">現在の環境の概要</a></li>
-<li><a href="#sec2">インストール済みのアプリ</a></li>
-<li><a href="#sec3">winget で再導入できるもの</a></li>
-<li><a href="#sec4">Chocolatey のパッケージ</a></li>
-<li><a href="#sec5">Python と pip ライブラリ</a>
+<li><a href="#sec1">この手順書の使い方</a></li>
+<li><a href="#sec2">初期化の前に</a>
 <ol>
-<li><a href="#sec5-1">Python 3.14.7</a></li>
-<li><a href="#sec5-2">Python 3.14.4</a></li>
+<li><a href="#sec2-1">この文書と Python まわりを退避する</a></li>
+<li><a href="#sec2-2">ファイル・設定・アカウントを退避する</a></li>
+<li><a href="#sec2-3">出発の確認</a></li>
 </ol>
 </li>
-<li><a href="#sec6">npm のグローバルパッケージ</a></li>
-<li><a href="#sec7">ストアアプリ</a></li>
-<li><a href="#sec8">取得できなかったもの・再導入のときの注意</a></li>
-<li><a href="#sec9">初期化後の再設定の手順</a>
+<li><a href="#sec3">初期化する</a></li>
+<li><a href="#sec4">最初の設定でアカウントを作り、暗号化を外す</a>
 <ol>
-<li><a href="#sec9-1">初期化の前にしておくこと</a></li>
-<li><a href="#sec9-2">ローカルアカウントでセットアップする</a></li>
-<li><a href="#sec9-3">初期化の後の手順</a></li>
+<li><a href="#sec4-1">三つの道</a></li>
+<li><a href="#sec4-2">方法 A と方法 B</a></li>
+<li><a href="#sec4-3">方法 C （確実な道）</a></li>
+<li><a href="#sec4-4">暗号化を確かめて、外す</a></li>
 </ol>
 </li>
-<li><a href="#sec10">winget-export の内容（埋め込み）</a></li>
+<li><a href="#sec5">初期化のあとに環境を戻す</a>
+<ol>
+<li><a href="#sec5-1">Windows Update</a></li>
+<li><a href="#sec5-2">winget でアプリを戻す</a></li>
+<li><a href="#sec5-3">Python を一つだけ入れる</a></li>
+<li><a href="#sec5-4">ライブラリと npm を戻す</a></li>
+<li><a href="#sec5-5">手で入れるもの</a></li>
+<li><a href="#sec5-6">戻ったことを確かめる</a></li>
+</ol>
+</li>
+<li><a href="#sec6">資料 : 初期化前の棚卸し</a>
+<ol>
+<li><a href="#sec6-1">取得した項目の件数</a></li>
+<li><a href="#sec6-2">インストール済みのアプリ</a></li>
+<li><a href="#sec6-3">winget の再導入対象</a></li>
+<li><a href="#sec6-4">Chocolatey のパッケージ</a></li>
+<li><a href="#sec6-5">Python 3.14.7 のライブラリ</a></li>
+<li><a href="#sec6-6">Python 3.14.4 のライブラリ</a></li>
+<li><a href="#sec6-7">npm のグローバルパッケージ</a></li>
+<li><a href="#sec6-8">ストアアプリ</a></li>
+</ol>
+</li>
+<li><a href="#sec7">資料 : winget-export の内容</a></li>
 </ol>
 </nav>
-<h2 id="sec1"><span class="gtag">1</span> 現在の環境の概要</h2>
+
+<h2 id="sec1"><span class="gtag">1</span> この手順書の使い方</h2>
+<p>作業は、四つの段階を、順に通る。段階の間には、戻れない境目がある。初期化の前の確認表が、その最初の関門である。</p>
+<div class="box">
+<svg viewBox="0 0 640 600" role="img" aria-labelledby="fig1-title" style="display:block;width:100%;height:auto;max-width:640px;margin:0 auto">
+<title id="fig1-title">作業の全体の流れ。退避、初期化、最初の設定、復元の四段階</title>
+<defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>
+<rect x="10" y="10" width="620" height="100" rx="14" style="fill:var(--box);stroke:var(--line);stroke-width:2"/>
+<circle cx="62" cy="60" r="28" style="fill:var(--accent)"/><text x="62" y="70" text-anchor="middle" font-size="30" font-weight="700" style="fill:var(--accent-ink)">1</text>
+<text x="112" y="52" font-size="28" font-weight="700" style="fill:var(--text)">初期化の前に退避する</text>
+<text x="112" y="88" font-size="23" style="fill:var(--muted)">確認表を、全部通す</text>
+<text x="620" y="100" text-anchor="end" font-size="21" style="fill:var(--accent)">第 2 章</text>
+<line x1="320" y1="112" x2="320" y2="168" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar1)"/>
+<rect x="336" y="124" width="290" height="32" rx="8" style="fill:var(--must-bg);stroke:var(--must);stroke-width:2"/>
+<text x="481" y="147" text-anchor="middle" font-size="21" font-weight="700" style="fill:var(--must)">関門 : 全部通るまで進まない</text>
+<rect x="10" y="170" width="620" height="100" rx="14" style="fill:var(--box);stroke:var(--line);stroke-width:2"/>
+<circle cx="62" cy="220" r="28" style="fill:var(--accent)"/><text x="62" y="230" text-anchor="middle" font-size="30" font-weight="700" style="fill:var(--accent-ink)">2</text>
+<text x="112" y="212" font-size="28" font-weight="700" style="fill:var(--text)">初期化する</text>
+<text x="112" y="248" font-size="23" style="fill:var(--muted)">「この PC をリセット」→ すべて削除</text>
+<text x="620" y="260" text-anchor="end" font-size="21" style="fill:var(--accent)">第 3 章</text>
+<line x1="320" y1="272" x2="320" y2="328" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar1)"/>
+<rect x="10" y="330" width="620" height="100" rx="14" style="fill:var(--box);stroke:var(--line);stroke-width:2"/>
+<circle cx="62" cy="380" r="28" style="fill:var(--accent)"/><text x="62" y="390" text-anchor="middle" font-size="30" font-weight="700" style="fill:var(--accent-ink)">3</text>
+<text x="112" y="372" font-size="28" font-weight="700" style="fill:var(--text)">最初の設定</text>
+<text x="112" y="408" font-size="23" style="fill:var(--muted)">アカウントを作り、暗号化を外す</text>
+<text x="620" y="420" text-anchor="end" font-size="21" style="fill:var(--accent)">第 4 章</text>
+<line x1="320" y1="432" x2="320" y2="488" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar1)"/>
+<rect x="10" y="490" width="620" height="100" rx="14" style="fill:var(--accent)"/>
+<circle cx="62" cy="540" r="28" style="fill:var(--accent-ink)"/><text x="62" y="550" text-anchor="middle" font-size="30" font-weight="700" style="fill:var(--accent)">4</text>
+<text x="112" y="532" font-size="28" font-weight="700" style="fill:var(--accent-ink)">復元する</text>
+<text x="112" y="568" font-size="23" style="fill:var(--accent-ink)">winget → Python → ライブラリ</text>
+<text x="620" y="580" text-anchor="end" font-size="21" style="fill:var(--accent-ink)">第 5 章</text>
+</svg>
+<p>図 1 : 作業の流れ。四段階を、上から順に通る。第 5 章が復元である。</p>
+</div>
+<div class="point"><p>守る約束は三つ。（ 1 ）退避は、 PC の外へ置く。（ 2 ）アプリの再導入は、 winget だけを使い、 Chocolatey は入れない。（ 3 ） Python は、 Python Install Manager の 3.14 を、一つだけ入れる。</p></div>
+<p>各手順は、「打つもの」「結果」「違うとき」の順に書いてある。手順の番号は、文書の最後まで通し番号である。途中で中断したときは、番号を控えておけば、そこから再開できる。</p>
+
+<h2 id="sec2"><span class="gtag">2</span> 初期化の前に</h2>
+<p>初期化をすると、 PC の中身は消える。ここでの退避は、あとから取り戻せない。退避先は、 PC の外（ OneDrive 、外付けのディスク、 USB メモリ）にする。</p>
+<h3 id="sec2-1"><span class="ntag">2.1</span> この文書と Python まわりを退避する</h3>
+<ol start="1">
+<li><strong>この文書を、 PC の外へ置く。</strong>この HTML ファイルを、 OneDrive か USB メモリへ複製する。公開版の URL （冒頭に記載）も、スマホにも控える。
+<ul>
+<li>結果 : 別の端末で、文書が開ける。</li>
+<li>違うとき : 公開版が開けないなら、複製したファイルを、ブラウザで開いて確かめる。</li>
+</ul>
+</li>
+<li><strong>Python のライブラリの一覧を保存する（最重要）。</strong>初期化のあとでは、 pip が使えないので、正確な一覧（バージョンつき）は、作れない。この PC には Python が二つあるので、別の名前で保存する。
+<pre class="term"><code>C:\Python314\python.exe -m pip freeze &gt; requirements-314-7.txt
+py -m pip freeze &gt; requirements-314-4.txt</code></pre>
+<ul>
+<li>結果 : 二つのファイルができる。保存した先を、 OneDrive か USB メモリへ複製する。</li>
+<li>位置づけ : この二つは、そのまま入れ直すためでなく、手順 33 で、何を足すか決めるための記録である。</li>
+</ul>
+</li>
+<li><strong>winget の一覧を確かめる。</strong>この文書の第 7 章に、 2026-12-10 時点の一覧が入っている。そのあとに入れたアプリがあれば、一覧を作り直す。
+<pre class="term"><code>winget export -o winget-export.json --include-versions</code></pre>
+<ul>
+<li>結果 : 作り直した一覧には、 Python の 2 件（ <code>Python.Python.3.14</code> と <code>Python.Launcher</code> ）が戻る。手で、この 2 行を消してから、第 7 章の内容と差し替える。 Python は、手順 29 で、別の方法で入れる。</li>
+<li>追加がなければ : 何もしない。</li>
+</ul>
+</li>
+<li><strong><code>~/.claude</code> を同期する。</strong>同期のスクリプトで、 OneDrive へ反映する。下見を見て、問題がなければ、実行する。
+<pre class="term"><code>python $HOME/.claude/scripts/sync_dotclaude.py
+python $HOME/.claude/scripts/sync_dotclaude.py --apply</code></pre>
+<ul>
+<li>結果 : OneDrive の <code>00_inbox/dotclaude</code> に、 <code>scripts/requirements.txt</code> が届く。この一覧が、手順 32 の元になる。</li>
+<li>注意 : 同期の対象は、 <code>scripts</code> ・ <code>skills</code> ・ <code>commands</code> ・ <code>CLAUDE.md</code> だけである。 <code>settings.json</code> などは対象外なので、手順 7 で別に退避する。</li>
+</ul>
+</li>
+</ol>
+<h3 id="sec2-2"><span class="ntag">2.2</span> ファイル・設定・アカウントを退避する</h3>
+<ol start="5">
+<li><strong>個人のファイルを退避する。</strong>ドキュメント・デスクトップ・ダウンロード・ピクチャなどのうち、 OneDrive の外にあるものを、複製する。 OneDrive の同期が、完了していることを確かめる。</li>
+<li><strong>Git のリポジトリに、残りを作らない。</strong>未コミットの変更と、未プッシュのコミットを、なくす。リポジトリごとに、次の二つを実行して、どちらも何も出なければ、よい。
+<pre class="term"><code>git status --short
+git log --oneline @{u}..</code></pre>
+</li>
+<li><strong>設定ファイルと鍵を退避する。</strong>次のものを、 PC の外へ複製する。
+<ul>
+<li>Git の設定（ <code>.gitconfig</code> ）、 SSH の鍵（ <code>.ssh</code> ）</li>
+<li>PowerShell のプロファイルと、 Windows Terminal の設定</li>
+<li>Obsidian の保管庫</li>
+<li>Claude Code の設定（ <code>~/.claude/settings.json</code> ）と、プロジェクトごとの記憶（ <code>~/.claude/projects</code> ）。手順 4 の同期の対象外である</li>
+</ul>
+</li>
+<li><strong>サインインとライセンスを控える。</strong>初期化のあとのサインインで、詰まらないようにする。
+<ul>
+<li>Adobe 、 Microsoft 365 、 Obsidian などのアカウントとパスワードを、分かる状態にする。ブラウザの同期と、パスワードの管理も、確かめる。</li>
+<li>ローカルアカウントで設定するなら（第 4 章）、 PC のサインインに使うパスワードを、いま決めて控える。忘れると、サインインできなくなる。</li>
+<li>BitLocker またはデバイスの暗号化を使っているなら、回復キーを控える。公式の資料は、 BitLocker が有効なとき、回復のほとんどの操作で回復キーが要ると述べる。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 初期化のあとは、この危険を避けるため、暗号化そのものを外す（第 4.4 節）。外すまでの間は、キーが必要である。</li>
+</ul>
+</li>
+<li><strong>メーカーのドライバーを入手する。</strong>初期化の直後は、無線 LAN などが動かないことがある。メーカー（マウスコンピューター）のサイトから、 LAN ・無線 LAN ・ Fn キーのドライバーを、先にダウンロードして、 USB メモリへ入れる。
+<ul>
+<li>根拠 : この項は、この PC の構成から推測した、一般的な備えである。実際に必要かは、判断する。</li>
+</ul>
+</li>
+<li><strong>この棚卸しに載らないものを、確かめる。</strong>インストーラーを使わずに、フォルダごと置いたソフトは、レジストリにも winget にも出ない。次も、載っていない。
+<ul>
+<li>VS Code の拡張機能（ <code>code</code> コマンドが見つからず、取得できなかった）。使っているなら、設定の同期か、拡張機能の一覧を控える。</li>
+<li>Claude Code 本体。この棚卸しには、 Claude Code 自体が載っていない（ npm にあるのは <code>@openai/codex</code> だけである）。入れ方を、手元で確かめて控える。</li>
+<li>ブラウザの拡張機能・ブックマーク・パスワード。ブラウザの同期で戻す。</li>
+</ul>
+</li>
+</ol>
+<h3 id="sec2-3"><span class="ntag">2.3</span> 出発の確認</h3>
+<div class="must"><p><strong>手順 1 から 10 のすべてに、印を付けてから、第 3 章へ進む。</strong>印のない手順が一つでもあれば、初期化しない。初期化は、あとから取り消せない。</p></div>
+
+<h2 id="sec3"><span class="gtag">3</span> 初期化する</h2>
+<p>Windows の「この PC をリセット」で、「すべて削除する」を選ぶ。公式の資料は、これを「 Windows を最初から入れ直す操作」とし、個人のファイルを残すか、すべて削除するかを、選ばせると述べる。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></p>
+<ol start="11">
+<li><strong>電源を確かめる。</strong>ノート PC ではないが、 AC アダプターは、つないだままにする。途中で電源が落ちると、 Windows が壊れる。手順 8 の回復キーが、手元にあることも、もう一度確かめる。</li>
+<li><strong>リセットを始める。</strong>「設定」→「システム」→「回復」を開き、「この PC をリセット」を選ぶ。「すべて削除する」を選び、画面の案内に従う。
+<ul>
+<li>画面の文言は、ビルドによって違う。選択肢が「個人用ファイルを保持する」と「すべて削除する」の二択に見えれば、合っている。</li>
+<li>再インストールの方法を問われたら、「クラウドからダウンロード」でも、「ローカルで再インストール」でも、よい。どちらが適するかは、未確認である。</li>
+</ul>
+</li>
+<li><strong>地域の設定の画面まで、待つ。</strong>再起動が何度か入る。「国または地域」を選ぶ画面が出たら、初期化は終わっている。第 4 章へ進む。
+<ul>
+<li>違うとき : リセットが失敗するか、 Windows が起動しないときは、公式の資料にある、回復ドライブか、メーカーの回復メディアでの再インストールを使う。 <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> 「クラウド再構築」は、リセットで直らないときの手段で、個人のファイル・アプリ・設定を、すべて消し、新しい Windows とドライバーを入れ直す。</li>
+</ul>
+</li>
+</ol>
+
+<h2 id="sec4"><span class="gtag">4</span> 最初の設定でアカウントを作り、暗号化を外す</h2>
+<p>Microsoft アカウントを使わずに、この PC だけのアカウントを作るのが、目的である。ただし、この道は、年々、細くなっている。公式の要件では、 Windows 11 の Home は、初期設定にインターネットへの接続と Microsoft アカウントが要る。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup></p>
+<h3 id="sec4-1"><span class="ntag">4.1</span> 三つの道</h3>
+<p>道は三つある。方法 A から順に試し、通らなければ、次へ進む。方法 C は、必ず通る。</p>
+<div class="box">
+<svg viewBox="0 0 640 520" role="img" aria-labelledby="fig2-title" style="display:block;width:100%;height:auto;max-width:640px;margin:0 auto">
+<title id="fig2-title">ローカルアカウントを作る道の分岐。方法 A 、方法 B 、方法 C の順に試す</title>
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>
+<rect x="10" y="10" width="330" height="110" rx="14" style="fill:var(--box);stroke:var(--line);stroke-width:2"/>
+<text x="30" y="46" font-size="26" font-weight="700" style="fill:var(--text)">方法 A</text>
+<text x="30" y="78" font-size="22" style="fill:var(--text)">start ms-cxh:localonly</text>
+<text x="30" y="104" font-size="21" style="fill:var(--muted)">コマンドプロンプトで打つ</text>
+<line x1="340" y1="65" x2="400" y2="65" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar2)"/>
+<text x="370" y="52" text-anchor="middle" font-size="21" font-weight="700" style="fill:var(--accent)">成功</text>
+<rect x="404" y="25" width="226" height="80" rx="14" style="fill:var(--accent)"/>
+<text x="517" y="60" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--accent-ink)">作成画面</text>
+<text x="517" y="88" text-anchor="middle" font-size="21" style="fill:var(--accent-ink)">ユーザーを作る</text>
+<line x1="175" y1="122" x2="175" y2="168" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar2)"/>
+<text x="190" y="152" font-size="21" font-weight="700" style="fill:var(--accent)">失敗</text>
+<rect x="10" y="170" width="330" height="110" rx="14" style="fill:var(--box);stroke:var(--line);stroke-width:2"/>
+<text x="30" y="206" font-size="26" font-weight="700" style="fill:var(--text)">方法 B</text>
+<text x="30" y="238" font-size="22" style="fill:var(--text)">oobe\BypassNRO.cmd</text>
+<text x="30" y="264" font-size="21" style="fill:var(--muted)">再起動し、接続を省く</text>
+<line x1="340" y1="225" x2="400" y2="225" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar2)"/>
+<text x="370" y="212" text-anchor="middle" font-size="21" font-weight="700" style="fill:var(--accent)">成功</text>
+<rect x="404" y="185" width="226" height="80" rx="14" style="fill:var(--accent)"/>
+<text x="517" y="220" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--accent-ink)">作成画面</text>
+<text x="517" y="248" text-anchor="middle" font-size="21" style="fill:var(--accent-ink)">ユーザーを作る</text>
+<line x1="175" y1="282" x2="175" y2="328" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar2)"/>
+<text x="190" y="312" font-size="21" font-weight="700" style="fill:var(--accent)">失敗</text>
+<rect x="10" y="330" width="330" height="170" rx="14" style="fill:var(--box);stroke:var(--accent);stroke-width:3"/>
+<text x="30" y="366" font-size="26" font-weight="700" style="fill:var(--text)">方法 C （確実）</text>
+<text x="30" y="398" font-size="22" style="fill:var(--text)">Microsoft アカウントで</text>
+<text x="30" y="424" font-size="22" style="fill:var(--text)">いったん設定を終える</text>
+<text x="30" y="456" font-size="21" style="fill:var(--muted)">あとで、ローカルへ切り替える</text>
+<line x1="340" y1="415" x2="400" y2="415" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar2)"/>
+<rect x="404" y="375" width="226" height="80" rx="14" style="fill:var(--accent)"/>
+<text x="517" y="410" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--accent-ink)">設定 → アカウント</text>
+<text x="517" y="438" text-anchor="middle" font-size="21" style="fill:var(--accent-ink)">ローカルに切替</text>
+</svg>
+<p>図 2 : 道の選び方。上から試し、出なければ下へ進む。</p>
+</div>
+<div class="caution"><p>方法 A と B は、 Microsoft が公式に案内したものではない。 Microsoft は、 2025-03-28 に方法 B の <code>bypassnro.cmd</code> の削除を、 2025-10-06 に、初期設定中の既知のローカルアカウント作成手段の削除を、 Windows Insider の開発・テスト版（ビルド 26200.5516 と 26220.6772 など）で告知した。ただし、製品版のすべてで通らなくなったとは、確認されていない。 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 2026-08-08 に、実機で方法 A が通ったという報告もある。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> この PC は、ビルド 26300 である。通るかどうかは、やってみないと分からない。</p></div>
+<h3 id="sec4-2"><span class="ntag">4.2</span> 方法 A と方法 B</h3>
+<ol start="14">
+<li><strong>最初のセットアップ画面まで進める。</strong>地域とキーボードを設定する。「 Microsoft アカウントでサインイン」などの、アカウントを求める画面が出るところで、止める。方法 B を使う可能性があるなら、ここで有線 LAN のケーブルを抜き、 Wi-Fi は、つながない。</li>
+<li><strong>コマンドプロンプトを開く。</strong>その画面で、 <code>Shift</code> + <code>F10</code> を押す。反応しないときは、 <code>Shift</code> + <code>Fn</code> + <code>F10</code> を押す。黒いウィンドウが開いたら、中を一度クリックする。
+<ul>
+<li>違うとき : 開かなければ、方法 C へ進む。</li>
+</ul>
+</li>
+<li><strong>方法 A を試す。</strong>次のコマンドを入力して、 <code>Enter</code> を押す。
+<pre class="term"><code>start ms-cxh:localonly</code></pre>
+<ul>
+<li>結果 : 「この PC のユーザーを作成します」という画面が出れば、成功である。ユーザー名・パスワード・パスワードの確認・セキュリティの質問を入れて、手順 19 へ進む。</li>
+<li>違うとき : 何も起きないか、エラーが出たら、手順 17 へ進む。</li>
+</ul>
+</li>
+<li><strong>方法 B を試す。</strong>次のコマンドを入力して、 <code>Enter</code> を押す。 PC が再起動し、セットアップが最初からやり直しになる。
+<pre class="term"><code>oobe\BypassNRO.cmd</code></pre>
+<ul>
+<li>結果 : 再起動のあと、ネットワークの設定の画面で、「インターネットに接続していません」を選べれば、成功である。選べないときは、「制限された設定で続行」を選ぶ。ユーザー名・パスワード・秘密の質問を入れて、手順 19 へ進む。</li>
+<li>違うとき : コマンドが見つからないか、選択肢が出なければ、方法 C へ進む。</li>
+</ul>
+</li>
+</ol>
+<h3 id="sec4-3"><span class="ntag">4.3</span> 方法 C （確実な道）</h3>
+<ol start="18">
+<li><strong>Microsoft アカウントで、設定を終える。</strong>ネットワークにつなぎ、画面の案内に従って、 Microsoft アカウントでサインインし、デスクトップを出す。そのあと、次の順に、ローカルアカウントへ切り替える。
+<ul>
+<li>「設定」→「アカウント」→「ユーザーの情報」を開く。</li>
+<li>「ローカルアカウントでのサインインに切り替える」を選び、画面の確認に従う。</li>
+<li>ユーザー名・パスワード・パスワードのヒントを入れる。「次へ」から、サインアウトして完了し、作ったアカウントで、サインインし直す。</li>
+</ul>
+<ul>
+<li>注意 : この切り替えは、 Microsoft アカウント自体を削除する操作ではない。また、「最初から一度も Microsoft アカウントを使わない」という希望には、応えない。 <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup></li>
+</ul>
+</li>
+<li><strong>残りの設定を済ませる。</strong>プライバシーの設定を選び、「あと少しで終了」の表示が消えるまで待つ。デスクトップが出れば、最初の設定は完了である。
+<ul>
+<li>ユーザー名は、半角の英数字にする。スペースと全角文字を避けると、プログラミングで扱いやすい。</li>
+<li>パスワードを忘れると、サインインできなくなる。秘密の質問は、三つ求められる。</li>
+</ul>
+</li>
+<li><strong>ネットワークにつなぐ。</strong>ケーブルを挿すか、 Wi-Fi につなぐ。つながらないときは、手順 9 で用意したドライバーを入れる。</li>
+</ol>
+<p>方法 A の手順は、ある記事 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> と、別の記事 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> を、方法 B の手順は、大学の案内 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> と、ブログ <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> を、それぞれまとめたものである。どれも、 Microsoft の公式な案内ではない。</p>
+
+<h3 id="sec4-4"><span class="ntag">4.4</span> 暗号化を確かめて、外す</h3>
+<p>回復キーの行方が分からなくなり、 PC が使えなくなる事故を避けるため、初期化の直後に、デバイスの暗号化（ BitLocker ）を外す。暗号化の有無は、設定に使ったアカウントで決まる。公式の資料によれば、 Microsoft アカウント（または職場・学校のアカウント）で設定すると、デバイスの暗号化が自動でオンになり、回復キーがそのアカウントに紐づく。ローカルアカウントで設定したときは、自動ではオンにならない。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> つまり、方法 C を通ったときは、ほぼ確実にオンになっている。</p>
+<div class="caution"><p>暗号化を外すと、セキュリティが下がる。 PC を紛失したり、盗まれたりしたとき、ドライブの中身を、第三者に読まれやすくなる。この手順は、その点を承知のうえで、回復キーの紛失による締め出しを避ける方を選ぶ、という判断に基づく。</p></div>
+<ol start="21">
+<li><strong>暗号化の状態を確かめる。</strong>管理者のアカウントで、「設定」→「プライバシーとセキュリティ」→「デバイスの暗号化」を開く。 PowerShell を「管理者として実行」で開き、次のコマンドでも確かめられる。
+<pre class="term"><code>manage-bde -status C:</code></pre>
+<ul>
+<li>結果（暗号化されていない） : 「デバイスの暗号化」が「オフ」になっているか、項目自体が出ない。コマンドの表示では、「変換状態」が「完全に暗号化解除」（英語の表示では Fully Decrypted ）である。この場合は、手順 22 を飛ばして、手順 23 へ進む。</li>
+<li>結果（暗号化されている） : 「オン」になっている。コマンドの表示では、「保護状態」が「保護はオン」（ Protection On ）である。手順 22 へ進む。</li>
+<li>注意 : 項目が出ないのは、暗号化がオフだからとは限らない。この機能が使えない端末か、標準ユーザーでサインインしている場合にも、出ない。 <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> コマンドで確かめるのが確実である。</li>
+</ul>
+</li>
+<li><strong>オンなら、オフにする。</strong>「デバイスの暗号化」のスイッチを「オフ」にして、確認に答える。コマンドで行うなら、次のとおりである。
+<pre class="term"><code>manage-bde -off C:</code></pre>
+<ul>
+<li>結果 : ドライブの復号が、裏で始まる。復号の間も、 PC は使える。進み具合は、 <code>manage-bde -status C:</code> の「暗号化の割合」（ Percentage Encrypted ）で見られ、 0.0% になれば、終わっている。</li>
+<li>復号が終わるのを待たずに、次の手順へ進んでよい。終わったことは、手順 36 で確かめる。復号の最中は、電源を切らない。</li>
+<li>あとで Microsoft アカウントでサインインし直すと、デバイスの暗号化が、再びオンになる可能性がある（公式の記述から導いた推測。未確認）。そのときは、この手順をもう一度行う。</li>
+<li>これらのコマンドと画面は、初期化のあとの実機では、まだ試していない。日本語の表示の文言は、記憶に基づくもので、環境で多少違う可能性がある。</li>
+</ul>
+</li>
+</ol>
+
+<h2 id="sec5"><span class="gtag">5</span> 初期化のあとに環境を戻す</h2>
+<p>デスクトップが出てから、ここへ入る。順序には意味がある。 Windows Update が、 winget の部品を最新にする。 winget が、アプリを入れる。 Python を入れてから、ライブラリを入れる。入れ替えると、失敗する。</p>
+<h3 id="sec5-1"><span class="ntag">5.1</span>Windows Update</h3>
+<ol start="23">
+<li><strong>Windows Update を、終わるまで繰り返す。</strong>「設定」→「 Windows Update 」で、「更新プログラムのチェック」を押し、再起動を求められたら再起動する。何も出なくなるまで、繰り返す。先に更新を終えると、 winget の部品（アプリ インストーラー）が最新になり、取り込みが失敗しにくい。</li>
+</ol>
+<h3 id="sec5-2"><span class="ntag">5.2</span>winget でアプリを戻す</h3>
+<div class="must"><p>再設定には、 winget だけを使い、 Chocolatey は入れない。 Chocolatey は Microsoft の製品ではなく、この PC では、 Python や Visual Studio Build Tools を入れたときに、付随して入ったものと見られる。同じソフトを二つの管理で入れると、更新のときに混乱する。</p></div>
+<ol start="24">
+<li><strong>winget が動くことを確かめる。</strong>
+<pre class="term"><code>winget --version</code></pre>
+<ul>
+<li>結果 : バージョンが表示される。</li>
+<li>違うとき : 見つからなければ、 Microsoft Store を開いて、「アプリ インストーラー」を更新する。更新したら、 PowerShell を開き直す。</li>
+</ul>
+</li>
+<li><strong>一覧のファイルを保存する。</strong>ブラウザで、この文書の公開版を開く。第 7 章の「 winget-export.json をダウンロードする」を押し、ダウンロードのフォルダへ保存する。 PowerShell で、そのフォルダへ移動する。
+<pre class="term"><code>cd $HOME\Downloads</code></pre>
+</li>
+<li><strong>まとめて入れる。</strong>次のコマンドを実行する。
+<pre class="term"><code>winget import -i winget-export.json --ignore-versions --ignore-unavailable --accept-package-agreements --accept-source-agreements</code></pre>
+<ul>
+<li>なぜ <code>--ignore-versions</code> か : 一覧には、 2026-12-10 のバージョンが書いてある。このオプションがないと、 winget は、その古いバージョンを入れようとする。公式の仕様は、このオプションを、「一覧のバージョンを無視して、最新版を入れる」ものと述べる。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 以前のこの文書は、「通常は最新版を入れる」と書いたが、誤りだった。</li>
+<li>なぜ <code>--ignore-unavailable</code> か : 入手できないアプリがあっても、エラーで止めず、飛ばす。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></li>
+<li>結果 : アプリが一つずつ入る。時間がかかる。 <code>Microsoft.VCLibs.*</code> や <code>Microsoft.WindowsAppRuntime.*</code> など、 Windows が自動で入れる部品は、「すでにある」と出たり、失敗したりしても、問題ない。</li>
+<li>一覧に Python は入っていない。 Python は、手順 29 で入れる。</li>
+</ul>
+</li>
+<li><strong>PowerShell を開き直す。</strong>入れた直後は、 <code>git</code> や <code>node</code> が見つからないことがある。開き直すと、パスが反映される。
+<pre class="term"><code>git --version
+node --version</code></pre>
+<ul>
+<li>結果 : どちらも、バージョンが表示される。</li>
+</ul>
+</li>
+</ol>
+<h3 id="sec5-3"><span class="ntag">5.3</span>Python を一つだけ入れる</h3>
+<p>この PC には、 Python が二つあった。 3.14.7 は Chocolatey の由来で、 3.14.4 は Python Install Manager の由来である。二つあると、 <code>python</code> と <code>py</code> が別の Python を指し、ライブラリを入れた先と実行した先が、食い違う。実際に、この PC では、そうなっていた。初期化のあとは、 Install Manager の Python 3.14 を、一つだけにする。</p>
+<div class="box">
+<svg viewBox="0 0 640 500" role="img" aria-labelledby="fig3-title" style="display:block;width:100%;height:auto;max-width:640px;margin:0 auto">
+<title id="fig3-title">Python が二つから一つになる。初期化の前は python と py が別を指し、後は三つのコマンドが同じ一つを指す</title>
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>
+<text x="10" y="30" font-size="23" font-weight="700" style="fill:var(--muted)">初期化の前（二つ）</text>
+<rect x="10" y="70" width="300" height="100" rx="14" style="fill:var(--box);stroke:var(--line);stroke-width:2"/>
+<text x="26" y="104" font-size="23" font-weight="700" style="fill:var(--text)">3.14.7</text>
+<text x="26" y="134" font-size="20" style="fill:var(--muted)">C:\Python314</text>
+<text x="26" y="158" font-size="20" style="fill:var(--muted)">Chocolatey 由来</text>
+<rect x="330" y="70" width="300" height="100" rx="14" style="fill:var(--box);stroke:var(--line);stroke-width:2"/>
+<text x="346" y="104" font-size="23" font-weight="700" style="fill:var(--text)">3.14.4</text>
+<text x="346" y="134" font-size="20" style="fill:var(--muted)">Install Manager 由来</text>
+<text x="346" y="158" font-size="20" style="fill:var(--muted)">%LOCALAPPDATA%\Python</text>
+<rect x="110" y="38" width="100" height="28" rx="14" style="fill:var(--accent)"/><text x="160" y="59" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--accent-ink)">python</text>
+<rect x="430" y="38" width="100" height="28" rx="14" style="fill:var(--accent)"/><text x="480" y="59" text-anchor="middle" font-size="20" font-weight="700" style="fill:var(--accent-ink)">py</text>
+<line x1="320" y1="186" x2="320" y2="246" style="stroke:var(--accent);stroke-width:4" marker-end="url(#ar3)"/>
+<text x="336" y="212" font-size="21" font-weight="700" style="fill:var(--accent)">初期化</text>
+<text x="336" y="238" font-size="20" style="fill:var(--muted)">py install 3.14</text>
+<text x="10" y="278" font-size="23" font-weight="700" style="fill:var(--muted)">初期化の後（一つ）</text>
+<rect x="110" y="298" width="420" height="80" rx="14" style="fill:var(--accent)"/>
+<text x="320" y="332" text-anchor="middle" font-size="26" font-weight="700" style="fill:var(--accent-ink)">Python 3.14</text>
+<text x="320" y="362" text-anchor="middle" font-size="21" style="fill:var(--accent-ink)">Install Manager で入れた一つ</text>
+<rect x="60" y="440" width="150" height="40" rx="20" style="fill:var(--bg);stroke:var(--accent);stroke-width:2"/><text x="135" y="468" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--accent)">python</text>
+<rect x="245" y="440" width="150" height="40" rx="20" style="fill:var(--bg);stroke:var(--accent);stroke-width:2"/><text x="320" y="468" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--accent)">python3</text>
+<rect x="430" y="440" width="150" height="40" rx="20" style="fill:var(--bg);stroke:var(--accent);stroke-width:2"/><text x="505" y="468" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--accent)">py</text>
+<line x1="135" y1="438" x2="230" y2="382" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar3)"/>
+<line x1="320" y1="438" x2="320" y2="382" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar3)"/>
+<line x1="505" y1="438" x2="410" y2="382" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar3)"/>
+</svg>
+<p>図 3 : Python を一つにする。三つのコマンドが、同じ一つを指すのが、ゴールである。</p>
+</div>
+<ol start="28">
+<li><strong>Python Install Manager が入っていることを確かめる。</strong>手順 26 の取り込みで入る（ <code>Python.PythonInstallManager</code> ）。
+<pre class="term"><code>py --version</code></pre>
+<ul>
+<li>結果 : バージョンの表示か、ランタイムが無いことを知らせる案内が出る。どちらでも、 <code>py</code> が動いていれば、よい。</li>
+</ul>
+</li>
+<li><strong>Python 3.14 を、明示して入れる。</strong>
+<pre class="term"><code>py install 3.14</code></pre>
+<ul>
+<li>なぜ、この順序か : Python の公式文書は、ランタイムが一つも入っていない状態で <code>python</code> か <code>py</code> を最初に実行すると、最新の安定版が、自動で入ると述べる。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 2026-12-10 の最新版は 3.15.3 である。 3.14 を望むなら、 <code>python</code> や <code>py</code> を打つ前に、このコマンドを実行しなければならない。</li>
+<li>結果 : 確認の問い合わせのあと、 3.14 が入る。 PATH へ、 <code>%LocalAppData%\Python\bin</code> を足すか尋ねられたら、足す。公式文書は、これを任意とし、 <code>python3.14.exe</code> などの別名を使いたい人のためのものと述べる。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup></li>
+<li>3.15 を使いたいなら : <code>py install 3.15</code> に読み替える。ただし、ライブラリの対応が、出たばかりの版では遅れている可能性がある（推測。未確認）。</li>
+</ul>
+</li>
+<li><strong>三つのコマンドが同じ場所を指すことを確かめる。</strong>
+<pre class="term"><code>python -c "import sys; print(sys.executable)"
+python3 -c "import sys; print(sys.executable)"
+py -c "import sys; print(sys.executable)"</code></pre>
+<ul>
+<li>結果 : 三つとも、同じ場所（<code>…\Python\pythoncore-3.14-64\python.exe</code> ）を表示する。</li>
+<li>違うとき : 場所が違えば、 PowerShell を開き直してから、もう一度試す。 <code>python3</code> だけが通らなければ、 PATH に <code>%LocalAppData%\Python\bin</code> が入っているかを疑う。公式文書は、 <code>python3</code> を「 POSIX のコマンドを誤って打ったときの代用」と位置づけ、広く使うことは想定していない。 <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 通らなくても、 <code>python</code> が通れば、手順は進められる。</li>
+</ul>
+</li>
+</ol>
+<div class="note"><p>手順 28 から 30 は、 Python Install Manager の公式文書から書いたもので、初期化のあとの実機では、まだ確かめていない。 Chocolatey で入れた <code>C:\Python314</code> は、初期化で消える。 <code>Python.Python.3.14</code> と <code>Python.Launcher</code> は、一覧（第 7 章）から外してあるので、二つ目の Python が、再び入ることはない。</p></div>
+<h3 id="sec5-4"><span class="ntag">5.4</span> ライブラリと npm を戻す</h3>
+<ol start="31">
+<li><strong>OneDrive にサインインして、 <code>~/.claude</code> を戻す。</strong>手順 26 で入った OneDrive に、 Microsoft アカウントでサインインし、同期が済むのを待つ。そのあと、 OneDrive 側のスクリプトで、 <code>~/.claude</code> へ戻す。
+<pre class="term"><code>python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py
+python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py --apply</code></pre>
+<ul>
+<li>結果 : 下見に、 <code>~/.claude</code> へのコピーが並ぶ。 <code>--apply</code> のあと、 <code>$HOME\.claude\scripts\requirements.txt</code> がある。</li>
+<li>違うとき : OneDrive のフォルダが、ホーム直下の <code>OneDrive</code> でなければ、 <code>--remote</code> でその場所を指定する。</li>
+<li>戻らないもの : <code>settings.json</code> と、手順 7 で退避したもの。手で戻す。</li>
+</ul>
+</li>
+<li><strong>Python のライブラリを入れる。</strong>ユーザー領域（ <code>--user</code> ）に入れる。公式文書は、 Python を更新すると、ランタイムに直接入れたパッケージが消えることがあると述べる。 <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> ユーザー領域は、ランタイムの外にあるので、この影響を受けにくいはずである（推測）。
+<pre class="term"><code>python -m pip install --user -r $HOME\.claude\scripts\requirements.txt</code></pre>
+<ul>
+<li>結果 : bs4 ・ feedparser ・ Pillow ・ Markdown ・ openpyxl ・ pypdf ・ requests ・ numpy ・ youtube-transcript-api が入る。バージョンは、固定していない。</li>
+<li>違うとき : ビルドの失敗が出たら、 Visual Studio Build Tools の C++ のビルドツールが足りない。 Visual Studio インストーラーから足す（ winget で入れたのは本体だけである）。</li>
+</ul>
+</li>
+<li><strong>一覧にないライブラリを、足すか決める。</strong>手順 2 で退避した二つの一覧と、第 6 章の表 6 と表 7 を見比べる。 markitdown ・ pandas ・ pdfplumber ・ python-pptx ・ pymupdf ・ reportlab ・ scipy ・ pyinstaller など、使っているものがあれば、足す。
+<pre class="term"><code>python -m pip install --user markitdown pdfplumber</code></pre>
+<ul>
+<li>結果 : 足したものが、 <code>python -m pip list</code> に出る。使わないものは、入れない。</li>
+</ul>
+</li>
+<li><strong>npm のグローバルパッケージを戻す。</strong>
+<pre class="term"><code>npm install -g @openai/codex</code></pre>
+</li>
+</ol>
+<h3 id="sec5-5"><span class="ntag">5.5</span> 手で入れるもの</h3>
+<p>次のものは、 winget の一覧にない。それぞれの配布元から、個別に入れる。</p>
+<ol start="35">
+<li><strong>表のソフトを、必要に応じて入れる。</strong>
 <table class="cards">
-<caption>表 1 : 取得した項目の件数</caption>
+<caption>表 1 : 手で入れるもの</caption>
+<thead><tr><th>ソフト</th><th>入手元</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td data-label="ソフト">Google Chrome</td><td data-label="入手元">公式サイト</td><td data-label="備考">Claude in Chrome の拡張機能も、入れ直す。ログインは、ブラウザの同期で戻す</td></tr>
+<tr><td data-label="ソフト">LINE</td><td data-label="入手元">公式サイトか Microsoft Store</td><td data-label="備考">棚卸しには、デスクトップ版（ 26.6.0.4004 ）とストアアプリ版（ 26.6.0.0 ）の両方が出ていた。どちらか一つでよい</td></tr>
+<tr><td data-label="ソフト">Microsoft 365 （ Word ・ Excel など）</td><td data-label="入手元">Microsoft アカウントでサインインして入れる</td><td data-label="備考">ライセンスは、アカウントに紐づく。手順 8 で控えたサインイン情報を使う</td></tr>
+<tr><td data-label="ソフト">秀丸エディタ 64 (9.55)</td><td data-label="入手元">開発元の公式サイト</td><td data-label="備考">ライセンスの登録情報を、手順 8 で控えておく</td></tr>
+<tr><td data-label="ソフト">マウスコンピューターの付属品（ Control Center ・ Fn キーと OSD ・ Media Suite ）</td><td data-label="入手元">メーカーのサイト</td><td data-label="備考"> Fn キーが効かないときに、入れる</td></tr>
+<tr><td data-label="ソフト">Realtek と Intel のドライバー（ LAN ・オーディオ・カードリーダー・ Intel Management Engine ）</td><td data-label="入手元">Windows Update か、メーカーのサイト</td><td data-label="備考">Windows Update が入れることが多い（推測）。足りなければ、手順 9 で用意したものを使う</td></tr>
+<tr><td data-label="ソフト">Visual Studio の C++ ビルドツールと Windows SDK</td><td data-label="入手元">Visual Studio インストーラー</td><td data-label="備考">ライブラリのビルドが失敗したときだけ、足す</td></tr>
+<tr><td data-label="ソフト">古い Visual C++ 再頒布可能パッケージ（ 2008 ）</td><td data-label="入手元">Microsoft の配布ページ</td><td data-label="備考">古いソフトに要求されたときだけ、入れる</td></tr>
+<tr><td data-label="ソフト">Claude Code 本体</td><td data-label="入手元">公式の手順</td><td data-label="備考">この棚卸しには載っていない。手順 10 で控えた入れ方に従う</td></tr>
+</tbody>
+</table>
+</li>
+</ol>
+<h3 id="sec5-6"><span class="ntag">5.6</span> 戻ったことを確かめる</h3>
+<ol start="36">
+<li><strong>全体を、一度に確かめる。</strong>
+<pre class="term"><code>winget list
+python -m pip list
+npm list -g --depth=0
+git --version
+manage-bde -status C:</code></pre>
+<ul>
+<li>結果 : 第 6 章の表 4 （ winget の再導入対象）の各行が、 <code>winget list</code> に出る。 Python のライブラリが、手順 32 と 33 で入れたものと一致する。 <code>@openai/codex</code> が出る。 <code>manage-bde</code> の表示で、ドライブが「完全に暗号化解除」になっている（手順 22 で外したとき）。 <code>manage-bde</code> は、管理者の PowerShell で実行する。</li>
+<li>違うとき : 抜けたものがあれば、該当する手順へ戻る。</li>
+</ul>
+</li>
+</ol>
+<p>これで復元は終わりである。 Claude Code を使うなら、手順 10 で控えた入れ方で入れ直し、 <code>~/.claude</code> の設定を、手順 7 の退避から戻す。</p>
+
+<h2 id="sec6"><span class="gtag">6</span> 資料 : 初期化前の棚卸し</h2>
+<p>ここから先は、参照用の資料である。手順の途中では、読まなくてよい。 2026-12-10 に、初期化前の PC から取った、そのままの記録を載せる。「場所」の列は、ユーザー領域（ <code>--user</code> ）に入れたライブラリを示す。</p>
+<h3 id="sec6-1"><span class="ntag">6.1</span> 取得した項目の件数</h3>
+<table class="cards">
+<caption>表 2 : 取得した項目の件数</caption>
 <thead><tr><th>項目</th><th>件数</th><th>備考</th></tr></thead>
 <tbody>
 <tr><td data-label="項目">インストール済みのアプリ（レジストリ）</td><td data-label="件数">38</td><td data-label="備考">コントロールパネルの一覧に近い</td></tr>
-<tr><td data-label="項目">winget で再導入できるもの</td><td data-label="件数">36</td><td data-label="備考">winget import で一括再導入できる</td></tr>
+<tr><td data-label="項目">winget で再導入できるもの</td><td data-label="件数">34</td><td data-label="備考">winget import で一括再導入できる（ Python の 2 件を除く。第 7 章）</td></tr>
 <tr><td data-label="項目">Chocolatey</td><td data-label="件数">20</td><td data-label="備考">大半は Python や Visual Studio の依存物</td></tr>
 <tr><td data-label="項目">Python の環境</td><td data-label="件数">2</td><td data-label="備考">実体の異なるもの</td></tr>
 <tr><td data-label="項目">npm のグローバルパッケージ</td><td data-label="件数">1</td><td data-label="備考">—</td></tr>
 <tr><td data-label="項目">ストアアプリ</td><td data-label="件数">70</td><td data-label="備考">取り外せるものだけ</td></tr>
 </tbody>
 </table>
-<h2 id="sec2"><span class="gtag">2</span> インストール済みのアプリ</h2>
+<h3 id="sec6-2"><span class="ntag">6.2</span> インストール済みのアプリ</h3>
 <p>レジストリの「アンインストール情報」から取った一覧である。システム部品として隠されているものは含まない。</p>
 <table class="cards">
-<caption>表 2 : インストール済みのアプリ</caption>
+<caption>表 3 : インストール済みのアプリ</caption>
 <thead><tr><th>名前</th><th>バージョン</th><th>発行元</th><th>範囲</th></tr></thead>
 <tbody>
 <tr><td data-label="名前">Adobe Acrobat (64-bit)</td><td data-label="バージョン">26.003.22182</td><td data-label="発行元">Adobe</td><td data-label="範囲">全ユーザー</td></tr>
@@ -322,10 +741,10 @@
 <tr><td data-label="名前">秀丸エディタ 64 (9.55)</td><td data-label="バージョン">9.55</td><td data-label="発行元">有限会社サイトー企画</td><td data-label="範囲">全ユーザー</td></tr>
 </tbody>
 </table>
-<h2 id="sec3"><span class="gtag">3</span> winget で再導入できるもの</h2>
-<p>winget のソースに登録があり、 ID で再インストールできるものである。初期化のあとは、 <code>winget import</code> で、まとめて戻せる。</p>
+<h3 id="sec6-3"><span class="ntag">6.3</span>winget の再導入対象</h3>
+<p>winget のソースに登録があり、 ID で再インストールできるものである。取得した一覧から、 <code>Python.Python.3.14</code> （ 3.14.7 ）と <code>Python.Launcher</code> （ 3.14.7 ）の 2 件は、外してある。 Python を、 Install Manager の一つにするためである（第 5.3 節）。バージョンは、取得した時点のものである。</p>
 <table class="cards">
-<caption>表 3 : winget の再導入対象</caption>
+<caption>表 4 : winget の再導入対象</caption>
 <thead><tr><th>パッケージ ID</th><th>バージョン</th></tr></thead>
 <tbody>
 <tr><td data-label="パッケージ ID">Adobe.Acrobat.Reader.64-bit</td><td data-label="バージョン">26.003.22182</td></tr>
@@ -361,15 +780,13 @@
 <tr><td data-label="パッケージ ID">Obsidian.Obsidian</td><td data-label="バージョン">1.12.7</td></tr>
 <tr><td data-label="パッケージ ID">OliverBetz.ExifTool</td><td data-label="バージョン">13.59</td></tr>
 <tr><td data-label="パッケージ ID">OpenJS.NodeJS.24</td><td data-label="バージョン">24.22.1</td></tr>
-<tr><td data-label="パッケージ ID">Python.Launcher</td><td data-label="バージョン">3.14.7</td></tr>
-<tr><td data-label="パッケージ ID">Python.Python.3.14</td><td data-label="バージョン">3.14.7</td></tr>
 <tr><td data-label="パッケージ ID">Python.PythonInstallManager</td><td data-label="バージョン">26.4.240.0</td></tr>
 </tbody>
 </table>
-<div class="note"><p>バージョンは、取得した時点のものである。 <code>winget import</code> は、通常は最新版を入れる。バージョンを固定したいときは、 <code>--version</code> を個別に指定する。</p></div>
-<h2 id="sec4"><span class="gtag">4</span> Chocolatey のパッケージ</h2>
+<h3 id="sec6-4"><span class="ntag">6.4</span>Chocolatey のパッケージ</h3>
+<p>初期化のあとは、 Chocolatey を使わない（第 5.2 節）。ここに挙げるのは、過去に入っていたものの記録である。</p>
 <table class="cards">
-<caption>表 4 : Chocolatey のパッケージ</caption>
+<caption>表 5 : Chocolatey のパッケージ</caption>
 <thead><tr><th>パッケージ</th><th>バージョン</th></tr></thead>
 <tbody>
 <tr><td data-label="パッケージ">chocolatey</td><td data-label="バージョン">2.7.4</td></tr>
@@ -394,13 +811,10 @@
 <tr><td data-label="パッケージ">visualstudio-installer</td><td data-label="バージョン">2.0.7</td></tr>
 </tbody>
 </table>
-<div class="must"><p>初期化後の再設定の際には、 Chocolatey を利用しない。 Chocolatey は Microsoft の製品ではなく、この PC では Python 3.14 や Visual Studio Build Tools を入れたときに、付随して入ったものと見られる。同じソフトを winget と Chocolatey の二重で管理すると、更新のときに混乱する。再導入は、 winget だけで行う（手順は第 9 章）。</p></div>
-<h2 id="sec5"><span class="gtag">5</span>Python と pip ライブラリ</h2>
-<p>見つかった Python の環境ごとに、 <code>pip list</code> の結果を載せる。「場所」の列は、ユーザー領域（ <code>--user</code> ）に入れたものを示す。</p>
-<h3 id="sec5-1"><span class="ntag">5.1</span>Python 3.14.7</h3>
+<h3 id="sec6-5"><span class="ntag">6.5</span>Python 3.14.7 のライブラリ</h3>
 <p>実行ファイル : <code>C:\Python314\python.exe</code></p>
 <table class="cards">
-<caption>表 5 : Python 3.14.7 のライブラリ（ 56 件）</caption>
+<caption>表 6 : Python 3.14.7 のライブラリ（ 56 件）</caption>
 <thead><tr><th>ライブラリ</th><th>バージョン</th><th>場所</th></tr></thead>
 <tbody>
 <tr><td data-label="ライブラリ">audioop-lts</td><td data-label="バージョン">0.2.2</td><td data-label="場所">共通</td></tr>
@@ -461,10 +875,10 @@
 <tr><td data-label="ライブラリ">youtube-transcript-api</td><td data-label="バージョン">1.2.5</td><td data-label="場所">共通</td></tr>
 </tbody>
 </table>
-<h3 id="sec5-2"><span class="ntag">5.2</span>Python 3.14.4</h3>
-<p>実行ファイル : <code>%LOCALAPPDATA%\Python\bin\python.exe</code>、<code>%LOCALAPPDATA%\Python\bin\python3.exe</code></p>
+<h3 id="sec6-6"><span class="ntag">6.6</span>Python 3.14.4 のライブラリ</h3>
+<p>実行ファイル : <code>%LOCALAPPDATA%\Python\bin\python.exe</code> 、 <code>%LOCALAPPDATA%\Python\bin\python3.exe</code></p>
 <table class="cards">
-<caption>表 6 : Python 3.14.4 のライブラリ（ 59 件）</caption>
+<caption>表 7 : Python 3.14.4 のライブラリ（ 59 件）</caption>
 <thead><tr><th>ライブラリ</th><th>バージョン</th><th>場所</th></tr></thead>
 <tbody>
 <tr><td data-label="ライブラリ">altgraph</td><td data-label="バージョン">0.17.5</td><td data-label="場所">共通</td></tr>
@@ -528,19 +942,18 @@
 <tr><td data-label="ライブラリ">youtube-transcript-api</td><td data-label="バージョン">1.2.4</td><td data-label="場所">共通</td></tr>
 </tbody>
 </table>
-<h2 id="sec6"><span class="gtag">6</span>npm のグローバルパッケージ</h2>
+<h3 id="sec6-7"><span class="ntag">6.7</span>npm のグローバルパッケージ</h3>
 <table class="cards">
-<caption>表 7 : npm のグローバルパッケージ</caption>
+<caption>表 8 : npm のグローバルパッケージ</caption>
 <thead><tr><th>パッケージ</th><th>バージョン</th></tr></thead>
 <tbody>
 <tr><td data-label="パッケージ">@openai/codex</td><td data-label="バージョン">0.160.0</td></tr>
 </tbody>
 </table>
-<p>再導入は、 <code>npm install -g @openai/codex</code> で行う（ Node.js を入れたあと）。</p>
-<h2 id="sec7"><span class="gtag">7</span> ストアアプリ</h2>
-<p>Microsoft Store 形式（ MSIX ）のアプリである。 Windows に標準で付くものと、 PC メーカーの付属品が混ざっている。</p>
+<h3 id="sec6-8"><span class="ntag">6.8</span> ストアアプリ</h3>
+<p>Microsoft Store 形式（ MSIX ）のアプリである。 Windows に標準で付くものと、 PC メーカーの付属品が混ざっている。 Windows が自動で入れるものは、再導入しなくてよい。</p>
 <table class="cards">
-<caption>表 8 : ストアアプリ</caption>
+<caption>表 9 : ストアアプリ</caption>
 <thead><tr><th>名前</th><th>バージョン</th></tr></thead>
 <tbody>
 <tr><td data-label="名前">4C4231B4.MediaSuiteforMouseComputer</td><td data-label="バージョン">10.0.13214.0</td></tr>
@@ -615,93 +1028,14 @@
 <tr><td data-label="名前">RealtekSemiconductorCorp.RealtekAudioControl</td><td data-label="バージョン">1.23.242.0</td></tr>
 </tbody>
 </table>
-<h2 id="sec8"><span class="gtag">8</span> 取得できなかったもの・再導入のときの注意</h2>
-<div class="caution"><p>次のものは、この一覧に載っていない。初期化の前に、別に控えるか、手で確かめる。</p></div>
+
+<h2 id="sec7"><span class="gtag">7</span> 資料 : winget-export の内容</h2>
+<p>winget の一覧（ JSON ）を、この文書だけで復元できるように、ファイルの内容を埋め込んだ。取得した一覧から、 Python の 2 件（ <code>Python.Python.3.14</code> と <code>Python.Launcher</code> ）を外してある。下のファイルの大きさと SHA-256 は、外したあとのものである。</p>
 <ul>
-<li>VS Code の拡張機能 : <code>code</code> コマンドが見つからず、取得できなかった。使っている場合は、 VS Code の設定同期か、拡張機能の一覧を別に控える。</li>
-<li>Scoop : 入っていない。</li>
-<li>ブラウザの拡張機能・ブックマーク・パスワード : 対象外である。ブラウザの同期で戻す。</li>
-<li>設定ファイル・ライセンス・鍵 : 対象外である。 <code>~/.claude</code> 、 Git の設定、 SSH 鍵、 Obsidian の保管庫などを、別に退避する。</li>
-<li>ここに載らない手置きのソフト : インストーラーを使わずに、フォルダごと置いたものは、レジストリにも winget にも出ない。</li>
+<li>ファイルの大きさ : 3704 バイト（ UTF-8 ）</li>
+<li>SHA-256 : <code>0DC167CB76C3E0EA2E5B262AD576EAC2377D6421AB73FD3B1C983254A193D496</code></li>
 </ul>
-<h2 id="sec9"><span class="gtag">9</span> 初期化後の再設定の手順</h2>
-<div class="must"><p>再設定には、 winget だけを使い、 Chocolatey は入れない（第 4 章）。</p></div>
-<h3 id="sec9-1"><span class="ntag">9.1</span> 初期化の前にしておくこと</h3>
-<p>初期化をすると、 PC の中身は消える。次のことを、消える前に済ませる。退避先は、 PC の外（ OneDrive 、外付けのディスクなど）にする。</p>
-<ol>
-<li><strong>Python のライブラリの一覧を作る（最重要）。</strong>この PC には Python が二つある（ 3.14.7 と 3.14.4 ）ので、環境ごとに、別の名前で保存する。
-<pre class="term"><code>C:\Python314\python.exe -m pip freeze &gt; requirements-314-7.txt
-py -m pip freeze &gt; requirements-314-4.txt</code></pre>
-</li>
-<li><strong>この HTML ファイルを退避する。</strong> winget の一覧（ JSON ）は、第 10 章に埋め込んであるので、別に退避しなくてよい。この一覧を取ったあとに入れたソフトがあるなら、次のコマンドで一覧を作り直し、第 10 章の内容と差し替える。
-<pre class="term"><code>winget export -o winget-export.json --include-versions</code></pre>
-</li>
-<li><strong>個人のファイルを退避する。</strong>ドキュメント・デスクトップ・ダウンロード・ピクチャなど、 OneDrive の外にあるものを、コピーする。 OneDrive の同期は、完了していることを確かめる。</li>
-<li><strong>Git のリポジトリを確かめる。</strong>未コミットの変更と、未プッシュのコミットを、残さない。</li>
-<li><strong><code>~/.claude</code> を同期する。</strong> <code>sync_dotclaude.py</code> で、 3 台の間の同期を済ませる。</li>
-<li><strong>設定ファイルと鍵を退避する。</strong> Git の設定（ <code>.gitconfig</code> ）、 SSH 鍵（ <code>.ssh</code> ）、 PowerShell のプロファイル、 Windows Terminal の設定、 Obsidian の保管庫など。</li>
-<li><strong>アプリのサインインとライセンスを確かめる。</strong> Adobe 、 Microsoft 365 、 Obsidian などのアカウントとパスワードを、分かる状態にしておく。ブラウザの同期と、パスワードの管理も、確かめる。ローカルアカウントでセットアップするなら（第 9.2 節）、 PC のサインインに使うパスワードを、先に決めて控えておく。忘れると、サインインできなくなる。 BitLocker やデバイスの暗号化を使っているなら、回復キーも控える。</li>
-<li><strong>PC メーカーのドライバーを入手しておく。</strong>初期化の直後は、 Wi-Fi などが動かないことがある。メーカー（マウスコンピューター）のサイトから、無線 LAN ・ LAN ・ Fn キーなどのドライバーを、先にダウンロードして、外付けのディスクに入れる。</li>
-<li><strong>第 8 章の「載っていないもの」を、もう一度確かめる。</strong>インストーラーを使わずに置いたソフトや、 VS Code の拡張機能など。</li>
-</ol>
-<div class="note"><p>項目 7 と 8 は、この PC の構成から推測した、一般的な備えである。実際に必要かどうかは、ご自身で判断する。</p></div>
-<h3 id="sec9-2"><span class="ntag">9.2</span> ローカルアカウントでセットアップする</h3>
-<p>初期化のあとの最初のセットアップ画面で、 Microsoft アカウントを使わずに、この PC だけで使うローカルアカウントを作る手順である。 3 つの Web ページ（本節の末尾に挙げた）に書かれた方法をまとめた。</p>
-<div class="caution"><p>ここに書く方法は、どれも Microsoft が公式に案内したものではない。 Windows Update で画面や仕組みが変わると、通らなくなる。実際に、 <code>BypassNRO</code> を使う方法は、 2025 年 3 月末に Microsoft が封じたと、ある記事の追記にある。この PC の Windows は 11 （ビルド 26300 ）なので、方法 B は通らない可能性が高い。まず方法 A を試し、だめなら方法 B を試す。</p></div>
-<ol>
-<li><strong>ネットワークを切っておく。</strong>有線 LAN のケーブルは抜く。 Wi-Fi は、接続の画面になっても、つながない。ネットワークの設定は、セットアップが終わってからでよい。無線 LAN のドライバーは、第 9.1 節の項目 8 で用意しておく。</li>
-<li><strong>最初のセットアップ画面まで進める。</strong>地域とキーボードの設定を終えて、「 Microsoft アカウントを追加しましょう」などの、アカウントを求める画面が出るところまで進める。</li>
-<li><strong>コマンドプロンプトを開く。</strong>その画面のまま、 <code>Shift</code> + <code>F10</code> を押す。反応しないときは、 <code>Fn</code> + <code>Shift</code> + <code>F10</code> を押す（ ThinkPad など）。黒いウィンドウが開くので、中を一度クリックする。</li>
-<li><strong>方法 A : ローカルアカウントの作成画面を直接開く。</strong>次のコマンドを入力して、 <code>Enter</code> を押す。「このPCのユーザーを作成します」という画面が出れば、成功である。
-<pre class="term"><code>start ms-cxh:localonly</code></pre>
-ユーザー名、パスワード、パスワードの確認、セキュリティの質問を入れて、進める。→ 手順 6 へ。
-</li>
-<li><strong>方法 B : ネットワーク接続を省く（方法 A で画面が出ないとき）。</strong>次のコマンドを入力して、 <code>Enter</code> を押す。 PC が再起動し、セットアップが最初からやり直しになる。
-<pre class="term"><code>oobe\BypassNRO.cmd</code></pre>
-再起動後は、ネットワークの設定の画面で、「インターネットに接続していません」を選ぶ。選べないときは、再度接続を求められても、「制限された設定で続行」を選ぶ。そのあと、ユーザー名・パスワード・秘密の質問を入れる。
-<ul>
-<li>ユーザー名は、プログラミングなどに使うなら、スペースと全角文字を避けると、あとで扱いやすい。</li>
-<li>パスワードを忘れると、サインインできなくなる。秘密の質問は、 3 つ求められる。</li>
-</ul>
-</li>
-<li><strong>残りの設定を済ませる。</strong>プライバシーの設定を選び、「あと少しで終了」の表示が消えるまで待つ。デスクトップが出れば、ローカルアカウントでのセットアップは完了である。</li>
-<li><strong>ネットワークにつなぐ。</strong>ケーブルを挿すか、 Wi-Fi につなぐ。ドライバーが要るときは、用意しておいたものを入れる。そのあと、第 9.3 節の手順 1 （ Windows Update ）に進む。</li>
-</ol>
-<div class="note"><p>どちらの方法も通らないときは、いったん Microsoft アカウントでセットアップを終えてから、 Windows の設定でローカルアカウントへ切り替える方法がある。切り替えの手順は、 Microsoft のサポートページ「 Windows でローカル アカウントから Microsoft アカウントに変更する」に、逆向きの変更とともに説明されている（ 3 つの Web ページのうち note の記事が挙げている参考資料で、この文書の作成時には確かめていない）。</p></div>
-<p>参考にした Web ページ（どれも 2026-12-10 に読んだ）:</p>
-<ul>
-<li><a href="https://utelecon.adm.u-tokyo.ac.jp/microsoft/win-local/">Windows 11 でのローカルアカウントを用いたセットアップ方法（ utelecon ）</a> : 方法 B の手順。 Microsoft の公式手順ではないと明記している。</li>
-<li><a href="https://note.com/takeo_terazawa/n/n5da7e609428e">【設定】ローカルアカウントによるセットアップ方法【 Windows11 】（ takeo_terazawa 、 2026-10-02 ）</a> : 方法 A の手順。 ThinkPad 1 台での確認で、今後も使えるとは限らないと書いている。</li>
-<li><a href="https://ameblo.jp/ikegish188/entry-12887381478.html">Win11セットアップ｜ローカルアカウントで初期化・設定する方法（モノづくりの日々）</a> : 方法 B の別の書き方（ <code>cd oobe</code> のあとに <code>BypassNRO.cmd</code> ）と、 2025 年 3 月末にこの方法が封じられたという追記。</li>
-</ul>
-<h3 id="sec9-3"><span class="ntag">9.3</span> 初期化の後の手順</h3>
-<p>ローカルアカウントでセットアップするなら、先に第 9.2 節を済ませる。セットアップが終わってデスクトップが出てから、次の手順に入る。</p>
-<ol>
-<li><strong>Windows Update を済ませる。</strong>先に更新を終えると、 winget の部品（アプリ インストーラー）が最新になり、取り込みが失敗しにくい。</li>
-<li><strong>winget が動くことを確かめる。</strong>バージョンが表示されればよい。
-<pre class="term"><code>winget --version</code></pre>
-</li>
-<li><strong>winget でまとめて再導入する。</strong>第 10 章の内容を、 <code>winget-export.json</code> という名前で保存し、そのフォルダで実行する。
-<pre class="term"><code>winget import -i winget-export.json --accept-package-agreements --accept-source-agreements</code></pre>
-Windows が自動で入れる部品（ <code>Microsoft.VCLibs.*</code> 、 <code>Microsoft.WindowsAppRuntime.*</code> など）は、「すでにある」と出たり、失敗したりしても問題ない。</li>
-<li><strong>PowerShell を開き直す。</strong>入れた直後は、 <code>python</code> や <code>node</code> が見つからないことがある。開き直すと、パスが反映される。</li>
-<li><strong>Python のライブラリを戻す。</strong>退避した一覧から、ユーザー領域（ <code>--user</code> ）に入れる。 Python が一つになるので、使いたい方（通常は 3.14.7 の一覧）を選ぶ。もう一方の一覧は、足りないものを探すときに見る。
-<pre class="term"><code>python -m pip install --user -r requirements-314-7.txt</code></pre>
-</li>
-<li><strong>npm のグローバルパッケージを戻す。</strong> Node.js が入った後に実行する。
-<pre class="term"><code>npm install -g @openai/codex</code></pre>
-</li>
-<li><strong>表 2 と表 3 を見比べる。</strong>表 3 （ winget ）にないアプリは、各自の配布元から、個別に入れる。 PC メーカーの付属品（ Control Center ・ Fn キーなど）も、このときに戻す。</li>
-<li><strong>必要になったら、ビルド用の部品を足す。</strong> Visual Studio Build Tools の C++ のビルドツールは、 winget で本体を入れただけでは足りないことがある。ライブラリの導入で、ビルドの失敗が出たときに、 Visual Studio インストーラーから足す。</li>
-</ol>
-<div class="caution"><p>手順 3 で、 Python が winget と二重に入ることはない。ただし、過去に Chocolatey で入れた Python （ <code>C:\Python314</code> ）は、初期化で消える。再設定後の Python は、 winget で入れた一つだけになる。</p></div>
-<h2 id="sec10"><span class="gtag">10</span> winget-export の内容（埋め込み）</h2>
-<p>winget の一覧（ JSON ）を、この文書だけで復元できるように、ファイルの内容を、そのまま埋め込んだ。</p>
-<ul>
-<li>ファイルの大きさ : 3877 バイト（ UTF-8 ）</li>
-<li>SHA-256 : <code>D27F96DCFB38ED605F765F23B605181E26DBD7A4245586FD2A465A2176FF8F77</code></li>
-</ul>
-<p><a href="data:application/json;base64,ewoJIiRzY2hlbWEiIDogImh0dHBzOi8vYWthLm1zL3dpbmdldC1wYWNrYWdlcy5zY2hlbWEuMi4wLmpzb24iLAoJIkNyZWF0aW9uRGF0ZSIgOiAiMjAyNi0xMi0xMFQxMzoxODoyOC4zMTctMDA6MDAiLAoJIlNvdXJjZXMiIDogCglbCgkJewoJCQkiUGFja2FnZXMiIDogCgkJCVsKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIkFkb2JlLkFjcm9iYXQuUmVhZGVyLjY0LWJpdCIsCgkJCQkJIlZlcnNpb24iIDogIjI2LjAwMy4yMjE4MiIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJHaXQuR2l0IiwKCQkJCQkiVmVyc2lvbiIgOiAiMi41NC4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIkdpdEh1Yi5jbGkiLAoJCQkJCSJWZXJzaW9uIiA6ICIyLjk2LjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiSm9obk1hY0ZhcmxhbmUuUGFuZG9jIiwKCQkJCQkiVmVyc2lvbiIgOiAiMy4xMCIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaUtUZVguTWlLVGVYIiwKCQkJCQkiVmVyc2lvbiIgOiAiMjUuMTIiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LjM2NUNvcGlsb3QiLAoJCQkJCSJWZXJzaW9uIiA6ICIxNTguMC40MzcwLjYxIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5BcHBJbnN0YWxsZXIiLAoJCQkJCSJWZXJzaW9uIiA6ICIxLjMwLjMyMC4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5Eb3ROZXQuTmF0aXZlLlJ1bnRpbWUiLAoJCQkJCSJWZXJzaW9uIiA6ICIyLjIuMjg2MDQuMCIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuRWRnZSIsCgkJCQkJIlZlcnNpb24iIDogIjE1OC4wLjQzNzAuNjEiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0Lk9uZURyaXZlIiwKCQkJCQkiVmVyc2lvbiIgOiAiMjYuMjE4LjExMDguMDAwNiIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuT3V0bG9vayIsCgkJCQkJIlZlcnNpb24iIDogIjEuMjAyNi4zMTcuMTAwIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5Qb3dlclNoZWxsIiwKCQkJCQkiVmVyc2lvbiIgOiAiNy43LjEuMCIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuVUkuWGFtbC4yLjciLAoJCQkJCSJWZXJzaW9uIiA6ICI3LjI0MDkuOTAwMS4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5VSS5YYW1sLjIuOCIsCgkJCQkJIlZlcnNpb24iIDogIjguMjUxMS4yNjAwMS4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5WQ0xpYnMuMTQiLAoJCQkJCSJWZXJzaW9uIiA6ICIxNC4wLjMzNTE5LjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LlZDTGlicy5EZXNrdG9wLjE0IiwKCQkJCQkiVmVyc2lvbiIgOiAiMTQuMC4zMzcyOC4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5WQ1JlZGlzdC4yMDEwLng2NCIsCgkJCQkJIlZlcnNpb24iIDogIjEwLjAuMzAzMTkiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LlZDUmVkaXN0LjIwMTAueDg2IiwKCQkJCQkiVmVyc2lvbiIgOiAiMTAuMC4zMDMxOSIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuVkNSZWRpc3QuMjAxMi54NjQiLAoJCQkJCSJWZXJzaW9uIiA6ICIxMS4wLjYxMDMwLjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LlZDUmVkaXN0LjIwMTIueDg2IiwKCQkJCQkiVmVyc2lvbiIgOiAiMTEuMC42MTAzMC4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5WQ1JlZGlzdC4yMDE1Ky54NjQiLAoJCQkJCSJWZXJzaW9uIiA6ICIxNC41MS4zNjI0Ny4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5WQ1JlZGlzdC4yMDE1Ky54ODYiLAoJCQkJCSJWZXJzaW9uIiA6ICIxNC41MS4zNjI0Ny4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5WaXN1YWxTdHVkaW8uQnVpbGRUb29scyIsCgkJCQkJIlZlcnNpb24iIDogIjE4LjkuMiIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuV2luZG93c0FwcFJ1bnRpbWUuMS4xIiwKCQkJCQkiVmVyc2lvbiIgOiAiMS4xLjUiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LldpbmRvd3NBcHBSdW50aW1lLjEuNSIsCgkJCQkJIlZlcnNpb24iIDogIjEuNS45IgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5XaW5kb3dzQXBwUnVudGltZS4xLjciLAoJCQkJCSJWZXJzaW9uIiA6ICIxLjcuOSIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuV2luZG93c0FwcFJ1bnRpbWUuMS44IiwKCQkJCQkiVmVyc2lvbiIgOiAiMS44LjEyIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5XaW5kb3dzQXBwUnVudGltZS4yIiwKCQkJCQkiVmVyc2lvbiIgOiAiMi43LjIuMCIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuV2luZG93c1Rlcm1pbmFsIiwKCQkJCQkiVmVyc2lvbiIgOiAiMS4yNS4zMTMxLjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTXVzZXNjb3JlLk11c2VzY29yZSIsCgkJCQkJIlZlcnNpb24iIDogIjQuNy43LjI2MTEwOTE5NSIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJPYnNpZGlhbi5PYnNpZGlhbiIsCgkJCQkJIlZlcnNpb24iIDogIjEuMTIuNyIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJPbGl2ZXJCZXR6LkV4aWZUb29sIiwKCQkJCQkiVmVyc2lvbiIgOiAiMTMuNTkiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiT3BlbkpTLk5vZGVKUy4yNCIsCgkJCQkJIlZlcnNpb24iIDogIjI0LjIyLjEiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiUHl0aG9uLkxhdW5jaGVyIiwKCQkJCQkiVmVyc2lvbiIgOiAiMy4xNC43IgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIlB5dGhvbi5QeXRob24uMy4xNCIsCgkJCQkJIlZlcnNpb24iIDogIjMuMTQuNyIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJQeXRob24uUHl0aG9uSW5zdGFsbE1hbmFnZXIiLAoJCQkJCSJWZXJzaW9uIiA6ICIyNi40LjI0MC4wIgoJCQkJfQoJCQldLAoJCQkiU291cmNlRGV0YWlscyIgOiAKCQkJewoJCQkJIkFyZ3VtZW50IiA6ICJodHRwczovL2Nkbi53aW5nZXQubWljcm9zb2Z0LmNvbS9jYWNoZSIsCgkJCQkiSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LldpbmdldC5Tb3VyY2VfOHdla3liM2Q4YmJ3ZSIsCgkJCQkiTmFtZSIgOiAid2luZ2V0IiwKCQkJCSJUeXBlIiA6ICJNaWNyb3NvZnQuUHJlSW5kZXhlZC5QYWNrYWdlIgoJCQl9CgkJfQoJXSwKCSJXaW5HZXRWZXJzaW9uIiA6ICIxLjMwLjMyMCIKfQ==" download="winget-export.json">winget-export.json をダウンロードする</a></p>
+<p><a href="data:application/json;base64,ewoJIiRzY2hlbWEiIDogImh0dHBzOi8vYWthLm1zL3dpbmdldC1wYWNrYWdlcy5zY2hlbWEuMi4wLmpzb24iLAoJIkNyZWF0aW9uRGF0ZSIgOiAiMjAyNi0xMi0xMFQxMzoxODoyOC4zMTctMDA6MDAiLAoJIlNvdXJjZXMiIDogCglbCgkJewoJCQkiUGFja2FnZXMiIDogCgkJCVsKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIkFkb2JlLkFjcm9iYXQuUmVhZGVyLjY0LWJpdCIsCgkJCQkJIlZlcnNpb24iIDogIjI2LjAwMy4yMjE4MiIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJHaXQuR2l0IiwKCQkJCQkiVmVyc2lvbiIgOiAiMi41NC4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIkdpdEh1Yi5jbGkiLAoJCQkJCSJWZXJzaW9uIiA6ICIyLjk2LjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiSm9obk1hY0ZhcmxhbmUuUGFuZG9jIiwKCQkJCQkiVmVyc2lvbiIgOiAiMy4xMCIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaUtUZVguTWlLVGVYIiwKCQkJCQkiVmVyc2lvbiIgOiAiMjUuMTIiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LjM2NUNvcGlsb3QiLAoJCQkJCSJWZXJzaW9uIiA6ICIxNTguMC40MzcwLjYxIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5BcHBJbnN0YWxsZXIiLAoJCQkJCSJWZXJzaW9uIiA6ICIxLjMwLjMyMC4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5Eb3ROZXQuTmF0aXZlLlJ1bnRpbWUiLAoJCQkJCSJWZXJzaW9uIiA6ICIyLjIuMjg2MDQuMCIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuRWRnZSIsCgkJCQkJIlZlcnNpb24iIDogIjE1OC4wLjQzNzAuNjEiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0Lk9uZURyaXZlIiwKCQkJCQkiVmVyc2lvbiIgOiAiMjYuMjE4LjExMDguMDAwNiIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuT3V0bG9vayIsCgkJCQkJIlZlcnNpb24iIDogIjEuMjAyNi4zMTcuMTAwIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5Qb3dlclNoZWxsIiwKCQkJCQkiVmVyc2lvbiIgOiAiNy43LjEuMCIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuVUkuWGFtbC4yLjciLAoJCQkJCSJWZXJzaW9uIiA6ICI3LjI0MDkuOTAwMS4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5VSS5YYW1sLjIuOCIsCgkJCQkJIlZlcnNpb24iIDogIjguMjUxMS4yNjAwMS4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5WQ0xpYnMuMTQiLAoJCQkJCSJWZXJzaW9uIiA6ICIxNC4wLjMzNTE5LjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LlZDTGlicy5EZXNrdG9wLjE0IiwKCQkJCQkiVmVyc2lvbiIgOiAiMTQuMC4zMzcyOC4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5WQ1JlZGlzdC4yMDEwLng2NCIsCgkJCQkJIlZlcnNpb24iIDogIjEwLjAuMzAzMTkiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LlZDUmVkaXN0LjIwMTAueDg2IiwKCQkJCQkiVmVyc2lvbiIgOiAiMTAuMC4zMDMxOSIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuVkNSZWRpc3QuMjAxMi54NjQiLAoJCQkJCSJWZXJzaW9uIiA6ICIxMS4wLjYxMDMwLjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LlZDUmVkaXN0LjIwMTIueDg2IiwKCQkJCQkiVmVyc2lvbiIgOiAiMTEuMC42MTAzMC4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5WQ1JlZGlzdC4yMDE1Ky54NjQiLAoJCQkJCSJWZXJzaW9uIiA6ICIxNC41MS4zNjI0Ny4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5WQ1JlZGlzdC4yMDE1Ky54ODYiLAoJCQkJCSJWZXJzaW9uIiA6ICIxNC41MS4zNjI0Ny4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5WaXN1YWxTdHVkaW8uQnVpbGRUb29scyIsCgkJCQkJIlZlcnNpb24iIDogIjE4LjkuMiIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuV2luZG93c0FwcFJ1bnRpbWUuMS4xIiwKCQkJCQkiVmVyc2lvbiIgOiAiMS4xLjUiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LldpbmRvd3NBcHBSdW50aW1lLjEuNSIsCgkJCQkJIlZlcnNpb24iIDogIjEuNS45IgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5XaW5kb3dzQXBwUnVudGltZS4xLjciLAoJCQkJCSJWZXJzaW9uIiA6ICIxLjcuOSIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuV2luZG93c0FwcFJ1bnRpbWUuMS44IiwKCQkJCQkiVmVyc2lvbiIgOiAiMS44LjEyIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5XaW5kb3dzQXBwUnVudGltZS4yIiwKCQkJCQkiVmVyc2lvbiIgOiAiMi43LjIuMCIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuV2luZG93c1Rlcm1pbmFsIiwKCQkJCQkiVmVyc2lvbiIgOiAiMS4yNS4zMTMxLjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTXVzZXNjb3JlLk11c2VzY29yZSIsCgkJCQkJIlZlcnNpb24iIDogIjQuNy43LjI2MTEwOTE5NSIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJPYnNpZGlhbi5PYnNpZGlhbiIsCgkJCQkJIlZlcnNpb24iIDogIjEuMTIuNyIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJPbGl2ZXJCZXR6LkV4aWZUb29sIiwKCQkJCQkiVmVyc2lvbiIgOiAiMTMuNTkiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiT3BlbkpTLk5vZGVKUy4yNCIsCgkJCQkJIlZlcnNpb24iIDogIjI0LjIyLjEiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiUHl0aG9uLlB5dGhvbkluc3RhbGxNYW5hZ2VyIiwKCQkJCQkiVmVyc2lvbiIgOiAiMjYuNC4yNDAuMCIKCQkJCX0KCQkJXSwKCQkJIlNvdXJjZURldGFpbHMiIDogCgkJCXsKCQkJCSJBcmd1bWVudCIgOiAiaHR0cHM6Ly9jZG4ud2luZ2V0Lm1pY3Jvc29mdC5jb20vY2FjaGUiLAoJCQkJIklkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5XaW5nZXQuU291cmNlXzh3ZWt5YjNkOGJid2UiLAoJCQkJIk5hbWUiIDogIndpbmdldCIsCgkJCQkiVHlwZSIgOiAiTWljcm9zb2Z0LlByZUluZGV4ZWQuUGFja2FnZSIKCQkJfQoJCX0KCV0sCgkiV2luR2V0VmVyc2lvbiIgOiAiMS4zMC4zMjAiCn0=" download="winget-export.json">winget-export.json をダウンロードする</a></p>
 <p>リンクが使えないときは、下の内容を、 UTF-8 でファイルに保存する。復元したファイルは、次のコマンドで、上の SHA-256 と一致することを確かめる。改行や末尾の空白が違うと、一致しないが、 <code>winget import</code> には影響しない。</p>
 <pre class="term"><code>Get-FileHash winget-export.json -Algorithm SHA256</code></pre>
 <pre><code>{
@@ -845,14 +1179,6 @@ Windows が自動で入れる部品（ <code>Microsoft.VCLibs.*</code> 、 <code
 					"Version" : "24.22.1"
 				},
 				{
-					"PackageIdentifier" : "Python.Launcher",
-					"Version" : "3.14.7"
-				},
-				{
-					"PackageIdentifier" : "Python.Python.3.14",
-					"Version" : "3.14.7"
-				},
-				{
 					"PackageIdentifier" : "Python.PythonInstallManager",
 					"Version" : "26.4.240.0"
 				}
@@ -868,7 +1194,22 @@ Windows が自動で入れる部品（ <code>Microsoft.VCLibs.*</code> 、 <code
 	],
 	"WinGetVersion" : "1.30.320"
 }</code></pre>
-<p class="endnote">この文書は、実機の一覧から機械的に作った。取得の時点のあとに入れたものは、反映されていない。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> Python Software Foundation. <em>Python Documentation: Using Python on Windows</em> （ Python 3.15.3 版）。 4 章の 4.1 節（ Python install manager ）。 2026-12-10 に閲覧。 <a href="https://docs.python.org/3/using/windows.html">docs.python.org</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> Microsoft. <em>import command (winget)</em> 。 Microsoft Learn の元原稿（ 2025-07-07 付）を、 2026-12-10 に閲覧。 <a href="https://learn.microsoft.com/en-us/windows/package-manager/winget/import">Microsoft Learn</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> Microsoft サポート . <em>Recovery options in Windows</em> 。 2026-12-10 に閲覧。 <a href="https://support.microsoft.com/en-us/windows/recovery-options-in-windows-31ce2444-7de3-818c-d626-e3b5a3024da5">Microsoft サポート</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> <sup><a href="#fnref-4-3">c</a></sup> Reinforz Insight 編集部 . 「 Windows 11 のローカルアカウント、初期設定と切替の違い」（ 2025-04-02 公開、 2026-11-27 更新）。 2026-12-10 に閲覧。 <a href="https://reinforz.co.jp/bizmedia/77758/">Reinforz Insight</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> ためになるかもしれないブログ . 「 Windows 11 をローカルアカウントで初期設定する方法」（ 2026-08-08 公開、 2026-10-07 更新）。実機での確認で、今後も使えるとは限らないと書いている。 2026-12-10 に閲覧。 <a href="https://tecci.net/windows11-local-account-setup/">tecci.net</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> utelecon （東京大学） . 「 Windows 11 でのローカルアカウントを用いたセットアップ方法」。 Microsoft の公式手順ではないと明記している。初版の作成時（ 2026-12-10 ）に閲覧。 <a href="https://utelecon.adm.u-tokyo.ac.jp/microsoft/win-local/">utelecon</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> takeo_terazawa. 「【設定】ローカルアカウントによるセットアップ方法【 Windows 11 】」（ 2026-10-02 ）。 ThinkPad 1 台での確認である。初版の作成時（ 2026-12-10 ）に閲覧。 <a href="https://note.com/takeo_terazawa/n/n5da7e609428e">note</a></li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> モノづくりの日々 . 「 Win11 セットアップ｜ローカルアカウントで初期化・設定する方法」。 2025 年 3 月末に方法 B が封じられたという追記がある。初版の作成時（ 2026-12-10 ）に閲覧。 <a href="https://ameblo.jp/ikegish188/entry-12887381478.html">Ameba ブログ</a></li>
+<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> Microsoft サポート . <em>Device Encryption in Windows</em> 。 2026-12-10 に閲覧。 <a href="https://support.microsoft.com/en-us/windows/security/encryption/device-encryption-in-windows">Microsoft サポート</a></li>
+</ol>
+<p class="endnote">この文書は、 2026-12-10 の時点で確かめた内容に基づく。 Windows の初期設定の挙動は、更新で変わりうる。初期化のあとの実機では、まだ試していない手順には、その旨を書いた。</p>
+</div>
 </main>
 <script>
 (function () {
