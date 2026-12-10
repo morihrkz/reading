@@ -190,24 +190,24 @@ grep -c '<h2 id="sec' portal.html                                               
 `portal.html` を除く `*.html` のうち、どのカードからも `href` されていないものがないかも確かめる。カード数は、そのファイル数と一致する。
 
 ### 意匠の要点
-- portal 専用の CSS である。色は `readable-html-style` の変数名と値をそのまま使い、そこから作った派生（淡い緑の地、半透明の緑の線、影）を足す。色はこれらの変数だけを使う（白の地と、札の文字の白を除く）。書体は指定しない。ライト固定（ `color-scheme: only light` ）。
+- portal 専用の CSS である。色は `html-article-style` の変数名と値をそのまま使い、そこから作った派生（淡い紺の地、半透明の紺の線、影）を足す。色はこれらの変数だけを使う（白の地と、札の文字の白を除く）。書体は指定しない。ライト固定（ `color-scheme: only light` ）。
 ```css
 :root {
-  --bg: #f7f8f6; --text: #242522; --muted: #65695f; --accent: #3d5a52; --line: #868a83;
-  --box: #eceee7; --mark: #ffe27a; --note-bg: #fff6d6; --note: #d9a400; --must-bg: #fde8e6; --must: #c0392b;
+  --bg: #fff; --text: #000; --muted: #3b4350; --accent: #00205b; --line: #6b7480;
+  --box: #e9edf2; --mark: #ffd400; --note-bg: #fff7c2; --note: #ffd400; --must-bg: #fff0f1; --must: #a80019;
   --surface: #fff;
-  --border: #d3d7cd;
-  --accent-soft: rgba(61, 90, 82, .10);
-  --accent-line: rgba(61, 90, 82, .45);
-  --shadow: 0 1px 2px rgba(20, 30, 20, .06), 0 8px 24px -12px rgba(20, 30, 20, .20);
+  --border: #cfd5dc;
+  --accent-soft: rgba(0, 32, 91, .09);
+  --accent-line: rgba(0, 32, 91, .45);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px -12px rgba(0, 0, 0, .18);
   --side: 300px;
 }
 ```
-- 全体の見た目 : 地は `--bg` に右上から淡い緑のにじみ（ `radial-gradient` ）。部品は白の地、 1px の `--border` の枠、角丸 14px 、 `--shadow` の影でそろえる。太い枠や塗りの帯は使わない。
-- 冒頭 : `p.kicker` は字間を広げた小さい灰の文字、 `h1` は `--text` から `--accent` へのグラデーションの文字（印刷時は単色）。 `ul.stats` は丸い札で、数字（ `b` ）を緑の太字にする。
-- 目次 : 狭い画面では、番号の札（ `--accent` の地に白、 CSS の連番）と件数を持つタイルを、 `auto-fill` の格子に並べる。幅 1240px 以上では、左に固定（幅 `--side` ）した縦の一覧になり、 `main` はその右に寄る。表示中の節は `a.active` （淡い緑の地と、左の緑の線）。
-- 節の見出し : `main > h2` と続く `p.sec-intro` を、同じ淡い緑のグラデーションと半透明の緑の枠で、上下に継いで一枚の帯に見せる（ h2 は下の枠なし・上の角丸、 sec-intro は上の枠なし・下の角丸）。番号は `span.no` の札。
-- カードは、幅 26rem 以上を 1 列の目安とする格子（広い画面で 2 列）。種別は淡い緑の丸い札。ホバーで枠が緑になり、 2px 浮く。カード全体をクリックできるよう、 `a::after` を `inset:0` に広げ、公開日の行（ `span.lang` ）はカードの下端にそろえる。
+- 全体の見た目 : 地は `--bg` に右上から淡い紺のにじみ（ `radial-gradient` ）。部品は白の地、 1px の `--border` の枠、角丸 14px 、 `--shadow` の影でそろえる。太い枠や塗りの帯は使わない。
+- 冒頭 : `p.kicker` は字間を広げた小さい灰の文字、 `h1` は `--text` から `--accent` へのグラデーションの文字（印刷時は単色）。 `ul.stats` は丸い札で、数字（ `b` ）を紺の太字にする。
+- 目次 : 狭い画面では、番号の札（ `--accent` の地に白、 CSS の連番）と件数を持つタイルを、 `auto-fill` の格子に並べる。幅 1240px 以上では、左に固定（幅 `--side` ）した縦の一覧になり、 `main` はその右に寄る。表示中の節は `a.active` （淡い紺の地と、左の紺の線）。
+- 節の見出し : `main > h2` と続く `p.sec-intro` を、同じ淡い紺のグラデーションと半透明の紺の枠で、上下に継いで一枚の帯に見せる（ h2 は下の枠なし・上の角丸、 sec-intro は上の枠なし・下の角丸）。番号は `span.no` の札。
+- カードは、幅 26rem 以上を 1 列の目安とする格子（広い画面で 2 列）。種別は淡い紺の丸い札。ホバーで枠が紺になり、 2px 浮く。カード全体をクリックできるよう、 `a::after` を `inset:0` に広げ、公開日の行（ `span.lang` ）はカードの下端にそろえる。
 ```css
 ul.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 14px; }
 li.card { position: relative; display: flex; flex-direction: column; margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px 14px; box-shadow: var(--shadow); transition: border-color .2s, transform .2s; }
