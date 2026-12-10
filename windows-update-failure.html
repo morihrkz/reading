@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>Windows Update が失敗する原因の調査</title>
+<style>
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">調査報告・ Windows Update</p>
+<h1>Windows Update が失敗する原因の調査<br>――エラー 0x800f0984 とコンポーネントストアの欠損</h1>
+<p class="subtitle">Investigation of the Windows Update Failure: Error 0x800f0984 and Missing Binaries in the Component Store</p>
+<div class="lede">
+<p>2026 年 12 月 9 日、 2026-12 セキュリティ パッチ（ KB5135566 ）が、エラー 0x800f0984 で失敗した。このエラーの原因を、イベントログと CBS ログから調べた。結論は、更新の部品置き場（コンポーネントストア）から、元のビルド 10.0.26100.10068 の部品の実体ファイルが欠けていることである。対処は、 Windows Update を使った再インストールで成功した（第 6 章）。</p>
+</div>
+<div class="meta">
+<p><strong>【方法と限界】</strong> 調査は、管理者権限のない PowerShell で、ログの読み取りだけを行った。システムは変更していない。 DISM による健全性の検査（ ScanHealth ）は、管理者権限が要るため、第 6 章で述べるとおり、利用者が実行した。欠損が起きた最初の契機は、ログから推定した部分を含む。確定した事実と推定は、本文で区別して示す。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">結論</a></li>
+<li><a href="#sec2">症状</a></li>
+<li><a href="#sec3">調査で分かったこと</a>
+<ol>
+<li><a href="#sec3-1">失敗した位置</a></li>
+<li><a href="#sec3-2">欠けている部品</a></li>
+<li><a href="#sec3-3">自動の破損修復ツールの動き</a></li>
+<li><a href="#sec3-4">除外できた原因</a></li>
+</ol>
+</li>
+<li><a href="#sec4">原因の整理</a></li>
+<li><a href="#sec5">対処の案</a>
+<ol>
+<li><a href="#sec5-1">手順 1 : ストアを修復する</a></li>
+<li><a href="#sec5-2">手順 2 : 修復できないとき</a></li>
+</ol>
+</li>
+<li><a href="#sec6">対処の結果</a>
+<ol>
+<li><a href="#sec6-1">DISM による修復の結果</a></li>
+<li><a href="#sec6-2">Windows Update による再インストール</a></li>
+<li><a href="#sec6-3">再起動後の確認と今後の注意</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+
+<h2 id="sec1"><span class="gtag">1</span> 結論</h2>
+<div class="point"><p>原因は、ネットワークでもディスクの故障でもなく、コンポーネントストアの破損である。 KB5135566 を準備する段階で、ビルド 10.0.26100.10068 の部品 21 件の実体ファイルが見つからず、 0x800f0984 で止まっている。</p></div>
+<p>0x800f0984 は、更新が必要とする元のバイナリが、ストアにないか、版が合わないときに出るエラーである。今回のログにも、「 Matching binary ○○ missing 」という記録が 21 件ある。直し方は、ストアを修復して欠けた部品を補い、更新を再試行することである。手順は第 5 章に示す。</p>
+
+<h2 id="sec2"><span class="gtag">2</span> 症状</h2>
+<table class="cards">
+<caption>表 1 : スクリーンショットとイベントログで確認した症状</caption>
+<thead><tr><th>項目</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">失敗した更新</td><td data-label="内容">2026-12 セキュリティ パッチ（ KB5135566 ）( 26300.10248)</td></tr>
+<tr><td data-label="項目">エラー</td><td data-label="内容">インストール エラー 0x800f0984</td></tr>
+<tr><td data-label="項目">現在のビルド</td><td data-label="内容">26300.9974 (26H2)</td></tr>
+<tr><td data-label="項目">同じ日に成功した更新</td><td data-label="内容">KB5137299 （ .NET Framework ）、 KB5135565 （セキュリティ）、 HP のドライバー更新</td></tr>
+</tbody>
+</table>
+<p>同じ日に、ほかの更新は成功している。したがって、 Windows Update のサービスやネットワークが壊れているのではなく、この更新だけが、特定の部品で行き詰まっている。</p>
+
+<h2 id="sec3"><span class="gtag">3</span> 調査で分かったこと</h2>
+
+<h3 id="sec3-1"><span class="ntag">3.1</span> 失敗した位置</h3>
+<p>失敗したのは、更新の「適用」ではなく、その前の「ステージング」（部品を展開して準備する段階）である。サービシングのイベントに、次の記録がある。</p>
+<pre><code>13:27:36  Initiating changes for package KB5135566. Current state is Absent. Target state is Staged.
+13:35:51  Package KB5135566 failed to be changed to the Staged state. Status: 0x800f0984.</code></pre>
+<p>ステージングに約 8 分かかったあと、欠けた部品に当たって止まっている。</p>
+
+<h3 id="sec3-2"><span class="ntag">3.2</span> 欠けている部品</h3>
+<p>CBS ログ（ 13:34 〜 13:35 の区間）に、実体ファイルが見つからない部品が 21 件ある。 21 件はすべて、バージョンが 10.0.26100.10068 の部品である。</p>
+<table class="cards">
+<caption>表 2 : 実体ファイルが見つからなかった部品の例（ 21 件のうち 8 件）</caption>
+<thead><tr><th>欠けたファイル</th><th>部品</th></tr></thead>
+<tbody>
+<tr><td data-label="欠けたファイル">mrxsmb10.sys</td><td data-label="部品">Microsoft-Windows-SMB10-MiniRdr</td></tr>
+<tr><td data-label="欠けたファイル">admwprox.dll</td><td data-label="部品">Microsoft-Windows-IIS-SharedLibraries</td></tr>
+<tr><td data-label="欠けたファイル">infocomm.dll</td><td data-label="部品">Microsoft-Windows-IIS-Metabase</td></tr>
+<tr><td data-label="欠けたファイル">VmComputeAgent.exe</td><td data-label="部品">HyperV-Compute-GuestComputeService</td></tr>
+<tr><td data-label="欠けたファイル">vmconnect.exe</td><td data-label="部品">vmconnect</td></tr>
+<tr><td data-label="欠けたファイル">fclip.exe</td><td data-label="部品">Microsoft-Client-License-Flexible-Platform</td></tr>
+<tr><td data-label="欠けたファイル">rdpshell.exe</td><td data-label="部品">Microsoft-Windows-TerminalServices-RemoteApplications</td></tr>
+<tr><td data-label="欠けたファイル">AssignedAccessManager.dll</td><td data-label="部品">Microsoft-Windows-AssignedAccessManager-RuntimeServer</td></tr>
+</tbody>
+</table>
+<p>欠けているのは、 IIS 、 Hyper-V 、 SMB 1.0 など、通常は無効のまま置かれているオプション機能の部品が中心である。今の使い方では使われないが、更新が新しい版を組み立てるときには、元の版の実体が必要になる。その実体がないため、組み立てられない。</p>
+<p>また、この欠損は、同じ日の午前の CBS ログ（ 3 本）には 1 件も記録されていない。更新が部品に触れて初めて、表に出たとみられる。</p>
+
+<h3 id="sec3-3"><span class="ntag">3.3</span> 自動の破損修復ツールの動き</h3>
+<p>12 月 9 日の 10:54 から、 Windows の自己修復機能（ AutomaticCorruptionRepairTool ）が動いている。次の表は、ログから拾った主な動きである。</p>
+<table class="cards">
+<caption>表 3 : 12 月 9 日のサービシングの時系列</caption>
+<thead><tr><th>時刻</th><th>出来事</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td data-label="時刻">11 月 28 日 12:46</td><td data-label="出来事">KB5132057 （ 2026-11 プレビュー更新、 26300.10075 ）のステージング</td><td data-label="結果">失敗（ 0x80070306 ）</td></tr>
+<tr><td data-label="時刻">10:54</td><td data-label="出来事">自動の破損検出・修復セッションの開始</td><td data-label="結果">開始</td></tr>
+<tr><td data-label="時刻">11:42</td><td data-label="出来事">KB5132057 の取り外し。続けてストアの整理（ scavenge ）を実行</td><td data-label="結果">取り外しは失敗（ 0x800736b3 ）</td></tr>
+<tr><td data-label="時刻">11:44 〜 12:28 以降</td><td data-label="出来事">言語パックと、オプション機能のパッケージを、 1 件ずつ取り外し（確認できただけで 60 件超）</td><td data-label="結果">成功（ Absent ）</td></tr>
+<tr><td data-label="時刻">12:42 〜 12:48</td><td data-label="出来事">KB777778 の取り外しを、 4 回くり返す</td><td data-label="結果">最後の回は失敗（ 0x80070013 ）</td></tr>
+<tr><td data-label="時刻">13:26</td><td data-label="出来事">KB5135565 のインストール</td><td data-label="結果">成功</td></tr>
+<tr><td data-label="時刻">13:35</td><td data-label="出来事">KB5135566 のステージング</td><td data-label="結果">失敗（ 0x800f0984 ）</td></tr>
+</tbody>
+</table>
+<p>自己修復ツールは、部品の実体が直せないとき、そのパッケージを取り除いて整合を取ろうとする。今回は、その取り外しが多数の機能に及んでいる。</p>
+
+<h3 id="sec3-4"><span class="ntag">3.4</span> 除外できた原因</h3>
+<ul>
+<li><strong>ディスクの故障</strong> : SSD の状態は Healthy で、 C: ドライブも Healthy である。ディスクと NTFS のエラーは、過去 10 日間に記録がない。</li>
+<li><strong>空き容量の不足</strong> : C: に約 44.8 GB の空きがある。</li>
+<li><strong>サービスの停止</strong> : wuauserv 、 cryptsvc 、 TrustedInstaller 、 UsoSvc は動作している。 BITS は手動起動の設定で、停止中でも異常ではない。</li>
+<li><strong>ウイルス対策ソフトの干渉</strong> : 入っているのは Windows Defender だけである。</li>
+<li><strong>la57setup.exe の疑い</strong> : DISM の呼び出し元として記録された。ファイルは Microsoft の署名が有効で、 LA57 機能のパッケージの正規の部品である。</li>
+</ul>
+
+<h2 id="sec4"><span class="gtag">4</span> 原因の整理</h2>
+<table class="cards">
+<caption>表 4 : 確定した事実と推定</caption>
+<thead><tr><th>区分</th><th>内容</th></tr></thead>
+<tbody>
+<tr><td data-label="区分">確定</td><td data-label="内容">KB5135566 は、ステージングの段階で、バージョン 10.0.26100.10068 の部品 21 件の実体が見つからず、 0x800f0984 で失敗した。</td></tr>
+<tr><td data-label="区分">確定</td><td data-label="内容">11 月 28 日の KB5132057 の失敗と、 12 月 9 日の自己修復ツールによる大量の取り外しが、同じ原因の流れの中で起きている。</td></tr>
+<tr><td data-label="区分">推定</td><td data-label="内容">KB5132057 の中途半端な失敗が、ストアの整合を崩した。自己修復ツールの取り外しと整理が、元の版の実体を失わせた。</td></tr>
+<tr><td data-label="区分">未確認</td><td data-label="内容">11 月 28 日の失敗（ 0x80070306 ）の根本の原因。この調査の範囲では、特定できなかった。</td></tr>
+</tbody>
+</table>
+<div class="note"><p>推定の根拠は、時刻の順序である。欠損の記録が 13:34 に初めて現れる前に、 11:42 の整理（ scavenge ）と、数十件の取り外しが済んでいる。ただし、実体ファイルが消えた瞬間は、ログに残っていない。</p></div>
+
+<h2 id="sec5"><span class="gtag">5</span> 対処の案</h2>
+<p>どの手順も、管理者として実行する必要がある。システムを変更する操作なので、実行の前に、重要なファイルのバックアップを取ることを勧める。</p>
+
+<h3 id="sec5-1"><span class="ntag">5.1</span> 手順 1 : ストアを修復する</h3>
+<p>管理者として開いたターミナルで、次の順に実行する。 DISM は、欠けた部品を Windows Update から取り寄せて補う。</p>
+<pre class="term"><code>DISM /Online /Cleanup-Image /ScanHealth
+DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow</code></pre>
+<p>終わったら再起動し、 Windows Update で KB5135566 を再試行する。</p>
+
+<h3 id="sec5-2"><span class="ntag">5.2</span> 手順 2 : 修復できないとき</h3>
+<p>RestoreHealth が失敗するときは、修復の元になるファイルを、手元の Windows のインストールメディア（ ISO ）から与える。 ISO は、同じ系統（ビルド 26100 の系列）で、エディションが Home のものを使う。</p>
+<pre class="term"><code>DISM /Online /Cleanup-Image /RestoreHealth /Source:WIM:D:\sources\install.wim:1 /LimitAccess</code></pre>
+<p>ここで D: は、 ISO をマウントしたドライブである。 install.wim の番号 1 が Home とは限らないため、先に <code>DISM /Get-WimInfo /WimFile:D:\sources\install.wim</code> で確かめる。それでも直らないときは、 ISO の setup.exe による「修復インストール」（個人用ファイルとアプリを引き継ぐ上書きインストール）が最後の手段になる。</p>
+<div class="caution"><p>ISO のビルドが、今の PC より大きく古いと、修復に使えないことがある。また、修復インストールの前に、 OneDrive に入っていないデータを、別の場所に退避しておく。</p></div>
+
+<h2 id="sec6"><span class="gtag">6</span> 対処の結果</h2>
+<p>第 5 章の手順を、利用者が管理者として実行した。その結果と、最終的に成功した手段を、ログと照らして示す。</p>
+
+<h3 id="sec6-1"><span class="ntag">6.1</span>DISM による修復の結果</h3>
+<table class="cards">
+<caption>表 5 : DISM による修復の試行</caption>
+<thead><tr><th>実行</th><th>結果</th><th>ログから分かった理由</th></tr></thead>
+<tbody>
+<tr><td data-label="実行">ScanHealth</td><td data-label="結果">「コンポーネント ストアは修復できます」</td><td data-label="ログから分かった理由">ストアの破損を DISM が認めた。修復は可能と判定された。</td></tr>
+<tr><td data-label="実行">RestoreHealth （ Windows Update を元にする）</td><td data-label="結果">失敗（ 0x800f0915 ）</td><td data-label="ログから分かった理由">修復用の部品を Windows Update から得られなかった。修復できなかった機能パッケージが、 1 件ずつ取り外された（ OpenSSH クライアント、 XPS ビューアーなど）。</td></tr>
+<tr><td data-label="実行">RestoreHealth （ ISO を元にする）</td><td data-label="結果">失敗（ 0x800f0915 ）</td><td data-label="ログから分かった理由">「 Repair failed: Missing replacement payload 」。見つからない部品は、前回と同じ 21 件で、すべてバージョン 10.0.26100.10068 であった。</td></tr>
+</tbody>
+</table>
+<p>ISO は、ビルド 26300.9457 の Windows 11 Home （ ja-JP ）で、修復の元として正しく読み込まれた。それでも直らなかったのは、 ISO に、必要な版の部品が含まれていないためと考えられる。 DISM は、版とハッシュが一致するファイルしか、修復に使えない。なお、 5.2 節の <code>/LimitAccess</code> は、 ISO を先に探して足りない分だけ Windows Update から補うため、付けずに実行した。</p>
+<div class="note"><p>修復の途中で、機能パッケージが取り外された。これは、修復できない部品を整理する DISM の動作である。更新の修復そのものには支障がなく、必要なものは、あとから「設定」の「オプション機能」で入れ直せる。</p></div>
+
+<h3 id="sec6-2"><span class="ntag">6.2</span>Windows Update による再インストール</h3>
+<p>DISM で直らなかったため、「設定 → システム → 回復」の「 Windows Update で問題を解決する」（「今すぐ再インストール」）を実行した。現在のビルドの Windows を、 Windows Update から取り寄せて上書きする方法で、個人用ファイル、アプリ、設定は保たれる。壊れたストアの部品が、新しい版に置き換わるため、欠けた部品も補われる。</p>
+<table class="cards">
+<caption>表 6 : 再インストール後の確認結果（ 2026 年 12 月 10 日）</caption>
+<thead><tr><th>項目</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">ビルド</td><td data-label="結果">26300.10248 （ 26H2 ）。再インストール前は 26300.9974 で、 KB5135566 の目標と一致する。</td></tr>
+<tr><td data-label="項目">インストール済みの更新</td><td data-label="結果">KB5135566 、 KB5135565 、 KB5137299 、 KB5121794</td></tr>
+<tr><td data-label="項目">更新の記録</td><td data-label="結果">12 月 9 日 23:56 に「 Windows 11, version 26H2 」のインストール成功</td></tr>
+<tr><td data-label="項目">ストアの欠損</td><td data-label="結果">新しい CBS ログに、「 Matching binary ... missing 」の記録が 0 件</td></tr>
+<tr><td data-label="項目">更新関連のサービス</td><td data-label="結果">wuauserv 、 cryptsvc 、 TrustedInstaller 、 UsoSvc が動作中</td></tr>
+</tbody>
+</table>
+<div class="point"><p>失敗していた KB5135566 は、ビルド 26300.10248 として適用された。原因は、コンポーネントストアの破損であり、 Windows Update による再インストールで解消した。</p></div>
+
+<h3 id="sec6-3"><span class="ntag">6.3</span> 再起動後の確認と今後の注意</h3>
+<p>利用者が PC を再起動し、 Windows Update で更新プログラムをチェックした。その結果を、ログと照らして確かめた。</p>
+<table class="cards">
+<caption>表 7 : 再起動後の確認結果（ 2026 年 12 月 10 日）</caption>
+<thead><tr><th>項目</th><th>結果</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">Windows Update の画面</td><td data-label="結果">「最新の状態です」（最終チェック 0:23 ）。失敗の表示は消えた。</td></tr>
+<tr><td data-label="項目">ビルド</td><td data-label="結果">26300.10248 。 KB5135566 の目標と一致する。</td></tr>
+<tr><td data-label="項目">再起動待ち</td><td data-label="結果">解消した（ CBS の再起動待ちの印は、なし）。</td></tr>
+<tr><td data-label="項目">更新の履歴</td><td data-label="結果">Microsoft Defender の定義更新（ KB2267602 ）が成功した。</td></tr>
+<tr><td data-label="項目">空き容量</td><td data-label="結果">11.2 GB 。 <code>C:\Windows.old</code> が残っているため、再インストール前の 44.8 GB より少ない。</td></tr>
+</tbody>
+</table>
+<div class="point"><p>再起動後も、更新は正常である。 KB5135566 の失敗は、解決した。</p></div>
+<p>次の点は、対処が要らない、または利用者の判断に任せる事項である。</p>
+<ul>
+<li><strong>ストアアプリの更新の失敗</strong> : 0:17 に、アプリ「 WebExperience 」の更新が 0x80073D02 で失敗した。更新対象のアプリが使用中のときに出る、一時的なエラーで、今回のストアの破損とは別の問題である。画面は「最新の状態です」と表示しており、対処は要らない。</li>
+<li><strong>保留中のセッションの印</strong> : 保留中のセッションを示す印が、一つ残っている。再起動待ちは解消しており、更新も正常なため、問題はない。</li>
+<li><strong>Windows.old</strong> : 約 10 日間は、元に戻せるよう残す。自動で削除される。急ぐときは、「ストレージ」の「一時ファイル」から消せる。</li>
+<li><strong>取り外された機能</strong> : OpenSSH クライアントなどが必要なら、「オプション機能」で入っているかを確認する。</li>
+</ul>
+<div class="caution"><p>11 月 28 日の KB5132057 が失敗した（ 0x80070306 ）根本の原因は、この調査では特定できていない。同じ症状が再発したときは、新しいログから、原因を見直す必要がある。</p></div>
+<p class="endnote">この報告は、 2026 年 12 月 9 日から 10 日にかけてのログと、利用者が保存した実行結果と、再起動後の画面に基づく。</p>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
