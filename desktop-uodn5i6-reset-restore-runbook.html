@@ -234,8 +234,8 @@
 <p class="kicker">初期化の手順書 ・ デバイス名 : DESKTOP-UODN5I6</p>
 <h1>初期化から復元まで、上から順に実行する<br>―― DESKTOP-UODN5I6 の再セットアップ</h1>
 <p class="subtitle">A Step-by-Step Runbook for Resetting and Restoring DESKTOP-UODN5I6</p>
-<div class="lede"><p>この文書は、上から順に実行すれば、初期化した PC が、いまと同じ作業環境へ戻るように組んである。手順は 36 個。迷う箇所は、判断の分岐として、図に描いた。表や一覧は、手順の邪魔にならないよう、巻末の資料に下げた。初期化の前にいちばん大事なのは、退避である。いちばん落とし穴が多いのは、 Python を一つに絞る工程である。</p></div>
-<div class="meta"><p><strong>【取得の方法と確認の範囲】</strong> 棚卸しは、 MouseComputer Co.,Ltd. IStNXi-17FH045 の Microsoft Windows 11 Home （ビルド 26300 、 64 ビット）で、 2026-12-10 13:17 に、読み取りだけで取得した（レジストリ、 winget 、 Chocolatey 、 npm 、 pip 、ストアアプリ）。設定・ライセンス・個人のデータ・ブラウザの拡張機能・手で置いただけのファイルは含まない。手順の根拠は、 2026-12-10 に、公式の資料と記事を読み直して確かめた（巻末の参考文献）。初期化のあとの実機では、まだ試していない。画面の文言やコマンドの結果が違うときは、その旨を各手順に書いた。</p></div>
+<div class="lede"><p>この文書は、上から順に実行すれば、初期化した PC が、いまと同じ作業環境へ戻るように組んである。手順は 35 個。迷う箇所は、判断の分岐として、図に描いた。表や一覧は、手順の邪魔にならないよう、巻末の資料に下げた。初期化の前にいちばん大事なのは、退避である。いちばん落とし穴が多いのは、 Python を一つに絞る工程である。</p></div>
+<div class="meta"><p><strong>【取得の方法と確認の範囲】</strong> 棚卸しは、 MouseComputer Co.,Ltd. IStNXi-17FH045 の Microsoft Windows 11 Home （ビルド 26300 、 64 ビット）で、 2026-12-10 13:17 に、読み取りだけで取得した（レジストリ、 winget 、 Chocolatey 、 pip 、ストアアプリ）。設定・ライセンス・個人のデータ・ブラウザの拡張機能・手で置いただけのファイルは含まない。手順の根拠は、 2026-12-10 に、公式の資料と記事を読み直して確かめた（巻末の参考文献）。初期化のあとの実機では、まだ試していない。画面の文言やコマンドの結果が違うときは、その旨を各手順に書いた。</p></div>
 <div class="must"><p><strong>初期化のあとは、この PC でこの文書を読めない。</strong>別の PC かスマホで、公開版を開けるようにしておく。 <a href="https://morihrkz.github.io/reading/desktop-uodn5i6-reset-restore-runbook.html">この文書の公開版（ GitHub Pages ）</a> 。 HTML ファイルそのものも、手順 1 で PC の外へ退避する。</p></div>
 <nav class="toc" aria-label="目次">
 <p class="toc-title">目次</p>
@@ -262,7 +262,7 @@
 <li><a href="#sec5-1">Windows Update</a></li>
 <li><a href="#sec5-2">winget でアプリを戻す</a></li>
 <li><a href="#sec5-3">Python を一つだけ入れる</a></li>
-<li><a href="#sec5-4">ライブラリと npm を戻す</a></li>
+<li><a href="#sec5-4">ライブラリを戻す</a></li>
 <li><a href="#sec5-5">手で入れるもの</a></li>
 <li><a href="#sec5-6">戻ったことを確かめる</a></li>
 </ol>
@@ -275,8 +275,7 @@
 <li><a href="#sec6-4">Chocolatey のパッケージ</a></li>
 <li><a href="#sec6-5">Python 3.14.7 のライブラリ</a></li>
 <li><a href="#sec6-6">Python 3.14.4 のライブラリ</a></li>
-<li><a href="#sec6-7">npm のグローバルパッケージ</a></li>
-<li><a href="#sec6-8">ストアアプリ</a></li>
+<li><a href="#sec6-7">ストアアプリ</a></li>
 </ol>
 </li>
 <li><a href="#sec7">資料 : winget-export の内容</a></li>
@@ -384,7 +383,7 @@ git log --oneline @{u}..</code></pre>
 <li><strong>この棚卸しに載らないものを、確かめる。</strong>インストーラーを使わずに、フォルダごと置いたソフトは、レジストリにも winget にも出ない。次も、載っていない。
 <ul>
 <li>VS Code の拡張機能（ <code>code</code> コマンドが見つからず、取得できなかった）。使っているなら、設定の同期か、拡張機能の一覧を控える。</li>
-<li>Claude Code 本体。この棚卸しには、 Claude Code 自体が載っていない（ npm にあるのは <code>@openai/codex</code> だけである）。入れ方を、手元で確かめて控える。</li>
+<li>Claude Code 本体。この棚卸しには、 Claude Code 自体が載っていない。入れ方を、手元で確かめて控える。</li>
 <li>ブラウザの拡張機能・ブックマーク・パスワード。ブラウザの同期で戻す。</li>
 </ul>
 </li>
@@ -513,7 +512,7 @@ git log --oneline @{u}..</code></pre>
 <pre class="term"><code>manage-bde -off C:</code></pre>
 <ul>
 <li>結果 : ドライブの復号が、裏で始まる。復号の間も、 PC は使える。進み具合は、 <code>manage-bde -status C:</code> の「暗号化の割合」（ Percentage Encrypted ）で見られ、 0.0% になれば、終わっている。</li>
-<li>復号が終わるのを待たずに、次の手順へ進んでよい。終わったことは、手順 36 で確かめる。復号の最中は、電源を切らない。</li>
+<li>復号が終わるのを待たずに、次の手順へ進んでよい。終わったことは、手順 35 で確かめる。復号の最中は、電源を切らない。</li>
 <li>あとで Microsoft アカウントでサインインし直すと、デバイスの暗号化が、再びオンになる可能性がある（公式の記述から導いた推測。未確認）。そのときは、この手順をもう一度行う。</li>
 <li>これらのコマンドと画面は、初期化のあとの実機では、まだ試していない。日本語の表示の文言は、記憶に基づくもので、環境で多少違う可能性がある。</li>
 </ul>
@@ -615,7 +614,7 @@ py -c "import sys; print(sys.executable)"</code></pre>
 </li>
 </ol>
 <div class="note"><p>手順 28 から 30 は、 Python Install Manager の公式文書から書いたもので、初期化のあとの実機では、まだ確かめていない。 Chocolatey で入れた <code>C:\Python314</code> は、初期化で消える。 <code>Python.Python.3.14</code> と <code>Python.Launcher</code> は、一覧（第 7 章）から外してあるので、二つ目の Python が、再び入ることはない。</p></div>
-<h3 id="sec5-4"><span class="ntag">5.4</span> ライブラリと npm を戻す</h3>
+<h3 id="sec5-4"><span class="ntag">5.4</span> ライブラリを戻す</h3>
 <ol start="31">
 <li><strong>OneDrive にサインインして、 <code>~/.claude</code> を戻す。</strong>手順 26 で入った OneDrive に、 Microsoft アカウントでサインインし、同期が済むのを待つ。そのあと、 OneDrive 側のスクリプトで、 <code>~/.claude</code> へ戻す。
 <pre class="term"><code>python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py
@@ -639,13 +638,10 @@ python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py --apply</code
 <li>結果 : 足したものが、 <code>python -m pip list</code> に出る。使わないものは、入れない。</li>
 </ul>
 </li>
-<li><strong>npm のグローバルパッケージを戻す。</strong>
-<pre class="term"><code>npm install -g @openai/codex</code></pre>
-</li>
 </ol>
 <h3 id="sec5-5"><span class="ntag">5.5</span> 手で入れるもの</h3>
 <p>次のものは、 winget の一覧にない。それぞれの配布元から、個別に入れる。</p>
-<ol start="35">
+<ol start="34">
 <li><strong>表のソフトを、必要に応じて入れる。</strong>
 <table class="cards">
 <caption>表 1 : 手で入れるもの</caption>
@@ -665,15 +661,14 @@ python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py --apply</code
 </li>
 </ol>
 <h3 id="sec5-6"><span class="ntag">5.6</span> 戻ったことを確かめる</h3>
-<ol start="36">
+<ol start="35">
 <li><strong>全体を、一度に確かめる。</strong>
 <pre class="term"><code>winget list
 python -m pip list
-npm list -g --depth=0
 git --version
 manage-bde -status C:</code></pre>
 <ul>
-<li>結果 : 第 6 章の表 4 （ winget の再導入対象）の各行が、 <code>winget list</code> に出る。 Python のライブラリが、手順 32 と 33 で入れたものと一致する。 <code>@openai/codex</code> が出る。 <code>manage-bde</code> の表示で、ドライブが「完全に暗号化解除」になっている（手順 22 で外したとき）。 <code>manage-bde</code> は、管理者の PowerShell で実行する。</li>
+<li>結果 : 第 6 章の表 4 （ winget の再導入対象）の各行が、 <code>winget list</code> に出る。 Python のライブラリが、手順 32 と 33 で入れたものと一致する。 <code>manage-bde</code> の表示で、ドライブが「完全に暗号化解除」になっている（手順 22 で外したとき）。 <code>manage-bde</code> は、管理者の PowerShell で実行する。</li>
 <li>違うとき : 抜けたものがあれば、該当する手順へ戻る。</li>
 </ul>
 </li>
@@ -691,7 +686,6 @@ manage-bde -status C:</code></pre>
 <tr><td data-label="項目">winget で再導入できるもの</td><td data-label="件数">34</td><td data-label="備考">winget import で一括再導入できる（ Python の 2 件を除く。第 7 章）</td></tr>
 <tr><td data-label="項目">Chocolatey</td><td data-label="件数">20</td><td data-label="備考">大半は Python や Visual Studio の依存物</td></tr>
 <tr><td data-label="項目">Python の環境</td><td data-label="件数">2</td><td data-label="備考">実体の異なるもの</td></tr>
-<tr><td data-label="項目">npm のグローバルパッケージ</td><td data-label="件数">1</td><td data-label="備考">—</td></tr>
 <tr><td data-label="項目">ストアアプリ</td><td data-label="件数">70</td><td data-label="備考">取り外せるものだけ</td></tr>
 </tbody>
 </table>
@@ -942,18 +936,10 @@ manage-bde -status C:</code></pre>
 <tr><td data-label="ライブラリ">youtube-transcript-api</td><td data-label="バージョン">1.2.4</td><td data-label="場所">共通</td></tr>
 </tbody>
 </table>
-<h3 id="sec6-7"><span class="ntag">6.7</span>npm のグローバルパッケージ</h3>
-<table class="cards">
-<caption>表 8 : npm のグローバルパッケージ</caption>
-<thead><tr><th>パッケージ</th><th>バージョン</th></tr></thead>
-<tbody>
-<tr><td data-label="パッケージ">@openai/codex</td><td data-label="バージョン">0.160.0</td></tr>
-</tbody>
-</table>
-<h3 id="sec6-8"><span class="ntag">6.8</span> ストアアプリ</h3>
+<h3 id="sec6-7"><span class="ntag">6.7</span> ストアアプリ</h3>
 <p>Microsoft Store 形式（ MSIX ）のアプリである。 Windows に標準で付くものと、 PC メーカーの付属品が混ざっている。 Windows が自動で入れるものは、再導入しなくてよい。</p>
 <table class="cards">
-<caption>表 9 : ストアアプリ</caption>
+<caption>表 8 : ストアアプリ</caption>
 <thead><tr><th>名前</th><th>バージョン</th></tr></thead>
 <tbody>
 <tr><td data-label="名前">4C4231B4.MediaSuiteforMouseComputer</td><td data-label="バージョン">10.0.13214.0</td></tr>

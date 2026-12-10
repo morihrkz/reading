@@ -234,8 +234,8 @@
 <p class="kicker">初期化の手順書 ・ デバイス名 : LAPTOP-CKV2UMCN</p>
 <h1>初期化から復元まで、上から順に実行する<br>―― LAPTOP-CKV2UMCN の再セットアップ</h1>
 <p class="subtitle">A Step-by-Step Runbook for Resetting and Restoring LAPTOP-CKV2UMCN</p>
-<div class="lede"><p>この文書は、上から順に実行すれば、初期化した PC が、いまと同じ作業環境へ戻るように組んである。手順は 39 個。迷う箇所は、判断の分岐として、図に描いた。表や一覧は、手順の邪魔にならないよう、巻末の資料に下げた。初期化の前にいちばん大事なのは、退避である。この PC は、 Documents と Desktop が OneDrive の外にあり、有線の LAN もない。</p></div>
-<div class="meta"><p><strong>【取得の方法と確認の範囲】</strong> 棚卸しは、 HP 15 Laptop PC （製品番号 468W0PA#ABJ ）の Microsoft Windows 11 Home （ビルド 26300 、 64 ビット）で、 2026-12-10 22:17 に、読み取りだけで取得した（レジストリ、 winget 、 pip 、 npm 、ストアアプリ）。暗号化の状態は、管理者の権限なしで読める情報で確かめた。設定・ライセンス・個人のデータ・ブラウザの拡張機能・手で置いただけのファイルは含まない。手順の根拠は、雛形の手順書が 2026-12-10 に確かめた公式の資料と記事である。この文書では、それらを読み直していない（巻末の参考文献）。初期化のあとの実機では、まだ試していない。画面の文言やコマンドの結果が違うときは、その旨を各手順に書いた。</p></div>
+<div class="lede"><p>この文書は、上から順に実行すれば、初期化した PC が、いまと同じ作業環境へ戻るように組んである。手順は 38 個。迷う箇所は、判断の分岐として、図に描いた。表や一覧は、手順の邪魔にならないよう、巻末の資料に下げた。初期化の前にいちばん大事なのは、退避である。この PC は、 Documents と Desktop が OneDrive の外にあり、有線の LAN もない。</p></div>
+<div class="meta"><p><strong>【取得の方法と確認の範囲】</strong> 棚卸しは、 HP 15 Laptop PC （製品番号 468W0PA#ABJ ）の Microsoft Windows 11 Home （ビルド 26300 、 64 ビット）で、 2026-12-10 22:17 に、読み取りだけで取得した（レジストリ、 winget 、 pip 、ストアアプリ）。暗号化の状態は、管理者の権限なしで読める情報で確かめた。設定・ライセンス・個人のデータ・ブラウザの拡張機能・手で置いただけのファイルは含まない。手順の根拠は、雛形の手順書が 2026-12-10 に確かめた公式の資料と記事である。この文書では、それらを読み直していない（巻末の参考文献）。初期化のあとの実機では、まだ試していない。画面の文言やコマンドの結果が違うときは、その旨を各手順に書いた。</p></div>
 <div class="must"><p><strong>初期化のあとは、この PC でこの文書を読めない。</strong>別の PC かスマホで、公開版を開けるようにしておく。 <a href="https://morihrkz.github.io/reading/laptop-ckv2umcn-reset-restore-runbook.html">この文書の公開版（ GitHub Pages ）</a> 。 HTML ファイルそのものも、手順 1 で PC の外へ退避する。</p></div>
 <nav class="toc" aria-label="目次">
 <p class="toc-title">目次</p>
@@ -262,7 +262,7 @@
 <li><a href="#sec5-1">Windows Update</a></li>
 <li><a href="#sec5-2">winget でアプリを戻す</a></li>
 <li><a href="#sec5-3">Python が一つであることを確かめる</a></li>
-<li><a href="#sec5-4">ライブラリと npm を戻す</a></li>
+<li><a href="#sec5-4">ライブラリを戻す</a></li>
 <li><a href="#sec5-5">手で入れるもの</a></li>
 <li><a href="#sec5-6">作業場所と PC 名を戻す</a></li>
 <li><a href="#sec5-7">戻ったことを確かめる</a></li>
@@ -274,8 +274,7 @@
 <li><a href="#sec6-2">インストール済みのアプリ</a></li>
 <li><a href="#sec6-3">winget の再導入対象</a></li>
 <li><a href="#sec6-4">Python 3.14.5 のライブラリ</a></li>
-<li><a href="#sec6-5">npm のグローバルパッケージ</a></li>
-<li><a href="#sec6-6">ストアアプリ</a></li>
+<li><a href="#sec6-5">ストアアプリ</a></li>
 </ol>
 </li>
 <li><a href="#sec7">資料 : winget-export の内容</a></li>
@@ -387,7 +386,7 @@ python $HOME/.claude/scripts/sync_dotclaude.py --apply</code></pre>
 </li>
 <li><strong>サインインとライセンスを控える。</strong>初期化のあとのサインインで、詰まらないようにする。
 <ul>
-<li>Adobe 、 Microsoft 365 、 GitHub 、 OpenAI （ Codex ）、 Claude のアカウントとパスワードを、分かる状態にする。ブラウザの同期と、パスワードの管理も、確かめる。</li>
+<li>Adobe 、 Microsoft 365 、 GitHub 、 Claude のアカウントとパスワードを、分かる状態にする。ブラウザの同期と、パスワードの管理も、確かめる。</li>
 <li>秀丸エディタのライセンスの登録情報を、控える。</li>
 <li>ローカルアカウントで設定するなら（第 4 章）、 PC のサインインに使うパスワードを、いま決めて控える。忘れると、サインインできなくなる。</li>
 <li>BitLocker は、取得の時点でオフだった。ただし、管理者の権限では確かめていない。オンなら、回復キーを控える。公式の資料は、 BitLocker が有効なとき、回復のほとんどの操作で回復キーが要ると述べる。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 初期化のあとは、この危険を避けるため、暗号化そのものを外す（第 4.4 節）。</li>
@@ -401,7 +400,7 @@ python $HOME/.claude/scripts/sync_dotclaude.py --apply</code></pre>
 </li>
 <li><strong>この棚卸しに載らないものを、確かめる。</strong>インストーラーを使わずに、フォルダごと置いたソフトは、レジストリにも winget にも出ない。次も、載っていない。
 <ul>
-<li>Claude Code 本体。 <code>$HOME\.local\bin\claude.exe</code> （バージョン 2.1.341 ）にある。 winget ではない方法で入っているので、手順 35 で、入れ直す。</li>
+<li>Claude Code 本体。 <code>$HOME\.local\bin\claude.exe</code> （バージョン 2.1.341 ）にある。 winget ではない方法で入っているので、手順 34 で、入れ直す。</li>
 <li>ブラウザの拡張機能・ブックマーク・パスワード。ブラウザの同期で戻す。</li>
 <li>秀丸エディタの設定やマクロ。保存先は、未確認である。使っているなら、保存先を調べて、複製する。</li>
 <li>WSL は、本体だけが入っていて、 Linux のディストリビューションは入っていない。戻すものは、ない。</li>
@@ -532,7 +531,7 @@ python $HOME/.claude/scripts/sync_dotclaude.py --apply</code></pre>
 <pre class="term"><code>manage-bde -off C:</code></pre>
 <ul>
 <li>結果 : ドライブの復号が、裏で始まる。復号の間も、 PC は使える。進み具合は、 <code>manage-bde -status C:</code> の「暗号化の割合」（ Percentage Encrypted ）で見られ、 0.0% になれば、終わっている。</li>
-<li>復号が終わるのを待たずに、次の手順へ進んでよい。終わったことは、手順 39 で確かめる。復号の最中は、電源を切らない。ノート PC なので、 AC アダプターをつないでおく。</li>
+<li>復号が終わるのを待たずに、次の手順へ進んでよい。終わったことは、手順 38 で確かめる。復号の最中は、電源を切らない。ノート PC なので、 AC アダプターをつないでおく。</li>
 <li>あとで Microsoft アカウントでサインインし直すと、デバイスの暗号化が、再びオンになる可能性がある（公式の記述から導いた推測。未確認）。そのときは、この手順をもう一度行う。</li>
 <li>これらのコマンドと画面は、初期化のあとの実機では、まだ試していない。日本語の表示の文言は、記憶に基づくもので、環境で多少違う可能性がある。</li>
 </ul>
@@ -623,7 +622,7 @@ py --list-paths</code></pre>
 </li>
 </ol>
 <div class="note"><p>手順 28 から 30 は、取得した状態から組んだもので、初期化のあとの実機では、まだ確かめていない。 雛形の手順書は、 Python の公式文書を根拠に、 Python を更新すると、ランタイムに直接入れたパッケージが消えることがあると述べている。この PC のライブラリは、ユーザー領域（ <code>--user</code> ）ではなく、ランタイムの中に入っていた（確認済み）。入れ直すときは、手順 32 のとおり、ユーザー領域へ入れる。</p></div>
-<h3 id="sec5-4"><span class="ntag">5.4</span> ライブラリと npm を戻す</h3>
+<h3 id="sec5-4"><span class="ntag">5.4</span> ライブラリを戻す</h3>
 <ol start="31">
 <li><strong>OneDrive にサインインして、 <code>~/.claude</code> を戻す。</strong>手順 26 で入った OneDrive に、 Microsoft アカウントでサインインし、同期が済むのを待つ。そのあと、 OneDrive 側のスクリプトで、 <code>~/.claude</code> へ戻す。
 <pre class="term"><code>python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py
@@ -648,16 +647,10 @@ python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py --apply</code
 <li>結果 : 足したものが、 <code>python -m pip list</code> に出る。 markitdown は、 magika ・ onnxruntime ・ markdownify などを、一緒に入れる。使わないものは、入れない。</li>
 </ul>
 </li>
-<li><strong>npm のグローバルパッケージを戻す。</strong>
-<pre class="term"><code>npm install -g @openai/codex</code></pre>
-<ul>
-<li>結果 : <code>@openai/codex</code> が入る。 0.166.0 より新しい版でよい。</li>
-</ul>
-</li>
 </ol>
 <h3 id="sec5-5"><span class="ntag">5.5</span> 手で入れるもの</h3>
 <p>次のものは、 winget の一覧にない。それぞれの配布元から、個別に入れる。</p>
-<ol start="35">
+<ol start="34">
 <li><strong>表のソフトを、必要に応じて入れる。</strong>
 <table class="cards">
 <caption>表 1 : 手で入れるもの</caption>
@@ -675,7 +668,7 @@ python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py --apply</code
 </li>
 </ol>
 <h3 id="sec5-6"><span class="ntag">5.6</span> 作業場所と PC 名を戻す</h3>
-<ol start="36">
+<ol start="35">
 <li><strong>Git の設定と鍵を戻す。</strong>手順 7 で退避した <code>.gitconfig</code> と <code>.ssh</code> を、 <code>$HOME</code> へ戻す。
 <pre class="term"><code>git config --global --list</code></pre>
 <ul>
@@ -701,17 +694,16 @@ git clone https://github.com/&lt;アカウント名&gt;/&lt;リポジトリ名&g
 </li>
 </ol>
 <h3 id="sec5-7"><span class="ntag">5.7</span> 戻ったことを確かめる</h3>
-<ol start="39">
+<ol start="38">
 <li><strong>全体を、一度に確かめる。</strong>
 <pre class="term"><code>winget list
 python -m pip list
 py --list-paths
-npm list -g --depth=0
 git --version
 claude --version
 manage-bde -status C:</code></pre>
 <ul>
-<li>結果 : 第 6 章の表 4 （ winget の再導入対象）の各行が、 <code>winget list</code> に出る。 Python のライブラリが、手順 32 と 33 で入れたものと一致する。 <code>py --list-paths</code> が、一つだけ表示する。 <code>@openai/codex</code> が出る。 <code>claude</code> のバージョンが出る。 <code>manage-bde</code> の表示で、ドライブが「完全に暗号化解除」になっている（手順 22 で外したとき）。 <code>manage-bde</code> は、管理者の PowerShell で実行する。</li>
+<li>結果 : 第 6 章の表 4 （ winget の再導入対象）の各行が、 <code>winget list</code> に出る。 Python のライブラリが、手順 32 と 33 で入れたものと一致する。 <code>py --list-paths</code> が、一つだけ表示する。 <code>claude</code> のバージョンが出る。 <code>manage-bde</code> の表示で、ドライブが「完全に暗号化解除」になっている（手順 22 で外したとき）。 <code>manage-bde</code> は、管理者の PowerShell で実行する。</li>
 <li>違うとき : 抜けたものがあれば、該当する手順へ戻る。</li>
 </ul>
 </li>
@@ -730,7 +722,6 @@ manage-bde -status C:</code></pre>
 <tr><td data-label="項目">Chocolatey</td><td data-label="件数">0</td><td data-label="備考">コマンドが見つからなかった</td></tr>
 <tr><td data-label="項目">Python の環境</td><td data-label="件数">1</td><td data-label="備考">3.14.5 の一つだけ</td></tr>
 <tr><td data-label="項目">Python のライブラリ</td><td data-label="件数">33</td><td data-label="備考">pip 自身を含む。ユーザー領域には、一つもない</td></tr>
-<tr><td data-label="項目">npm のグローバルパッケージ</td><td data-label="件数">1</td><td data-label="備考">—</td></tr>
 <tr><td data-label="項目">ストアアプリ</td><td data-label="件数">64</td><td data-label="備考">取り外せるものだけ</td></tr>
 </tbody>
 </table>
@@ -836,18 +827,10 @@ manage-bde -status C:</code></pre>
 <tr><td data-label="ライブラリ">youtube-transcript-api</td><td data-label="バージョン">1.2.4</td></tr>
 </tbody>
 </table>
-<h3 id="sec6-5"><span class="ntag">6.5</span>npm のグローバルパッケージ</h3>
-<table class="cards">
-<caption>表 6 : npm のグローバルパッケージ</caption>
-<thead><tr><th>パッケージ</th><th>バージョン</th></tr></thead>
-<tbody>
-<tr><td data-label="パッケージ">@openai/codex</td><td data-label="バージョン">0.166.0</td></tr>
-</tbody>
-</table>
-<h3 id="sec6-6"><span class="ntag">6.6</span> ストアアプリ</h3>
+<h3 id="sec6-5"><span class="ntag">6.5</span> ストアアプリ</h3>
 <p>Microsoft Store 形式（ MSIX ）のアプリである。 Windows に標準で付くものと、 PC メーカーの付属品が混ざっている。 Windows が自動で入れるものは、再導入しなくてよい。</p>
 <table class="cards">
-<caption>表 7 : ストアアプリ</caption>
+<caption>表 6 : ストアアプリ</caption>
 <thead><tr><th>名前</th><th>バージョン</th></tr></thead>
 <tbody>
 <tr><td data-label="名前">AD2F1837.HPAudioCenter</td><td data-label="バージョン">1.44.301.0</td></tr>
