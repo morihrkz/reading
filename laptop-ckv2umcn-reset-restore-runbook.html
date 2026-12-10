@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>LAPTOP-CKV2UMCN の初期化から復元までの手順書</title>
+<style>
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">初期化の手順書 ・ デバイス名 : LAPTOP-CKV2UMCN</p>
+<h1>初期化から復元まで、上から順に実行する<br>―― LAPTOP-CKV2UMCN の再セットアップ</h1>
+<p class="subtitle">A Step-by-Step Runbook for Resetting and Restoring LAPTOP-CKV2UMCN</p>
+<div class="lede"><p>この文書は、上から順に実行すれば、初期化した PC が、いまと同じ作業環境へ戻るように組んである。手順は 39 個。迷う箇所は、判断の分岐として、図に描いた。表や一覧は、手順の邪魔にならないよう、巻末の資料に下げた。初期化の前にいちばん大事なのは、退避である。この PC は、 Documents と Desktop が OneDrive の外にあり、有線の LAN もない。</p></div>
+<div class="meta"><p><strong>【取得の方法と確認の範囲】</strong> 棚卸しは、 HP 15 Laptop PC （製品番号 468W0PA#ABJ ）の Microsoft Windows 11 Home （ビルド 26300 、 64 ビット）で、 2026-12-10 22:17 に、読み取りだけで取得した（レジストリ、 winget 、 pip 、 npm 、ストアアプリ）。暗号化の状態は、管理者の権限なしで読める情報で確かめた。設定・ライセンス・個人のデータ・ブラウザの拡張機能・手で置いただけのファイルは含まない。手順の根拠は、雛形の手順書が 2026-12-10 に確かめた公式の資料と記事である。この文書では、それらを読み直していない（巻末の参考文献）。初期化のあとの実機では、まだ試していない。画面の文言やコマンドの結果が違うときは、その旨を各手順に書いた。</p></div>
+<div class="must"><p><strong>初期化のあとは、この PC でこの文書を読めない。</strong>別の PC かスマホで、公開版を開けるようにしておく。 <a href="https://morihrkz.github.io/reading/laptop-ckv2umcn-reset-restore-runbook.html">この文書の公開版（ GitHub Pages ）</a> 。 HTML ファイルそのものも、手順 1 で PC の外へ退避する。</p></div>
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">この手順書の使い方</a></li>
+<li><a href="#sec2">初期化の前に</a>
+<ol>
+<li><a href="#sec2-1">この文書と一覧を退避する</a></li>
+<li><a href="#sec2-2">ファイル・設定・アカウントを退避する</a></li>
+<li><a href="#sec2-3">出発の確認</a></li>
+</ol>
+</li>
+<li><a href="#sec3">初期化する</a></li>
+<li><a href="#sec4">最初の設定でアカウントを作り、暗号化を外す</a>
+<ol>
+<li><a href="#sec4-1">三つの道</a></li>
+<li><a href="#sec4-2">方法 A と方法 B</a></li>
+<li><a href="#sec4-3">方法 C （確実な道）</a></li>
+<li><a href="#sec4-4">暗号化を確かめて、外す</a></li>
+</ol>
+</li>
+<li><a href="#sec5">初期化のあとに環境を戻す</a>
+<ol>
+<li><a href="#sec5-1">Windows Update</a></li>
+<li><a href="#sec5-2">winget でアプリを戻す</a></li>
+<li><a href="#sec5-3">Python が一つであることを確かめる</a></li>
+<li><a href="#sec5-4">ライブラリと npm を戻す</a></li>
+<li><a href="#sec5-5">手で入れるもの</a></li>
+<li><a href="#sec5-6">作業場所と PC 名を戻す</a></li>
+<li><a href="#sec5-7">戻ったことを確かめる</a></li>
+</ol>
+</li>
+<li><a href="#sec6">資料 : 初期化前の棚卸し</a>
+<ol>
+<li><a href="#sec6-1">取得した項目の件数</a></li>
+<li><a href="#sec6-2">インストール済みのアプリ</a></li>
+<li><a href="#sec6-3">winget の再導入対象</a></li>
+<li><a href="#sec6-4">Python 3.14.5 のライブラリ</a></li>
+<li><a href="#sec6-5">npm のグローバルパッケージ</a></li>
+<li><a href="#sec6-6">ストアアプリ</a></li>
+</ol>
+</li>
+<li><a href="#sec7">資料 : winget-export の内容</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1"><span class="gtag">1</span> この手順書の使い方</h2>
+<p>作業は、四つの段階を、順に通る。段階の間には、戻れない境目がある。初期化の前の確認表が、その最初の関門である。</p>
+<div class="box">
+<svg viewBox="0 0 640 600" role="img" aria-labelledby="fig1-title" style="display:block;width:100%;height:auto;max-width:640px;margin:0 auto">
+<title id="fig1-title">作業の全体の流れ。退避、初期化、最初の設定、復元の四段階</title>
+<defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>
+<rect x="10" y="10" width="620" height="100" rx="14" style="fill:var(--box);stroke:var(--line);stroke-width:2"/>
+<circle cx="62" cy="60" r="28" style="fill:var(--accent)"/><text x="62" y="70" text-anchor="middle" font-size="30" font-weight="700" style="fill:var(--accent-ink)">1</text>
+<text x="112" y="52" font-size="28" font-weight="700" style="fill:var(--text)">初期化の前に退避する</text>
+<text x="112" y="88" font-size="23" style="fill:var(--muted)">確認表を、全部通す</text>
+<text x="620" y="100" text-anchor="end" font-size="21" style="fill:var(--accent)">第 2 章</text>
+<line x1="320" y1="112" x2="320" y2="168" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar1)"/>
+<rect x="336" y="124" width="290" height="32" rx="8" style="fill:var(--must-bg);stroke:var(--must);stroke-width:2"/>
+<text x="481" y="147" text-anchor="middle" font-size="21" font-weight="700" style="fill:var(--must)">関門 : 全部通るまで進まない</text>
+<rect x="10" y="170" width="620" height="100" rx="14" style="fill:var(--box);stroke:var(--line);stroke-width:2"/>
+<circle cx="62" cy="220" r="28" style="fill:var(--accent)"/><text x="62" y="230" text-anchor="middle" font-size="30" font-weight="700" style="fill:var(--accent-ink)">2</text>
+<text x="112" y="212" font-size="28" font-weight="700" style="fill:var(--text)">初期化する</text>
+<text x="112" y="248" font-size="23" style="fill:var(--muted)">「この PC をリセット」→ すべて削除</text>
+<text x="620" y="260" text-anchor="end" font-size="21" style="fill:var(--accent)">第 3 章</text>
+<line x1="320" y1="272" x2="320" y2="328" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar1)"/>
+<rect x="10" y="330" width="620" height="100" rx="14" style="fill:var(--box);stroke:var(--line);stroke-width:2"/>
+<circle cx="62" cy="380" r="28" style="fill:var(--accent)"/><text x="62" y="390" text-anchor="middle" font-size="30" font-weight="700" style="fill:var(--accent-ink)">3</text>
+<text x="112" y="372" font-size="28" font-weight="700" style="fill:var(--text)">最初の設定</text>
+<text x="112" y="408" font-size="23" style="fill:var(--muted)">アカウントを作り、暗号化を外す</text>
+<text x="620" y="420" text-anchor="end" font-size="21" style="fill:var(--accent)">第 4 章</text>
+<line x1="320" y1="432" x2="320" y2="488" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar1)"/>
+<rect x="10" y="490" width="620" height="100" rx="14" style="fill:var(--accent)"/>
+<circle cx="62" cy="540" r="28" style="fill:var(--accent-ink)"/><text x="62" y="550" text-anchor="middle" font-size="30" font-weight="700" style="fill:var(--accent)">4</text>
+<text x="112" y="532" font-size="28" font-weight="700" style="fill:var(--accent-ink)">復元する</text>
+<text x="112" y="568" font-size="23" style="fill:var(--accent-ink)">winget → ライブラリ → リポジトリ</text>
+<text x="620" y="580" text-anchor="end" font-size="21" style="fill:var(--accent-ink)">第 5 章</text>
+</svg>
+<p>図 1 : 作業の流れ。四段階を、上から順に通る。第 5 章が復元である。</p>
+</div>
+<div class="point"><p>守る約束は三つ。（ 1 ）退避は、 PC の外へ置く。（ 2 ）アプリの再導入は、 winget を使い、 Chocolatey は入れない。（ 3 ） Python は、 winget の <code>Python.Python.3.14</code> だけにし、 Python Install Manager や Microsoft Store 版を足さない。</p></div>
+<p>各手順は、「打つもの」「結果」「違うとき」の順に書いてある。手順の番号は、文書の最後まで通し番号である。途中で中断したときは、番号を控えておけば、そこから再開できる。</p>
+<p>この PC は、機種と構成に、次の特徴がある。手順は、これらを前提に組んである。</p>
+<ul>
+<li>機種は HP 15 Laptop PC 、プロセッサーは AMD 3020e 、ストレージは 119 GB で、 C ドライブの空きは 11.2 GB だった。</li>
+<li>通信は、 Wi-Fi （ Realtek RTL8822CE ）だけである。有線の LAN のアダプターは、見当たらなかった。</li>
+<li>Documents と Desktop は、 OneDrive の外にある。</li>
+<li>デバイスの暗号化（ BitLocker ）は、取得の時点でオフだった。</li>
+</ul>
+
+<h2 id="sec2"><span class="gtag">2</span> 初期化の前に</h2>
+<p>初期化をすると、 PC の中身は消える。ここでの退避は、あとから取り戻せない。退避先は、 PC の外（ OneDrive 、外付けのディスク、 USB メモリ）にする。</p>
+<h3 id="sec2-1"><span class="ntag">2.1</span> この文書と一覧を退避する</h3>
+<ol start="1">
+<li><strong>この文書を、 PC の外へ置く。</strong>この HTML ファイルを、 OneDrive か USB メモリへ複製する。公開版の URL （冒頭に記載）も、スマホにも控える。
+<ul>
+<li>結果 : 別の端末で、文書が開ける。</li>
+<li>違うとき : 公開版が開けないなら、複製したファイルを、ブラウザで開いて確かめる。</li>
+</ul>
+</li>
+<li><strong>Python のライブラリの一覧を保存する（最重要）。</strong>初期化のあとでは、 pip が使えないので、正確な一覧（バージョンつき）は、作れない。この PC の Python は一つなので、一つのファイルに保存する。
+<pre class="term"><code>cd $HOME\Desktop
+python -m pip freeze &gt; requirements-314-5.txt</code></pre>
+<ul>
+<li>結果 : ファイルができる。 OneDrive か USB メモリへ複製する。</li>
+<li>位置づけ : このファイルは、そのまま入れ直すためでなく、手順 33 で、何を足すか決めるための記録である。</li>
+</ul>
+</li>
+<li><strong>winget の一覧を確かめる。</strong>この文書の第 7 章に、 2026-12-10 時点の一覧が入っている。そのあとに入れたアプリがあれば、一覧を作り直す。
+<pre class="term"><code>winget export -o winget-export.json --include-versions</code></pre>
+<ul>
+<li>結果 : 作り直した一覧を、第 7 章の内容と見比べる。 <code>Python.Launcher</code> の版が <code>&lt; 3.14.7</code> と、範囲の形で書かれるのは、 winget の仕様で、今回の一覧にもある。そのまま使ってよい。</li>
+<li>追加がなければ : 何もしない。</li>
+</ul>
+</li>
+<li><strong><code>~/.claude</code> を同期する。</strong>同期のスクリプトで、 OneDrive へ反映する。下見を見て、問題がなければ、実行する。
+<pre class="term"><code>python $HOME/.claude/scripts/sync_dotclaude.py
+python $HOME/.claude/scripts/sync_dotclaude.py --apply</code></pre>
+<ul>
+<li>結果 : OneDrive の <code>00_inbox/dotclaude</code> に、 <code>scripts/requirements.txt</code> が届く。この一覧が、手順 32 の元になる。</li>
+<li>注意 : 同期の対象は、 <code>scripts</code> ・ <code>skills</code> ・ <code>commands</code> ・ <code>CLAUDE.md</code> だけである。 <code>settings.json</code> などは対象外なので、手順 7 で別に退避する。</li>
+</ul>
+</li>
+</ol>
+<h3 id="sec2-2"><span class="ntag">2.2</span> ファイル・設定・アカウントを退避する</h3>
+<ol start="5">
+<li><strong>個人のファイルを退避する。</strong>この PC では、 Documents と Desktop が OneDrive の外にある（確認済み）。この二つと、ダウンロード・ピクチャなどを、複製する。 OneDrive の同期は、完了していることを確かめる。
+<ul>
+<li>注意 : C ドライブの空きは 11.2 GB しかない。複製の先が同じ C ドライブの中なら、退避したことにならない。必ず、外のディスクか OneDrive へ置く。</li>
+</ul>
+</li>
+<li><strong>Git のリポジトリに、残りを作らない。</strong> <code>Documents\GitHub</code> に、リポジトリが 5 個ある。未コミットの変更と、未プッシュのコミットを、なくす。次のコマンドは、全部を一度に調べる。何も出なければ、よい。
+<pre class="term"><code>Get-ChildItem $HOME\Documents\GitHub -Directory | ForEach-Object {
+  "== $($_.Name)"
+  git -C $_.FullName status --short
+  git -C $_.FullName log --oneline '@{u}..'
+}</code></pre>
+<ul>
+<li>注意 : <code>.gitignore</code> で除外したファイル（ <code>INSTRUCTIONS-*.html</code> や <code>public_URL.txt</code> など）は、 GitHub にない。初期化で消える。 <code>git -C &lt;リポジトリ&gt; status --short --ignored</code> で確かめ、要るものは複製する。</li>
+</ul>
+</li>
+<li><strong>設定ファイルと鍵を退避する。</strong>次のものを、 PC の外へ複製する。
+<ul>
+<li>Git の設定（ <code>.gitconfig</code> ）、 SSH の鍵（ <code>.ssh</code> ）</li>
+<li>Windows Terminal の設定。 PowerShell のプロファイルは、この PC にはない（確認済み）。</li>
+<li>Claude Code の設定（ <code>~/.claude/settings.json</code> ・ <code>settings.local.json</code> ・ <code>~/.claude.json</code> ）と、プロジェクトごとの記憶（ <code>~/.claude/projects</code> ）。手順 4 の同期の対象外である。</li>
+<li><code>~/.claude/.credentials.json</code> は、複製しない。サインインの情報なので、初期化のあとに、サインインし直す。</li>
+</ul>
+</li>
+<li><strong>サインインとライセンスを控える。</strong>初期化のあとのサインインで、詰まらないようにする。
+<ul>
+<li>Adobe 、 Microsoft 365 、 GitHub 、 OpenAI （ Codex ）、 Claude のアカウントとパスワードを、分かる状態にする。ブラウザの同期と、パスワードの管理も、確かめる。</li>
+<li>秀丸エディタのライセンスの登録情報を、控える。</li>
+<li>ローカルアカウントで設定するなら（第 4 章）、 PC のサインインに使うパスワードを、いま決めて控える。忘れると、サインインできなくなる。</li>
+<li>BitLocker は、取得の時点でオフだった。ただし、管理者の権限では確かめていない。オンなら、回復キーを控える。公式の資料は、 BitLocker が有効なとき、回復のほとんどの操作で回復キーが要ると述べる。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 初期化のあとは、この危険を避けるため、暗号化そのものを外す（第 4.4 節）。</li>
+</ul>
+</li>
+<li><strong>メーカーのドライバーを入手する。</strong>この PC は Wi-Fi だけで、有線の LAN がない。初期化の直後に Wi-Fi が動かないと、ネットワークにつながらず、先へ進めない。 HP のサポートのサイトで、製品番号（ 468W0PA#ABJ ）を入れる。 Wi-Fi （ Realtek RTL8822CE ）・チップセット・グラフィックス（ AMD Radeon ）・オーディオのドライバーを、先にダウンロードして、 USB メモリへ入れる。
+<ul>
+<li>根拠 : この項は、この PC の構成から推測した、一般的な備えである。 Windows が標準のドライバーで Wi-Fi を動かすかは、未確認である。</li>
+<li>代わりの道 : ドライバーが入らないときは、スマホの USB テザリングで、ネットワークにつなぐ道もある（推測。未確認）。</li>
+</ul>
+</li>
+<li><strong>この棚卸しに載らないものを、確かめる。</strong>インストーラーを使わずに、フォルダごと置いたソフトは、レジストリにも winget にも出ない。次も、載っていない。
+<ul>
+<li>Claude Code 本体。 <code>$HOME\.local\bin\claude.exe</code> （バージョン 2.1.341 ）にある。 winget ではない方法で入っているので、手順 35 で、入れ直す。</li>
+<li>ブラウザの拡張機能・ブックマーク・パスワード。ブラウザの同期で戻す。</li>
+<li>秀丸エディタの設定やマクロ。保存先は、未確認である。使っているなら、保存先を調べて、複製する。</li>
+<li>WSL は、本体だけが入っていて、 Linux のディストリビューションは入っていない。戻すものは、ない。</li>
+</ul>
+</li>
+</ol>
+<h3 id="sec2-3"><span class="ntag">2.3</span> 出発の確認</h3>
+<div class="must"><p><strong>手順 1 から 10 のすべてに、印を付けてから、第 3 章へ進む。</strong>印のない手順が一つでもあれば、初期化しない。初期化は、あとから取り消せない。</p></div>
+
+<h2 id="sec3"><span class="gtag">3</span> 初期化する</h2>
+<p>Windows の「この PC をリセット」で、「すべて削除する」を選ぶ。公式の資料は、これを「 Windows を最初から入れ直す操作」とし、個人のファイルを残すか、すべて削除するかを、選ばせると述べる。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup></p>
+<ol start="11">
+<li><strong>電源を確かめる。</strong>ノート PC なので、 AC アダプターは、つないだままにする。バッテリーも、十分に充電しておく。途中で電源が落ちると、 Windows が壊れる。手順 8 の控えが、手元にあることも、もう一度確かめる。</li>
+<li><strong>リセットを始める。</strong>「設定」→「システム」→「回復」を開き、「この PC をリセット」を選ぶ。「すべて削除する」を選び、画面の案内に従う。
+<ul>
+<li>画面の文言は、ビルドによって違う。選択肢が「個人用ファイルを保持する」と「すべて削除する」の二択に見えれば、合っている。</li>
+<li>再インストールの方法を問われたら、「クラウドからダウンロード」でも、「ローカルで再インストール」でも、よい。どちらが適するかは、未確認である。 C ドライブの空きが少ないので、空きが足りないという表示が出たら、ローカルの再インストールを選ぶ（推測）。</li>
+</ul>
+</li>
+<li><strong>地域の設定の画面まで、待つ。</strong>再起動が何度か入る。「国または地域」を選ぶ画面が出たら、初期化は終わっている。第 4 章へ進む。
+<ul>
+<li>違うとき : リセットが失敗するか、 Windows が起動しないときは、公式の資料にある、回復ドライブか、メーカーの回復メディアでの再インストールを使う。 <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 「クラウド再構築」は、リセットで直らないときの手段で、個人のファイル・アプリ・設定を、すべて消し、新しい Windows とドライバーを入れ直す。 HP が、この機種向けの回復の道具を出しているかは、未確認である。</li>
+</ul>
+</li>
+</ol>
+
+<h2 id="sec4"><span class="gtag">4</span> 最初の設定でアカウントを作り、暗号化を外す</h2>
+<p>Microsoft アカウントを使わずに、この PC だけのアカウントを作るのが、目的である。ただし、この道は、年々、細くなっている。公式の要件では、 Windows 11 の Home は、初期設定にインターネットへの接続と Microsoft アカウントが要る。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></p>
+<h3 id="sec4-1"><span class="ntag">4.1</span> 三つの道</h3>
+<p>道は三つある。方法 A から順に試し、通らなければ、次へ進む。方法 C は、必ず通る。</p>
+<div class="box">
+<svg viewBox="0 0 640 520" role="img" aria-labelledby="fig2-title" style="display:block;width:100%;height:auto;max-width:640px;margin:0 auto">
+<title id="fig2-title">ローカルアカウントを作る道の分岐。方法 A 、方法 B 、方法 C の順に試す</title>
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>
+<rect x="10" y="10" width="330" height="110" rx="14" style="fill:var(--box);stroke:var(--line);stroke-width:2"/>
+<text x="30" y="46" font-size="26" font-weight="700" style="fill:var(--text)">方法 A</text>
+<text x="30" y="78" font-size="22" style="fill:var(--text)">start ms-cxh:localonly</text>
+<text x="30" y="104" font-size="21" style="fill:var(--muted)">コマンドプロンプトで打つ</text>
+<line x1="340" y1="65" x2="400" y2="65" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar2)"/>
+<text x="370" y="52" text-anchor="middle" font-size="21" font-weight="700" style="fill:var(--accent)">成功</text>
+<rect x="404" y="25" width="226" height="80" rx="14" style="fill:var(--accent)"/>
+<text x="517" y="60" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--accent-ink)">作成画面</text>
+<text x="517" y="88" text-anchor="middle" font-size="21" style="fill:var(--accent-ink)">ユーザーを作る</text>
+<line x1="175" y1="122" x2="175" y2="168" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar2)"/>
+<text x="190" y="152" font-size="21" font-weight="700" style="fill:var(--accent)">失敗</text>
+<rect x="10" y="170" width="330" height="110" rx="14" style="fill:var(--box);stroke:var(--line);stroke-width:2"/>
+<text x="30" y="206" font-size="26" font-weight="700" style="fill:var(--text)">方法 B</text>
+<text x="30" y="238" font-size="22" style="fill:var(--text)">oobe\BypassNRO.cmd</text>
+<text x="30" y="264" font-size="21" style="fill:var(--muted)">再起動し、接続を省く</text>
+<line x1="340" y1="225" x2="400" y2="225" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar2)"/>
+<text x="370" y="212" text-anchor="middle" font-size="21" font-weight="700" style="fill:var(--accent)">成功</text>
+<rect x="404" y="185" width="226" height="80" rx="14" style="fill:var(--accent)"/>
+<text x="517" y="220" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--accent-ink)">作成画面</text>
+<text x="517" y="248" text-anchor="middle" font-size="21" style="fill:var(--accent-ink)">ユーザーを作る</text>
+<line x1="175" y1="282" x2="175" y2="328" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar2)"/>
+<text x="190" y="312" font-size="21" font-weight="700" style="fill:var(--accent)">失敗</text>
+<rect x="10" y="330" width="330" height="170" rx="14" style="fill:var(--box);stroke:var(--accent);stroke-width:3"/>
+<text x="30" y="366" font-size="26" font-weight="700" style="fill:var(--text)">方法 C （確実）</text>
+<text x="30" y="398" font-size="22" style="fill:var(--text)">Microsoft アカウントで</text>
+<text x="30" y="424" font-size="22" style="fill:var(--text)">いったん設定を終える</text>
+<text x="30" y="456" font-size="21" style="fill:var(--muted)">あとで、ローカルへ切り替える</text>
+<line x1="340" y1="415" x2="400" y2="415" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar2)"/>
+<rect x="404" y="375" width="226" height="80" rx="14" style="fill:var(--accent)"/>
+<text x="517" y="410" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--accent-ink)">設定 → アカウント</text>
+<text x="517" y="438" text-anchor="middle" font-size="21" style="fill:var(--accent-ink)">ローカルに切替</text>
+</svg>
+<p>図 2 : 道の選び方。上から試し、出なければ下へ進む。</p>
+</div>
+<div class="caution"><p>方法 A と B は、 Microsoft が公式に案内したものではない。 Microsoft は、 2025-03-28 に方法 B の <code>bypassnro.cmd</code> の削除を、 2025-10-06 に、初期設定中の既知のローカルアカウント作成手段の削除を、 Windows Insider の開発・テスト版（ビルド 26200.5516 と 26220.6772 など）で告知した。ただし、製品版のすべてで通らなくなったとは、確認されていない。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 2026-08-08 に、実機で方法 A が通ったという報告もある。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> この PC は、ビルド 26300 である。通るかどうかは、やってみないと分からない。</p></div>
+<h3 id="sec4-2"><span class="ntag">4.2</span> 方法 A と方法 B</h3>
+<ol start="14">
+<li><strong>最初のセットアップ画面まで進める。</strong>地域とキーボードを設定する。「 Microsoft アカウントでサインイン」などの、アカウントを求める画面が出るところで、止める。方法 B を使う可能性があるなら、 Wi-Fi は、つながない。この PC には有線の LAN がないので、ケーブルを抜く操作はない。</li>
+<li><strong>コマンドプロンプトを開く。</strong>その画面で、 <code>Shift</code> + <code>F10</code> を押す。反応しないときは、 <code>Shift</code> + <code>Fn</code> + <code>F10</code> を押す。黒いウィンドウが開いたら、中を一度クリックする。
+<ul>
+<li>違うとき : 開かなければ、方法 C へ進む。</li>
+</ul>
+</li>
+<li><strong>方法 A を試す。</strong>次のコマンドを入力して、 <code>Enter</code> を押す。
+<pre class="term"><code>start ms-cxh:localonly</code></pre>
+<ul>
+<li>結果 : 「この PC のユーザーを作成します」という画面が出れば、成功である。ユーザー名・パスワード・パスワードの確認・セキュリティの質問を入れて、手順 19 へ進む。</li>
+<li>違うとき : 何も起きないか、エラーが出たら、手順 17 へ進む。</li>
+</ul>
+</li>
+<li><strong>方法 B を試す。</strong>次のコマンドを入力して、 <code>Enter</code> を押す。 PC が再起動し、セットアップが最初からやり直しになる。
+<pre class="term"><code>oobe\BypassNRO.cmd</code></pre>
+<ul>
+<li>結果 : 再起動のあと、ネットワークの設定の画面で、「インターネットに接続していません」を選べれば、成功である。選べないときは、「制限された設定で続行」を選ぶ。ユーザー名・パスワード・秘密の質問を入れて、手順 19 へ進む。</li>
+<li>違うとき : コマンドが見つからないか、選択肢が出なければ、方法 C へ進む。</li>
+</ul>
+</li>
+</ol>
+<h3 id="sec4-3"><span class="ntag">4.3</span> 方法 C （確実な道）</h3>
+<ol start="18">
+<li><strong>Microsoft アカウントで、設定を終える。</strong> Wi-Fi につなぎ、画面の案内に従って、 Microsoft アカウントでサインインし、デスクトップを出す。 Wi-Fi が出ないときは、手順 9 で用意したドライバーを入れる。そのあと、次の順に、ローカルアカウントへ切り替える。
+<ul>
+<li>「設定」→「アカウント」→「ユーザーの情報」を開く。</li>
+<li>「ローカルアカウントでのサインインに切り替える」を選び、画面の確認に従う。</li>
+<li>ユーザー名・パスワード・パスワードのヒントを入れる。「次へ」から、サインアウトして完了し、作ったアカウントで、サインインし直す。</li>
+</ul>
+<ul>
+<li>注意 : この切り替えは、 Microsoft アカウント自体を削除する操作ではない。また、「最初から一度も Microsoft アカウントを使わない」という希望には、応えない。 <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup></li>
+</ul>
+</li>
+<li><strong>残りの設定を済ませる。</strong>プライバシーの設定を選び、「あと少しで終了」の表示が消えるまで待つ。デスクトップが出れば、最初の設定は完了である。
+<ul>
+<li>ユーザー名は、半角の英数字にする。スペースと全角文字を避けると、プログラミングで扱いやすい。</li>
+<li>パスワードを忘れると、サインインできなくなる。秘密の質問は、三つ求められる。</li>
+</ul>
+</li>
+<li><strong>ネットワークにつなぐ。</strong> Wi-Fi につなぐ。つながらないときは、手順 9 で用意したドライバーを入れる。</li>
+</ol>
+<p>方法 A の手順は、ある記事 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> と、別の記事 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> を、方法 B の手順は、大学の案内 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> と、ブログ <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> を、それぞれまとめたものである。どれも、 Microsoft の公式な案内ではない。</p>
+
+<h3 id="sec4-4"><span class="ntag">4.4</span> 暗号化を確かめて、外す</h3>
+<p>回復キーの行方が分からなくなり、 PC が使えなくなる事故を避けるため、初期化の直後に、デバイスの暗号化（ BitLocker ）を外す。暗号化の有無は、設定に使ったアカウントで決まる。公式の資料によれば、 Microsoft アカウント（または職場・学校のアカウント）で設定すると、デバイスの暗号化が自動でオンになり、回復キーがそのアカウントに紐づく。ローカルアカウントで設定したときは、自動ではオンにならない。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> つまり、方法 C を通ったときは、オンになっている可能性が高い。この PC は、初期化の前の時点でオフだった。この機種が、デバイスの暗号化に対応しているかは、未確認である。</p>
+<div class="caution"><p>暗号化を外すと、セキュリティが下がる。 PC を紛失したり、盗まれたりしたとき、ドライブの中身を、第三者に読まれやすくなる。ノート PC は、持ち歩くぶん、この危険が大きい。この手順は、その点を承知のうえで、回復キーの紛失による締め出しを避ける方を選ぶ、という判断に基づく。</p></div>
+<ol start="21">
+<li><strong>暗号化の状態を確かめる。</strong>管理者のアカウントで、「設定」→「プライバシーとセキュリティ」→「デバイスの暗号化」を開く。 PowerShell を「管理者として実行」で開き、次のコマンドでも確かめられる。
+<pre class="term"><code>manage-bde -status C:</code></pre>
+<ul>
+<li>結果（暗号化されていない） : 「デバイスの暗号化」が「オフ」になっているか、項目自体が出ない。コマンドの表示では、「変換状態」が「完全に暗号化解除」（英語の表示では Fully Decrypted ）である。この場合は、手順 22 を飛ばして、手順 23 へ進む。</li>
+<li>結果（暗号化されている） : 「オン」になっている。コマンドの表示では、「保護状態」が「保護はオン」（ Protection On ）である。手順 22 へ進む。</li>
+<li>注意 : 項目が出ないのは、暗号化がオフだからとは限らない。この機能が使えない端末か、標準ユーザーでサインインしている場合にも、出ない。 <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> コマンドで確かめるのが確実である。</li>
+</ul>
+</li>
+<li><strong>オンなら、オフにする。</strong>「デバイスの暗号化」のスイッチを「オフ」にして、確認に答える。コマンドで行うなら、次のとおりである。
+<pre class="term"><code>manage-bde -off C:</code></pre>
+<ul>
+<li>結果 : ドライブの復号が、裏で始まる。復号の間も、 PC は使える。進み具合は、 <code>manage-bde -status C:</code> の「暗号化の割合」（ Percentage Encrypted ）で見られ、 0.0% になれば、終わっている。</li>
+<li>復号が終わるのを待たずに、次の手順へ進んでよい。終わったことは、手順 39 で確かめる。復号の最中は、電源を切らない。ノート PC なので、 AC アダプターをつないでおく。</li>
+<li>あとで Microsoft アカウントでサインインし直すと、デバイスの暗号化が、再びオンになる可能性がある（公式の記述から導いた推測。未確認）。そのときは、この手順をもう一度行う。</li>
+<li>これらのコマンドと画面は、初期化のあとの実機では、まだ試していない。日本語の表示の文言は、記憶に基づくもので、環境で多少違う可能性がある。</li>
+</ul>
+</li>
+</ol>
+
+<h2 id="sec5"><span class="gtag">5</span> 初期化のあとに環境を戻す</h2>
+<p>デスクトップが出てから、ここへ入る。順序には意味がある。 Windows Update が、 winget の部品を最新にする。 winget が、アプリを入れる。 Python を入れてから、ライブラリを入れる。入れ替えると、失敗する。</p>
+<p>初期化の直後は、 PowerShell 7 が入っていない。 winget の取り込みが済むまでは、標準の Windows PowerShell で、コマンドを打つ。</p>
+<h3 id="sec5-1"><span class="ntag">5.1</span>Windows Update</h3>
+<ol start="23">
+<li><strong>Windows Update を、終わるまで繰り返す。</strong>「設定」→「 Windows Update 」で、「更新プログラムのチェック」を押し、再起動を求められたら再起動する。何も出なくなるまで、繰り返す。先に更新を終えると、 winget の部品（アプリ インストーラー）が最新になり、取り込みが失敗しにくい。 C ドライブの空きが少ないので、更新で足りなくならないか、容量を見ながら進める。</li>
+</ol>
+<h3 id="sec5-2"><span class="ntag">5.2</span>winget でアプリを戻す</h3>
+<div class="must"><p>再設定には、 winget を使う。この PC に Chocolatey は入っていない（コマンドが見つからなかった）。入れない。同じソフトを二つの管理で入れると、更新のときに混乱する。</p></div>
+<ol start="24">
+<li><strong>winget が動くことを確かめる。</strong>
+<pre class="term"><code>winget --version</code></pre>
+<ul>
+<li>結果 : バージョンが表示される。</li>
+<li>違うとき : 見つからなければ、 Microsoft Store を開いて、「アプリ インストーラー」を更新する。更新したら、 PowerShell を開き直す。</li>
+</ul>
+</li>
+<li><strong>一覧のファイルを保存する。</strong>ブラウザで、この文書の公開版を開く。第 7 章の「 winget-export.json をダウンロードする」を押し、ダウンロードのフォルダへ保存する。 PowerShell で、そのフォルダへ移動する。
+<pre class="term"><code>cd $HOME\Downloads</code></pre>
+</li>
+<li><strong>まとめて入れる。</strong>次のコマンドを実行する。
+<pre class="term"><code>winget import -i winget-export.json --ignore-versions --ignore-unavailable --accept-package-agreements --accept-source-agreements</code></pre>
+<ul>
+<li>なぜ <code>--ignore-versions</code> か : 一覧には、 2026-12-10 のバージョンが書いてある。このオプションがないと、 winget は、その古いバージョンを入れようとする。公式の仕様は、このオプションを、「一覧のバージョンを無視して、最新版を入れる」ものと述べる。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup></li>
+<li>なぜ <code>--ignore-unavailable</code> か : 入手できないアプリがあっても、エラーで止めず、飛ばす。 <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup></li>
+<li>結果 : アプリが一つずつ入る。時間がかかる。 <code>Microsoft.VCLibs.*</code> や <code>Microsoft.WindowsAppRuntime.*</code> など、 Windows が自動で入れる部品は、「すでにある」と出たり、失敗したりしても、問題ない。</li>
+<li>一覧には、 WSL の本体（ <code>Microsoft.WSL</code> ）も入っている。取り込みのあとに、再起動を求められることがある（未確認）。</li>
+<li>一覧には、 Python が 2 件（ <code>Python.Python.3.14</code> と <code>Python.Launcher</code> ）入っている。この PC は、もともとこの方法で入っていた。これが、手順 28 から 30 で確かめる Python である。</li>
+</ul>
+</li>
+<li><strong>PowerShell を開き直す。</strong>入れた直後は、 <code>git</code> や <code>node</code> が見つからないことがある。開き直すと、パスが反映される。 PowerShell 7 が入ったので、以降は、 PowerShell 7 で打ってよい。
+<pre class="term"><code>git --version
+node --version
+pdftotext -v</code></pre>
+<ul>
+<li>結果 : どれも、バージョンが表示される。 <code>pdftotext</code> は、 Poppler （ <code>oschwartz10612.Poppler</code> ）の部品である。</li>
+</ul>
+</li>
+</ol>
+<h3 id="sec5-3"><span class="ntag">5.3</span>Python が一つであることを確かめる</h3>
+<p>この PC の Python は、一つしかなかった。 3.14.5 で、 <code>%LOCALAPPDATA%\Programs\Python\Python314</code> にある。 <code>python</code> と <code>py</code> は、同じ Python を指していた。初期化のあとも、この形に戻す。別の方法で Python を足すと、二つになり、ライブラリを入れた先と実行した先が食い違う。</p>
+<div class="box">
+<svg viewBox="0 0 640 310" role="img" aria-labelledby="fig3-title" style="display:block;width:100%;height:auto;max-width:640px;margin:0 auto">
+<title id="fig3-title">python と py の二つのコマンドが、同じ一つの Python 3.14 を指す</title>
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent)"/></marker></defs>
+<rect x="110" y="20" width="420" height="100" rx="14" style="fill:var(--accent)"/>
+<text x="320" y="62" text-anchor="middle" font-size="26" font-weight="700" style="fill:var(--accent-ink)">Python 3.14</text>
+<text x="320" y="96" text-anchor="middle" font-size="21" style="fill:var(--accent-ink)">winget で入れた一つ</text>
+<rect x="110" y="220" width="150" height="40" rx="20" style="fill:var(--bg);stroke:var(--accent);stroke-width:2"/><text x="185" y="248" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--accent)">python</text>
+<rect x="380" y="220" width="150" height="40" rx="20" style="fill:var(--bg);stroke:var(--accent);stroke-width:2"/><text x="455" y="248" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--accent)">py</text>
+<line x1="185" y1="216" x2="260" y2="126" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar3)"/>
+<line x1="455" y1="216" x2="380" y2="126" style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar3)"/>
+<text x="320" y="292" text-anchor="middle" font-size="20" style="fill:var(--muted)">二つのコマンドが、同じ一つを指すのが、ゴールである</text>
+</svg>
+<p>図 3 : Python は一つ。 <code>python</code> と <code>py</code> が、同じ場所を指すのが、ゴールである。</p>
+</div>
+<ol start="28">
+<li><strong>Python と py が入っていることを確かめる。</strong>手順 26 の取り込みで入る。
+<pre class="term"><code>python --version
+py --version</code></pre>
+<ul>
+<li>結果 : どちらも、 Python 3.14 のバージョンが表示される。 winget は最新の 3.14 を入れるので、 3.14.5 より新しい番号になってもよい。</li>
+<li>違うとき : <code>py</code> だけが見つからなければ、 <code>winget install --id Python.Launcher --exact</code> を実行して、 PowerShell を開き直す。 <code>python</code> が見つからないときは、手順 26 の出力で、 <code>Python.Python.3.14</code> の行を確かめる。</li>
+</ul>
+</li>
+<li><strong>二つのコマンドが同じ場所を指し、 Python が一つであることを確かめる。</strong>
+<pre class="term"><code>python -c "import sys; print(sys.executable)"
+py -c "import sys; print(sys.executable)"
+py --list-paths</code></pre>
+<ul>
+<li>結果 : 最初の二つが、同じ場所（<code>…\Programs\Python\Python314\python.exe</code> ）を表示する。 <code>py --list-paths</code> は、その一つだけを表示する。</li>
+<li>違うとき : 場所が違えば、 PowerShell を開き直してから、もう一度試す。 Python が二つ出たら、あとから入った方を、アンインストールする（削除の前に、対象を確かめる）。</li>
+<li>注意 : この PC では、 <code>python3</code> は、 <code>WindowsApps</code> の別名と見られ、本物の Python を指していない。使わない。打つと Microsoft Store が開くことがある。</li>
+</ul>
+</li>
+<li><strong>pip の場所を確かめる。</strong>
+<pre class="term"><code>python -m pip --version</code></pre>
+<ul>
+<li>結果 : 場所が、手順 29 の Python の下を指す。 pip の版は、 26.1.1 だった。</li>
+<li>入れてはいけないもの : Python Install Manager （ <code>Python.PythonInstallManager</code> ）と、 Microsoft Store の Python 。どちらも、二つ目の Python になる。</li>
+</ul>
+</li>
+</ol>
+<div class="note"><p>手順 28 から 30 は、取得した状態から組んだもので、初期化のあとの実機では、まだ確かめていない。 雛形の手順書は、 Python の公式文書を根拠に、 Python を更新すると、ランタイムに直接入れたパッケージが消えることがあると述べている。この PC のライブラリは、ユーザー領域（ <code>--user</code> ）ではなく、ランタイムの中に入っていた（確認済み）。入れ直すときは、手順 32 のとおり、ユーザー領域へ入れる。</p></div>
+<h3 id="sec5-4"><span class="ntag">5.4</span> ライブラリと npm を戻す</h3>
+<ol start="31">
+<li><strong>OneDrive にサインインして、 <code>~/.claude</code> を戻す。</strong>手順 26 で入った OneDrive に、 Microsoft アカウントでサインインし、同期が済むのを待つ。そのあと、 OneDrive 側のスクリプトで、 <code>~/.claude</code> へ戻す。
+<pre class="term"><code>python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py
+python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py --apply</code></pre>
+<ul>
+<li>結果 : 下見に、 <code>~/.claude</code> へのコピーが並ぶ。 <code>--apply</code> のあと、 <code>$HOME\.claude\scripts\requirements.txt</code> がある。</li>
+<li>違うとき : OneDrive のフォルダが、ホーム直下の <code>OneDrive</code> でなければ、 <code>--remote</code> でその場所を指定する。</li>
+<li>戻らないもの : <code>settings.json</code> と、手順 7 で退避したもの。手で戻す。</li>
+</ul>
+</li>
+<li><strong>Python のライブラリを入れる。</strong>ユーザー領域（ <code>--user</code> ）に入れる。
+<pre class="term"><code>python -m pip install --user -r $HOME\.claude\scripts\requirements.txt</code></pre>
+<ul>
+<li>結果 : beautifulsoup4 ・ feedparser ・ Pillow ・ Markdown ・ openpyxl ・ pypdf ・ requests ・ numpy ・ youtube-transcript-api が入る。バージョンは、固定していない。</li>
+<li>注意 : Pillow は、この一覧にあるが、取得の時点で、この PC には入っていなかった。初期化のあとは入る。</li>
+<li>違うとき : ビルドの失敗が出たら、 C++ のビルドツールが足りない可能性がある。この PC には、 Visual Studio Build Tools は入っていなかった。出たときだけ、足す。</li>
+</ul>
+</li>
+<li><strong>一覧にないライブラリを、足すか決める。</strong>手順 2 で退避した一覧と、第 6 章の表 5 を見比べる。この PC では、 markitdown （ 0.1.8 ）が入っていた。使っているなら、足す。
+<pre class="term"><code>python -m pip install --user markitdown</code></pre>
+<ul>
+<li>結果 : 足したものが、 <code>python -m pip list</code> に出る。 markitdown は、 magika ・ onnxruntime ・ markdownify などを、一緒に入れる。使わないものは、入れない。</li>
+</ul>
+</li>
+<li><strong>npm のグローバルパッケージを戻す。</strong>
+<pre class="term"><code>npm install -g @openai/codex</code></pre>
+<ul>
+<li>結果 : <code>@openai/codex</code> が入る。 0.166.0 より新しい版でよい。</li>
+</ul>
+</li>
+</ol>
+<h3 id="sec5-5"><span class="ntag">5.5</span> 手で入れるもの</h3>
+<p>次のものは、 winget の一覧にない。それぞれの配布元から、個別に入れる。</p>
+<ol start="35">
+<li><strong>表のソフトを、必要に応じて入れる。</strong>
+<table class="cards">
+<caption>表 1 : 手で入れるもの</caption>
+<thead><tr><th>ソフト</th><th>入手元</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td data-label="ソフト">Claude Code</td><td data-label="入手元">公式の導入の手順</td><td data-label="備考">取得の時点では、 <code>$HOME\.local\bin\claude.exe</code> に、 2.1.341 が入っていた。導入のコマンドは、公式のページで確かめる（未確認）。入れたら、 <code>$HOME\.local\bin</code> が PATH にあるかを見て、サインインし直し、手順 7 で退避した設定を戻す</td></tr>
+<tr><td data-label="ソフト">Google Chrome</td><td data-label="入手元">公式サイト</td><td data-label="備考">取得の時点で入っていたが、 winget の一覧にはない。 Claude in Chrome の拡張機能も、入れ直す。ログインは、ブラウザの同期で戻す</td></tr>
+<tr><td data-label="ソフト">Microsoft 365 （ Word ・ Excel など）</td><td data-label="入手元">Microsoft アカウントでサインインして入れる</td><td data-label="備考">ライセンスは、アカウントに紐づく。手順 8 で控えたサインイン情報を使う</td></tr>
+<tr><td data-label="ソフト">秀丸エディタ 64 (9.55)</td><td data-label="入手元">開発元の公式サイト</td><td data-label="備考">ライセンスの登録情報を、手順 8 で控えておく</td></tr>
+<tr><td data-label="ソフト">HP の付属品（ HP Support Assistant ・ HP Audio Center ・ HP Quick Drop ・ HP Privacy Settings ・ HP Printer Control など）</td><td data-label="入手元">Microsoft Store か、 HP のサポートのサイト</td><td data-label="備考">HP Support Assistant は、 winget の一覧にも入っている。ほかは、必要なものだけ入れる</td></tr>
+<tr><td data-label="ソフト">AMD Radeon Software</td><td data-label="入手元">Microsoft Store か、 AMD の公式サイト</td><td data-label="備考">グラフィックスの設定の部品。ドライバー本体は、 Windows Update が入れることが多い（推測）</td></tr>
+<tr><td data-label="ソフト">Wi-Fi ・チップセット・オーディオなどのドライバー</td><td data-label="入手元">Windows Update か、 HP のサイト</td><td data-label="備考">足りなければ、手順 9 で用意したものを使う</td></tr>
+</tbody>
+</table>
+</li>
+</ol>
+<h3 id="sec5-6"><span class="ntag">5.6</span> 作業場所と PC 名を戻す</h3>
+<ol start="36">
+<li><strong>Git の設定と鍵を戻す。</strong>手順 7 で退避した <code>.gitconfig</code> と <code>.ssh</code> を、 <code>$HOME</code> へ戻す。
+<pre class="term"><code>git config --global --list</code></pre>
+<ul>
+<li>結果 : ユーザー名とメールアドレスが、表示される。</li>
+<li>注意 : GitHub へのサインインの情報（資格情報）は、初期化で消える。最初のプッシュや clone のときに、サインインを求められる。 Git for Windows が、ブラウザでの認証を案内する（未確認）。</li>
+</ul>
+</li>
+<li><strong>リポジトリを、 clone で戻す。</strong> <code>Documents\GitHub</code> に、 5 個のリポジトリを戻す。 GitHub のサイトで、各リポジトリの URL を確かめる。
+<pre class="term"><code>cd $HOME\Documents
+mkdir GitHub
+cd GitHub
+git clone https://github.com/&lt;アカウント名&gt;/&lt;リポジトリ名&gt;.git</code></pre>
+<ul>
+<li>結果 : <code>Documents\GitHub</code> の下に、リポジトリのフォルダができる。 5 個とも、同じ操作を繰り返す。</li>
+<li>手順 6 で複製した、 <code>.gitignore</code> で除外していたファイル（ <code>INSTRUCTIONS-*.html</code> など）を、元のリポジトリの直下へ戻す。</li>
+<li>違うとき : プッシュしていなかった変更は、戻らない。手順 6 で、なくしてあるはずである。</li>
+</ul>
+</li>
+<li><strong>PC 名を戻す（任意）。</strong>初期化のあとの PC 名は、 Windows が付けた別の名前になる。以前は、 <code>LAPTOP-CKV2UMCN</code> だった。戻したいときは、「設定」→「システム」→「バージョン情報」で、「この PC の名前を変更」を選び、入れて、再起動する。
+<ul>
+<li>この手順は、雛形の手順書にはなく、この PC のために足した。戻さなくても、ほかの手順には影響しない。</li>
+</ul>
+</li>
+</ol>
+<h3 id="sec5-7"><span class="ntag">5.7</span> 戻ったことを確かめる</h3>
+<ol start="39">
+<li><strong>全体を、一度に確かめる。</strong>
+<pre class="term"><code>winget list
+python -m pip list
+py --list-paths
+npm list -g --depth=0
+git --version
+claude --version
+manage-bde -status C:</code></pre>
+<ul>
+<li>結果 : 第 6 章の表 4 （ winget の再導入対象）の各行が、 <code>winget list</code> に出る。 Python のライブラリが、手順 32 と 33 で入れたものと一致する。 <code>py --list-paths</code> が、一つだけ表示する。 <code>@openai/codex</code> が出る。 <code>claude</code> のバージョンが出る。 <code>manage-bde</code> の表示で、ドライブが「完全に暗号化解除」になっている（手順 22 で外したとき）。 <code>manage-bde</code> は、管理者の PowerShell で実行する。</li>
+<li>違うとき : 抜けたものがあれば、該当する手順へ戻る。</li>
+</ul>
+</li>
+</ol>
+<p>これで復元は終わりである。最後に、 Claude Code で作業するリポジトリを一つ開き、 <code>git status</code> がきれいなことを確かめる。</p>
+
+<h2 id="sec6"><span class="gtag">6</span> 資料 : 初期化前の棚卸し</h2>
+<p>ここから先は、参照用の資料である。手順の途中では、読まなくてよい。 2026-12-10 に、初期化前の PC から取った、そのままの記録を載せる。</p>
+<h3 id="sec6-1"><span class="ntag">6.1</span> 取得した項目の件数</h3>
+<table class="cards">
+<caption>表 2 : 取得した項目の件数</caption>
+<thead><tr><th>項目</th><th>件数</th><th>備考</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">インストール済みのアプリ（レジストリ）</td><td data-label="件数">17</td><td data-label="備考">コントロールパネルの一覧に近い</td></tr>
+<tr><td data-label="項目">winget で再導入できるもの</td><td data-label="件数">28</td><td data-label="備考">winget import で一括再導入できる（第 7 章）</td></tr>
+<tr><td data-label="項目">Chocolatey</td><td data-label="件数">0</td><td data-label="備考">コマンドが見つからなかった</td></tr>
+<tr><td data-label="項目">Python の環境</td><td data-label="件数">1</td><td data-label="備考">3.14.5 の一つだけ</td></tr>
+<tr><td data-label="項目">Python のライブラリ</td><td data-label="件数">33</td><td data-label="備考">pip 自身を含む。ユーザー領域には、一つもない</td></tr>
+<tr><td data-label="項目">npm のグローバルパッケージ</td><td data-label="件数">1</td><td data-label="備考">—</td></tr>
+<tr><td data-label="項目">ストアアプリ</td><td data-label="件数">64</td><td data-label="備考">取り外せるものだけ</td></tr>
+</tbody>
+</table>
+<h3 id="sec6-2"><span class="ntag">6.2</span> インストール済みのアプリ</h3>
+<p>レジストリの「アンインストール情報」から取った一覧である。システム部品として隠されているものは含まない。</p>
+<table class="cards">
+<caption>表 3 : インストール済みのアプリ</caption>
+<thead><tr><th>名前</th><th>バージョン</th><th>発行元</th><th>範囲</th></tr></thead>
+<tbody>
+<tr><td data-label="名前">Adobe Acrobat (64-bit)</td><td data-label="バージョン">26.003.22210</td><td data-label="発行元">Adobe</td><td data-label="範囲">全ユーザー</td></tr>
+<tr><td data-label="名前">Copilot</td><td data-label="バージョン">158.0.4370.61</td><td data-label="発行元">Microsoft Corporation</td><td data-label="範囲">全ユーザー</td></tr>
+<tr><td data-label="名前">Git</td><td data-label="バージョン">2.54.0</td><td data-label="発行元">The Git Development Community</td><td data-label="範囲">全ユーザー</td></tr>
+<tr><td data-label="名前">Google Chrome</td><td data-label="バージョン">158.0.8127.108</td><td data-label="発行元">Google LLC</td><td data-label="範囲">全ユーザー</td></tr>
+<tr><td data-label="名前">Microsoft 365 - ja-jp</td><td data-label="バージョン">16.0.20625.20174</td><td data-label="発行元">Microsoft Corporation</td><td data-label="範囲">全ユーザー</td></tr>
+<tr><td data-label="名前">Microsoft Edge</td><td data-label="バージョン">158.0.4370.61</td><td data-label="発行元">Microsoft Corporation</td><td data-label="範囲">全ユーザー</td></tr>
+<tr><td data-label="名前">Microsoft OneDrive</td><td data-label="バージョン">26.213.1101.0009</td><td data-label="発行元">Microsoft Corporation</td><td data-label="範囲">全ユーザー</td></tr>
+<tr><td data-label="名前">Microsoft Visual C++ v14 Redistributable (x64) - 14.50.35719</td><td data-label="バージョン">14.50.35719.0</td><td data-label="発行元">Microsoft Corporation</td><td data-label="範囲">全ユーザー</td></tr>
+<tr><td data-label="名前">Microsoft Visual C++ v14 Redistributable (x86) - 14.50.35719</td><td data-label="バージョン">14.50.35719.0</td><td data-label="発行元">Microsoft Corporation</td><td data-label="範囲">全ユーザー</td></tr>
+<tr><td data-label="名前">Microsoft Windows Application Compatibility Fix Database</td><td data-label="バージョン">—</td><td data-label="発行元">—</td><td data-label="範囲">全ユーザー</td></tr>
+<tr><td data-label="名前">Node.js</td><td data-label="バージョン">24.22.1</td><td data-label="発行元">Node.js Foundation</td><td data-label="範囲">全ユーザー</td></tr>
+<tr><td data-label="名前">Pandoc 3.12</td><td data-label="バージョン">3.12</td><td data-label="発行元">John MacFarlane</td><td data-label="範囲">全ユーザー</td></tr>
+<tr><td data-label="名前">Poppler</td><td data-label="バージョン">26.09.0-0</td><td data-label="発行元">Owen Schwartz</td><td data-label="範囲">ユーザー</td></tr>
+<tr><td data-label="名前">Python 3.14.5 (64-bit)</td><td data-label="バージョン">3.14.5150.0</td><td data-label="発行元">Python Software Foundation</td><td data-label="範囲">ユーザー</td></tr>
+<tr><td data-label="名前">Python Launcher</td><td data-label="バージョン">3.14.5150.0</td><td data-label="発行元">Python Software Foundation</td><td data-label="範囲">全ユーザー</td></tr>
+<tr><td data-label="名前">フォト</td><td data-label="バージョン">26.213.1101.0009</td><td data-label="発行元">Microsoft Corporation</td><td data-label="範囲">全ユーザー</td></tr>
+<tr><td data-label="名前">秀丸エディタ 64 (9.55)</td><td data-label="バージョン">9.55</td><td data-label="発行元">有限会社サイトー企画</td><td data-label="範囲">全ユーザー</td></tr>
+</tbody>
+</table>
+<h3 id="sec6-3"><span class="ntag">6.3</span>winget の再導入対象</h3>
+<p>winget のソースに登録があり、 ID で再インストールできるものである。取得した一覧を、そのまま使っている。バージョンは、取得した時点のものである。</p>
+<table class="cards">
+<caption>表 4 : winget の再導入対象</caption>
+<thead><tr><th>パッケージ ID</th><th>バージョン</th></tr></thead>
+<tbody>
+<tr><td data-label="パッケージ ID">Adobe.Acrobat.Reader.64-bit</td><td data-label="バージョン">26.003.22210</td></tr>
+<tr><td data-label="パッケージ ID">Git.Git</td><td data-label="バージョン">2.54.0</td></tr>
+<tr><td data-label="パッケージ ID">HP.SupportAssistant</td><td data-label="バージョン">9.55.10.0</td></tr>
+<tr><td data-label="パッケージ ID">JohnMacFarlane.Pandoc</td><td data-label="バージョン">3.12</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.365Copilot</td><td data-label="バージョン">158.0.4370.61</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.AppInstaller</td><td data-label="バージョン">1.30.320.0</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.DotNet.Native.Runtime</td><td data-label="バージョン">2.2.28604.0</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.Edge</td><td data-label="バージョン">158.0.4370.61</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.OneDrive</td><td data-label="バージョン">26.213.1101.0009</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.Outlook</td><td data-label="バージョン">1.2026.105.100</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.PowerShell</td><td data-label="バージョン">7.6.9.0</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.UI.Xaml.2.7</td><td data-label="バージョン">7.2409.9001.0</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.UI.Xaml.2.8</td><td data-label="バージョン">8.2511.26001.0</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.VCLibs.14</td><td data-label="バージョン">14.0.33519.0</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.VCLibs.Desktop.14</td><td data-label="バージョン">14.0.33728.0</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.VCRedist.2015+.x64</td><td data-label="バージョン">14.50.35719.0</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.VCRedist.2015+.x86</td><td data-label="バージョン">14.50.35719.0</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.WSL</td><td data-label="バージョン">2.7.8.0</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.WindowsAppRuntime.1.1</td><td data-label="バージョン">1.1.5</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.WindowsAppRuntime.1.5</td><td data-label="バージョン">1.5.9</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.WindowsAppRuntime.1.7</td><td data-label="バージョン">1.7.9</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.WindowsAppRuntime.1.8</td><td data-label="バージョン">1.8.12</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.WindowsAppRuntime.2</td><td data-label="バージョン">2.7.2.0</td></tr>
+<tr><td data-label="パッケージ ID">Microsoft.WindowsTerminal</td><td data-label="バージョン">1.24.12741.0</td></tr>
+<tr><td data-label="パッケージ ID">OpenJS.NodeJS.24</td><td data-label="バージョン">24.22.1</td></tr>
+<tr><td data-label="パッケージ ID">Python.Launcher</td><td data-label="バージョン">&lt; 3.14.7</td></tr>
+<tr><td data-label="パッケージ ID">Python.Python.3.14</td><td data-label="バージョン">3.14.5</td></tr>
+<tr><td data-label="パッケージ ID">oschwartz10612.Poppler</td><td data-label="バージョン">26.09.0-0</td></tr>
+</tbody>
+</table>
+<h3 id="sec6-4"><span class="ntag">6.4</span>Python 3.14.5 のライブラリ</h3>
+<p>実行ファイル : <code>%LOCALAPPDATA%\Programs\Python\Python314\python.exe</code> 。すべて、ランタイムの中に入っていた。</p>
+<table class="cards">
+<caption>表 5 : Python 3.14.5 のライブラリ（ 33 件）</caption>
+<thead><tr><th>ライブラリ</th><th>バージョン</th></tr></thead>
+<tbody>
+<tr><td data-label="ライブラリ">beautifulsoup4</td><td data-label="バージョン">4.15.0</td></tr>
+<tr><td data-label="ライブラリ">certifi</td><td data-label="バージョン">2026.6.17</td></tr>
+<tr><td data-label="ライブラリ">cffi</td><td data-label="バージョン">2.1.1</td></tr>
+<tr><td data-label="ライブラリ">charset-normalizer</td><td data-label="バージョン">3.4.9</td></tr>
+<tr><td data-label="ライブラリ">click</td><td data-label="バージョン">8.5.0</td></tr>
+<tr><td data-label="ライブラリ">cryptography</td><td data-label="バージョン">50.0.2</td></tr>
+<tr><td data-label="ライブラリ">defusedxml</td><td data-label="バージョン">0.7.1</td></tr>
+<tr><td data-label="ライブラリ">et_xmlfile</td><td data-label="バージョン">2.0.0</td></tr>
+<tr><td data-label="ライブラリ">feedparser</td><td data-label="バージョン">6.0.14</td></tr>
+<tr><td data-label="ライブラリ">feedparser-sgmllib</td><td data-label="バージョン">2.1.0</td></tr>
+<tr><td data-label="ライブラリ">flatbuffers</td><td data-label="バージョン">25.12.19</td></tr>
+<tr><td data-label="ライブラリ">idna</td><td data-label="バージョン">3.18</td></tr>
+<tr><td data-label="ライブラリ">magika</td><td data-label="バージョン">0.6.2</td></tr>
+<tr><td data-label="ライブラリ">Markdown</td><td data-label="バージョン">3.10.3</td></tr>
+<tr><td data-label="ライブラリ">markdownify</td><td data-label="バージョン">1.2.3</td></tr>
+<tr><td data-label="ライブラリ">markitdown</td><td data-label="バージョン">0.1.8</td></tr>
+<tr><td data-label="ライブラリ">numpy</td><td data-label="バージョン">2.5.3</td></tr>
+<tr><td data-label="ライブラリ">onnxruntime</td><td data-label="バージョン">1.30.0</td></tr>
+<tr><td data-label="ライブラリ">openpyxl</td><td data-label="バージョン">3.1.5</td></tr>
+<tr><td data-label="ライブラリ">packaging</td><td data-label="バージョン">26.3</td></tr>
+<tr><td data-label="ライブラリ">pip</td><td data-label="バージョン">26.1.1</td></tr>
+<tr><td data-label="ライブラリ">protobuf</td><td data-label="バージョン">7.36.2</td></tr>
+<tr><td data-label="ライブラリ">psutil</td><td data-label="バージョン">7.2.2</td></tr>
+<tr><td data-label="ライブラリ">py-cpuinfo</td><td data-label="バージョン">9.0.0</td></tr>
+<tr><td data-label="ライブラリ">pycparser</td><td data-label="バージョン">3.0</td></tr>
+<tr><td data-label="ライブラリ">pypdf</td><td data-label="バージョン">6.19.0</td></tr>
+<tr><td data-label="ライブラリ">python-dotenv</td><td data-label="バージョン">1.2.4</td></tr>
+<tr><td data-label="ライブラリ">requests</td><td data-label="バージョン">2.34.2</td></tr>
+<tr><td data-label="ライブラリ">six</td><td data-label="バージョン">1.17.0</td></tr>
+<tr><td data-label="ライブラリ">soupsieve</td><td data-label="バージョン">2.9.2</td></tr>
+<tr><td data-label="ライブラリ">typing_extensions</td><td data-label="バージョン">4.16.0</td></tr>
+<tr><td data-label="ライブラリ">urllib3</td><td data-label="バージョン">2.7.0</td></tr>
+<tr><td data-label="ライブラリ">youtube-transcript-api</td><td data-label="バージョン">1.2.4</td></tr>
+</tbody>
+</table>
+<h3 id="sec6-5"><span class="ntag">6.5</span>npm のグローバルパッケージ</h3>
+<table class="cards">
+<caption>表 6 : npm のグローバルパッケージ</caption>
+<thead><tr><th>パッケージ</th><th>バージョン</th></tr></thead>
+<tbody>
+<tr><td data-label="パッケージ">@openai/codex</td><td data-label="バージョン">0.166.0</td></tr>
+</tbody>
+</table>
+<h3 id="sec6-6"><span class="ntag">6.6</span> ストアアプリ</h3>
+<p>Microsoft Store 形式（ MSIX ）のアプリである。 Windows に標準で付くものと、 PC メーカーの付属品が混ざっている。 Windows が自動で入れるものは、再導入しなくてよい。</p>
+<table class="cards">
+<caption>表 7 : ストアアプリ</caption>
+<thead><tr><th>名前</th><th>バージョン</th></tr></thead>
+<tbody>
+<tr><td data-label="名前">AD2F1837.HPAudioCenter</td><td data-label="バージョン">1.44.301.0</td></tr>
+<tr><td data-label="名前">AD2F1837.HPQuickDrop</td><td data-label="バージョン">2.5.10921.0</td></tr>
+<tr><td data-label="名前">AdvancedMicroDevicesInc-2.AMDRadeonSoftware</td><td data-label="バージョン">10.22.20073.0</td></tr>
+<tr><td data-label="名前">Microsoft.ApplicationCompatibilityEnhancements</td><td data-label="バージョン">1.2511.9.0</td></tr>
+<tr><td data-label="名前">Microsoft.MixedReality.Portal</td><td data-label="バージョン">2000.21051.1282.0</td></tr>
+<tr><td data-label="名前">Microsoft.MSPaint</td><td data-label="バージョン">6.2410.13017.0</td></tr>
+<tr><td data-label="名前">Microsoft.People</td><td data-label="バージョン">10.2202.100.0</td></tr>
+<tr><td data-label="名前">microsoft.windowscommunicationsapps</td><td data-label="バージョン">16005.14326.22342.0</td></tr>
+<tr><td data-label="名前">Microsoft.Xbox.TCUI</td><td data-label="バージョン">1.24.10001.0</td></tr>
+<tr><td data-label="名前">Microsoft.XboxApp</td><td data-label="バージョン">48.104.4001.0</td></tr>
+<tr><td data-label="名前">Microsoft.XboxGameOverlay</td><td data-label="バージョン">1.54.4001.0</td></tr>
+<tr><td data-label="名前">Microsoft.XboxIdentityProvider</td><td data-label="バージョン">12.130.16001.0</td></tr>
+<tr><td data-label="名前">Microsoft.XboxSpeechToTextOverlay</td><td data-label="バージョン">1.97.17002.0</td></tr>
+<tr><td data-label="名前">MicrosoftCorporationII.MicrosoftFamily</td><td data-label="バージョン">0.2.40.0</td></tr>
+<tr><td data-label="名前">AD2F1837.HPInc.EnergyStar</td><td data-label="バージョン">2.0.11.0</td></tr>
+<tr><td data-label="名前">Microsoft.Whiteboard</td><td data-label="バージョン">56.20201.588.0</td></tr>
+<tr><td data-label="名前">Microsoft.MicrosoftStickyNotes</td><td data-label="バージョン">4.0.6104.0</td></tr>
+<tr><td data-label="名前">Microsoft.Windows.DevHome</td><td data-label="バージョン">0.2100.858.0</td></tr>
+<tr><td data-label="名前">AD2F1837.HPSystemEventUtility</td><td data-label="バージョン">3.2.24.0</td></tr>
+<tr><td data-label="名前">Microsoft.Microsoft3DViewer</td><td data-label="バージョン">1.0.125.0</td></tr>
+<tr><td data-label="名前">Microsoft.WidgetsPlatformRuntime</td><td data-label="バージョン">1.6.19.0</td></tr>
+<tr><td data-label="名前">Microsoft.XboxGamingOverlay</td><td data-label="バージョン">7.326.6011.0</td></tr>
+<tr><td data-label="名前">Microsoft.LanguageExperiencePacken-US</td><td data-label="バージョン">26100.143.158.0</td></tr>
+<tr><td data-label="名前">Microsoft.WebpImageExtension</td><td data-label="バージョン">1.2.31.0</td></tr>
+<tr><td data-label="名前">Microsoft.BingWeather</td><td data-label="バージョン">4.54.63045.0</td></tr>
+<tr><td data-label="名前">Microsoft.WindowsTerminal</td><td data-label="バージョン">1.24.12741.0</td></tr>
+<tr><td data-label="名前">Microsoft.WindowsCalculator</td><td data-label="バージョン">11.2607.0.0</td></tr>
+<tr><td data-label="名前">Microsoft.MPEG2VideoExtension</td><td data-label="バージョン">1.2.32.0</td></tr>
+<tr><td data-label="名前">Microsoft.WindowsAlarms</td><td data-label="バージョン">1.1.158.0</td></tr>
+<tr><td data-label="名前">Microsoft.WindowsSoundRecorder</td><td data-label="バージョン">1.1.127.0</td></tr>
+<tr><td data-label="名前">AD2F1837.HPSupportAssistant</td><td data-label="バージョン">9.55.10.0</td></tr>
+<tr><td data-label="名前">Microsoft.WebMediaExtensions</td><td data-label="バージョン">2.1.51.0</td></tr>
+<tr><td data-label="名前">Microsoft.AV1VideoExtension</td><td data-label="バージョン">2.0.35.0</td></tr>
+<tr><td data-label="名前">Microsoft.Todos</td><td data-label="バージョン">0.178.8571.0</td></tr>
+<tr><td data-label="名前">MicrosoftCorporationII.WinAppRuntime.Main.1.8</td><td data-label="バージョン">8000.994.2142.0</td></tr>
+<tr><td data-label="名前">AD2F1837.HPPrivacySettings</td><td data-label="バージョン">1.6.4.0</td></tr>
+<tr><td data-label="名前">Microsoft.WindowsCamera</td><td data-label="バージョン">2026.2608.1.0</td></tr>
+<tr><td data-label="名前">Microsoft.YourPhone</td><td data-label="バージョン">1.26082.121.0</td></tr>
+<tr><td data-label="名前">Microsoft.StartExperiencesApp</td><td data-label="バージョン">1.398.4.0</td></tr>
+<tr><td data-label="名前">Microsoft.PowerAutomateDesktop</td><td data-label="バージョン">1.0.2159.0</td></tr>
+<tr><td data-label="名前">AD2F1837.HPPrinterControl</td><td data-label="バージョン">166.3.1118.0</td></tr>
+<tr><td data-label="名前">Microsoft.ZuneMusic</td><td data-label="バージョン">11.2609.11.0</td></tr>
+<tr><td data-label="名前">Microsoft.LanguageExperiencePackja-JP</td><td data-label="バージョン">26100.176.284.0</td></tr>
+<tr><td data-label="名前">Microsoft.Windows.Photos</td><td data-label="バージョン">2026.11090.22001.0</td></tr>
+<tr><td data-label="名前">Microsoft.RawImageExtension</td><td data-label="バージョン">2.5.42.0</td></tr>
+<tr><td data-label="名前">Microsoft.PowerShell</td><td data-label="バージョン">7.6.9.0</td></tr>
+<tr><td data-label="名前">Microsoft.HEIFImageExtension</td><td data-label="バージョン">1.2.62.0</td></tr>
+<tr><td data-label="名前">MicrosoftWindows.CrossDevice</td><td data-label="バージョン">1.26092.74.0</td></tr>
+<tr><td data-label="名前">Microsoft.HEVCVideoExtension</td><td data-label="バージョン">2.5.48.0</td></tr>
+<tr><td data-label="名前">Microsoft.WindowsStore</td><td data-label="バージョン">22611.1401.4.0</td></tr>
+<tr><td data-label="名前">Microsoft.GetHelp</td><td data-label="バージョン">10.2409.42652.0</td></tr>
+<tr><td data-label="名前">MicrosoftCorporationII.QuickAssist</td><td data-label="バージョン">2.0.69.0</td></tr>
+<tr><td data-label="名前">Microsoft.VP9VideoExtensions</td><td data-label="バージョン">1.2.48.0</td></tr>
+<tr><td data-label="名前">Microsoft.AVCEncoderVideoExtension</td><td data-label="バージョン">1.1.57.0</td></tr>
+<tr><td data-label="名前">Microsoft.StorePurchaseApp</td><td data-label="バージョン">22610.1401.2.0</td></tr>
+<tr><td data-label="名前">Microsoft.WindowsFeedbackHub</td><td data-label="バージョン">2.2609.102.0</td></tr>
+<tr><td data-label="名前">Microsoft.Paint</td><td data-label="バージョン">11.2609.441.0</td></tr>
+<tr><td data-label="名前">Clipchamp.Clipchamp</td><td data-label="バージョン">3.0.10220.0</td></tr>
+<tr><td data-label="名前">Microsoft.GamingApp</td><td data-label="バージョン">2402.900.28.0</td></tr>
+<tr><td data-label="名前">Microsoft.BingSearch</td><td data-label="バージョン">1.2.177.0</td></tr>
+<tr><td data-label="名前">Microsoft.WindowsNotepad</td><td data-label="バージョン">11.2609.11.0</td></tr>
+<tr><td data-label="名前">MicrosoftWindows.Client.WebExperience</td><td data-label="バージョン">526.28801.60.0</td></tr>
+<tr><td data-label="名前">Microsoft.ScreenSketch</td><td data-label="バージョン">11.2610.23.0</td></tr>
+<tr><td data-label="名前">Microsoft.Winget.Source</td><td data-label="バージョン">2026.1210.1225.45</td></tr>
+</tbody>
+</table>
+
+<h2 id="sec7"><span class="gtag">7</span> 資料 : winget-export の内容</h2>
+<p>winget の一覧（ JSON ）を、この文書だけで復元できるように、ファイルの内容を埋め込んだ。取得した一覧を、そのまま使っている。</p>
+<ul>
+<li>ファイルの大きさ : 3104 バイト（ UTF-8 ）</li>
+<li>SHA-256 : <code>8C87257E99ED087E13954724BE8B16AAFFBB308E797263A8FF1EA44E1FD89ADC</code></li>
+</ul>
+<p><a href="data:application/json;base64,ewoJIiRzY2hlbWEiIDogImh0dHBzOi8vYWthLm1zL3dpbmdldC1wYWNrYWdlcy5zY2hlbWEuMi4wLmpzb24iLAoJIkNyZWF0aW9uRGF0ZSIgOiAiMjAyNi0xMi0xMFQyMjoxODowMi45NDktMDA6MDAiLAoJIlNvdXJjZXMiIDogCglbCgkJewoJCQkiUGFja2FnZXMiIDogCgkJCVsKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIkFkb2JlLkFjcm9iYXQuUmVhZGVyLjY0LWJpdCIsCgkJCQkJIlZlcnNpb24iIDogIjI2LjAwMy4yMjIxMCIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJHaXQuR2l0IiwKCQkJCQkiVmVyc2lvbiIgOiAiMi41NC4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIkhQLlN1cHBvcnRBc3Npc3RhbnQiLAoJCQkJCSJWZXJzaW9uIiA6ICI5LjU1LjEwLjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiSm9obk1hY0ZhcmxhbmUuUGFuZG9jIiwKCQkJCQkiVmVyc2lvbiIgOiAiMy4xMiIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuMzY1Q29waWxvdCIsCgkJCQkJIlZlcnNpb24iIDogIjE1OC4wLjQzNzAuNjEiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LkFwcEluc3RhbGxlciIsCgkJCQkJIlZlcnNpb24iIDogIjEuMzAuMzIwLjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LkRvdE5ldC5OYXRpdmUuUnVudGltZSIsCgkJCQkJIlZlcnNpb24iIDogIjIuMi4yODYwNC4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5FZGdlIiwKCQkJCQkiVmVyc2lvbiIgOiAiMTU4LjAuNDM3MC42MSIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuT25lRHJpdmUiLAoJCQkJCSJWZXJzaW9uIiA6ICIyNi4yMTMuMTEwMS4wMDA5IgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5PdXRsb29rIiwKCQkJCQkiVmVyc2lvbiIgOiAiMS4yMDI2LjEwNS4xMDAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LlBvd2VyU2hlbGwiLAoJCQkJCSJWZXJzaW9uIiA6ICI3LjYuOS4wIgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5VSS5YYW1sLjIuNyIsCgkJCQkJIlZlcnNpb24iIDogIjcuMjQwOS45MDAxLjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LlVJLlhhbWwuMi44IiwKCQkJCQkiVmVyc2lvbiIgOiAiOC4yNTExLjI2MDAxLjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LlZDTGlicy4xNCIsCgkJCQkJIlZlcnNpb24iIDogIjE0LjAuMzM1MTkuMCIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuVkNMaWJzLkRlc2t0b3AuMTQiLAoJCQkJCSJWZXJzaW9uIiA6ICIxNC4wLjMzNzI4LjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LlZDUmVkaXN0LjIwMTUrLng2NCIsCgkJCQkJIlZlcnNpb24iIDogIjE0LjUwLjM1NzE5LjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LlZDUmVkaXN0LjIwMTUrLng4NiIsCgkJCQkJIlZlcnNpb24iIDogIjE0LjUwLjM1NzE5LjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LldTTCIsCgkJCQkJIlZlcnNpb24iIDogIjIuNy44LjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LldpbmRvd3NBcHBSdW50aW1lLjEuMSIsCgkJCQkJIlZlcnNpb24iIDogIjEuMS41IgoJCQkJfSwKCQkJCXsKCQkJCQkiUGFja2FnZUlkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5XaW5kb3dzQXBwUnVudGltZS4xLjUiLAoJCQkJCSJWZXJzaW9uIiA6ICIxLjUuOSIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuV2luZG93c0FwcFJ1bnRpbWUuMS43IiwKCQkJCQkiVmVyc2lvbiIgOiAiMS43LjkiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LldpbmRvd3NBcHBSdW50aW1lLjEuOCIsCgkJCQkJIlZlcnNpb24iIDogIjEuOC4xMiIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJNaWNyb3NvZnQuV2luZG93c0FwcFJ1bnRpbWUuMiIsCgkJCQkJIlZlcnNpb24iIDogIjIuNy4yLjAiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAiTWljcm9zb2Z0LldpbmRvd3NUZXJtaW5hbCIsCgkJCQkJIlZlcnNpb24iIDogIjEuMjQuMTI3NDEuMCIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJPcGVuSlMuTm9kZUpTLjI0IiwKCQkJCQkiVmVyc2lvbiIgOiAiMjQuMjIuMSIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJQeXRob24uTGF1bmNoZXIiLAoJCQkJCSJWZXJzaW9uIiA6ICI8IDMuMTQuNyIKCQkJCX0sCgkJCQl7CgkJCQkJIlBhY2thZ2VJZGVudGlmaWVyIiA6ICJQeXRob24uUHl0aG9uLjMuMTQiLAoJCQkJCSJWZXJzaW9uIiA6ICIzLjE0LjUiCgkJCQl9LAoJCQkJewoJCQkJCSJQYWNrYWdlSWRlbnRpZmllciIgOiAib3NjaHdhcnR6MTA2MTIuUG9wcGxlciIsCgkJCQkJIlZlcnNpb24iIDogIjI2LjA5LjAtMCIKCQkJCX0KCQkJXSwKCQkJIlNvdXJjZURldGFpbHMiIDogCgkJCXsKCQkJCSJBcmd1bWVudCIgOiAiaHR0cHM6Ly9jZG4ud2luZ2V0Lm1pY3Jvc29mdC5jb20vY2FjaGUiLAoJCQkJIklkZW50aWZpZXIiIDogIk1pY3Jvc29mdC5XaW5nZXQuU291cmNlXzh3ZWt5YjNkOGJid2UiLAoJCQkJIk5hbWUiIDogIndpbmdldCIsCgkJCQkiVHlwZSIgOiAiTWljcm9zb2Z0LlByZUluZGV4ZWQuUGFja2FnZSIKCQkJfQoJCX0KCV0sCgkiV2luR2V0VmVyc2lvbiIgOiAiMS4zMC4zMjAiCn0=" download="winget-export.json">winget-export.json をダウンロードする</a></p>
+<p>リンクが使えないときは、下の内容を、 UTF-8 でファイルに保存する。復元したファイルは、次のコマンドで、上の SHA-256 と一致することを確かめる。改行や末尾の空白が違うと、一致しないが、 <code>winget import</code> には影響しない。</p>
+<pre class="term"><code>Get-FileHash winget-export.json -Algorithm SHA256</code></pre>
+<pre><code>{
+	&quot;$schema&quot; : &quot;https://aka.ms/winget-packages.schema.2.0.json&quot;,
+	&quot;CreationDate&quot; : &quot;2026-12-10T22:18:02.949-00:00&quot;,
+	&quot;Sources&quot; : 
+	[
+		{
+			&quot;Packages&quot; : 
+			[
+				{
+					&quot;PackageIdentifier&quot; : &quot;Adobe.Acrobat.Reader.64-bit&quot;,
+					&quot;Version&quot; : &quot;26.003.22210&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Git.Git&quot;,
+					&quot;Version&quot; : &quot;2.54.0&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;HP.SupportAssistant&quot;,
+					&quot;Version&quot; : &quot;9.55.10.0&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;JohnMacFarlane.Pandoc&quot;,
+					&quot;Version&quot; : &quot;3.12&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.365Copilot&quot;,
+					&quot;Version&quot; : &quot;158.0.4370.61&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.AppInstaller&quot;,
+					&quot;Version&quot; : &quot;1.30.320.0&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.DotNet.Native.Runtime&quot;,
+					&quot;Version&quot; : &quot;2.2.28604.0&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.Edge&quot;,
+					&quot;Version&quot; : &quot;158.0.4370.61&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.OneDrive&quot;,
+					&quot;Version&quot; : &quot;26.213.1101.0009&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.Outlook&quot;,
+					&quot;Version&quot; : &quot;1.2026.105.100&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.PowerShell&quot;,
+					&quot;Version&quot; : &quot;7.6.9.0&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.UI.Xaml.2.7&quot;,
+					&quot;Version&quot; : &quot;7.2409.9001.0&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.UI.Xaml.2.8&quot;,
+					&quot;Version&quot; : &quot;8.2511.26001.0&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.VCLibs.14&quot;,
+					&quot;Version&quot; : &quot;14.0.33519.0&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.VCLibs.Desktop.14&quot;,
+					&quot;Version&quot; : &quot;14.0.33728.0&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.VCRedist.2015+.x64&quot;,
+					&quot;Version&quot; : &quot;14.50.35719.0&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.VCRedist.2015+.x86&quot;,
+					&quot;Version&quot; : &quot;14.50.35719.0&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.WSL&quot;,
+					&quot;Version&quot; : &quot;2.7.8.0&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.WindowsAppRuntime.1.1&quot;,
+					&quot;Version&quot; : &quot;1.1.5&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.WindowsAppRuntime.1.5&quot;,
+					&quot;Version&quot; : &quot;1.5.9&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.WindowsAppRuntime.1.7&quot;,
+					&quot;Version&quot; : &quot;1.7.9&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.WindowsAppRuntime.1.8&quot;,
+					&quot;Version&quot; : &quot;1.8.12&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.WindowsAppRuntime.2&quot;,
+					&quot;Version&quot; : &quot;2.7.2.0&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Microsoft.WindowsTerminal&quot;,
+					&quot;Version&quot; : &quot;1.24.12741.0&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;OpenJS.NodeJS.24&quot;,
+					&quot;Version&quot; : &quot;24.22.1&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Python.Launcher&quot;,
+					&quot;Version&quot; : &quot;&lt; 3.14.7&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;Python.Python.3.14&quot;,
+					&quot;Version&quot; : &quot;3.14.5&quot;
+				},
+				{
+					&quot;PackageIdentifier&quot; : &quot;oschwartz10612.Poppler&quot;,
+					&quot;Version&quot; : &quot;26.09.0-0&quot;
+				}
+			],
+			&quot;SourceDetails&quot; : 
+			{
+				&quot;Argument&quot; : &quot;https://cdn.winget.microsoft.com/cache&quot;,
+				&quot;Identifier&quot; : &quot;Microsoft.Winget.Source_8wekyb3d8bbwe&quot;,
+				&quot;Name&quot; : &quot;winget&quot;,
+				&quot;Type&quot; : &quot;Microsoft.PreIndexed.Package&quot;
+			}
+		}
+	],
+	&quot;WinGetVersion&quot; : &quot;1.30.320&quot;
+}</code></pre>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> Microsoft サポート . <em>Recovery options in Windows</em> 。雛形の手順書の作成時（ 2026-12-10 ）に閲覧。 <a href="https://support.microsoft.com/en-us/windows/recovery-options-in-windows-31ce2444-7de3-818c-d626-e3b5a3024da5">Microsoft サポート</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> Reinforz Insight 編集部 . 「 Windows 11 のローカルアカウント、初期設定と切替の違い」（ 2025-04-02 公開、 2026-11-27 更新）。雛形の手順書の作成時（ 2026-12-10 ）に閲覧。 <a href="https://reinforz.co.jp/bizmedia/77758/">Reinforz Insight</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> ためになるかもしれないブログ . 「 Windows 11 をローカルアカウントで初期設定する方法」（ 2026-08-08 公開、 2026-10-07 更新）。実機での確認で、今後も使えるとは限らないと書いている。雛形の手順書の作成時（ 2026-12-10 ）に閲覧。 <a href="https://tecci.net/windows11-local-account-setup/">tecci.net</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> takeo_terazawa. 「【設定】ローカルアカウントによるセットアップ方法【 Windows 11 】」（ 2026-10-02 ）。 ThinkPad 1 台での確認である。雛形の手順書の作成時（ 2026-12-10 ）に閲覧。 <a href="https://note.com/takeo_terazawa/n/n5da7e609428e">note</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> utelecon （東京大学） . 「 Windows 11 でのローカルアカウントを用いたセットアップ方法」。 Microsoft の公式手順ではないと明記している。雛形の手順書の作成時（ 2026-12-10 ）に閲覧。 <a href="https://utelecon.adm.u-tokyo.ac.jp/microsoft/win-local/">utelecon</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> モノづくりの日々 . 「 Win11 セットアップ｜ローカルアカウントで初期化・設定する方法」。 2025 年 3 月末に方法 B が封じられたという追記がある。雛形の手順書の作成時（ 2026-12-10 ）に閲覧。 <a href="https://ameblo.jp/ikegish188/entry-12887381478.html">Ameba ブログ</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> Microsoft サポート . <em>Device Encryption in Windows</em> 。雛形の手順書の作成時（ 2026-12-10 ）に閲覧。 <a href="https://support.microsoft.com/en-us/windows/security/encryption/device-encryption-in-windows">Microsoft サポート</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> Microsoft. <em>import command (winget)</em> 。 Microsoft Learn の元原稿（ 2025-07-07 付）を、雛形の手順書の作成時（ 2026-12-10 ）に閲覧。 <a href="https://learn.microsoft.com/en-us/windows/package-manager/winget/import">Microsoft Learn</a></li>
+</ol>
+<p class="endnote">この文書は、雛形の手順書が 2026-12-10 の時点で確かめた内容と、同日にこの PC から取った棚卸しに基づく。参考文献は、この文書では読み直していない。 Windows の初期設定の挙動は、更新で変わりうる。初期化のあとの実機では、まだ試していない手順には、その旨を書いた。</p>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
