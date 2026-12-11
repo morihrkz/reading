@@ -278,6 +278,14 @@
 </ol>
 </li>
 <li><a href="#sec7">資料 : winget-export の内容</a></li>
+<li><a href="#sec8">対処完了後の状態</a>
+<ol>
+<li><a href="#sec8-1">調べた時点と方法</a></li>
+<li><a href="#sec8-2">初期化の前との比較</a></li>
+<li><a href="#sec8-3">手順ごとの確認の結果</a></li>
+<li><a href="#sec8-4">残っている作業</a></li>
+</ol>
+</li>
 </ol>
 </nav>
 
@@ -1077,6 +1085,75 @@ netsh wlan show profiles</code></pre>
 	],
 	&quot;WinGetVersion&quot; : &quot;1.30.320&quot;
 }</code></pre>
+
+<h2 id="sec8"><span class="gtag">8</span> 対処完了後の状態</h2>
+<p>この章は、ほとんどの手順を実行したあとの、実機の状態の記録である。初期化の前の棚卸し（第 6 章）と、同じ項目を見比べられるようにした。第 1 章から第 5 章にある「初期化のあとの実機では、まだ試していない」という記述は、書いたときのままである。この章が、確かめた分の結果にあたる。</p>
+<h3 id="sec8-1"><span class="ntag">8.1</span> 調べた時点と方法</h3>
+<p>2026-12-11 14:56 （ JST ）に、初期化のあとの同じ PC で、読み取りだけで取得した。管理者の権限は使っていない。設定・ファイル・アプリには、何も変更を加えていない。 Wi-Fi の名前とユーザー名は、公開する文書なので、載せない。</p>
+<div class="note"><p>どの手順を、どの道（方法 A ・ B ・ C ）で実行したかは、この記録からは分からない。分かるのは、実行したあとの状態だけである。</p></div>
+<h3 id="sec8-2"><span class="ntag">8.2</span> 初期化の前との比較</h3>
+<p>バージョンの違いは、手順 27 が <code>--ignore-versions</code> で最新版を入れたためで、想定どおりである。</p>
+<table class="cards">
+<caption>表 6 : 初期化の前と、いまの比較</caption>
+<thead><tr><th>項目</th><th>初期化の前（ 2026-12-10 ）</th><th>いま（ 2026-12-11 ）</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">PC 名</td><td data-label="初期化の前">LAPTOP-CKV2UMCN</td><td data-label="いま">LAPTOP-IPKV1ESA （変わった）</td></tr>
+<tr><td data-label="項目">機種</td><td data-label="初期化の前">HP 15 Laptop PC</td><td data-label="いま">同じ</td></tr>
+<tr><td data-label="項目">Windows</td><td data-label="初期化の前">11 Home 、ビルド 26300</td><td data-label="いま">同じビルド。導入は 2026-12-11 10:29</td></tr>
+<tr><td data-label="項目">C ドライブの空き</td><td data-label="初期化の前">11.2 GB</td><td data-label="いま">66.7 GB （使用 51.3 GB ）</td></tr>
+<tr><td data-label="項目">アカウントの種類</td><td data-label="初期化の前">―</td><td data-label="いま">ローカルアカウント</td></tr>
+<tr><td data-label="項目">Python</td><td data-label="初期化の前">3.14.5 の一つ</td><td data-label="いま">3.14.10 の一つ（ <code>python</code> と <code>py</code> が同じ場所）</td></tr>
+<tr><td data-label="項目">pip</td><td data-label="初期化の前">26.1.1</td><td data-label="いま">26.3.1</td></tr>
+<tr><td data-label="項目">Python のライブラリ</td><td data-label="初期化の前">33 件（ markitdown を含む）</td><td data-label="いま">19 件（ pip を含む。 pip 以外の 18 件は、ユーザー領域）</td></tr>
+<tr><td data-label="項目">winget</td><td data-label="初期化の前">1.30.320</td><td data-label="いま">v1.30.320 （同じ）</td></tr>
+<tr><td data-label="項目">Git</td><td data-label="初期化の前">2.54.0</td><td data-label="いま">2.56.1</td></tr>
+<tr><td data-label="項目">Node.js</td><td data-label="初期化の前">24.22.1</td><td data-label="いま">24.22.3</td></tr>
+<tr><td data-label="項目">Pandoc</td><td data-label="初期化の前">3.12</td><td data-label="いま">3.14</td></tr>
+<tr><td data-label="項目">PowerShell</td><td data-label="初期化の前">7.6.9.0</td><td data-label="いま">7.7.1.0</td></tr>
+<tr><td data-label="項目">Poppler （ pdftotext を含む）</td><td data-label="初期化の前">26.09.0-0</td><td data-label="いま"><strong>入っていない</strong>（ <code>pdftotext</code> が見つからない）</td></tr>
+<tr><td data-label="項目">Claude Code</td><td data-label="初期化の前">2.1.341</td><td data-label="いま">2.1.345</td></tr>
+<tr><td data-label="項目">Google Chrome</td><td data-label="初期化の前">158.0.8127.108</td><td data-label="いま">159.0.8154.59</td></tr>
+<tr><td data-label="項目">秀丸エディタ</td><td data-label="初期化の前">9.55</td><td data-label="いま">9.60</td></tr>
+</tbody>
+</table>
+<h3 id="sec8-3"><span class="ntag">8.3</span> 手順ごとの確認の結果</h3>
+<p>判定は、「確認済み」「差異あり」「未確認」の三つで書く。「未確認」は、この調べ方では確かめられなかったもので、できていない、という意味ではない。</p>
+<table class="cards">
+<caption>表 7 : 手順ごとの確認の結果</caption>
+<thead><tr><th>手順</th><th>確かめたこと</th><th>結果</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td data-label="手順">12 ・ 16 ・ 39</td><td data-label="確かめたこと">保存されている Wi-Fi の情報（ <code>netsh wlan show profiles</code> ）</td><td data-label="結果">「 User profiles 」の下に 1 件。グループポリシーのものは、 0 件である。この 1 件が、初期化のあとにつないだものだけかは、名前を見て、自分で確かめる。</td><td data-label="判定">未確認</td></tr>
+<tr><td data-label="手順">19 から 21</td><td data-label="確かめたこと">アカウントの種類</td><td data-label="結果">ローカルアカウントである。 Microsoft アカウントではない。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">20 （ Windows Backup の固定）</td><td data-label="確かめたこと">レジストリ <code>AllowSyncMySettings</code> の <code>value</code></td><td data-label="結果"><code>0x1</code> である。固定する値（ <code>0x0</code> ）にはなっていない。「設定」の画面で、項目がオフかどうかは、見ていない。</td><td data-label="判定"><strong>差異あり</strong></td></tr>
+<tr><td data-label="手順">22 ・ 23</td><td data-label="確かめたこと">暗号化の状態（ <code>manage-bde -status C:</code> ）</td><td data-label="結果">管理者の権限がないため、「アクセスが拒否された」旨のエラーになった。状態は、取得できていない。</td><td data-label="判定">未確認</td></tr>
+<tr><td data-label="手順">24</td><td data-label="確かめたこと">Windows Update</td><td data-label="結果">2026-12-11 付けの更新プログラムが 4 件（ <code>KB5137299</code> など）入っていて、再起動の待ちはない。「更新プログラムのチェック」で、何も出なくなったかは、見ていない。</td><td data-label="判定">確認済み（一部）</td></tr>
+<tr><td data-label="手順">25</td><td data-label="確かめたこと">winget が動く</td><td data-label="結果">v1.30.320 と表示された。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">27</td><td data-label="確かめたこと">取り込みで入ったもの</td><td data-label="結果">第 7 章の一覧 28 件のうち、 27 件が <code>winget list</code> に出る。出ないのは <code>oschwartz10612.Poppler</code> の 1 件である。入らなかった理由は、未確認である。</td><td data-label="判定"><strong>差異あり</strong></td></tr>
+<tr><td data-label="手順">28</td><td data-label="確かめたこと"><code>git</code> ・ <code>node</code> ・ <code>pdftotext</code></td><td data-label="結果">Git 2.56.1 と Node.js 24.22.3 は動く。 <code>pdftotext</code> は、見つからない（ Poppler が無いため）。</td><td data-label="判定"><strong>差異あり</strong></td></tr>
+<tr><td data-label="手順">29 から 31</td><td data-label="確かめたこと">Python が一つで、 pip がその下にある</td><td data-label="結果"><code>python</code> も <code>py</code> も 3.14.10 で、同じ場所を指す。 <code>py --list-paths</code> は、その一つだけを表示する。 pip 26.3.1 も、同じ Python の下にある。 Python Install Manager と Microsoft Store 版は、入っていない。 <code>python3</code> は、 <code>WindowsApps</code> の別名のままで、使わない。 winget の一覧では、 Python Launcher が 3.15.2 と出るが、 <code>py</code> の動作に問題は見えない。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">32</td><td data-label="確かめたこと"><code>~/.claude</code> の復元</td><td data-label="結果"><code>scripts/requirements.txt</code> と、 <code>skills</code> ・ <code>commands</code> ・ <code>projects</code> がある。 <code>settings.json</code> ・ <code>settings.local.json</code> ・ <code>~/.claude.json</code> も、ある。中身までは、見ていない。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">33</td><td data-label="確かめたこと">ライブラリ</td><td data-label="結果">手順 33 の一覧の 9 件（ beautifulsoup4 ・ feedparser ・ Pillow ・ Markdown ・ openpyxl ・ pypdf ・ requests ・ numpy ・ youtube-transcript-api ）は、すべて入っている。 pip 以外の 18 件は、すべて <code>--user</code> の一覧に出る。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">34</td><td data-label="確かめたこと">markitdown</td><td data-label="結果">入っていない。任意の手順である。</td><td data-label="判定">未実施（任意）</td></tr>
+<tr><td data-label="手順">35</td><td data-label="確かめたこと">手で入れるもの</td><td data-label="結果">Claude Code 2.1.345 （ <code>$HOME\.local\bin</code> 、 PATH にある）、 Google Chrome 、秀丸エディタ 9.60 、 AMD Radeon Software は、入っている。 HP の付属品は、 Support Assistant ・ Audio Center ・ QuickDrop ・ PC Privacy Settings ・ Smart などが入っている。 Microsoft 365 は、 Word の標準の場所に実行ファイルがなく、 <code>winget list</code> にも出ない。入っていないと見られる（ Store 版などは、見ていない）。</td><td data-label="判定">確認済み（ Microsoft 365 を除く）</td></tr>
+<tr><td data-label="手順">36</td><td data-label="確かめたこと">Git の設定と鍵</td><td data-label="結果"><code>user.name</code> と <code>user.email</code> が設定されている。 <code>.ssh</code> に、鍵のファイルがある。 GitHub への認証は、試していない。</td><td data-label="判定">確認済み（一部）</td></tr>
+<tr><td data-label="手順">37</td><td data-label="確かめたこと">リポジトリ</td><td data-label="結果"><code>Documents\GitHub</code> に 5 個ある。どれも <code>main</code> で、ローカルにある <code>origin/main</code> の記録と差がなく、未コミットの変更もない。 <code>git fetch</code> は、実行していない。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">38</td><td data-label="確かめたこと">PC 名</td><td data-label="結果">LAPTOP-IPKV1ESA である。以前の LAPTOP-CKV2UMCN には、戻していない。任意の手順である。</td><td data-label="判定">未実施（任意）</td></tr>
+<tr><td data-label="手順">5 ・ 32</td><td data-label="確かめたこと">Documents と Desktop 、 OneDrive の場所</td><td data-label="結果">Documents と Desktop は、引き続き OneDrive の外にある。 OneDrive は、ホーム直下の <code>OneDrive</code> にあり、中身が並んでいる。</td><td data-label="判定">確認済み</td></tr>
+</tbody>
+</table>
+<h3 id="sec8-4"><span class="ntag">8.4</span> 残っている作業</h3>
+<p>次の 6 件が、確かめた結果として残っている。 1 から 4 は、状態を確定するために要る。 5 と 6 は、使うなら行う。</p>
+<ol>
+<li><strong>Poppler を入れる。</strong>一覧の 28 件のうち、この 1 件だけが入っていない。入れたあと、 PowerShell を開き直して確かめる。
+<pre class="term"><code>winget install --id oschwartz10612.Poppler --exact
+pdftotext -v</code></pre>
+</li>
+<li><strong>暗号化の状態を確かめる。</strong>管理者の PowerShell で、手順 22 のコマンドを実行する。「完全に暗号化解除」と出れば、手順 23 は要らない。</li>
+<li><strong>Windows Backup を固定するか決める。</strong>レジストリの値は <code>0x1</code> である。固定するなら、手順 20 の 2 を行う。画面でオフにするだけで足りるなら、画面の状態を確かめる。</li>
+<li><strong>Wi-Fi の 1 件を確かめる。</strong>手順 39 のとおり、 <code>netsh wlan show profiles</code> に出る名前が、初期化のあとにつないだものだけであることを、自分で見る。</li>
+<li><strong>Microsoft 365 を入れる。</strong>使うなら、サインインして入れる（手順 35 ）。</li>
+<li><strong>任意の手順を行うか決める。</strong> markitdown （手順 34 ）と、 PC 名を戻すこと（手順 38 ）である。</li>
+</ol>
 
 <div class="refs">
 <h2>参考文献・資料</h2>
