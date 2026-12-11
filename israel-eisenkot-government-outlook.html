@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>ネタニヤフ政権の終幕――アイゼンコット新政権で、何が変わり何が変わらないか</title>
+<style>
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">国際情勢の考察 ・ イスラエル</p>
+<h1>ネタニヤフ政権の終幕――<br>アイゼンコット新政権で、何が変わり何が変わらないか</h1>
+<p class="subtitle">The End of the Netanyahu Government: What Changes and What Does Not Under Eisenkot</p>
+<div class="lede">
+<p>2026 年 10 月 27 日のイスラエル総選挙は、どちらの陣営も過半数を得られなかった。それから 6 週間後の 12 月 10 日、元参謀総長のガディ・アイゼンコット氏が率いる少数与党の政権が、国会（クネセト）の信任投票を 58 対 50 で通り、ベンヤミン・ネタニヤフ氏は首相の座を降りた。</p>
+<p>この記事は、英国・ドイツ・フランスの報道から、新政権の方針を読み取る。そのうえで、ネタニヤフ政権と、それ以前との比較から、今後の政策変更の見通しを考える。</p>
+</div>
+<div class="meta">
+<p><strong>【方法と限界】</strong> 情報基準日は 2026 年 12 月 11 日である。 BBC とガーディアン（英）、ドイチェ・ヴェレ（独）、フランス 24 とル・モンド（仏）の報道を、ブラウザーで読んで整理した。米国のメディアは、依頼にもとづき調べていない。</p>
+<p>ただし、米国以外の報道が中立だとは限らない。ガーディアンの社説は、意見を明示した記事である。ル・モンドは有料記事が多く、見出しと要約だけを読んだ。ドイツの報道は、公共放送の DW だけで、原語の媒体（シュピーゲルなど）は確認できなかった。イスラエル国内の媒体とアラブ圏の媒体は、読んでいない。</p>
+<p>第 4 節の「ネタニヤフ以前」は、今回の取材ではなく、筆者がすでに知る歴史にもとづき、出典を確認していない。「見通し」は、すべて筆者の推論である。人名の表記は、日本語の報道で一般的な形に揃えた（依頼文の「ネタニエフ」は「ネタニヤフ」とした）。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">何が起きたのか――選挙から信任投票まで</a></li>
+<li><a href="#sec2">アイゼンコット政権の方針――報道から読み取れること</a></li>
+<li><a href="#sec3">ネタニヤフ政権との比較――変わるもの、変わらないもの</a></li>
+<li><a href="#sec4">ネタニヤフ政権になる前との比較</a></li>
+<li><a href="#sec5">今後の政策変更の見通し</a>
+<ol>
+<li><a href="#sec5-1">総選挙――どちらの陣営も過半数に届かなかった</a></li>
+<li><a href="#sec5-2">連立の組み方と信任投票</a></li>
+<li><a href="#sec5-3">ガザ・ヨルダン川西岸・パレスチナ</a></li>
+<li><a href="#sec5-4">イラン・レバノンと安全保障</a></li>
+<li><a href="#sec5-5">対外関係――米国・英国・フランス・ドイツ・ EU</a></li>
+<li><a href="#sec5-6">国内――司法・調査委員会・徴兵・アラブ系市民</a></li>
+<li><a href="#sec5-7">1996 年以前――ラビン政権の時代</a></li>
+<li><a href="#sec5-8">ネタニヤフ氏が政権を離れていた時期</a></li>
+<li><a href="#sec5-9">比較から言えること</a></li>
+<li><a href="#sec5-10">政権が持つかどうか――最大の不確実性</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+
+<h2 id="sec1"><span class="gtag">1</span> 何が起きたのか――選挙から信任投票まで</h2>
+<div class="note"><p>「選挙の結果としてネタニヤフ政権が終わった」という理解は、正確ではない。 10 月の総選挙は、決着をつけなかった。政権を倒したのは、選挙後の 6 週間にわたる連立交渉と、 12 月 10 日の信任投票である。</p></div>
+
+<h3 id="sec5-1"><span class="ntag">5.1</span> 総選挙――どちらの陣営も過半数に届かなかった</h3>
+<p>総選挙は 10 月 27 日に行われた。ガーディアンによれば、野党各党は、 120 議席のうち 67 議席を得た。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> アラブ系の 2 党（ラアムと共同リスト）は、過去最多の 19 議席を得ている。アラブ系市民の投票率が高かったためである。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></p>
+<p>ネタニヤフ氏のブロックは、 BBC によれば、過半数に 8 議席足りなかった。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 与党リクードは、それでも国会の最大政党である。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></p>
+<p>選挙のあと、ネタニヤフ氏は、根拠のない不正の主張で結果の信頼性を損なおうとした。さらに、イランへの攻撃を起こして戦時の指導者として留まろうとしたが、トランプ大統領と軍の司令官に止められた。暫定政権に、そうした重大な安全保障上の決定はできないという理由である。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> フランス 24 も、同氏が米国に追加の攻撃を働きかけて成功しなかったと伝える。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></p>
+
+<h3 id="sec5-2"><span class="ntag">5.2</span> 連立の組み方と信任投票</h3>
+<p>アイゼンコット氏の連立は、世俗派と超正統派、左派・中道・右派が混ざった、イスラエル史上もっとも多様な顔ぶれだと、 BBC は書く。 <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> 参加するのは、アイゼンコット氏の中道右派政党ヤシャル、右派のイスラエル我が家、左派の民主党、中道のイェシュ・アティドとベヤハド、超正統派の「トーラー・ユダヤ主義連合」（ UTJ ）である。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></p>
+<p>転機は、ネタニヤフ氏と長く組んできた UTJ が 12 月 9 日に連立協定を結んだことだった。これで、アラブ系政党の票に頼らない「ユダヤ人多数派」の政権が成り立つ形になった。 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 前の週には、右派のナフタリ・ベネット元首相が、アラブ系政党の支持に頼る政権には加わらないと表明して、離れている。 <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup></p>
+<p>12 月 10 日の信任投票は、賛成 58 、反対 50 、棄権 11 だった。賛成が反対を上回るため、 61 に届かなくても政権は成立し、アイゼンコット氏は、 66 歳で第 15 代の首相に就いた。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> ネタニヤフ氏は退席し、野党党首になった。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 同氏は、「思うよりずっと早く」政権を倒すと宣言している。 <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup></p>
+<div class="caution"><p>アラブ系政党の扱いは、報道で食い違っている。ガーディアンは、ラアム（統一アラブ・リスト）の 8 議員が賛成し、まもなく政権に加わる見通しだと書く。一方、 BBC は、アラブ系の 2 党はどちらも連立の一員ではないと書く。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup><sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup> 本稿は、確定した事実としては扱わない。</p></div>
+
+<table class="cards">
+<caption>表 1 : 総選挙から信任投票までの経過</caption>
+<thead><tr><th>時期</th><th>出来事</th></tr></thead>
+<tbody>
+<tr><td data-label="時期">10 月 27 日</td><td data-label="出来事">総選挙。どちらの陣営も過半数に届かない</td></tr>
+<tr><td data-label="時期">11 月下旬</td><td data-label="出来事">ネタニヤフ氏とアイゼンコット氏が会談したが、「実質的な違い」を埋められず、追加の協議は予定されなかった。ネタニヤフ氏は挙国一致内閣を求めたが、アイゼンコット氏が拒んだ <sup id="fnref-2-6"><a href="#ref-2">[2]</a></sup><sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup></td></tr>
+<tr><td data-label="時期">12 月上旬</td><td data-label="出来事">ベネット氏が、アラブ系政党に頼る政権への不参加を表明。アイゼンコット氏は「緊急政府」の編成を表明した <sup id="fnref-2-7"><a href="#ref-2">[2]</a></sup><sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup></td></tr>
+<tr><td data-label="時期">12 月 9 日</td><td data-label="出来事">UTJ と連立協定。司法の独立を弱める改革の主要部分を撤回する法案が成立し、信任投票が告示された <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup></td></tr>
+<tr><td data-label="時期">12 月 10 日</td><td data-label="出来事">信任投票（賛成 58 ・反対 50 ・棄権 11 ）。アイゼンコット氏が首相に就任 <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></td></tr>
+</tbody>
+</table>
+
+<h2 id="sec2"><span class="gtag">2</span> アイゼンコット政権の方針――報道から読み取れること</h2>
+<p>BBC は、新政権の約束を、現地の状況を大きく覆すものというより、地域の紛争への取り組み方を、外交を重んじる方向へ変えるものだと評する。 <sup id="fnref-3-4"><a href="#ref-3">[3]</a></sup> 以下、分野ごとに、報道を整理する。</p>
+
+<h3 id="sec5-3"><span class="ntag">5.3</span> ガザ・ヨルダン川西岸・パレスチナ</h3>
+<p><strong>ガザ</strong>では、トランプ大統領の 20 項目の和平計画を実施すると約束した。同時に、ハマスを軍事組織としても統治者としても壊滅させる、必要なら武力で、という方針を掲げる。 <sup id="fnref-3-5"><a href="#ref-3">[3]</a></sup><sup id="fnref-2-8"><a href="#ref-2">[2]</a></sup> ガーディアンは、停戦から 14 か月で 1,700 人を超えるパレスチナ人がイスラエルの攻撃で死亡し、援助物資の搬入制限が続くと書く。 <sup id="fnref-4-4"><a href="#ref-4">[4]</a></sup> 同紙の社説は、新政権が、ガザへの援助を増やすだろうと見る。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup></p>
+<p><strong>西岸</strong>では、入植者の暴力を「ユダヤ人によるテロ」と呼び、取り締まりを強める。 <sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup> 連立の政策枠組みは、無許可の入植拠点（アウトポスト）の拡大を抑えることも約束する。 <sup id="fnref-3-6"><a href="#ref-3">[3]</a></sup> 前政権が語った併合論と、パレスチナ自治政府（ PA ）の解体論は、消えた。代わりに、 PA の「深い変革と改革」と、その経済・財政の安定の維持が語られている。 <sup id="fnref-3-7"><a href="#ref-3">[3]</a></sup></p>
+<p>ただし、入植そのものは否定していない。連立の枠組みは、入植運動の「強化」を掲げる。 <sup id="fnref-4-5"><a href="#ref-4">[4]</a></sup> ル・モンドの見出しも、併合の目標を捨てる一方で、入植と占領は維持すると要約する。 <sup id="fnref-7-3"><a href="#ref-7">[7]</a></sup>BBC によれば、政権の綱領にパレスチナ国家への言及はない。 <sup id="fnref-3-8"><a href="#ref-3">[3]</a></sup> ガーディアンの社説は、アイゼンコット氏が 2 国家解決を支持せず、イスラエル軍の支配の継続を支持していると指摘する。ただし、西岸を二分する入植計画 E1 は、制裁を招くため阻止すると約束した、とも書く。 <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup></p>
+
+<h3 id="sec5-4"><span class="ntag">5.4</span> イラン・レバノンと安全保障</h3>
+<p>イランの核保有を阻止する方針は、そのまま続く。 <sup id="fnref-3-9"><a href="#ref-3">[3]</a></sup>DW は、アイゼンコット氏が、ガザ・レバノン・イランでの戦争の継続を支持していると書く。 <sup id="fnref-6-4"><a href="#ref-6">[6]</a></sup> したがって、軍事行動が減るとは限らない。</p>
+<p>変わるのは、軍事力の使い方についての考え方である。イスラエルの記者アンシェル・プフェッファー氏は、新政権が、終わりの見えない長い戦争より、戦争を決定的に終わらせる、従来の安全保障の原則に戻ると見る。 <sup id="fnref-3-10"><a href="#ref-3">[3]</a></sup> アイゼンコット氏の元部下は、同氏が武力を恐れないが、戦略的な目的を求める人物だと語っている。 <sup id="fnref-3-11"><a href="#ref-3">[3]</a></sup></p>
+
+<h3 id="sec5-5"><span class="ntag">5.5</span> 対外関係――米国・英国・フランス・ドイツ・ EU</h3>
+<p>アイゼンコット氏は、イスラエルの国際的な地位の回復と、アラブ近隣国との関係の改善、米国との戦略的同盟の強化を掲げる。 <sup id="fnref-3-12"><a href="#ref-3">[3]</a></sup> 米国の当局者は、 BBC に、外交方針の発表が「驚くほど強い」と語った。 <sup id="fnref-3-13"><a href="#ref-3">[3]</a></sup> ガーディアンによると、米国の世論と議会では、イラン戦争とパレスチナの占領をめぐって、イスラエルへの支持が大きく下がっている。 <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup></p>
+<table class="cards">
+<caption>表 2 : 新政権への各国・機関の反応</caption>
+<thead><tr><th>国・機関</th><th>反応</th></tr></thead>
+<tbody>
+<tr><td data-label="国・機関">米国</td><td data-label="反応">トランプ大統領は、アイゼンコット氏を「素晴らしい」首相になると評した。選挙戦では、ネタニヤフ氏を支持していた <sup id="fnref-2-9"><a href="#ref-2">[2]</a></sup><sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup></td></tr>
+<tr><td data-label="国・機関">英国</td><td data-label="反応">バーナム首相は、「変化の時」であり、英国とイスラエルの関係の「新しい段階」の始まりだと述べ、 2 国家解決の再活性化とガザの人道危機の終結に期待を示した <sup id="fnref-2-10"><a href="#ref-2">[2]</a></sup></td></tr>
+<tr><td data-label="国・機関">フランス</td><td data-label="反応">マクロン大統領は、両国関係に「新しい章」が開くことを望むと述べた <sup id="fnref-6-5"><a href="#ref-6">[6]</a></sup></td></tr>
+<tr><td data-label="国・機関">ドイツ</td><td data-label="反応">メルツ首相は、独イスラエル関係に「新しい明るい章」を書きたいと述べた <sup id="fnref-6-6"><a href="#ref-6">[6]</a></sup></td></tr>
+<tr><td data-label="国・機関">EU</td><td data-label="反応">コスタ欧州理事会議長は、 EU とイスラエルの関係と、地域の安全保障を話し合うことを楽しみにしていると述べた <sup id="fnref-6-7"><a href="#ref-6">[6]</a></sup></td></tr>
+<tr><td data-label="国・機関">パレスチナ自治政府</td><td data-label="反応">フセイン・シェイク副議長は、 2 国家解決にもとづく「勇者の平和」をつくれる「本物のパートナー」を望むと述べた <sup id="fnref-2-11"><a href="#ref-2">[2]</a></sup></td></tr>
+</tbody>
+</table>
+<p>ただし、欧州の側にも、手綱を緩めない動きがある。ガーディアンの社説は、英国政府が、入植地との金融・商取引を断つ制裁を、政権交代を理由に弱めてはならないと主張する。 <sup id="fnref-8-3"><a href="#ref-8">[8]</a></sup></p>
+
+<h3 id="sec5-6"><span class="ntag">5.6</span> 国内――司法・調査委員会・徴兵・アラブ系市民</h3>
+<p>国内では、変化がもっとも大きい。</p>
+<ul>
+<li><strong>10 月 7 日の調査委員会</strong> : 政府は、 2 週間以内に国家調査委員会を設け、 1 年以内の中間報告を見込む。対象は、攻撃に先立つ 10 年間の政治・軍事の判断で、アイゼンコット氏自身の参謀総長時代も含む。ネタニヤフ氏は、調査に強く抵抗してきた。 <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup><sup id="fnref-3-14"><a href="#ref-3">[3]</a></sup></li>
+<li><strong>司法と報道</strong> : ネタニヤフ政権下の、司法の独立と放送メディアに関わる改革が、撤回されつつある。 <sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup><sup id="fnref-4-6"><a href="#ref-4">[4]</a></sup></li>
+<li><strong>人事</strong> : 政府の人事での縁故主義を終わらせると約束した。 <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup></li>
+<li><strong>超正統派の徴兵免除</strong> : 終わらせると公約した。ただし、 UTJ の支持を得るために、譲歩の余地を残した。 <sup id="fnref-6-8"><a href="#ref-6">[6]</a></sup>BBC は、連立を分裂させかねない課題に挙げる。 <sup id="fnref-3-15"><a href="#ref-3">[3]</a></sup></li>
+<li><strong>アラブ系市民</strong> : 近ごろの「醜い攻撃」を非難し、「あなたへの攻撃は、ユダヤ的かつ民主的な国家としての私たちへの攻撃だ」と述べた。 <sup id="fnref-2-12"><a href="#ref-2">[2]</a></sup></li>
+</ul>
+<p>経済面では、フランス 24 が、国内総生産（ GDP ）の伸びは底堅いと伝えた。アイゼンコット氏は、外交的な孤立が経済の足かせになりうると警告している。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></p>
+
+<h2 id="sec3"><span class="gtag">3</span> ネタニヤフ政権との比較――変わるもの、変わらないもの</h2>
+<p>前政権は、ネタニヤフ氏が 2022 年末に組んだ政権で、極右政党を連立に迎えたことが特徴だった。 <sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup> 表 3 は、報道から、領域ごとの違いを整理した。「変化の度合い」は、筆者の判断である。</p>
+<table class="cards">
+<caption>表 3 : ネタニヤフ政権とアイゼンコット政権の比較</caption>
+<thead><tr><th>領域</th><th>ネタニヤフ政権</th><th>アイゼンコット政権の方針</th><th>変化の度合い</th></tr></thead>
+<tbody>
+<tr><td data-label="領域">西岸の併合</td><td data-label="ネタニヤフ政権">多くの閣僚が、併合を公然と唱えた <sup id="fnref-5-4"><a href="#ref-5">[5]</a></sup></td><td data-label="アイゼンコット政権の方針">併合の目標を外す <sup id="fnref-7-4"><a href="#ref-7">[7]</a></sup></td><td data-label="変化の度合い">大</td></tr>
+<tr><td data-label="領域">入植</td><td data-label="ネタニヤフ政権">入植地と無許可の拠点が、ともに急増した <sup id="fnref-3-16"><a href="#ref-3">[3]</a></sup></td><td data-label="アイゼンコット政権の方針">国が認めた入植は維持・強化し、無許可の拠点は抑える <sup id="fnref-3-17"><a href="#ref-3">[3]</a></sup><sup id="fnref-4-7"><a href="#ref-4">[4]</a></sup></td><td data-label="変化の度合い">中</td></tr>
+<tr><td data-label="領域">入植者の暴力</td><td data-label="ネタニヤフ政権">暴力が続いた。極右の閣僚が、政権を支えていた <sup id="fnref-8-4"><a href="#ref-8">[8]</a></sup><sup id="fnref-3-18"><a href="#ref-3">[3]</a></sup></td><td data-label="アイゼンコット政権の方針">「ユダヤ人によるテロ」として取り締まる <sup id="fnref-6-9"><a href="#ref-6">[6]</a></sup></td><td data-label="変化の度合い">大</td></tr>
+<tr><td data-label="領域">パレスチナ自治政府</td><td data-label="ネタニヤフ政権">解体を求める声があった <sup id="fnref-3-19"><a href="#ref-3">[3]</a></sup></td><td data-label="アイゼンコット政権の方針">改革と財政の安定を図る <sup id="fnref-3-20"><a href="#ref-3">[3]</a></sup></td><td data-label="変化の度合い">大</td></tr>
+<tr><td data-label="領域">パレスチナ国家</td><td data-label="ネタニヤフ政権">強く反対した <sup id="fnref-5-5"><a href="#ref-5">[5]</a></sup></td><td data-label="アイゼンコット政権の方針">綱領に言及なし。支持もしない <sup id="fnref-3-21"><a href="#ref-3">[3]</a></sup><sup id="fnref-8-5"><a href="#ref-8">[8]</a></sup></td><td data-label="変化の度合い">小</td></tr>
+<tr><td data-label="領域">ガザ</td><td data-label="ネタニヤフ政権">多正面の戦争を主導し、ガザは廃墟になった <sup id="fnref-5-6"><a href="#ref-5">[5]</a></sup></td><td data-label="アイゼンコット政権の方針">ハマスの壊滅は同じだが、米国の計画の実施を前面に出す <sup id="fnref-2-13"><a href="#ref-2">[2]</a></sup></td><td data-label="変化の度合い">中</td></tr>
+<tr><td data-label="領域">イラン</td><td data-label="ネタニヤフ政権">地域の秩序を作り直す闘いと位置づけ、追加の攻撃を米国に働きかけた <sup id="fnref-5-7"><a href="#ref-5">[5]</a></sup></td><td data-label="アイゼンコット政権の方針">核保有の阻止は継続。攻撃には戦略的な目的を求める <sup id="fnref-3-22"><a href="#ref-3">[3]</a></sup></td><td data-label="変化の度合い">小〜中</td></tr>
+<tr><td data-label="領域">司法・報道</td><td data-label="ネタニヤフ政権">司法の独立を弱める改革を進めた <sup id="fnref-5-8"><a href="#ref-5">[5]</a></sup></td><td data-label="アイゼンコット政権の方針">撤回 <sup id="fnref-4-8"><a href="#ref-4">[4]</a></sup></td><td data-label="変化の度合い">大</td></tr>
+<tr><td data-label="領域">10 月 7 日の調査</td><td data-label="ネタニヤフ政権">抵抗し続けた <sup id="fnref-1-8"><a href="#ref-1">[1]</a></sup></td><td data-label="アイゼンコット政権の方針">2 週間以内に設置 <sup id="fnref-1-9"><a href="#ref-1">[1]</a></sup></td><td data-label="変化の度合い">大</td></tr>
+<tr><td data-label="領域">アラブ系政党</td><td data-label="ネタニヤフ政権">「テロ支持者」と攻撃した <sup id="fnref-6-10"><a href="#ref-6">[6]</a></sup></td><td data-label="アイゼンコット政権の方針">閣外の協力。参加の可能性もある <sup id="fnref-1-10"><a href="#ref-1">[1]</a></sup></td><td data-label="変化の度合い">大</td></tr>
+<tr><td data-label="領域">米欧との関係</td><td data-label="ネタニヤフ政権">過去数年で最低の水準に落ちた <sup id="fnref-3-23"><a href="#ref-3">[3]</a></sup></td><td data-label="アイゼンコット政権の方針">米国との同盟を強め、欧州にも歩み寄る <sup id="fnref-3-24"><a href="#ref-3">[3]</a></sup></td><td data-label="変化の度合い">中〜大</td></tr>
+</tbody>
+</table>
+<p>表の見方は、はっきりしている。大きく変わるのは、西岸の併合論、司法、調査委員会、アラブ系市民への態度など、政権の「作法」と「制度」にかかわる領域である。変わらないのは、ハマスの壊滅、イランの核の阻止、パレスチナ国家への消極性という、安全保障と最終目標にかかわる領域である。</p>
+
+<h2 id="sec4"><span class="gtag">4</span> ネタニヤフ政権になる前との比較</h2>
+<div class="note"><p>この節は、報道ではなく、筆者が知る歴史の概要にもとづく（出典未確認）。比較の目的は、アイゼンコット政権を、歴史の中のどこに置けるかを考えることにある。</p></div>
+
+<h3 id="sec5-7"><span class="ntag">5.7</span>1996 年以前――ラビン政権の時代</h3>
+<p>ネタニヤフ氏の最初の首相就任（ 1996 年）より前、 1990 年代前半のラビン政権は、 1993 年のオスロ合意で、パレスチナ解放機構（ PLO ）と相互承認を結び、パレスチナ自治政府が生まれた。 1994 年には、ヨルダンと平和条約を結んでいる。フランス 24 は、ネタニヤフ氏が、 2 国家解決を最終的な目標としたこの和平プロセスに反対し、葬ることに手を貸したと書く。 <sup id="fnref-5-9"><a href="#ref-5">[5]</a></sup></p>
+<p>ラビン政権は、少数与党として、アラブ系政党の議会での支持に頼る場面があった。この点は、アラブ系政党の票に頼るアイゼンコット政権と似ている。ただし、目標は同じではない。ラビン政権が、パレスチナ側との交渉に踏み出したのに対し、アイゼンコット政権の綱領には、パレスチナ国家の記述がない。 <sup id="fnref-3-25"><a href="#ref-3">[3]</a></sup></p>
+
+<h3 id="sec5-8"><span class="ntag">5.8</span> ネタニヤフ氏が政権を離れていた時期</h3>
+<p>ネタニヤフ氏は、 1999 年と 2021 年に政権を失っている。 <sup id="fnref-1-11"><a href="#ref-1">[1]</a></sup>1999 年に政界を離れたあと、イスラエルは、 2000 年にレバノン南部から撤退し、 2005 年にはガザから入植地と軍を引き揚げた。いずれも、ネタニヤフ氏以外の首相の下の決定である。</p>
+<p>より近い前例は、 2021 年の政権交代である。幅広い連立が成立し、アイゼンコット氏と同じように、変化を約束したが、 1 年しか続かなかった。ネタニヤフ氏は、かつて主流から排除されていた極右政党との提携で、政権に戻っている。 <sup id="fnref-1-12"><a href="#ref-1">[1]</a></sup> 今回の政権が、同じ道をたどるかどうかが、最大の問いである。</p>
+
+<table class="cards">
+<caption>表 4 : 三つの時期の比較</caption>
+<thead><tr><th>項目</th><th>ネタニヤフ以前（〜 1996 年）</th><th>ネタニヤフ期（ 1996 〜 99 年・ 2009 〜 21 年・ 2022 〜 26 年）</th><th>アイゼンコット政権</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">和平の目標</td><td data-label="ネタニヤフ以前（〜 1996 年）">相互承認と、 2 国家解決を最終目標とする交渉</td><td data-label="ネタニヤフ期（ 1996 〜 99 年・ 2009 〜 21 年・ 2022 〜 26 年）">パレスチナ国家に強く反対し、和平プロセスの終結に手を貸した <sup id="fnref-5-10"><a href="#ref-5">[5]</a></sup></td><td data-label="アイゼンコット政権">国家に言及せず、占領と入植を維持する <sup id="fnref-3-26"><a href="#ref-3">[3]</a></sup><sup id="fnref-7-5"><a href="#ref-7">[7]</a></sup></td></tr>
+<tr><td data-label="項目">政権の基盤</td><td data-label="ネタニヤフ以前（〜 1996 年）">労働党が中心。アラブ系政党の外からの支持に頼る場面があった</td><td data-label="ネタニヤフ期（ 1996 〜 99 年・ 2009 〜 21 年・ 2022 〜 26 年）">右派と宗教政党。 2022 年からは極右とも組んだ <sup id="fnref-1-13"><a href="#ref-1">[1]</a></sup></td><td data-label="アイゼンコット政権">世俗派と宗教派、左右の寄り合い。少数与党 <sup id="fnref-3-27"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="項目">司法</td><td data-label="ネタニヤフ以前（〜 1996 年）">最高裁の権限が強まった時期</td><td data-label="ネタニヤフ期（ 1996 〜 99 年・ 2009 〜 21 年・ 2022 〜 26 年）">司法の独立を弱める改革 <sup id="fnref-5-11"><a href="#ref-5">[5]</a></sup></td><td data-label="アイゼンコット政権">改革の撤回 <sup id="fnref-4-9"><a href="#ref-4">[4]</a></sup></td></tr>
+<tr><td data-label="項目">米欧との関係</td><td data-label="ネタニヤフ以前（〜 1996 年）">米国の仲介による和平交渉</td><td data-label="ネタニヤフ期（ 1996 〜 99 年・ 2009 〜 21 年・ 2022 〜 26 年）">過去数年で最悪に <sup id="fnref-3-28"><a href="#ref-3">[3]</a></sup></td><td data-label="アイゼンコット政権">回復を掲げる <sup id="fnref-3-29"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="項目">安全保障の考え方</td><td data-label="ネタニヤフ以前（〜 1996 年）">―</td><td data-label="ネタニヤフ期（ 1996 〜 99 年・ 2009 〜 21 年・ 2022 〜 26 年）">長期の多正面の戦争 <sup id="fnref-5-12"><a href="#ref-5">[5]</a></sup></td><td data-label="アイゼンコット政権">決定的な終結を重んじ、外交を重ねる <sup id="fnref-3-30"><a href="#ref-3">[3]</a></sup></td></tr>
+</tbody>
+</table>
+
+<h3 id="sec5-9"><span class="ntag">5.9</span> 比較から言えること</h3>
+<p>アイゼンコット政権は、ラビン政権のような和平政権ではない。むしろ、ネタニヤフ氏が壊した制度と外交の作法を修復する、管理型の政権に見える。ガーディアンの社説は、イスラエルがネタニヤフ氏の時代の終わりに近づいているが、「ネタニヤフ主義」の時代が終わるかどうかは、別の問いだと書く。 <sup id="fnref-8-6"><a href="#ref-8">[8]</a></sup></p>
+
+<h2 id="sec5"><span class="gtag">5</span> 今後の政策変更の見通し</h2>
+<p>ここまでの報道から、筆者の推論として、見通しを整理する。「見込み」は、実行される確度ではなく、新政権の約束と連立の構造から見た、変わりやすさの目安である。</p>
+<table class="cards">
+<caption>表 5 : 政策別の見通し（筆者の推論）</caption>
+<thead><tr><th>政策</th><th>見込み</th><th>根拠と留意点</th></tr></thead>
+<tbody>
+<tr><td data-label="政策">司法・放送の改革の撤回</td><td data-label="見込み">高</td><td data-label="根拠と留意点">就任前に、すでに法案が成立した <sup id="fnref-4-10"><a href="#ref-4">[4]</a></sup></td></tr>
+<tr><td data-label="政策">10 月 7 日の調査委員会</td><td data-label="見込み">高</td><td data-label="根拠と留意点">連立の内外で支持が広い。「 2 週間以内」の設置が、最初の試金石になる <sup id="fnref-1-14"><a href="#ref-1">[1]</a></sup><sup id="fnref-3-31"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="政策">入植者の暴力の取り締まり</td><td data-label="見込み">高</td><td data-label="根拠と留意点">連立の政策枠組みに明記された。極右の閣僚が政権を去った <sup id="fnref-3-32"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="政策">併合論の棚上げ・ PA の維持</td><td data-label="見込み">高</td><td data-label="根拠と留意点">綱領から併合論が消え、 PA の経済的な安定を維持すると明記された <sup id="fnref-3-33"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="政策">欧米との関係の修復</td><td data-label="見込み">高</td><td data-label="根拠と留意点">各国首脳の祝意が集まった。ただし、英国の入植地制裁は、別の問題として残る <sup id="fnref-2-14"><a href="#ref-2">[2]</a></sup><sup id="fnref-8-7"><a href="#ref-8">[8]</a></sup></td></tr>
+<tr><td data-label="政策">ガザへの援助の増加</td><td data-label="見込み">中</td><td data-label="根拠と留意点">社説は増えると見るが、ハマスの壊滅という目標と、軍事行動の継続が制約になる <sup id="fnref-8-8"><a href="#ref-8">[8]</a></sup><sup id="fnref-3-34"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="政策">超正統派の徴兵免除の廃止</td><td data-label="見込み">中〜低</td><td data-label="根拠と留意点">公約はあるが、 UTJ への譲歩の余地も残した。連立の亀裂になりうる <sup id="fnref-6-11"><a href="#ref-6">[6]</a></sup><sup id="fnref-3-35"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="政策">E1 入植計画の阻止</td><td data-label="見込み">中</td><td data-label="根拠と留意点">社説によれば約束済み。国が認める入植の「強化」とどう両立させるかは未知数 <sup id="fnref-8-9"><a href="#ref-8">[8]</a></sup><sup id="fnref-4-11"><a href="#ref-4">[4]</a></sup></td></tr>
+<tr><td data-label="政策">パレスチナ国家の承認・交渉の再開</td><td data-label="見込み">低</td><td data-label="根拠と留意点">綱領に記述がない。社説も、 2 国家解決を支持していないと指摘する <sup id="fnref-3-36"><a href="#ref-3">[3]</a></sup><sup id="fnref-8-10"><a href="#ref-8">[8]</a></sup></td></tr>
+<tr><td data-label="政策">占領と入植の縮小</td><td data-label="見込み">低</td><td data-label="根拠と留意点">「入植の強化」が、枠組みに書かれている <sup id="fnref-4-12"><a href="#ref-4">[4]</a></sup><sup id="fnref-7-6"><a href="#ref-7">[7]</a></sup></td></tr>
+<tr><td data-label="政策">ハマス・イランへの強硬姿勢</td><td data-label="見込み">低（変わりにくい）</td><td data-label="根拠と留意点">ハマスの壊滅とイランの核の阻止が、公約の柱である <sup id="fnref-3-37"><a href="#ref-3">[3]</a></sup><sup id="fnref-6-12"><a href="#ref-6">[6]</a></sup></td></tr>
+</tbody>
+</table>
+
+<h3 id="sec5-10"><span class="ntag">5.10</span> 政権が持つかどうか――最大の不確実性</h3>
+<p>見通しの前提は、政権が続くことである。続くかどうかは、確かではない。</p>
+<ul>
+<li><strong>議席の算術</strong> : 与党の連立は 54 議席で、ネタニヤフ氏の中核は 46 議席である。 <sup id="fnref-4-13"><a href="#ref-4">[4]</a></sup> ネタニヤフ氏のブロックは、過半数に 8 議席足りない。内閣不信任には、後任の首相を 61 議員で支持する必要があり、近いうちの成立は難しいという見方が、 BBC に出ている。 <sup id="fnref-3-38"><a href="#ref-3">[3]</a></sup></li>
+<li><strong>予算</strong> : 来年初めの年次予算が成立しなければ、政権は自動的に崩壊する。 <sup id="fnref-3-39"><a href="#ref-3">[3]</a></sup></li>
+<li><strong>ネタニヤフ氏の存在</strong> : 政権が倒れればネタニヤフ氏が戻る、という認識が、連立を結びつけるという見方がある。一方、同氏は、超正統派の議員を呼び戻そうとするだろうとも見られている。 <sup id="fnref-3-40"><a href="#ref-3">[3]</a></sup></li>
+<li><strong>軍事行動</strong> : ガザ・レバノン・西岸で新たな軍事行動があれば、アラブ系政党の支持が危うくなる。 <sup id="fnref-3-41"><a href="#ref-3">[3]</a></sup></li>
+<li><strong>ネタニヤフ氏の裁判</strong> : ガーディアンによれば、裁判官が検察に、一部の起訴の取り下げか和解を促した。司法長官はまだ応じていない。有罪になれば、政界から排除されうる。 <sup id="fnref-1-15"><a href="#ref-1">[1]</a></sup></li>
+</ul>
+<div class="point"><p>変わるのは、まず国内の制度と、外交の作法である。ガザ・西岸・イランをめぐる安全保障の目標は、大きくは変わらない。新政権が少数与党であるため、約束の多くが、連立の亀裂を避けられる範囲に限られる可能性が高い。</p></div>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> <sup><a href="#fnref-1-8">h</a></sup> <sup><a href="#fnref-1-9">i</a></sup> <sup><a href="#fnref-1-10">j</a></sup> <sup><a href="#fnref-1-11">k</a></sup> <sup><a href="#fnref-1-12">l</a></sup> <sup><a href="#fnref-1-13">m</a></sup> <sup><a href="#fnref-1-14">n</a></sup> <sup><a href="#fnref-1-15">o</a></sup> Graham-Harrison, Emma. "Gadi Eisenkot sworn in as Israeli PM, ousting Benjamin Netanyahu." <em>The Guardian</em>, 2026-12-10. 閲覧 2026 年 12 月 11 日。 <a href="https://www.theguardian.com/world/2026/dec/10/gadi-eisenkot-sworn-in-as-israel-pm-ousting-benjamin-netanyahu">ガーディアンの記事（就任）</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <sup><a href="#fnref-2-5">e</a></sup> <sup><a href="#fnref-2-6">f</a></sup> <sup><a href="#fnref-2-7">g</a></sup> <sup><a href="#fnref-2-8">h</a></sup> <sup><a href="#fnref-2-9">i</a></sup> <sup><a href="#fnref-2-10">j</a></sup> <sup><a href="#fnref-2-11">k</a></sup> <sup><a href="#fnref-2-12">l</a></sup> <sup><a href="#fnref-2-13">m</a></sup> <sup><a href="#fnref-2-14">n</a></sup> Khalil, Hafsa. "Netanyahu ousted as Israel's PM after Gadi Eisenkot wins confidence vote." <em>BBC News</em>. 閲覧 2026 年 12 月 11 日。 <a href="https://www.bbc.com/news/articles/cvj6lg1nk2p2o">BBC News の記事（信任投票）</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> <sup><a href="#fnref-3-4">d</a></sup> <sup><a href="#fnref-3-5">e</a></sup> <sup><a href="#fnref-3-6">f</a></sup> <sup><a href="#fnref-3-7">g</a></sup> <sup><a href="#fnref-3-8">h</a></sup> <sup><a href="#fnref-3-9">i</a></sup> <sup><a href="#fnref-3-10">j</a></sup> <sup><a href="#fnref-3-11">k</a></sup> <sup><a href="#fnref-3-12">l</a></sup> <sup><a href="#fnref-3-13">m</a></sup> <sup><a href="#fnref-3-14">n</a></sup> <sup><a href="#fnref-3-15">o</a></sup> <sup><a href="#fnref-3-16">p</a></sup> <sup><a href="#fnref-3-17">q</a></sup> <sup><a href="#fnref-3-18">r</a></sup> <sup><a href="#fnref-3-19">s</a></sup> <sup><a href="#fnref-3-20">t</a></sup> <sup><a href="#fnref-3-21">u</a></sup> <sup><a href="#fnref-3-22">v</a></sup> <sup><a href="#fnref-3-23">w</a></sup> <sup><a href="#fnref-3-24">x</a></sup> <sup><a href="#fnref-3-25">y</a></sup> <sup><a href="#fnref-3-26">z</a></sup> <sup><a href="#fnref-3-27">{</a></sup> <sup><a href="#fnref-3-28">|</a></sup> <sup><a href="#fnref-3-29">}</a></sup> <sup><a href="#fnref-3-30">~</a></sup> <sup><a href="#fnref-3-31"></a></sup> <sup><a href="#fnref-3-32"></a></sup> <sup><a href="#fnref-3-33"></a></sup> <sup><a href="#fnref-3-34"></a></sup> <sup><a href="#fnref-3-35"></a></sup> <sup><a href="#fnref-3-36"></a></sup> <sup><a href="#fnref-3-37"></a></sup> <sup><a href="#fnref-3-38"></a></sup> <sup><a href="#fnref-3-39"></a></sup> <sup><a href="#fnref-3-40"></a></sup> <sup><a href="#fnref-3-41"></a></sup> Williamson, Lucy. "Gadi Eisenkot is Israel's new PM – how could it change the country?" <em>BBC News</em>. 閲覧 2026 年 12 月 11 日。 <a href="https://www.bbc.com/news/articles/cw1mdyp0z55po">BBC News の記事（変化の見通し）</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> <sup><a href="#fnref-4-3">c</a></sup> <sup><a href="#fnref-4-4">d</a></sup> <sup><a href="#fnref-4-5">e</a></sup> <sup><a href="#fnref-4-6">f</a></sup> <sup><a href="#fnref-4-7">g</a></sup> <sup><a href="#fnref-4-8">h</a></sup> <sup><a href="#fnref-4-9">i</a></sup> <sup><a href="#fnref-4-10">j</a></sup> <sup><a href="#fnref-4-11">k</a></sup> <sup><a href="#fnref-4-12">l</a></sup> <sup><a href="#fnref-4-13">m</a></sup> Graham-Harrison, Emma. "Knesset to vote on installing new Israeli government on Thursday." <em>The Guardian</em>, 2026-12-09. 閲覧 2026 年 12 月 11 日。 <a href="https://www.theguardian.com/world/2026/dec/09/knesset-vote-new-israel-government-gadi-eisenkot-netanyahu">ガーディアンの記事（信任投票の前日）</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> <sup><a href="#fnref-5-3">c</a></sup> <sup><a href="#fnref-5-4">d</a></sup> <sup><a href="#fnref-5-5">e</a></sup> <sup><a href="#fnref-5-6">f</a></sup> <sup><a href="#fnref-5-7">g</a></sup> <sup><a href="#fnref-5-8">h</a></sup> <sup><a href="#fnref-5-9">i</a></sup> <sup><a href="#fnref-5-10">j</a></sup> <sup><a href="#fnref-5-11">k</a></sup> <sup><a href="#fnref-5-12">l</a></sup> "Benjamin Netanyahu, Israel's longest serving prime minister, ousted by newcomer Eisenkot." <em>France 24</em>, 2026-12-10. 閲覧 2026 年 12 月 11 日。 <a href="https://www.france24.com/en/middle-east/20261210-benjamin-netanyahu-israel-s-longest-serving-prime-minister-ousted-by-newcomer">フランス 24 の記事（ネタニヤフ氏の来歴）</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> <sup><a href="#fnref-6-3">c</a></sup> <sup><a href="#fnref-6-4">d</a></sup> <sup><a href="#fnref-6-5">e</a></sup> <sup><a href="#fnref-6-6">f</a></sup> <sup><a href="#fnref-6-7">g</a></sup> <sup><a href="#fnref-6-8">h</a></sup> <sup><a href="#fnref-6-9">i</a></sup> <sup><a href="#fnref-6-10">j</a></sup> <sup><a href="#fnref-6-11">k</a></sup> <sup><a href="#fnref-6-12">l</a></sup> Ford, Matt. "Gadi Eisenkot becomes Israel's new prime minister, ousting Netanyahu." <em>Deutsche Welle</em>. 閲覧 2026 年 12 月 11 日。 <a href="https://www.dw.com/en/gadi-eisenkot-becomes-israels-new-prime-minister-ousting-netanyahu/a-80193422">ドイチェ・ヴェレの記事</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> <sup><a href="#fnref-7-3">c</a></sup> <sup><a href="#fnref-7-4">d</a></sup> <sup><a href="#fnref-7-5">e</a></sup> <sup><a href="#fnref-7-6">f</a></sup> "Israël." <em>Le Monde</em>, 2026-12-11 付けの一覧ページ。有料記事は、見出しと要約だけを読んだ。 閲覧 2026 年 12 月 11 日。 <a href="https://www.lemonde.fr/israel/">ル・モンドの一覧ページ</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> <sup><a href="#fnref-8-3">c</a></sup> <sup><a href="#fnref-8-4">d</a></sup> <sup><a href="#fnref-8-5">e</a></sup> <sup><a href="#fnref-8-6">f</a></sup> <sup><a href="#fnref-8-7">g</a></sup> <sup><a href="#fnref-8-8">h</a></sup> <sup><a href="#fnref-8-9">i</a></sup> <sup><a href="#fnref-8-10">j</a></sup> "The Guardian view on Gadi Eisenkot: ending Netanyahu's rule is only a start." Editorial, <em>The Guardian</em>, 2026-12-08. 閲覧 2026 年 12 月 11 日。 <a href="https://www.theguardian.com/commentisfree/2026/dec/08/the-guardian-view-on-gadi-eisenkot-ending-netanyahu-rule-is-only-a-start">ガーディアンの社説</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> Moody, Kate. "Israel's economy poised for post-Netanyahu era." <em>France 24</em>, 2026-12-10. 閲覧 2026 年 12 月 11 日。 <a href="https://www.france24.com/en/israel-s-economy-poised-for-post-netanyahu-era">フランス 24 の番組紹介（経済）</a></li>
+</ol>
+<p class="endnote">本稿は、 2026 年 12 月 11 日時点の報道にもとづく。状況は急に動いており、数字や人事は、その後の報道で変わりうる。見出しだけを読んだ記事（ル・モンド）の内容は、本文に踏み込んでいない。</p>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
