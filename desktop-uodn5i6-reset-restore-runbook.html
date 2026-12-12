@@ -235,7 +235,7 @@
 <h1>初期化から復元まで、上から順に実行する<br>―― DESKTOP-UODN5I6 の再セットアップ</h1>
 <p class="subtitle">A Step-by-Step Runbook for Resetting and Restoring DESKTOP-UODN5I6</p>
 <div class="lede"><p>この文書は、上から順に実行すれば、初期化した PC が、いまと同じ作業環境へ戻るように組んである。手順は 36 個。迷う箇所は、判断の分岐として、図に描いた。表や一覧は、手順の邪魔にならないよう、巻末の資料に下げた。初期化の前にいちばん大事なのは、退避である。あわせて、保存してある Wi-Fi の名前とパスワードは、初期化の前に、この PC から消す。いちばん落とし穴が多いのは、 Python を一つに絞る工程である。</p></div>
-<div class="meta"><p><strong>【取得の方法と確認の範囲】</strong> 棚卸しは、 MouseComputer Co.,Ltd. IStNXi-17FH045 の Microsoft Windows 11 Home （ビルド 26300 、 64 ビット）で、 2026-12-10 13:17 に、読み取りだけで取得した（レジストリ、 winget 、 Chocolatey 、 pip 、ストアアプリ）。設定・ライセンス・個人のデータ・ブラウザの拡張機能・手で置いただけのファイルは含まない。手順の根拠は、 2026-12-10 に、公式の資料と記事を読み直して確かめた（巻末の参考文献）。 Wi-Fi の情報を消す手順（手順 12 ・ 13 ・ 16 ・ 19 ・ 21 ・ 36 ）の根拠は、 2026-12-11 に、公式の資料を読み直して確かめた（参考文献 [10] から [14] ）。初期化のあとの実機では、まだ試していない。画面の文言やコマンドの結果が違うときは、その旨を各手順に書いた。</p></div>
+<div class="meta"><p><strong>【取得の方法と確認の範囲】</strong> 棚卸しは、 MouseComputer Co.,Ltd. IStNXi-17FH045 の Microsoft Windows 11 Home （ビルド 26300 、 64 ビット）で、 2026-12-10 13:17 に、読み取りだけで取得した（レジストリ、 winget 、 Chocolatey 、 pip 、ストアアプリ）。設定・ライセンス・個人のデータ・ブラウザの拡張機能・手で置いただけのファイルは含まない。手順の根拠は、 2026-12-10 に、公式の資料と記事を読み直して確かめた（巻末の参考文献）。 Wi-Fi の情報を消す手順（手順 12 ・ 13 ・ 16 ・ 19 ・ 21 ・ 36 ）の根拠は、 2026-12-11 に、公式の資料を読み直して確かめた（参考文献 [10] から [14] ）。 2026-12-12 に、初期化前のこの PC と、手順を照らし合わせた（読み取りだけ）。アプリ・ winget の一覧・ Python のライブラリは、 12 月 10 日の棚卸しから変わっておらず、 winget の 34 件の ID は、どれも引けた。このとき見つかった誤りと抜け（手順 5 ・ 6 ・ 7 ・ 10 ・ 11 ・ 29 ・ 32 など）は直した。初期化のあとの実機では、まだ試していない。画面の文言やコマンドの結果が違うときは、その旨を各手順に書いた。</p></div>
 <div class="must"><p><strong>初期化のあとは、この PC でこの文書を読めない。</strong>別の PC かスマホで、公開版を開けるようにしておく。 <a href="https://morihrkz.github.io/reading/desktop-uodn5i6-reset-restore-runbook.html">この文書の公開版（ GitHub Pages ）</a> 。 HTML ファイルそのものも、手順 1 で PC の外へ退避する。</p></div>
 <nav class="toc" aria-label="目次">
 <p class="toc-title">目次</p>
@@ -355,10 +355,16 @@ python $HOME/.claude/scripts/sync_dotclaude.py --apply</code></pre>
 </ol>
 <h3 id="sec2-2"><span class="ntag">2.2</span> ファイル・設定・アカウントを退避する</h3>
 <ol start="5">
-<li><strong>個人のファイルを退避する。</strong>ドキュメント・デスクトップ・ダウンロード・ピクチャなどのうち、 OneDrive の外にあるものを、複製する。 OneDrive の同期が、完了していることを確かめる。</li>
-<li><strong>Git のリポジトリに、残りを作らない。</strong>未コミットの変更と、未プッシュのコミットを、なくす。リポジトリごとに、次の二つを実行して、どちらも何も出なければ、よい。
-<pre class="term"><code>git status --short
-git log --oneline @{u}..</code></pre>
+<li><strong>個人のファイルを退避する。</strong>ドキュメント・デスクトップ・ダウンロード・ピクチャなどのうち、 OneDrive の外にあるものを、複製する。この PC では、ドキュメントもデスクトップも、 OneDrive の外にある（ 2026-12-12 に確認）。ホーム（ <code>%USERPROFILE%</code> ）の直下に自分で作ったフォルダも、忘れずに見る。 OneDrive の同期が、完了していることを確かめる。</li>
+<li><strong>Git のリポジトリに、残りを作らない。</strong>未コミットの変更と、未プッシュのコミットを、なくす。リポジトリごとに、次の三つを実行する。
+<pre class="term"><code>git status --short --ignored
+git log --branches --not --remotes --oneline
+git stash list</code></pre>
+<ul>
+<li>結果 : 2 番目と 3 番目は、何も出なければ、よい。 1 番目に <code>!!</code> で出るのは、 Git の管理外のファイルである。プッシュしても残らないので、要るものは、手順 7 と一緒に複製する。 <code>!!</code> 以外の行が出たら、コミットしてプッシュする。</li>
+<li>以前の版の <code>git log --oneline @{u}..</code> は、 PowerShell では構文エラーになるので、差し替えた。</li>
+<li>リポジトリは、 <code>Documents</code> の外にもあることがある。ホームの直下も見る。</li>
+</ul>
 </li>
 <li><strong>設定ファイルと鍵を退避する。</strong>次のものを、 PC の外へ複製する。
 <ul>
@@ -366,6 +372,7 @@ git log --oneline @{u}..</code></pre>
 <li>PowerShell のプロファイルと、 Windows Terminal の設定</li>
 <li>Obsidian の保管庫</li>
 <li>Claude Code の設定（ <code>~/.claude/settings.json</code> ）と、プロジェクトごとの記憶（ <code>~/.claude/projects</code> ）。手順 4 の同期の対象外である</li>
+<li>ホーム直下の <code>.claude.json</code> （ Claude Code の本体側の設定）、 <code>.npmrc</code> 、 <code>.config</code> フォルダ。あるものだけでよい</li>
 </ul>
 </li>
 <li><strong>サインインとライセンスを控える。</strong>初期化のあとのサインインで、詰まらないようにする。
@@ -384,19 +391,20 @@ git log --oneline @{u}..</code></pre>
 <li><strong>この棚卸しに載らないものを、確かめる。</strong>インストーラーを使わずに、フォルダごと置いたソフトは、レジストリにも winget にも出ない。次も、載っていない。
 <ul>
 <li>VS Code の拡張機能（ <code>code</code> コマンドが見つからず、取得できなかった）。使っているなら、設定の同期か、拡張機能の一覧を控える。</li>
-<li>Claude Code 本体。この棚卸しには、 Claude Code 自体が載っていない。入れ方を、手元で確かめて控える。</li>
+<li>Claude Code 本体。この棚卸しには、 Claude Code 自体が載っていない。この PC には、公式のネイティブ版が <code>%USERPROFILE%\.local\bin</code> に入っている（ 2026-12-12 に確認）。入れ直すコマンドは、手順 35 の表に書いた。</li>
+<li>アプリの中や、レジストリに持っている設定（秀丸エディタなど）。必要なら、各ソフトの書き出し機能で控える。</li>
 <li>ブラウザの拡張機能・ブックマーク・パスワード。ブラウザの同期で戻す。</li>
 </ul>
 </li>
 </ol>
 <h3 id="sec2-3"><span class="ntag">2.3</span> 出発の確認</h3>
-<div class="must"><p><strong>手順 1 から 10 のすべてに、印を付けてから、第 3 章へ進む。</strong>印のない手順が一つでもあれば、初期化しない。初期化は、あとから取り消せない。</p></div>
+<div class="must"><p><strong>手順 1 から 10 のすべてに、印を付けてから、第 3 章へ進む。</strong>印のない手順が一つでもあれば、初期化しない。初期化は、あとから取り消せない。手順 5 から 10 で OneDrive へ足したものがあるので、同期の完了を、もう一度確かめる。手順 12 で Wi-Fi を消すと、同期できなくなる。</p></div>
 
 <h2 id="sec3"><span class="gtag">3</span> 初期化する</h2>
 <p>Windows の「この PC をリセット」で、「すべて削除する」を選ぶ。公式の資料は、これを「 Windows を最初から入れ直す操作」とし、個人のファイルを残すか、すべて削除するかを、選ばせると述べる。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></p>
 <p>公式の資料には、「この PC をリセット」が、保存済みの Wi-Fi の名前とパスワードを消す、という明記は、見つからなかった。初期化のあとの PC へ、いまの Wi-Fi の情報を持ち越さないため、リセットの前に手順 12 で消し、リセットの直後に手順 16 で確かめる。</p>
 <ol start="11">
-<li><strong>電源を確かめる。</strong>ノート PC ではないが、 AC アダプターは、つないだままにする。途中で電源が落ちると、 Windows が壊れる。手順 8 の回復キーが、手元にあることも、もう一度確かめる。</li>
+<li><strong>電源を確かめる。</strong>この PC はノート PC である。 AC アダプターをつないだままにし、バッテリーだけで進めない。途中で電源が落ちると、 Windows が壊れるおそれがある。手順 8 の回復キーが、手元にあることも、もう一度確かめる。</li>
 <li><strong>保存してある Wi-Fi の情報を、この PC から消す。</strong>初期化の前に設定した Wi-Fi の名前（ SSID ）とパスワードを、初期化のあとの PC へ持ち越さないための手順である。リセットに任せず、先に自分で消し、消えたことを確かめる。管理者の PowerShell で、次を順に実行する。
 <pre class="term"><code>netsh wlan show profiles
 netsh wlan delete profile name=*
@@ -508,7 +516,8 @@ netsh wlan show profiles</code></pre>
 </li>
 <li><strong>残りの設定を済ませる。</strong>プライバシーの設定を選び、「あと少しで終了」の表示が消えるまで待つ。デスクトップが出れば、最初の設定は完了である。
 <ul>
-<li>ユーザー名は、半角の英数字にする。スペースと全角文字を避けると、プログラミングで扱いやすい。</li>
+<li>ユーザー名は、半角の英数字にする。スペースと全角文字を避けると、プログラミングで扱いやすい。いまと同じ名前にすると、ファイルの場所が変わらず、退避した設定を戻しやすい。</li>
+<li>方法 C では、ユーザーのフォルダ名（ <code>C:\Users\</code> の下）が、 Microsoft アカウントのメールアドレスから自動で付き、ローカルに切り替えても変わらない、とされる（一般に知られた挙動。この文書では未確認）。いまと違う名前になったら、手順 32 の <code>~/.claude/projects</code> のフォルダ名が合わなくなる。</li>
 <li>パスワードを忘れると、サインインできなくなる。秘密の質問は、三つ求められる。</li>
 </ul>
 <ul>
@@ -625,16 +634,18 @@ node --version</code></pre>
 </div>
 <ol start="29">
 <li><strong>Python Install Manager が入っていることを確かめる。</strong>手順 27 の取り込みで入る（ <code>Python.PythonInstallManager</code> ）。
-<pre class="term"><code>py --version</code></pre>
+<pre class="term"><code>py list</code></pre>
 <ul>
-<li>結果 : バージョンの表示か、ランタイムが無いことを知らせる案内が出る。どちらでも、 <code>py</code> が動いていれば、よい。</li>
+<li>結果 : 入っているランタイムの一覧が出る。まだ何も入っていないので、空か、無いことを知らせる表示になる（表示の文言は未確認）。</li>
+<li>打ってはいけないもの : 手順 30 の前に、 <code>py</code> 、 <code>py --version</code> 、 <code>python</code> を実行しない。ランタイムが一つもないと、どの起動コマンドでも、最新版が自動で入る。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> <code>list</code> は、起動ではないので、安全である。</li>
+<li>違うとき : 「 legacy py.exe 」と出たら、古いランチャーが残っている。「インストールされているアプリ」で「 Python Launcher 」を削除する。なお、いまの PC の <code>py</code> はこの古いランチャーなので、 <code>py list</code> は、初期化の前には使えない。</li>
 </ul>
 </li>
 <li><strong>Python 3.14 を、明示して入れる。</strong>
 <pre class="term"><code>py install 3.14</code></pre>
 <ul>
-<li>なぜ、この順序か : Python の公式文書は、ランタイムが一つも入っていない状態で <code>python</code> か <code>py</code> を最初に実行すると、最新の安定版が、自動で入ると述べる。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 2026-12-10 の最新版は 3.15.3 である。 3.14 を望むなら、 <code>python</code> や <code>py</code> を打つ前に、このコマンドを実行しなければならない。</li>
-<li>結果 : 確認の問い合わせのあと、 3.14 が入る。 PATH へ、 <code>%LocalAppData%\Python\bin</code> を足すか尋ねられたら、足す。公式文書は、これを任意とし、 <code>python3.14.exe</code> などの別名を使いたい人のためのものと述べる。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup></li>
+<li>なぜ、この順序か : Python の公式文書は、ランタイムが一つも入っていない状態で <code>python</code> か <code>py</code> を最初に実行すると、最新の安定版が、自動で入ると述べる。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 2026-12-10 の最新版は 3.15.3 である。 3.14 を望むなら、 <code>python</code> や <code>py</code> を打つ前に、このコマンドを実行しなければならない。</li>
+<li>結果 : 確認の問い合わせのあと、 3.14 が入る。 PATH へ、 <code>%LocalAppData%\Python\bin</code> を足すか尋ねられたら、足す。公式文書は、これを任意とし、 <code>python3.14.exe</code> などの別名を使いたい人のためのものと述べる。 <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup></li>
 <li>3.15 を使いたいなら : <code>py install 3.15</code> に読み替える。ただし、ライブラリの対応が、出たばかりの版では遅れている可能性がある（推測。未確認）。</li>
 </ul>
 </li>
@@ -644,7 +655,7 @@ python3 -c "import sys; print(sys.executable)"
 py -c "import sys; print(sys.executable)"</code></pre>
 <ul>
 <li>結果 : 三つとも、同じ場所（<code>…\Python\pythoncore-3.14-64\python.exe</code> ）を表示する。</li>
-<li>違うとき : 場所が違えば、 PowerShell を開き直してから、もう一度試す。 <code>python3</code> だけが通らなければ、 PATH に <code>%LocalAppData%\Python\bin</code> が入っているかを疑う。公式文書は、 <code>python3</code> を「 POSIX のコマンドを誤って打ったときの代用」と位置づけ、広く使うことは想定していない。 <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 通らなくても、 <code>python</code> が通れば、手順は進められる。</li>
+<li>違うとき : 場所が違えば、 PowerShell を開き直してから、もう一度試す。 <code>python3</code> だけが通らなければ、 PATH に <code>%LocalAppData%\Python\bin</code> が入っているかを疑う。公式文書は、 <code>python3</code> を「 POSIX のコマンドを誤って打ったときの代用」と位置づけ、広く使うことは想定していない。 <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> 通らなくても、 <code>python</code> が通れば、手順は進められる。</li>
 </ul>
 </li>
 </ol>
@@ -657,10 +668,11 @@ python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py --apply</code
 <ul>
 <li>結果 : 下見に、 <code>~/.claude</code> へのコピーが並ぶ。 <code>--apply</code> のあと、 <code>$HOME\.claude\scripts\requirements.txt</code> がある。</li>
 <li>違うとき : OneDrive のフォルダが、ホーム直下の <code>OneDrive</code> でなければ、 <code>--remote</code> でその場所を指定する。</li>
-<li>戻らないもの : <code>settings.json</code> と、手順 7 で退避したもの。手で戻す。</li>
+<li>戻らないもの : 手順 5 と 7 で退避したもの。次のように、手で戻す。個人のファイルと Obsidian の保管庫は、元の場所へ複製する。 <code>.gitconfig</code> と <code>.ssh</code> はホームの直下へ、 PowerShell のプロファイルと Windows Terminal の設定は元の場所へ戻す。 <code>settings.json</code> 、 <code>.claude.json</code> 、 <code>~/.claude/projects</code> は、 Claude Code を入れたあと（手順 35 ）、起動する前に戻す。</li>
+<li>リポジトリ : <code>git clone</code> で、元の場所へ取り直す。手順 6 で複製した管理外のファイルは、そのあとで戻す。</li>
 </ul>
 </li>
-<li><strong>Python のライブラリを入れる。</strong>ユーザー領域（ <code>--user</code> ）に入れる。公式文書は、 Python を更新すると、ランタイムに直接入れたパッケージが消えることがあると述べる。 <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> ユーザー領域は、ランタイムの外にあるので、この影響を受けにくいはずである（推測）。
+<li><strong>Python のライブラリを入れる。</strong>ユーザー領域（ <code>--user</code> ）に入れる。公式文書は、 Python を更新すると、ランタイムに直接入れたパッケージが消えることがあると述べる。 <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> ユーザー領域は、ランタイムの外にあるので、この影響を受けにくいはずである（推測）。
 <pre class="term"><code>python -m pip install --user -r $HOME\.claude\scripts\requirements.txt</code></pre>
 <ul>
 <li>結果 : bs4 ・ feedparser ・ Pillow ・ Markdown ・ openpyxl ・ pypdf ・ requests ・ numpy ・ youtube-transcript-api が入る。バージョンは、固定していない。</li>
@@ -690,7 +702,7 @@ python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py --apply</code
 <tr><td data-label="ソフト">Realtek と Intel のドライバー（ LAN ・オーディオ・カードリーダー・ Intel Management Engine ）</td><td data-label="入手元">Windows Update か、メーカーのサイト</td><td data-label="備考">Windows Update が入れることが多い（推測）。足りなければ、手順 9 で用意したものを使う</td></tr>
 <tr><td data-label="ソフト">Visual Studio の C++ ビルドツールと Windows SDK</td><td data-label="入手元">Visual Studio インストーラー</td><td data-label="備考">ライブラリのビルドが失敗したときだけ、足す</td></tr>
 <tr><td data-label="ソフト">古い Visual C++ 再頒布可能パッケージ（ 2008 ）</td><td data-label="入手元">Microsoft の配布ページ</td><td data-label="備考">古いソフトに要求されたときだけ、入れる</td></tr>
-<tr><td data-label="ソフト">Claude Code 本体</td><td data-label="入手元">公式の手順</td><td data-label="備考">この棚卸しには載っていない。手順 10 で控えた入れ方に従う</td></tr>
+<tr><td data-label="ソフト">Claude Code 本体</td><td data-label="入手元">公式のインストーラー（ネイティブ版）</td><td data-label="備考">PowerShell で <code>irm https://claude.ai/install.ps1 | iex</code> を実行し、開き直して <code>claude --version</code> で確かめる。見つからなければ、 <code>%USERPROFILE%\.local\bin</code> を PATH に足す <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup></td></tr>
 </tbody>
 </table>
 </li>
@@ -709,7 +721,7 @@ netsh wlan show profiles</code></pre>
 </ul>
 </li>
 </ol>
-<p>これで復元は終わりである。 Claude Code を使うなら、手順 10 で控えた入れ方で入れ直し、 <code>~/.claude</code> の設定を、手順 7 の退避から戻す。</p>
+<p>これで復元は終わりである。 Claude Code は、手順 35 で入れ直し、設定は手順 32 のとおりに戻す。 WebKit での表示確認のスクリプトを使うなら、 <code>check_layout_webkit.py --setup</code> を、もう一度実行する（仮想環境は、退避していない）。</p>
 
 <h2 id="sec6"><span class="gtag">6</span> 資料 : 初期化前の棚卸し</h2>
 <p>ここから先は、参照用の資料である。手順の途中では、読まなくてよい。 2026-12-10 に、初期化前の PC から取った、そのままの記録を載せる。「場所」の列は、ユーザー領域（ <code>--user</code> ）に入れたライブラリを示す。</p>
@@ -1220,7 +1232,7 @@ netsh wlan show profiles</code></pre>
 <div class="refs">
 <h2>参考文献・資料</h2>
 <ol>
-<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> Python Software Foundation. <em>Python Documentation: Using Python on Windows</em> （ Python 3.15.3 版）。 4 章の 4.1 節（ Python install manager ）。 2026-12-10 に閲覧。 <a href="https://docs.python.org/3/using/windows.html">docs.python.org</a></li>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> Python Software Foundation. <em>Python Documentation: Using Python on Windows</em> （ Python 3.15.3 版）。 4 章の 4.1 節（ Python install manager ）。 2026-12-10 と 2026-12-12 に閲覧。 <a href="https://docs.python.org/3/using/windows.html">docs.python.org</a></li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> Microsoft. <em>import command (winget)</em> 。 Microsoft Learn の元原稿（ 2025-07-07 付）を、 2026-12-10 に閲覧。 <a href="https://learn.microsoft.com/en-us/windows/package-manager/winget/import">Microsoft Learn</a></li>
 <li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> Microsoft サポート . <em>Recovery options in Windows</em> 。 2026-12-10 に閲覧。 <a href="https://support.microsoft.com/en-us/windows/recovery-options-in-windows-31ce2444-7de3-818c-d626-e3b5a3024da5">Microsoft サポート</a></li>
 <li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> <sup><a href="#fnref-4-3">c</a></sup> Reinforz Insight 編集部 . 「 Windows 11 のローカルアカウント、初期設定と切替の違い」（ 2025-04-02 公開、 2026-11-27 更新）。 2026-12-10 に閲覧。 <a href="https://reinforz.co.jp/bizmedia/77758/">Reinforz Insight</a></li>
@@ -1237,8 +1249,9 @@ netsh wlan show profiles</code></pre>
 <li id="ref-15"><a href="#fnref-15-1">^</a> Microsoft. <em>Windows settings backup and restore policy settings</em> 。 Microsoft Learn （ 2025-08-27 更新）。 2026-12-11 に閲覧。 <a href="https://learn.microsoft.com/en-us/windows/configuration/windows-backup/policy-settings">Microsoft Learn</a></li>
 <li id="ref-16">^ <sup><a href="#fnref-16-1">a</a></sup> <sup><a href="#fnref-16-2">b</a></sup> <sup><a href="#fnref-16-3">c</a></sup> Brink. <em>Enable or Disable Sync Apps and Preferences for Microsoft Accounts in Windows 11</em> 。 Windows 11 Forum （ 2024-03-03 投稿、 2026-11-02 更新）。利用者のフォーラムの手順で、 Microsoft の公式な案内ではない。 2026-12-11 に閲覧。 <a href="https://www.elevenforum.com/t/enable-or-disable-sync-apps-and-preferences-for-microsoft-accounts-in-windows-11.23144/">Windows 11 Forum</a></li>
 <li id="ref-17"><a href="#fnref-17-1">^</a> Miranda Leschke. <em>Windows settings backup becoming a new resilience baseline</em> 。 Windows IT Pro Blog （ 2026-07-06 公開、 2026-10-19 更新）。 2026-12-11 に閲覧。 <a href="https://techcommunity.microsoft.com/blog/Windows-ITPro-blog/windows-settings-backup-becoming-a-new-resilience-baseline/4530757">Windows IT Pro Blog</a></li>
+<li id="ref-18"><a href="#fnref-18-1">^</a> Anthropic. <em>Advanced setup</em> 。 Claude Code Docs 。 2026-12-12 に閲覧。 <a href="https://code.claude.com/docs/en/setup">Claude Code Docs</a></li>
 </ol>
-<p class="endnote">この文書は、 2026-12-10 の時点で確かめた内容に基づく。ただし、 Wi-Fi の情報に関する [10] から [14] と、 Windows Backup を使わない設定に関する [15] から [17] は、 2026-12-11 に確かめた。 Windows の初期設定の挙動は、更新で変わりうる。初期化のあとの実機では、まだ試していない手順には、その旨を書いた。</p>
+<p class="endnote">この文書は、 2026-12-10 の時点で確かめた内容に基づく。ただし、 Wi-Fi の情報に関する [10] から [14] と、 Windows Backup を使わない設定に関する [15] から [17] は、 2026-12-11 に確かめた。 2026-12-12 には、実機との照合を行い、 [1] を読み直し、 [18] を加えた。 Windows の初期設定の挙動は、更新で変わりうる。初期化のあとの実機では、まだ試していない手順には、その旨を書いた。</p>
 </div>
 </main>
 <script>
