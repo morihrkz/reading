@@ -265,6 +265,7 @@
 <li><a href="#sec5-4">ライブラリを戻す</a></li>
 <li><a href="#sec5-5">手で入れるもの</a></li>
 <li><a href="#sec5-6">戻ったことを確かめる</a></li>
+<li><a href="#sec5-7">作業の記録を残す</a></li>
 </ol>
 </li>
 <li><a href="#sec6">資料 : 初期化前の棚卸し</a>
@@ -276,6 +277,7 @@
 <li><a href="#sec6-5">Python 3.14.7 のライブラリ</a></li>
 <li><a href="#sec6-6">Python 3.14.4 のライブラリ</a></li>
 <li><a href="#sec6-7">ストアアプリ</a></li>
+<li><a href="#sec6-8">完了後に見比べる値</a></li>
 </ol>
 </li>
 <li><a href="#sec7">資料 : winget-export の内容</a></li>
@@ -318,6 +320,7 @@
 </div>
 <div class="point"><p>守る約束は三つ。（ 1 ）退避は、 PC の外へ置く。（ 2 ）アプリの再導入は、 winget だけを使い、 Chocolatey は入れない。（ 3 ） Python は、 Python Install Manager の 3.14 を、一つだけ入れる。</p></div>
 <p>各手順は、「打つもの」「結果」「違うとき」の順に書いてある。手順の番号は、文書の最後まで通し番号である。途中で中断したときは、番号を控えておけば、そこから再開できる。</p>
+<p>作業が終わったら、実機の状態を調べて、この文書に「対処完了後の状態」の章を足す予定である。そのための記録の取り方は、第 5.7 節に、初期化の前の値は、第 6.8 節に書いた。</p>
 
 <h2 id="sec2"><span class="gtag">2</span> 初期化の前に</h2>
 <p>初期化をすると、 PC の中身は消える。ここでの退避は、あとから取り戻せない。退避先は、 PC の外（ OneDrive 、外付けのディスク、 USB メモリ）にする。</p>
@@ -371,7 +374,7 @@ git stash list</code></pre>
 <li>Git の設定（ <code>.gitconfig</code> ）、 SSH の鍵（ <code>.ssh</code> ）</li>
 <li>PowerShell のプロファイルと、 Windows Terminal の設定</li>
 <li>Obsidian の保管庫</li>
-<li>Claude Code の設定（ <code>~/.claude/settings.json</code> ）と、プロジェクトごとの記憶（ <code>~/.claude/projects</code> ）。手順 4 の同期の対象外である</li>
+<li>Claude Code の設定（ <code>~/.claude/settings.json</code> ）と、プロジェクトごとの記憶（ <code>~/.claude/projects</code> ）。手順 4 の同期の対象外である。 <code>~/.claude/settings.local.json</code> も、同じ扱いにする。サインインの情報の <code>~/.claude/.credentials.json</code> は、複製しない。初期化のあとに、サインインし直す</li>
 <li>ホーム直下の <code>.claude.json</code> （ Claude Code の本体側の設定）、 <code>.npmrc</code> 、 <code>.config</code> フォルダ。あるものだけでよい</li>
 </ul>
 </li>
@@ -381,6 +384,7 @@ git stash list</code></pre>
 <li>ローカルアカウントで設定するなら（第 4 章）、 PC のサインインに使うパスワードを、いま決めて控える。忘れると、サインインできなくなる。</li>
 <li>Wi-Fi の名前（ SSID ）とパスワードを、 PC の外に控える。手順 12 で、この PC からは消すので、初期化のあとにつなぎ直すときに要る。控えは、この PC の中に置かない。ルーターの本体のラベルや管理画面で確かめられる（ルーターによる）。</li>
 <li>BitLocker またはデバイスの暗号化を使っているなら、回復キーを控える。公式の資料は、 BitLocker が有効なとき、回復のほとんどの操作で回復キーが要ると述べる。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 初期化のあとは、この危険を避けるため、暗号化そのものを外す（第 4.4 節）。外すまでの間は、キーが必要である。</li>
+<li>いまの暗号化の状態は、まだ確かめていない。管理者の PowerShell で <code>manage-bde -status C:</code> を実行し、「変換状態」と「保護状態」を控える。第 6.8 節の表の、基準の値になる。</li>
 </ul>
 </li>
 <li><strong>メーカーのドライバーを入手する。</strong>初期化の直後は、無線 LAN などが動かないことがある。メーカー（マウスコンピューター）のサイトから、 LAN ・無線 LAN ・ Fn キーのドライバーを、先にダウンロードして、 USB メモリへ入れる。
@@ -565,6 +569,7 @@ reg query "HKLM\SOFTWARE\Microsoft\PolicyManager\default\Experience\AllowSyncMyS
 
 <h2 id="sec5"><span class="gtag">5</span> 初期化のあとに環境を戻す</h2>
 <p>デスクトップが出てから、ここへ入る。順序には意味がある。 Windows Update が、 winget の部品を最新にする。 winget が、アプリを入れる。 Python を入れてから、ライブラリを入れる。入れ替えると、失敗する。</p>
+<p>初期化の直後は、 PowerShell 7 が入っていない。手順 27 の取り込みが済むまでは、標準の Windows PowerShell で打つ。</p>
 <h3 id="sec5-1"><span class="ntag">5.1</span>Windows Update</h3>
 <ol start="24">
 <li><strong>Windows Update を、終わるまで繰り返す。</strong>「設定」→「 Windows Update 」で、「更新プログラムのチェック」を押し、再起動を求められたら再起動する。何も出なくなるまで、繰り返す。先に更新を終えると、 winget の部品（アプリ インストーラー）が最新になり、取り込みが失敗しにくい。</li>
@@ -583,8 +588,9 @@ reg query "HKLM\SOFTWARE\Microsoft\PolicyManager\default\Experience\AllowSyncMyS
 <pre class="term"><code>cd $HOME\Downloads</code></pre>
 </li>
 <li><strong>まとめて入れる。</strong>次のコマンドを実行する。
-<pre class="term"><code>winget import -i winget-export.json --ignore-versions --ignore-unavailable --accept-package-agreements --accept-source-agreements</code></pre>
+<pre class="term"><code>winget import -i winget-export.json --ignore-versions --ignore-unavailable --accept-package-agreements --accept-source-agreements 2&gt;&amp;1 | Tee-Object winget-import.log</code></pre>
 <ul>
+<li>記録 : 出力は、 <code>winget-import.log</code> にも残る。入らなかったものがあれば、あとで理由を調べるのに使う。別の PC の作業では、 1 件が入らず、理由が分からないままになった。</li>
 <li>なぜ <code>--ignore-versions</code> か : 一覧には、 2026-12-10 のバージョンが書いてある。このオプションがないと、 winget は、その古いバージョンを入れようとする。公式の仕様は、このオプションを、「一覧のバージョンを無視して、最新版を入れる」ものと述べる。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 以前のこの文書は、「通常は最新版を入れる」と書いたが、誤りだった。</li>
 <li>なぜ <code>--ignore-unavailable</code> か : 入手できないアプリがあっても、エラーで止めず、飛ばす。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></li>
 <li>結果 : アプリが一つずつ入る。時間がかかる。 <code>Microsoft.VCLibs.*</code> や <code>Microsoft.WindowsAppRuntime.*</code> など、 Windows が自動で入れる部品は、「すでにある」と出たり、失敗したりしても、問題ない。</li>
@@ -669,7 +675,7 @@ python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py --apply</code
 <li>結果 : 下見に、 <code>~/.claude</code> へのコピーが並ぶ。 <code>--apply</code> のあと、 <code>$HOME\.claude\scripts\requirements.txt</code> がある。</li>
 <li>違うとき : OneDrive のフォルダが、ホーム直下の <code>OneDrive</code> でなければ、 <code>--remote</code> でその場所を指定する。</li>
 <li>戻らないもの : 手順 5 と 7 で退避したもの。次のように、手で戻す。個人のファイルと Obsidian の保管庫は、元の場所へ複製する。 <code>.gitconfig</code> と <code>.ssh</code> はホームの直下へ、 PowerShell のプロファイルと Windows Terminal の設定は元の場所へ戻す。 <code>settings.json</code> 、 <code>.claude.json</code> 、 <code>~/.claude/projects</code> は、 Claude Code を入れたあと（手順 35 ）、起動する前に戻す。</li>
-<li>リポジトリ : <code>git clone</code> で、元の場所へ取り直す。手順 6 で複製した管理外のファイルは、そのあとで戻す。</li>
+<li>リポジトリ : <code>git clone</code> で、元の場所へ取り直す。手順 6 で複製した管理外のファイルは、そのあとで戻す。 GitHub へのサインインの情報は、初期化で消える。 <code>gh auth login</code> で入り直し、 <code>git config --global --list</code> で、ユーザー名とメールアドレスが出ることを確かめる。</li>
 </ul>
 </li>
 <li><strong>Python のライブラリを入れる。</strong>ユーザー領域（ <code>--user</code> ）に入れる。公式文書は、 Python を更新すると、ランタイムに直接入れたパッケージが消えることがあると述べる。 <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> ユーザー領域は、ランタイムの外にあるので、この影響を受けにくいはずである（推測）。
@@ -722,6 +728,21 @@ netsh wlan show profiles</code></pre>
 </li>
 </ol>
 <p>これで復元は終わりである。 Claude Code は、手順 35 で入れ直し、設定は手順 32 のとおりに戻す。 WebKit での表示確認のスクリプトを使うなら、 <code>check_layout_webkit.py --setup</code> を、もう一度実行する（仮想環境は、退避していない）。</p>
+<p>PC の名前は、初期化のあとに、 Windows が付けた別の名前になる（別の PC の作業で、実際に変わった）。戻すかどうかは任意である。戻すなら、「設定」→「システム」→「バージョン情報」の「この PC の名前を変更」で、 <code>DESKTOP-UODN5I6</code> を入れて、再起動する。</p>
+<h3 id="sec5-7"><span class="ntag">5.7</span> 作業の記録を残す</h3>
+<p>完了後の章に書くために、作業しながら控える。初期化の間は、この PC が使えないので、控えはスマホのメモと写真にする。</p>
+<ul>
+<li>手順 6 と 7 : 複製した管理外のファイルと、退避先。</li>
+<li>手順 12 と 16 : 消えた Wi-Fi の件数と、持ち越しの有無。</li>
+<li>手順 17 から 19 : 通った道（方法 A ・ B ・ C ）。画面の文言が、この文書と違った箇所。</li>
+<li>手順 20 と 22 ・ 23 : <code>reg query</code> の値と、 <code>manage-bde</code> の「変換状態」「保護状態」。</li>
+<li>手順 27 : <code>winget-import.log</code> 。入らなかったもの。</li>
+<li>手順 31 と 36 : 表示された Python の版と場所、確認コマンドの結果。</li>
+<li>手順 34 と 35 、 PC の名前 : 入れたものと、見送ると決めたもの。</li>
+<li>全体 : つまずいた手順の番号と、そのとき行った対処。</li>
+</ul>
+<div class="caution"><p>この文書は公開される。 Wi-Fi の名前とパスワード、回復キー、識別子、ライセンスの番号、サインインの情報は、控えを取っても、この文書には載せない。</p></div>
+<p>作業が終わったら、第 6.8 節の表と同じ項目を、読み取りだけで取り直して、横に並べる。自分で確かめたことと、控えだけのことは、分けて書く。</p>
 
 <h2 id="sec6"><span class="gtag">6</span> 資料 : 初期化前の棚卸し</h2>
 <p>ここから先は、参照用の資料である。手順の途中では、読まなくてよい。 2026-12-10 に、初期化前の PC から取った、そのままの記録を載せる。「場所」の列は、ユーザー領域（ <code>--user</code> ）に入れたライブラリを示す。</p>
@@ -1060,6 +1081,33 @@ netsh wlan show profiles</code></pre>
 <tr><td data-label="名前">MicrosoftWindows.CrossDevice</td><td data-label="バージョン">1.26102.73.0</td></tr>
 <tr><td data-label="名前">PythonSoftwareFoundation.PythonManager</td><td data-label="バージョン">26.4.240.0</td></tr>
 <tr><td data-label="名前">RealtekSemiconductorCorp.RealtekAudioControl</td><td data-label="バージョン">1.23.242.0</td></tr>
+</tbody>
+</table>
+
+<h3 id="sec6-8"><span class="ntag">6.8</span> 完了後に見比べる値</h3>
+<p>2026-12-12 に、初期化前のこの PC で、読み取りだけで取得した。完了後の章で、「いま」の値を横に足す。</p>
+<table class="cards">
+<caption>表 9 : 完了後に見比べる、初期化の前の値</caption>
+<thead><tr><th>項目</th><th>初期化の前</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">PC 名</td><td data-label="初期化の前">DESKTOP-UODN5I6</td></tr>
+<tr><td data-label="項目">Windows</td><td data-label="初期化の前">11 Home 、 26H2 、ビルド 26300.10248</td></tr>
+<tr><td data-label="項目">C ドライブ</td><td data-label="初期化の前">空き 123.3 GB 、使用 114 GB</td></tr>
+<tr><td data-label="項目">アカウントの種類</td><td data-label="初期化の前">ローカルアカウント</td></tr>
+<tr><td data-label="項目">Python</td><td data-label="初期化の前">二つ。 <code>python</code> は 3.14.7 、 <code>py</code> は 3.14.4</td></tr>
+<tr><td data-label="項目">pip</td><td data-label="初期化の前">26.2.1 （ 3.14.7 ）、 26.1.1 （ 3.14.4 ）</td></tr>
+<tr><td data-label="項目">Python のライブラリ</td><td data-label="初期化の前">56 件（表 6 ）と 59 件（表 7 ）</td></tr>
+<tr><td data-label="項目">winget</td><td data-label="初期化の前">1.30.320</td></tr>
+<tr><td data-label="項目">Git</td><td data-label="初期化の前">2.54.0</td></tr>
+<tr><td data-label="項目">GitHub CLI</td><td data-label="初期化の前">2.96.0 （サインイン済み）</td></tr>
+<tr><td data-label="項目">Node.js</td><td data-label="初期化の前">24.22.1</td></tr>
+<tr><td data-label="項目">Pandoc</td><td data-label="初期化の前">3.10</td></tr>
+<tr><td data-label="項目">PowerShell</td><td data-label="初期化の前">7.7.1</td></tr>
+<tr><td data-label="項目">pdftotext ・ pdftoppm</td><td data-label="初期化の前">使える（ MiKTeX の部品）</td></tr>
+<tr><td data-label="項目">Claude Code</td><td data-label="初期化の前">2.1.346</td></tr>
+<tr><td data-label="項目">Google Chrome</td><td data-label="初期化の前">158.0.8127.108</td></tr>
+<tr><td data-label="項目">AllowSyncMySettings の value</td><td data-label="初期化の前">0x1 （手順 20 で 0x0 にする）</td></tr>
+<tr><td data-label="項目">デバイスの暗号化</td><td data-label="初期化の前">未確認（手順 8 で控える）</td></tr>
 </tbody>
 </table>
 
