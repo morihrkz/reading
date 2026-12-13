@@ -4,219 +4,287 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>2026 U.S. Midterms: Democrats Win Congress</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書に固有の部品(表の行カード、図と凡例)。色は上の変数を使う */
+  table.cardrow th[scope="row"] { border-right: 1px solid var(--line); }
+  table.cardrow th[scope="row"] + td { border-left: 0; }
+  @media (max-width: 640px) {
+    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
+    table.cardrow { background: none; border: 0; box-shadow: none; }
+    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cardrow tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cardrow td + td { border-left: 0; }
+    table.cardrow td:last-child { border-bottom: 0; }
+    table.cardrow td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cardrow th[scope="row"] { border: 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; padding: .5rem .8rem; }
+    table.cardrow tbody tr:hover td { background: none; }
+  }
   figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; margin: 0 auto; }
+  figcaption { padding: .5rem 0 0; font-size: .92rem; }
   svg .t { fill: var(--text); font-size: 1.5rem; }
   svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
   svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
+  svg .f-navy { fill: var(--accent); }
   svg .f-red { fill: var(--must); }
   svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
   svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-navy { stroke: var(--accent); stroke-width: 2; }
   svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
-  }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
-  @media (max-width: 640px) {
-    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
-    table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
-  }
-  /* この文書に固有の部品(contrast の色に置き換えたもの) */
+  svg .s-thick { stroke-width: 6; }
   .fig-label { margin-right: .5em; font-weight: bold; }
   .fig-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 352px), 1fr)); gap: 1rem; margin: 1.9rem 0; }
   .fig-pair figure { margin: 0; }
   .legend { list-style: none; margin: .9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.2rem; }
-  .legend li { margin: 0; font-size: 18px; line-height: 1.5; }
+  .legend li { margin: 0; font-size: .92rem; line-height: 1.5; }
   .sw { display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .4em; vertical-align: -.06em; }
-  .sw-d { background: var(--navy); }
-  .sw-r { background: var(--red); }
-  .sw-i { background: var(--ink); }
-  .sw-vac { background: var(--gray); border: 3px solid var(--rule); }
-  .sw-dhold { background: var(--gray); border: 3px solid var(--navy); }
-  .sw-rhold { background: var(--gray); border: 3px solid var(--red); }
-  .sw-flip { background: var(--navy); border: 3px solid var(--red); }
-  /* 本文が図の色を「紺」「青」と呼ぶため、この文書の図では紺を保つ */
-  svg{--navy:#00205b}
-  svg .f-navy{fill:var(--navy)}
-  svg .s-navy{stroke:var(--navy)}
-.legend{--navy:#00205b}
-svg .s-thick{stroke-width:6}
+  .sw-d { background: var(--accent); }
+  .sw-r { background: var(--must); }
+  .sw-i { background: var(--text); }
+  .sw-dhold { background: var(--box); border: 3px solid var(--accent); }
+  .sw-rhold { background: var(--box); border: 3px solid var(--must); }
+  .sw-flip { background: var(--accent); border: 3px solid var(--must); }
 </style>
 </head>
 <body>
 <main>
 <p class="kicker">Election Analysis &middot; Decision Desk Edition</p>
 <h1>2026 U.S. Midterms: Democrats Win Congress &mdash; Balance of Power and Race Calls</h1>
-<p class="meta">U.S. Midterm Elections &middot; Election Night and Morning-After Coverage &middot; Updated: Dec. 2, 2026 (House count: Nov. 25, per Yahoo News, which reports the AP calls; recount status in Minnesota&#39;s 1st: Dec. 1&ndash;2, from local and public-media reports as returned by search; Senate Democratic leadership vote: Dec. 1, per PBS News/AP; election-night figures: Nov. 5, 9:29 AM EST)</p>
-<p>Democrats have won control of both the House of Representatives and the Senate in the 2026 midterm elections, which major U.S. outlets describe as a rebuke of President Donald Trump. This page synthesizes race calls, partial returns, and voter poll findings from NBC News, CBS News, CNBC, CNN, and Yahoo News, updated with later tallies that trace to the Associated Press. The AP called the Mississippi Senate race for Democrat Scott Colom on Nov. 11 and the Alaska Senate race for Democrat Mary Peltola on Nov. 17&ndash;18, which completes the Senate count at 56 Democrats and 44 Republicans. In the House, Democrats hold at least 259 seats, with three races still unresolved.</p>
-<div class="box"><strong>Decision Desk Notice (Dec. 2, 2026):</strong> This is not a final edition, because not every House seat is settled. Both chambers remain called for Democrats and the Senate is fully called, but three House races are open: Louisiana&#39;s 5th and 6th, which go to Dec. 12 runoffs, and Minnesota&#39;s 1st, where a hand recount is under way (Nov. 30 to Dec. 3) and the state canvassing board is due to certify on Dec. 8. Since the last edition, the AP called North Carolina&#39;s 5th for Democrat Chuck Hubbard (Nov. 22, after the recount Rep. Virginia Foxx requested, and Foxx conceded) and Tennessee&#39;s 4th for Democrat Victoria Broderick (Nov. 24). Each figure below comes from the most recent source found for it, and the sources were retrieved at different times.
+<p class="meta">U.S. Midterm Elections &middot; Final Results &middot; Updated: Dec. 13, 2026 (all 435 House seats decided after Louisiana&#39;s Dec. 12 runoffs, per the AP, NBC News, and Roll Call; Minnesota&#39;s 1st certified after a recount on Dec. 8; Alaska certified Nov. 23; election-night figures: Nov. 5, 9:29 AM EST)</p>
+<p>Democrats have won control of both the House of Representatives and the Senate in the 2026 midterm elections, which major U.S. outlets describe as a rebuke of President Donald Trump. Every race for Congress is now decided. The last two, Louisiana&#39;s Dec. 12 House runoffs, went to Republicans, leaving a House of 260 Democrats and 175 Republicans and a Senate of 56 Democrats and 44 Republicans. This page synthesizes race calls, returns, and voter poll findings from the Associated Press, NBC News, CBS News, CNBC, CNN, Yahoo News, and local outlets.</p>
+<div class="box"><strong>Decision Desk Notice (Dec. 13, 2026):</strong> All 435 House seats and all 35 Senate races on the ballot are now decided. Louisiana&#39;s runoff figures are still unofficial counts. Each figure below comes from the most recent source found for it, and the sources were retrieved at different times.
 <ul>
-<li><strong>House:</strong> Democrats at least 259 called, 3 uncalled (Yahoo News, updated Nov. 25, reporting AP calls); Republicans 173 by subtraction (NBC&#39;s own count was 173 on Nov. 18). Earlier counts: 258 Democratic after North Carolina&#39;s 5th on Nov. 22, 257 and 5 uncalled on Nov. 20 (Yahoo News; NBC News and the New York Times via WRAL show the same 257 on Nov. 18), 255 and 15 uncalled on Nov. 10 (AP-based), 254, 162, and 19 on Nov. 8 (AP), and 249, 158, and 28 on Nov. 5 (NBC). Yahoo says the Democratic total could top out at 260. At 259, it is already the party&#39;s largest House majority since 1992 (258 seats then; 257 in 2008).</li>
-<li><strong>Senate:</strong> 56 Democrats (counting the two independents who caucus with them) and 44 Republicans, with no race left uncalled, after the Alaska call on Nov. 17&ndash;18; the count had been 55, 44, and 1 uncalled since Mississippi was called on Nov. 11. Democrats flipped nine Republican-held seats (North Carolina, South Carolina, Ohio, Iowa, Kansas, Texas, and Maine on election night, Mississippi on Nov. 11, and Alaska) and held Michigan, Georgia, Minnesota, New Hampshire, and Virginia. Republicans held Florida and Nebraska.</li>
-<li><strong>House races still open (as of Dec. 2):</strong> Louisiana&#39;s 5th and 6th go to a Dec. 12 runoff: in the 5th, Democrat Pat Moore faces Republican Gabe Firment, and in the 6th, Democrat Chauna Banks faces Republican Blake Miguez (<a href="https://www.wwno.org/2026-11-03/state-reps-pat-moore-gabe-firment-advance-to-5th-district-runoff" target="_blank" rel="noopener">WWNO</a>, <a href="https://www.wafb.com/2026/11/04/chauna-banks-blake-miguez-advance-runoff-louisianas-6th-congressional-district/" target="_blank" rel="noopener">WAFB</a>). In Minnesota&#39;s 1st, Democrat Jake Johnson led Rep. Brad Finstad by 324 votes in the certified results of Nov. 19. Finstad requested a publicly funded hand recount, which began Nov. 30 and runs through Dec. 3, with state certification on Dec. 8 (<a href="https://www.mprnews.org/story/2026/11/19/brad-finstad-requests-recount-in-1st-congressional-district-after-loss-to-jake-johnson" target="_blank" rel="noopener">MPR News</a>). Local reports returned by search on Dec. 1&ndash;2 put Finstad&#39;s net gain at about four to six votes after the first day and with roughly 60% of ballots recounted; I read those as search summaries, not as full pages, and no final recount total has been reported. <strong>Settled since the last edition:</strong> in North Carolina&#39;s 5th, Hubbard beat Foxx by 330 votes after the recount, and the AP called it on Nov. 22; in Tennessee&#39;s 4th, the AP called Broderick the winner over Rep. Scott DesJarlais on Nov. 24, after DesJarlais had conceded on Nov. 16 (<a href="https://tennesseelookout.com/2026/11/16/desjarlais-concedes-tennessee-4th-congressional-district-to-democrat-victoria-broderick/" target="_blank" rel="noopener">Tennessee Lookout</a>). Margins come from local outlets and Yahoo News, not from the AP&#39;s own pages.</li>
-<li><strong>Alaska (called for Democrats, Nov. 17&ndash;18):</strong> Democrat Mary Peltola defeated Sen. Dan Sullivan with just over 50% of the vote, enough to avoid ranked-choice tabulation (Yahoo News). Alaska Public Media dates the call Nov. 17 and PBS (AP) Nov. 18. Search summaries say Sullivan will not concede before certification; I did not retrieve those pages.</li>
-<li><strong>Mississippi (called for Democrats, Nov. 11):</strong> Democrat Scott Colom defeated Sen. Cindy Hyde-Smith, 49.2% to 48.7% by the AP&#39;s count, a margin of about 4,650 votes. Hyde-Smith conceded the same evening. The call rests on uncertified results.</li>
+<li><strong>House:</strong> Democrats 260, Republicans 175, none uncalled. NBC News counts 48 Democratic flips (a net gain of 44) and 4 Republican flips. The AP and Roll Call describe it as the largest House majority since the 1990 elections (NBC&#39;s page says since 1992). Earlier counts: 249 D / 158 R / 28 uncalled on Nov. 5 (NBC), 254 / 162 / 19 on Nov. 8 (AP), and 259 D with 3 uncalled on Nov. 25 (Yahoo News).<sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup><sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup><sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup></li>
+<li><strong>Senate:</strong> 56 Democrats (counting the two independents who caucus with them) and 44 Republicans. Democrats flipped nine Republican-held seats (North Carolina, South Carolina, Ohio, Iowa, Kansas, Texas, and Maine on election night, Mississippi on Nov. 11, and Alaska on Nov. 17&ndash;18) and held Michigan, Georgia, Minnesota, New Hampshire, and Virginia. Republicans held Florida and Nebraska.</li>
+<li><strong>The last three House races:</strong> In Louisiana&#39;s 5th, Republican Gabe Firment beat Democrat Pat Moore, about 58% to 42%. In the redrawn 6th, Republican Blake Miguez beat Democrat Chauna Banks, about 56% to 44%, a Republican pickup.<sup id="fnref-23-2"><a href="#ref-23">[23]</a></sup><sup id="fnref-24-2"><a href="#ref-24">[24]</a></sup><sup id="fnref-25-2"><a href="#ref-25">[25]</a></sup> In Minnesota&#39;s 1st, Democrat Jake Johnson&#39;s unseating of Rep. Brad Finstad was certified on Dec. 8 after a hand recount, by 317 votes.<sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup><sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup></li>
+<li><strong>Since certification:</strong> Alaska certified Democrat Mary Peltola&#39;s Senate win on Nov. 23, and Sen. Dan Sullivan conceded.<sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> Mississippi&#39;s official county results put Democrat Scott Colom ahead by 8,031 votes, and the Secretary of State lists the Senate certification.<sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup><sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup></li>
 <li><strong>Governors:</strong> Democrats now hold 30 governorships (Yahoo News), after six flips (Iowa, Texas, Ohio, Nevada, Alaska, and Georgia) and a hold in Kansas.</li>
 </ul>
-All figures are preliminary until certified. CNN&#39;s own pages could not be retrieved directly; CNN&#39;s position below comes from its published headline and summaries.</div>
+CNN&#39;s own pages could not be retrieved directly; CNN&#39;s position below comes from its published headline and summaries.</div>
 <nav class="toc" aria-label="Table of Contents">
 <p class="toc-title">Contents</p>
 <ol>
@@ -248,31 +316,31 @@ All figures are preliminary until certified. CNN&#39;s own pages could not be re
 </li>
 </ol>
 </nav>
-<h2 id="sec1">1. Key Takeaways</h2>
-<p>The result has been clear since election night, and the days since have not changed it: Democrats have won control of both chambers of Congress for the final two years of President Donald Trump&#39;s term, in an election that outlets from CBS to CNN frame as a rebuke of the president. As of Nov. 25, Yahoo News counts at least 259 Democratic House seats with three races unresolved, and a 56-seat Democratic Senate majority now that every Senate race has been called, the last being Alaska for Democrat Mary Peltola.<sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup><sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup><sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup><sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup><sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup></p>
-<p>In the House, CBS News projected the Democratic win at 10:15 PM EST on election night, and NBC News and CNN called it within minutes. NBC News&#39;s count on Nov. 5 stood at 249 Democratic seats called (a net gain of 40) against 158 Republican, with 28 races uncalled, and it estimated Democrats would finish with about 259 seats and Republicans about 176 (218 needed). CNBC&#39;s Election Desk, at an earlier check, projected at least 250 Democratic and 160 Republican seats. The AP count then moved to 254 Democratic, 162 Republican, and 19 uncalled by 9:00 PM EST on Nov. 8, and to 255 Democratic with 15 uncalled by 6:41 PM EST on Nov. 10. By Nov. 18, NBC News and the New York Times showed 257 Democrats, and Yahoo News&#39;s Nov. 20 update still had 257 with five races open. The AP then called North Carolina&#39;s 5th for Democrat Chuck Hubbard on Nov. 22 (258) and Tennessee&#39;s 4th for Democrat Victoria Broderick on Nov. 24, which Yahoo counts as 259 against 173 Republicans, with three races open. That is the party&#39;s largest House majority since 1992, ahead of the 257 seats they won in 2008, and Yahoo reports a 14-point Democratic margin in the House popular vote, the largest in a midterm since 1974.<sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup><sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup><sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup><sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup><sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup><sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup></p>
+<h2 id="sec1"><span class="gtag">1</span>Key Takeaways</h2>
+<p>The result has been clear since election night, and the days since have not changed it: Democrats have won control of both chambers of Congress for the final two years of President Donald Trump&#39;s term, in an election that outlets from CBS to CNN frame as a rebuke of the president. The final count is 260 Democratic House seats to 175 Republican, and a 56-seat Democratic Senate majority.<sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup><sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup><sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup><sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup><sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup><sup id="fnref-23-3"><a href="#ref-23">[23]</a></sup></p>
+<p>In the House, CBS News projected the Democratic win at 10:15 PM EST on election night, and NBC News and CNN called it within minutes. NBC News&#39;s count on Nov. 5 stood at 249 Democratic seats called (a net gain of 40) against 158 Republican, with 28 races uncalled, and it estimated Democrats would finish with about 259 seats and Republicans about 176 (218 needed). CNBC&#39;s Election Desk, at an earlier check, projected at least 250 Democratic and 160 Republican seats. The AP count then moved to 254 Democratic, 162 Republican, and 19 uncalled by 9:00 PM EST on Nov. 8, and to 255 Democratic with 15 uncalled by 6:41 PM EST on Nov. 10. By Nov. 18, NBC News and the New York Times showed 257 Democrats, and Yahoo News&#39;s Nov. 20 update still had 257 with five races open. The AP then called North Carolina&#39;s 5th for Democrat Chuck Hubbard on Nov. 22 and Tennessee&#39;s 4th for Democrat Victoria Broderick on Nov. 24 (259), and Minnesota&#39;s 1st for Johnson on Dec. 3 (260). Louisiana&#39;s Dec. 12 runoffs closed the count at 260 to 175. That is the largest House majority since the 1990 elections, ahead of the 257 seats Democrats won in 2008, and Yahoo reported a 14-point Democratic margin in the House popular vote, the largest in a midterm since 1974.<sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup><sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup><sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup><sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup><sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup><sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup><sup id="fnref-24-3"><a href="#ref-24">[24]</a></sup><sup id="fnref-26-2"><a href="#ref-26">[26]</a></sup></p>
 <p>In the Senate, CBS News projected Democratic control shortly after 11:30 PM EST, and NBC News and CNBC&#39;s Election Desk now show the same. The election-night tallies from NBC (54 Democrats, counting the two independents who caucus with them, and 44 Republicans) and CNBC&#39;s Election Desk (at least 54 and at least 42) were already well past the 51 needed for control even though Vice President JD Vance would break a 50-50 tie. Democrats began the night needing a net gain of four seats. They flipped seven by the end of election night: North Carolina, South Carolina, Texas, Ohio, Kansas, Iowa, and Maine. They also held Michigan, Georgia, Minnesota, New Hampshire, and Virginia. Republicans held Florida (Ashley Moody) and Nebraska (Pete Ricketts, over independent Dan Osborn). Mississippi then became the eighth flip when the AP called it for Colom on Nov. 11 (55 seats against 44 Republicans), and Alaska became the ninth when Peltola won just over 50% of the vote on Nov. 17&ndash;18, which avoided ranked-choice tabulation and brings Democrats to 56 seats against 44 Republicans. Every Senate race is now called.<sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup><sup id="fnref-7-3"><a href="#ref-7">[7]</a></sup><sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup><sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup><sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup></p>
 <p>Voter polls point the same way. CBS News exit polling put Trump&#39;s approval at 38%, on track for the lowest midterm approval for a president in CBS exit polling, and about three-quarters of voters were at least dissatisfied with the country&#39;s direction. In the CNBC Voter Poll, 59% said their House vote was meant to express support or opposition to Trump (43% against, 16% for), 62% said inflation is due more to Trump&#39;s policies, and 65% said tariffs hurt the national economy. The NBC News exit poll found 62% of voters disapproving of Trump.<sup id="fnref-7-4"><a href="#ref-7">[7]</a></sup><sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup><sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></p>
 
-<h2 id="sec2">2. How the Midterms Work</h2>
+<h2 id="sec2"><span class="gtag">2</span>How the Midterms Work</h2>
 <p>Held at the midpoint of a president&#39;s four-year term, midterm elections determine the composition of the United States Congress. While the presidency is not on the ballot, shifts in congressional control reshape legislative priorities, federal spending, subpoena and oversight powers, and the confirmation of judicial and executive nominees.</p><table class="cardrow"><thead><tr><th>Feature</th><th>House of Representatives</th><th>Senate</th></tr></thead>
 <tbody><tr><th scope="row">Total Seats</th><td data-label="House of Representatives">435</td><td data-label="Senate">100</td></tr><tr><th scope="row">Term Length</th><td data-label="House of Representatives">2 years</td><td data-label="Senate">6 years</td></tr><tr><th scope="row">Seats Up in 2026</th><td data-label="House of Representatives">All 435 seats</td><td data-label="Senate">Roughly one-third (35 seats)</td></tr><tr><th scope="row">Majority Threshold</th><td data-label="House of Representatives">218 seats</td><td data-label="Senate">51 seats (or 50 with the Vice President breaking a tie)</td></tr></tbody></table><p class="meta">In the Senate, working majorities can shift depending on vacancies and the party affiliation of the sitting Vice President.</p>
 
-<h2 id="sec3">3. The Battle for Congress</h2>
+<h2 id="sec3"><span class="gtag">3</span>The Battle for Congress</h2>
 
 <table class="cardrow">
 <thead><tr><th>Item</th><th>Status</th><th>Detail</th></tr></thead>
 <tbody>
-<tr><th scope="row">House: 218 needed</th><td data-label="Status">Democrats win control</td><td data-label="Detail">Called by CBS News (10:15 PM EST), NBC News, and CNN (about 10:19 PM EST). Yahoo News (updated Nov. 25): at least 259 D called, 3 uncalled (173 R by subtraction). Nov. 20 (Yahoo News): 257 D, 5 uncalled; NBC showed 257 D / 173 R on its own count on Nov. 18. Nov. 10 (AP-based): 255 D / 165 R / 15 uncalled. Nov. 8 (AP): 254 D / 162 R / 19 uncalled. NBC (Nov. 5): 249 D / 158 R / 28 uncalled; estimate about 259 D / 176 R.</td></tr>
-<tr><th scope="row">Senate: 51 needed</th><td data-label="Status">Democrats win control</td><td data-label="Detail">56 D (Yahoo News counts 56 to 44; NBC&#39;s projection also shows 56 D / 44 R), with no race left uncalled, after the AP called Alaska for Democrats on Nov. 17&ndash;18. The count was 55 D / 44 R / 1 uncalled after the Mississippi call on Nov. 11, and 54 D / 44 R / 2 uncalled through Nov. 10, the same as NBC&#39;s Nov. 5 tally. CBS News projected control shortly after 11:30 PM EST on election night; CNBC said at least 54 D / 42 R.</td></tr>
+<tr><th scope="row">House: 218 needed</th><td data-label="Status">Democrats win control, 260&ndash;175</td><td data-label="Detail">Called by CBS News (10:15 PM EST), NBC News, and CNN (about 10:19 PM EST) on election night. Final (Dec. 12&ndash;13): 260 D / 175 R. Earlier: 259 D with 3 uncalled (Nov. 25, Yahoo News); 254 D / 162 R / 19 uncalled (Nov. 8, AP); 249 D / 158 R / 28 uncalled (Nov. 5, NBC), when NBC estimated about 259 D / 176 R.<sup id="fnref-24-4"><a href="#ref-24">[24]</a></sup><sup id="fnref-25-3"><a href="#ref-25">[25]</a></sup></td></tr>
+<tr><th scope="row">Senate: 51 needed</th><td data-label="Status">Democrats win control</td><td data-label="Detail">56 D / 44 R (Yahoo News and NBC), with no race left uncalled, after the AP called Alaska for Democrats on Nov. 17&ndash;18. The count was 55 D / 44 R / 1 uncalled after the Mississippi call on Nov. 11, and 54 D / 44 R / 2 uncalled through Nov. 10, the same as NBC&#39;s Nov. 5 tally. CBS News projected control shortly after 11:30 PM EST on election night; CNBC said at least 54 D / 42 R.</td></tr>
 <tr><th scope="row">Senate flips (9)</th><td data-label="Status">NC, SC, TX, OH, KS, IA, ME, MS, AK</td><td data-label="Detail">Call times (EST, per CBS News): North Carolina 8:30 PM; South Carolina 10:00 PM; Texas 10:55 PM; Ohio 11:11 PM; Kansas 11:26 PM; Iowa 11:34 PM; Maine 12:52 AM, after Susan Collins conceded. Mississippi was called by the AP on the evening of Nov. 11, eight days after Election Day, after Cindy Hyde-Smith conceded. Alaska was called for Peltola on Nov. 17&ndash;18 (sources differ on the day).</td></tr>
-<tr><th scope="row">House races still open (3)</th><td data-label="Status">LA-5, LA-6, MN-1</td><td data-label="Detail">Count as of Nov. 25 (Yahoo News); recount status as of Dec. 2. Louisiana&#39;s 5th and 6th go to a Dec. 12 runoff. Democrat Jake Johnson led Rep. Brad Finstad by 324 votes in Minnesota&#39;s 1st going into a hand recount (Nov. 30 to Dec. 3; state certification Dec. 8), and local reports show only a handful of votes moving. Settled since Nov. 23: North Carolina&#39;s 5th (Hubbard over Rep. Foxx by 330 votes after a recount; AP call Nov. 22) and Tennessee&#39;s 4th (Broderick over Rep. DesJarlais; AP call Nov. 24). In NC-10, Democrat Ashley Bell requested a recount but later conceded to Rep. Pat Harrigan (R).</td></tr>
+<tr><th scope="row">Last House races settled</th><td data-label="Status">LA-5 (R), LA-6 (R flip), MN-1 (D flip)</td><td data-label="Detail">Louisiana&#39;s Dec. 12 runoffs: Firment over Moore in the 5th and Miguez over Banks in the 6th. Minnesota&#39;s 1st: Johnson over Rep. Finstad by 317 votes after a hand recount (AP call Dec. 3; certified Dec. 8). Earlier: North Carolina&#39;s 5th (Hubbard over Rep. Foxx by 330 votes after a recount; AP call Nov. 22) and Tennessee&#39;s 4th (Broderick over Rep. DesJarlais; AP call Nov. 24). In NC-10, Democrat Ashley Bell requested a recount but later conceded to Rep. Pat Harrigan (R).<sup id="fnref-23-4"><a href="#ref-23">[23]</a></sup><sup id="fnref-26-3"><a href="#ref-26">[26]</a></sup></td></tr>
 </tbody>
 </table>
 <div class="fig-pair">
 <figure>
-<svg viewBox="0 -28 600 358" role="img" aria-label="House composition after the midterms (435 seats), as of Nov. 25 (Yahoo News): 259 Democrats called, 3 uncalled, 173 Republicans (by subtraction). Democrats are past the 218-seat majority.">
-  <g class="f-navy"><title>Democrats called 259</title>
+<svg viewBox="0 -28 600 358" role="img" aria-label="House composition after the midterms (435 seats), final result: 260 Democrats and 175 Republicans. Democrats are past the 218-seat majority.">
+  <g class="f-navy"><title>Democrats 260</title>
     <circle cx="197.4" cy="315.0" r="6.6"/>
     <circle cx="180.8" cy="315.0" r="6.6"/>
     <circle cx="164.2" cy="315.0" r="6.6"/>
@@ -331,8 +399,8 @@ All figures are preliminary until certified. CNN&#39;s own pages could not be re
     <circle cx="80.3" cy="231.0" r="6.6"/>
     <circle cx="127.0" cy="248.0" r="6.6"/>
     <circle cx="51.2" cy="214.3" r="6.6"/>
-    <circle cx="174.6" cy="263.0" r="6.6"/>
     <circle cx="98.0" cy="231.3" r="6.6"/>
+    <circle cx="174.6" cy="263.0" r="6.6"/>
     <circle cx="144.8" cy="248.4" r="6.6"/>
     <circle cx="69.0" cy="214.7" r="6.6"/>
     <circle cx="39.2" cy="200.1" r="6.6"/>
@@ -399,8 +467,8 @@ All figures are preliminary until certified. CNN&#39;s own pages could not be re
     <circle cx="149.5" cy="134.2" r="6.6"/>
     <circle cx="141.1" cy="119.6" r="6.6"/>
     <circle cx="120.4" cy="93.7" r="6.6"/>
-    <circle cx="225.7" cy="221.8" r="6.6"/>
     <circle cx="132.6" cy="105.1" r="6.6"/>
+    <circle cx="225.7" cy="221.8" r="6.6"/>
     <circle cx="196.6" cy="181.4" r="6.6"/>
     <circle cx="217.4" cy="207.3" r="6.6"/>
     <circle cx="188.2" cy="167.0" r="6.6"/>
@@ -419,10 +487,10 @@ All figures are preliminary until certified. CNN&#39;s own pages could not be re
     <circle cx="177.4" cy="114.2" r="6.6"/>
     <circle cx="169.1" cy="99.8" r="6.6"/>
     <circle cx="160.9" cy="85.5" r="6.6"/>
-    <circle cx="240.4" cy="211.8" r="6.6"/>
     <circle cx="223.8" cy="183.1" r="6.6"/>
-    <circle cx="248.7" cy="226.1" r="6.6"/>
+    <circle cx="240.4" cy="211.8" r="6.6"/>
     <circle cx="232.1" cy="197.4" r="6.6"/>
+    <circle cx="248.7" cy="226.1" r="6.6"/>
     <circle cx="162.4" cy="65.4" r="6.6"/>
     <circle cx="175.8" cy="77.0" r="6.6"/>
     <circle cx="184.1" cy="91.4" r="6.6"/>
@@ -459,8 +527,8 @@ All figures are preliminary until certified. CNN&#39;s own pages could not be re
     <circle cx="240.5" cy="87.4" r="6.6"/>
     <circle cx="257.7" cy="151.5" r="6.6"/>
     <circle cx="249.0" cy="102.4" r="6.6"/>
-    <circle cx="273.5" cy="198.8" r="6.6"/>
     <circle cx="240.3" cy="53.3" r="6.6"/>
+    <circle cx="273.5" cy="198.8" r="6.6"/>
     <circle cx="257.4" cy="117.4" r="6.6"/>
     <circle cx="241.3" cy="36.1" r="6.6"/>
     <circle cx="248.8" cy="68.4" r="6.6"/>
@@ -532,13 +600,11 @@ All figures are preliminary until certified. CNN&#39;s own pages could not be re
     <circle cx="376.4" cy="57.7" r="6.6"/>
     <circle cx="343.7" cy="169.1" r="6.6"/>
     <circle cx="359.2" cy="121.8" r="6.6"/>
-  </g>
-  <g class="f-gray s-rule"><title>Uncalled 3</title>
     <circle cx="367.6" cy="107.0" r="6.6"/>
+  </g>
+  <g class="f-red"><title>Republicans 175</title>
     <circle cx="391.3" cy="45.0" r="6.6"/>
     <circle cx="376.0" cy="92.3" r="6.6"/>
-  </g>
-  <g class="f-red"><title>Republicans 173 (by subtraction)</title>
     <circle cx="384.3" cy="77.7" r="6.6"/>
     <circle cx="335.1" cy="218.6" r="6.6"/>
     <circle cx="392.7" cy="63.1" r="6.6"/>
@@ -547,8 +613,8 @@ All figures are preliminary until certified. CNN&#39;s own pages could not be re
     <circle cx="343.5" cy="204.1" r="6.6"/>
     <circle cx="375.4" cy="127.5" r="6.6"/>
     <circle cx="407.1" cy="50.9" r="6.6"/>
-    <circle cx="352.0" cy="189.6" r="6.6"/>
     <circle cx="383.7" cy="113.0" r="6.6"/>
+    <circle cx="352.0" cy="189.6" r="6.6"/>
     <circle cx="392.0" cy="98.5" r="6.6"/>
     <circle cx="360.3" cy="175.1" r="6.6"/>
     <circle cx="400.3" cy="84.0" r="6.6"/>
@@ -563,8 +629,8 @@ All figures are preliminary until certified. CNN&#39;s own pages could not be re
     <circle cx="424.2" cy="77.0" r="6.6"/>
     <circle cx="437.6" cy="65.4" r="6.6"/>
     <circle cx="351.3" cy="226.1" r="6.6"/>
-    <circle cx="359.6" cy="211.8" r="6.6"/>
     <circle cx="367.9" cy="197.4" r="6.6"/>
+    <circle cx="359.6" cy="211.8" r="6.6"/>
     <circle cx="376.2" cy="183.1" r="6.6"/>
     <circle cx="439.1" cy="85.5" r="6.6"/>
     <circle cx="430.9" cy="99.8" r="6.6"/>
@@ -645,8 +711,8 @@ All figures are preliminary until certified. CNN&#39;s own pages could not be re
     <circle cx="494.8" cy="215.7" r="6.6"/>
     <circle cx="436.1" cy="246.6" r="6.6"/>
     <circle cx="466.1" cy="232.3" r="6.6"/>
-    <circle cx="407.4" cy="263.3" r="6.6"/>
     <circle cx="541.8" cy="198.5" r="6.6"/>
+    <circle cx="407.4" cy="263.3" r="6.6"/>
     <circle cx="513.0" cy="215.1" r="6.6"/>
     <circle cx="484.2" cy="231.8" r="6.6"/>
     <circle cx="560.8" cy="200.1" r="6.6"/>
@@ -717,11 +783,11 @@ All figures are preliminary until certified. CNN&#39;s own pages could not be re
   <text class="t lg" x="300" y="-4" text-anchor="middle">Majority: 218</text>
 </svg>
 <ul class="legend">
-<li><span class="sw sw-d"></span>Democrats called 259</li>
-<li><span class="sw sw-vac"></span>Uncalled 3</li>
-<li><span class="sw sw-r"></span>Republicans 173 (by subtraction)</li>
+<li><span class="sw sw-d"></span>Democrats 260</li>
+<li><span class="sw sw-r"></span>Republicans 175</li>
+
 </ul>
-<figcaption><span class="fig-label">Figure 1</span> House of Representatives after the midterms (435 seats), per Yahoo News&#39;s update of Nov. 25 (up from 257 Democratic and 5 uncalled on Nov. 20, the AP-based Nov. 10 count of 255 Democratic, 165 Republican, and 15 uncalled, and NBC&#39;s Nov. 5 count of 249, 158, and 28). Each circle is one seat; the 3 uncalled seats sit between the parties, and the Republican total is 435 minus the other two. The dashed line marks the midpoint, where the 218th seat falls; the 259 seats already called for Democrats extend well past it.</figcaption>
+<figcaption><span class="fig-label">Figure 1</span> House of Representatives after the midterms (435 seats), final result as of Dec. 13: 260 Democrats and 175 Republicans (up from 249 and 158, with 28 uncalled, in NBC&#39;s Nov. 5 count). Each circle is one seat. The dashed line marks the midpoint, where the 218th seat falls; the Democratic seats extend well past it.</figcaption>
 </figure>
 <figure>
 <svg viewBox="0 -28 600 358" role="img" aria-label="Senate composition after the midterms (100 seats), as of Nov. 20 after the AP called Alaska: 56 Democrats including 2 independents, 44 Republicans, none uncalled. Democrats flipped 9 Republican-held seats.">
@@ -851,51 +917,51 @@ All figures are preliminary until certified. CNN&#39;s own pages could not be re
 <figcaption><span class="fig-label">Figure 2</span> Senate after the midterms (100 seats), updated for the AP&#39;s calls of Mississippi (Nov. 11) and Alaska (Nov. 17&ndash;18) (the NBC News tally at 9:29 AM ET on Nov. 5, and the CBS News and Nov. 10 AP-based updates, showed 54 Democrats, 44 Republicans, and 2 uncalled): 56 Democrats (including 2 independents) and 44 Republicans, with no seat uncalled. Outlined circles are the 35 seats that were on the ballot; the red outline on a blue circle marks a seat flipped from Republican to Democratic (NC, SC, TX, OH, KS, IA, ME, MS, AK). The dashed line marks the midpoint; because a 50-50 tie is broken by the Republican Vice President, Democrats needed 51 seats for a working majority.</figcaption>
 </figure>
 </div>
-<p>The House picture is shaped by mid-decade redistricting, and Democrats won in several districts redrawn to favor Republicans. NBC News has called Democratic pickups including NC-11 (Jamie Ager), PA-1 (Harvie), PA-7 (Bob Brooks), PA-8 (Paige Cognetti), PA-10 (Janelle Stelson), NJ-7 (Rebecca Bennett, over Tom Kean Jr.), and CO-8 (Manny Rutinel, over Gabe Evans). CBS News adds that Republicans lost seats including OH-7 (Rep. Max Miller), PA-1 (Rep. Brian Fitzpatrick), and three of Iowa&#39;s four GOP-held districts, and that Democrat Bobby Pulido flipped TX-15. Democrats also held FL-25 (Jared Moskowitz), TX-28 (Henry Cuellar), and TX-34 (Vicente Gonzalez); CNBC earlier reported Democratic wins in Florida&#39;s 14th and 22nd districts, both redrawn to favor Republicans. NBC News now also lists NY-17 as a Democratic win, with Conley over Rep. Mike Lawler (Conley had led 52.2% to 47.7% with 60.9% of the vote in at the earlier 7:30 AM EST check).<sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup><sup id="fnref-7-5"><a href="#ref-7">[7]</a></sup><sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup></p>
-<p>Of the 15 House races still uncalled on Nov. 10, twelve have since been decided and three remain open as of Dec. 2. Louisiana&#39;s 5th and 6th go to a Dec. 12 runoff. In Minnesota&#39;s 1st, Democrat Jake Johnson led Rep. Brad Finstad by 324 votes when a hand recount began on Nov. 30; the recount runs through Dec. 3 and the state canvassing board certifies on Dec. 8, and early reports show Finstad gaining only a handful of votes. The two North Carolina and Tennessee holdouts have been called for Democrats: Chuck Hubbard beat Rep. Virginia Foxx by 330 votes after a recount (AP call Nov. 22; Foxx conceded), and Victoria Broderick beat Rep. Scott DesJarlais by a few hundred votes (AP call Nov. 24). Races settled since Nov. 10 include North Carolina&#39;s 3rd, where the AP called Democrat Raymond Smith the winner over Rep. Greg Murphy, who conceded, and North Carolina&#39;s 10th, where Democrat Ashley Bell requested a recount but then conceded to Rep. Pat Harrigan (R), who had led by more than 2,500 votes. I did not retrieve the outcomes of the other Nov. 10 uncalled races (such as Colorado&#39;s 4th, Maine&#39;s 2nd, and Alaska&#39;s at-large seat; NBC&#39;s headline has Republican Nick Begich re-elected in Alaska) from a source that lists them; they are counted among the 259 Democratic and 173 Republican seats only through the totals reported by Yahoo News and NBC.<sup id="fnref-11-3"><a href="#ref-11">[11]</a></sup><sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup><sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup><sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup><sup id="fnref-21-2"><a href="#ref-21">[21]</a></sup></p>
+<p>The House picture is shaped by mid-decade redistricting, and Democrats won in several districts redrawn to favor Republicans. NBC News counts 48 Democratic flips and 4 Republican ones, for a net Democratic gain of 44. Its Democratic pickups include NC-11 (Jamie Ager), PA-1 (Harvie), PA-7 (Bob Brooks), PA-8 (Paige Cognetti), PA-10 (Janelle Stelson), NJ-7 (Rebecca Bennett, over Tom Kean Jr.), and CO-8 (Manny Rutinel, over Gabe Evans). CBS News adds that Republicans lost seats including OH-7 (Rep. Max Miller), PA-1 (Rep. Brian Fitzpatrick), and three of Iowa&#39;s four GOP-held districts, and that Democrat Bobby Pulido flipped TX-15. Democrats also held FL-25 (Jared Moskowitz), TX-28 (Henry Cuellar), and TX-34 (Vicente Gonzalez); CNBC earlier reported Democratic wins in Florida&#39;s 14th and 22nd districts, both redrawn to favor Republicans. NBC News now also lists NY-17 as a Democratic win, with Conley over Rep. Mike Lawler (Conley had led 52.2% to 47.7% with 60.9% of the vote in at the earlier 7:30 AM EST check).<sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup><sup id="fnref-7-5"><a href="#ref-7">[7]</a></sup><sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup><sup id="fnref-25-4"><a href="#ref-25">[25]</a></sup></p>
+<p>The 15 House races still uncalled on Nov. 10 have all been decided. The last two were Louisiana&#39;s runoffs on Dec. 12. In the 5th District, state Rep. Gabe Firment held the seat for Republicans over state Rep. Pat Moore, who had finished first in the all-party vote on Nov. 3; Firment succeeds Rep. Julia Letlow, who was elected to the Senate. In the 6th, redrawn after a Supreme Court decision on the Voting Rights Act, state Sen. Blake Miguez took the seat from the Democrats over Chauna Banks; Rep. Cleo Fields did not run again in the new district. NBC&#39;s runoff pages show Firment at 57.9% and Miguez at 56.3% with 99% of the expected vote in, and both districts moved about 19 to 20 points toward Democrats from the 2024 presidential vote. These are unofficial counts.<sup id="fnref-23-5"><a href="#ref-23">[23]</a></sup><sup id="fnref-24-5"><a href="#ref-24">[24]</a></sup><sup id="fnref-25-5"><a href="#ref-25">[25]</a></sup> In Minnesota&#39;s 1st, a hand recount cut Johnson&#39;s lead from 324 votes to 317; the two campaigns withdrew their ballot challenges, the State Canvassing Board certified the result on Dec. 8, and Finstad issued a farewell statement the same day.<sup id="fnref-26-4"><a href="#ref-26">[26]</a></sup><sup id="fnref-27-2"><a href="#ref-27">[27]</a></sup> Other races settled since Nov. 10 include North Carolina&#39;s 5th (Hubbard over Rep. Virginia Foxx by 330 votes after a recount; Foxx conceded), Tennessee&#39;s 4th (Broderick over Rep. Scott DesJarlais), North Carolina&#39;s 3rd (Democrat Raymond Smith over Rep. Greg Murphy, who conceded), North Carolina&#39;s 10th (Republican Rep. Pat Harrigan), Maine&#39;s 2nd (Republican Paul LePage, per NBC), and Alaska&#39;s at-large seat, where Republican Rep. Nick Begich won 51.4% after ranked-choice tabulation.<sup id="fnref-11-3"><a href="#ref-11">[11]</a></sup><sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup><sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup><sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup><sup id="fnref-21-2"><a href="#ref-21">[21]</a></sup><sup id="fnref-25-6"><a href="#ref-25">[25]</a></sup><sup id="fnref-28-2"><a href="#ref-28">[28]</a></sup></p>
 <p>The governors&#39; races mirrored the national mood. Democrats won Ohio (Amy Acton, over Vivek Ramaswamy), Texas (Gina Hinojosa, who unseated Gov. Greg Abbott), Georgia (Keisha Lance Bottoms), and Iowa (Rob Sand), and CNBC also projects Jocelyn Benson in Michigan (over John James) and David Crowley in Wisconsin. Republican Byron Donalds won Florida.<sup id="fnref-7-6"><a href="#ref-7">[7]</a></sup><sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> The AP&#39;s table as of Nov. 8 listed five Democratic flips (Georgia, Iowa, Nevada, Ohio, and Texas) and a 28-to-20 Democratic edge in governorships, with Alaska and Kansas uncalled. Yahoo News&#39;s Nov. 20 update brings Democrats to 30 governorships: Democrat Jonathan Kreiss-Tomkins was called in Alaska early on Saturday, Nov. 14, with a majority of first-choice votes (he takes office Dec. 7), making Alaska the sixth flip, and Democrat Cindy Holscher held Kansas.<sup id="fnref-12-3"><a href="#ref-12">[12]</a></sup><sup id="fnref-18-2"><a href="#ref-18">[18]</a></sup></p>
 <p>Before the vote, Reuters framed the question as whether either party would win unified control or Washington would fracture into divided government in 2027. The answer is divided government: Republicans keep the White House, and Democrats hold both chambers.<sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></p>
 
-<h2 id="sec4">4. Voter Priorities</h2>
+<h2 id="sec4"><span class="gtag">4</span>Voter Priorities</h2>
 <p>The CNBC Voter Poll, fielded across Election Day, highlights frustration centered on the economy and the president. About 75% rated the economy &ldquo;not so good&rdquo; or &ldquo;poor,&rdquo; and 79% said the cost of living causes them severe or moderate hardship.<sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup></p>
 <p>Voters were also asked about foreign policy: 74% said Iran was a crucial or major factor in their congressional vote, and 62% said military action there was the wrong decision. On candidates, 61% of Texas voters viewed Ken Paxton negatively, 58% of Maine voters said Susan Collins is too aligned with Trump (while 56% said Troy Jackson lacks the temperament to serve), and 58% of North Carolina voters said Michael Whatley was too close to Trump.<sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup></p>
 <p>The NBC News exit poll points the same way: 62% of voters disapprove of Trump, more than three-quarters disapprove of Congress, and nearly half see the election as a chance to rebuke the president. Latino voters backed Democrats for the House 60% to 35% (Kamala Harris won 51% in 2024), and the economy was the top issue for Latino voters (45%) and Black voters (50%). State-level findings include 65% of Texas voters saying Ken Paxton lacks the right personal character, 63% of South Carolina voters saying Graham lacks the right experience, and 55% of Kansas voters saying Sen. Roger Marshall lacks the right personal character.<sup id="fnref-6-4"><a href="#ref-6">[6]</a></sup></p>
 <p>CBS News exit polling adds that Trump&#39;s approval was underwater in nearly all Senate battleground states, and that 69% of Maine voters said Trump&#39;s tariffs had harmed their local economy.<sup id="fnref-7-7"><a href="#ref-7">[7]</a></sup></p>
 
-<h2 id="sec5">5. Key Senate Races</h2>
+<h2 id="sec5"><span class="gtag">5</span>Key Senate Races</h2>
 <p>Democrats needed a net gain of four seats and ended election night with seven flips, plus holds in Michigan, Georgia, Minnesota, New Hampshire, and Virginia; Mississippi and Alaska later made nine. Percentages below are NBC News tallies from its Senate results page (7:30 AM EST on Nov. 5), except for Alaska and Mississippi, which are updated in 5.10. They are partial election-night counts, not final totals.</p>
-<h3 id="sec5-1">5.1 Roy Cooper defeats Michael Whatley</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>Roy Cooper defeats Michael Whatley</h3>
 <p><strong>North Carolina &middot; Flip</strong><br> Former Democratic Governor Roy Cooper was the first Senate flip of the night, called at 8:30 PM EST; NBC&#39;s tally shows 58.7% to 39.1% (99.0% in). He flipped the seat of retiring Republican Senator Thom Tillis and will be the first Democrat elected to the Senate from North Carolina since Kay Hagan in 2008.<sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup><sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup><sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup><sup id="fnref-7-8"><a href="#ref-7">[7]</a></sup></p>
-<h3 id="sec5-2">5.2 Jon Ossoff holds his seat</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>Jon Ossoff holds his seat</h3>
 <p><strong>Georgia &middot; Hold</strong><br> Democrat Jon Ossoff won re-election over Republican Mike Collins, who conceded; CBS News called the race at 7:39 PM EST. NBC&#39;s tally shows 59.0% to 41.0% (98.7% in).<sup id="fnref-1-8"><a href="#ref-1">[1]</a></sup><sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup><sup id="fnref-7-9"><a href="#ref-7">[7]</a></sup></p>
-<h3 id="sec5-3">5.3 Chris Pappas defeats John Sununu</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>Chris Pappas defeats John Sununu</h3>
 <p><strong>New Hampshire &middot; Hold</strong><br> Democrat Chris Pappas won the open seat, keeping it in Democratic hands (called 8:21 PM EST). NBC&#39;s tally shows 56.2% to 41.9% (90.1% in).<sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup><sup id="fnref-7-10"><a href="#ref-7">[7]</a></sup></p>
-<h3 id="sec5-4">5.4 James Talarico defeats Ken Paxton</h3>
+<h3 id="sec5-4"><span class="ntag">5.4</span>James Talarico defeats Ken Paxton</h3>
 <p><strong>Texas &middot; Flip</strong><br> Democrat James Talarico defeated Republican state Attorney General Ken Paxton for the seat of Senator John Cornyn. CBS News called the race at 10:55 PM EST, the first Democratic Senate win in Texas since 1988, and Cornyn congratulated Talarico. NBC&#39;s tally shows 54.9% to 43.2% (93.7% in). The Texas governor&#39;s race also flipped, with Gina Hinojosa defeating incumbent Greg Abbott.<sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup><sup id="fnref-7-11"><a href="#ref-7">[7]</a></sup><sup id="fnref-1-9"><a href="#ref-1">[1]</a></sup></p>
-<h3 id="sec5-5">5.5 Abdul El-Sayed defeats Mike Rogers</h3>
+<h3 id="sec5-5"><span class="ntag">5.5</span>Abdul El-Sayed defeats Mike Rogers</h3>
 <p><strong>Michigan &middot; Hold</strong><br> For retiring Senator Gary Peters&#39; seat, Democrat Abdul El-Sayed defeated former Republican Representative Mike Rogers, keeping the seat in Democratic hands; CBS News called it at 2:30 AM EST. NBC&#39;s tally shows 52.3% to 45.7% (94.4% in).<sup id="fnref-2-6"><a href="#ref-2">[2]</a></sup><sup id="fnref-7-12"><a href="#ref-7">[7]</a></sup></p>
-<h3 id="sec5-6">5.6 Sherrod Brown defeats Jon Husted</h3>
+<h3 id="sec5-6"><span class="ntag">5.6</span>Sherrod Brown defeats Jon Husted</h3>
 <p><strong>Ohio &middot; Flip</strong><br> In the special election, Democrat Sherrod Brown defeated Republican Jon Husted, called at 11:11 PM EST. NBC&#39;s tally shows 49.7% to 45.5% (97.3% in). Democrat Amy Acton also won the governor&#39;s race over Vivek Ramaswamy.<sup id="fnref-2-7"><a href="#ref-2">[2]</a></sup><sup id="fnref-7-13"><a href="#ref-7">[7]</a></sup><sup id="fnref-1-10"><a href="#ref-1">[1]</a></sup></p>
-<h3 id="sec5-7">5.7 Annie Andrews defeats Darline Graham</h3>
+<h3 id="sec5-7"><span class="ntag">5.7</span>Annie Andrews defeats Darline Graham</h3>
 <p><strong>South Carolina &middot; Flip</strong><br> NBC News (9:58 PM EST) and CNN projected Democrat Annie Andrews as the winner over Republican Sen. Darline Graham, an upset and the first Democratic Senate seat in South Carolina since 1998. NBC&#39;s tally shows 51.1% to 46.7% (99.0% in).<sup id="fnref-1-11"><a href="#ref-1">[1]</a></sup><sup id="fnref-2-8"><a href="#ref-2">[2]</a></sup><sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup></p>
-<h3 id="sec5-8">5.8 Troy Jackson defeats Susan Collins</h3>
+<h3 id="sec5-8"><span class="ntag">5.8</span>Troy Jackson defeats Susan Collins</h3>
 <p><strong>Maine &middot; Flip</strong><br> The race that looked even at 10:19 PM EST broke for Democrat Troy Jackson. Republican Susan Collins conceded, and CBS News called the race at 12:52 AM EST. NBC&#39;s tally shows 53.8% to 46.1% (85.7% in). In the exit poll, 69% of Maine voters said Trump&#39;s tariffs had harmed the local economy.<sup id="fnref-2-9"><a href="#ref-2">[2]</a></sup><sup id="fnref-7-14"><a href="#ref-7">[7]</a></sup></p>
-<h3 id="sec5-9">5.9 Iowa and Kansas: two more flips</h3>
+<h3 id="sec5-9"><span class="ntag">5.9</span>Iowa and Kansas: two more flips</h3>
 <p><strong>Iowa &middot; Flip</strong><br> <strong>Kansas &middot; Flip</strong><br> In Iowa, Democratic state Rep. Josh Turek defeated Republican Rep. Ashley Hinson (NBC: 50.5% to 46.4%, 98.1% in; called 11:34 PM EST), a call that came within minutes of CBS News projecting Democratic control of the Senate. In Kansas, Democrat Adam Hamilton defeated Sen. Roger Marshall (50.9% to 46.1%, 98.5% in; called 11:26 PM EST). Democrat Rob Sand also won the Iowa governorship.<sup id="fnref-2-10"><a href="#ref-2">[2]</a></sup><sup id="fnref-7-15"><a href="#ref-7">[7]</a></sup></p>
-<h3 id="sec5-10">5.10 Alaska and Mississippi flip, and Republican holds</h3>
-<p><strong>Alaska &middot; Flip</strong><br> Alaska was the last Senate race called. On election night NBC had Democrat Mary Peltola ahead of Republican Sen. Dan Sullivan, 48.2% to 47.9% with 74.1% in, and the race uses ranked-choice voting (per CNBC).<sup id="fnref-2-11"><a href="#ref-2">[2]</a></sup><sup id="fnref-7-16"><a href="#ref-7">[7]</a></sup> By Nov. 10 Peltola&#39;s lead was 2,517 votes with about 76% counted, and on Nov. 11 Yahoo News had her at 49.0% to Sullivan&#39;s 47.2% with about 84% counted.<sup id="fnref-11-5"><a href="#ref-11">[11]</a></sup><sup id="fnref-17-2"><a href="#ref-17">[17]</a></sup> As later ballots were counted, Peltola secured &ldquo;just over 50%&rdquo; of the vote, narrowly clearing the threshold that avoids Alaska&#39;s ranked-choice tabulation (Yahoo News, Nov. 20). The call came late on Tuesday, Nov. 17 (Alaska Public Media dates its story Nov. 17, PBS carrying the AP Nov. 18). She is the first Alaska Democrat elected to the Senate since 2008. This setback for Sullivan came after his campaign had claimed in a memo that he would win under ranked-choice counting, which the Peltola campaign called &ldquo;fictitious.&rdquo;<sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup><sup id="fnref-18-3"><a href="#ref-18">[18]</a></sup> Search summaries report that Sullivan will not concede before certification, and an NBC headline says the Justice Department sought dismissal of its lawsuit in the race; I did not retrieve either page, and no source I read gives a final vote total, so the result is uncertified.<sup id="fnref-19-2"><a href="#ref-19">[19]</a></sup></p>
-<p><strong>Mississippi &middot; Flip</strong><br> The Associated Press called the race for Democrat Scott Colom on Wednesday, Nov. 11, eight days after Election Day, with about 99% of precincts reporting. Colom led Republican Sen. Cindy Hyde-Smith 49.2% to 48.7%, a margin of 4,669 votes by MS NOW&#39;s count (the AP-based figure that night was reported as 4,645; the sources do not explain the gap). Hyde-Smith called Colom to concede at about 6 PM EST and said in a video on X that she respects &ldquo;the decision of Mississippi voters.&rdquo; Jackson County, a Republican stronghold, reported more than 2,000 additional votes on Nov. 11, but Hyde-Smith gained no ground. The call rests on uncertified results; the Secretary of State is due to declare results on Dec. 3.<sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup><sup id="fnref-17-3"><a href="#ref-17">[17]</a></sup><sup id="fnref-12-5"><a href="#ref-12">[12]</a></sup> Colom will be Mississippi&#39;s first Black senator since Reconstruction (Reuters, via Yahoo News, dates the last one to 1874), and the first Democrat to win a Senate race in the state since 1982; Yahoo News frames it as the first Democratic senator since 1989, when John Stennis, elected in 1982, left office. It is the eighth Republican-held seat Democrats flipped this cycle and lifted them to 55 Senate seats at the time.<sup id="fnref-16-3"><a href="#ref-16">[16]</a></sup><sup id="fnref-17-4"><a href="#ref-17">[17]</a></sup> The count had been close throughout: on election night Colom led 49.0% to 48.9% on NBC&#39;s page (95.7% in), and a CNBC update citing the AP had him ahead by 65 votes. His lead grew to about 2,500 votes on Nov. 6 and 2,633 on Nov. 10 (about 97% counted).<sup id="fnref-11-6"><a href="#ref-11">[11]</a></sup> Before the call, the NRSC and the Hyde-Smith campaign had asked that affidavit ballots be preserved, which Colom&#39;s campaign called a &ldquo;desperate stunt,&rdquo; and estimates of ballots still outstanding ranged from about 3,600 mail ballots (CBS) to about 30,000 votes (KCRA).<sup id="fnref-13-2"><a href="#ref-13">[13]</a></sup><sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup></p>
+<h3 id="sec5-10"><span class="ntag">5.10</span>Alaska and Mississippi flip, and Republican holds</h3>
+<p><strong>Alaska &middot; Flip</strong><br> Alaska was the last Senate race called. On election night NBC had Democrat Mary Peltola ahead of Republican Sen. Dan Sullivan, 48.2% to 47.9% with 74.1% in, and the race uses ranked-choice voting (per CNBC).<sup id="fnref-2-11"><a href="#ref-2">[2]</a></sup><sup id="fnref-7-16"><a href="#ref-7">[7]</a></sup> By Nov. 10 Peltola&#39;s lead was 2,517 votes with about 76% counted, and on Nov. 11 Yahoo News had her at 49.0% to Sullivan&#39;s 47.2% with about 84% counted.<sup id="fnref-11-4"><a href="#ref-11">[11]</a></sup><sup id="fnref-17-2"><a href="#ref-17">[17]</a></sup> As later ballots were counted, Peltola secured &ldquo;just over 50%&rdquo; of the vote, narrowly clearing the threshold that avoids Alaska&#39;s ranked-choice tabulation (Yahoo News, Nov. 20). The call came late on Tuesday, Nov. 17 (Alaska Public Media dates its story Nov. 17, PBS carrying the AP Nov. 18). She is the first Alaska Democrat elected to the Senate since 2008. This setback for Sullivan came after his campaign had claimed in a memo that he would win under ranked-choice counting, which the Peltola campaign called &ldquo;fictitious.&rdquo;<sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup><sup id="fnref-18-3"><a href="#ref-18">[18]</a></sup> The Division of Elections certified the result on Nov. 23: Peltola won 144,583 votes (50.1%) to Sullivan&#39;s 132,022 (45.8%), so no ranked-choice tabulation was needed, and Sullivan conceded the next day. The Justice Department had dropped its appeal in a lawsuit that sought to block certification, while federal and state investigations into claims about a second candidate named Dan Sullivan were still under way; the Peltola campaign denies involvement.<sup id="fnref-28-3"><a href="#ref-28">[28]</a></sup></p>
+<p><strong>Mississippi &middot; Flip</strong><br> The Associated Press called the race for Democrat Scott Colom on Wednesday, Nov. 11, eight days after Election Day, with about 99% of precincts reporting. Colom led Republican Sen. Cindy Hyde-Smith 49.2% to 48.7%, a margin of 4,669 votes by MS NOW&#39;s count (the AP-based figure that night was reported as 4,645; the sources do not explain the gap). Hyde-Smith called Colom to concede at about 6 PM EST and said in a video on X that she respects &ldquo;the decision of Mississippi voters.&rdquo; Jackson County, a Republican stronghold, reported more than 2,000 additional votes on Nov. 11, but Hyde-Smith gained no ground. The call rested on uncertified results. The official county results later gave Colom 480,153 votes to Hyde-Smith&#39;s 472,122, a margin of 8,031, and the Secretary of State&#39;s site now lists the certification of the Senate vote.<sup id="fnref-29-2"><a href="#ref-29">[29]</a></sup><sup id="fnref-30-2"><a href="#ref-30">[30]</a></sup><sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup><sup id="fnref-17-3"><a href="#ref-17">[17]</a></sup><sup id="fnref-12-4"><a href="#ref-12">[12]</a></sup> Colom will be Mississippi&#39;s first Black senator since Reconstruction (Reuters, via Yahoo News, dates the last one to 1874), and the first Democrat to win a Senate race in the state since 1982; Yahoo News frames it as the first Democratic senator since 1989, when John Stennis, elected in 1982, left office. It is the eighth Republican-held seat Democrats flipped this cycle and lifted them to 55 Senate seats at the time.<sup id="fnref-16-3"><a href="#ref-16">[16]</a></sup><sup id="fnref-17-4"><a href="#ref-17">[17]</a></sup> The count had been close throughout: on election night Colom led 49.0% to 48.9% on NBC&#39;s page (95.7% in), and a CNBC update citing the AP had him ahead by 65 votes. His lead grew to about 2,500 votes on Nov. 6 and 2,633 on Nov. 10 (about 97% counted).<sup id="fnref-11-5"><a href="#ref-11">[11]</a></sup> Before the call, the NRSC and the Hyde-Smith campaign had asked that affidavit ballots be preserved, which Colom&#39;s campaign called a &ldquo;desperate stunt,&rdquo; and estimates of ballots still outstanding ranged from about 3,600 mail ballots (CBS) to about 30,000 votes (KCRA).<sup id="fnref-13-2"><a href="#ref-13">[13]</a></sup><sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup></p>
 <p><strong>Florida &middot; Hold</strong><br> <strong>Nebraska &middot; Hold</strong><br> Republican Ashley Moody held the Florida special-election seat (50.9% to 48.0%, 99.0% in; called 8:41 PM EST). In Nebraska, Republican Pete Ricketts defeated independent Dan Osborn (50.3% to 43.8%, 90.2% in), called at 4:01 AM EST. Osborn had led 53.0% to 41.7% when only 37.3% of the vote was in.<sup id="fnref-2-12"><a href="#ref-2">[2]</a></sup><sup id="fnref-7-17"><a href="#ref-7">[7]</a></sup></p>
 
-<h2 id="sec6">6. The Stakes and Policy Implications</h2>
-<p>With both chambers called for Democrats, subpoena and oversight powers over the Trump administration will pass to incoming Democratic committee chairs when the 120th Congress convenes, and a Democratic Senate controls the confirmation calendar for federal judges and executive appointees. The Senate margin is wider than the 51 seats needed, but it is still short of the 60 votes required to overcome a filibuster, even with 56 seats, and the president retains his veto.<sup id="fnref-12-6"><a href="#ref-12">[12]</a></sup></p>
+<h2 id="sec6"><span class="gtag">6</span>The Stakes and Policy Implications</h2>
+<p>With both chambers called for Democrats, subpoena and oversight powers over the Trump administration will pass to incoming Democratic committee chairs when the 120th Congress convenes, and a Democratic Senate controls the confirmation calendar for federal judges and executive appointees. The Senate margin is wider than the 51 seats needed, but it is still short of the 60 votes required to overcome a filibuster, even with 56 seats, and the president retains his veto.<sup id="fnref-12-5"><a href="#ref-12">[12]</a></sup></p>
 <p>The reaction so far shows how each side reads the result. Trump said he would accept the results and told CBS he would &ldquo;work with&rdquo; Democrats, while also posting that he &ldquo;wasn&#39;t on the Ballot&rdquo; and that if he were, &ldquo;we would have won IN A LANDSLIDE!&rdquo; Senate Republican leader John Thune said Senate Republicans would push back against Democratic priorities. Chuck Schumer said Democrats won the Senate &ldquo;against all odds,&rdquo; Hakeem Jeffries said &ldquo;America is back,&rdquo; and Nancy Pelosi endorsed Jeffries for speaker. Iran&#39;s parliament speaker, Mohammad Bagher Ghalibaf, linked the results to Americans&#39; rejection of war.<sup id="fnref-7-18"><a href="#ref-7">[7]</a></sup></p>
-<p>In the days since, Schumer said on Nov. 4 that when Trump defies the public or the law, Democrats will investigate, sue, and &ldquo;entangle him in legislative razor wire.&rdquo; Leadership of the Senate Democratic caucus was contested: Schumer has led it since 2017, and several incoming senators wanted new leadership. On Nov. 7, Sen. Chris Van Hollen urged Democrats not to rush the choice of a majority leader, and an aide said he would not pursue the post; he later challenged Schumer anyway. On Dec. 1, the caucus reelected Schumer by secret ballot over Van Hollen, who had been backed by progressive groups; The Hill reports the vote as 38 to 12.<sup id="fnref-13-3"><a href="#ref-13">[13]</a></sup><sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup></p>
-<p>For international allies, including Japan, the critical focus remains congressional influence over tariffs, Pacific defense pacts, and appropriations. Tariffs were a visible liability for the president, with 65% of voters in the CNBC poll saying they hurt the national economy, but Congress&#39;s levers are mainly spending and oversight, and the White House keeps its veto. Definitive policy directions will crystallize once the three remaining House races are settled and the new Congress is seated in January.<sup id="fnref-1-12"><a href="#ref-1">[1]</a></sup></p>
+<p>In the days since, Schumer said on Nov. 4 that when Trump defies the public or the law, Democrats will investigate, sue, and &ldquo;entangle him in legislative razor wire.&rdquo; Leadership of the Senate Democratic caucus was contested: Schumer has led it since 2017, and several incoming senators wanted new leadership. On Nov. 7, Sen. Chris Van Hollen urged Democrats not to rush the choice of a majority leader, and an aide said he would not pursue the post; he later challenged Schumer anyway. On Dec. 1, the caucus reelected Schumer by secret ballot over Van Hollen, who had been backed by progressive groups; The Hill reports the vote as 38 to 12. In the House, Democrats nominated Hakeem Jeffries for speaker on Nov. 18, with the floor vote due when the new Congress meets on Jan. 3, and Republicans chose Jim Jordan to lead them in the minority.<sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup><sup id="fnref-13-3"><a href="#ref-13">[13]</a></sup><sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup></p>
+<p>For international allies, including Japan, the critical focus remains congressional influence over tariffs, Pacific defense pacts, and appropriations. Tariffs were a visible liability for the president, with 65% of voters in the CNBC poll saying they hurt the national economy, but Congress&#39;s levers are mainly spending and oversight, and the White House keeps its veto. Definitive policy directions will crystallize once the new Congress is seated in January.<sup id="fnref-1-12"><a href="#ref-1">[1]</a></sup></p>
 
-<h2 id="sec7">7. Coffee Break: Why Doesn&#39;t an American Party Have a &ldquo;Leader&rdquo;?</h2>
+<h2 id="sec7"><span class="gtag">7</span>Coffee Break: Why Doesn&#39;t an American Party Have a &ldquo;Leader&rdquo;?</h2>
 <p class="meta">A side note from the election-night desk. Not part of the race calls.</p>
-<h3 id="sec7-1">7.1 Who spoke for the parties on election night?</h3>
+<h3 id="sec7-1"><span class="ntag">7.1</span>Who spoke for the parties on election night?</h3>
 <p>Scroll back through the night&#39;s coverage and a pattern appears. Donald Trump wrote that he &ldquo;wasn&#39;t on the Ballot,&rdquo; and a senior Republican strategist blamed him for the result. On the Democratic side, Hakeem Jeffries, Chuck Schumer, Nancy Pelosi, and Barack Obama each weighed in on the result, yet none of them is &ldquo;the leader of the Democratic Party.&rdquo; A reader used to Japanese or British politics keeps looking for one: the party president (the LDP&#39;s <i>s&#333;sai</i>) or party leader who becomes prime minister when the party wins.<sup id="fnref-7-19"><a href="#ref-7">[7]</a></sup></p>
 <p>The short answer is that American parties do have officials, but no single office that combines what a parliamentary leader holds at once: head of the party organization, chooser of candidates, head of the legislative caucus, and head of government. The closest candidates are these.</p>
 <table class="cardrow">
@@ -903,24 +969,24 @@ All figures are preliminary until certified. CNN&#39;s own pages could not be re
 <tbody>
 <tr><th scope="row">President (when in office)</th><td data-label="Who (as of this report)">Donald Trump (Republican). The Democrats have no equivalent.</td><td data-label="What they actually control">Nothing by party rule. The president is leader only by custom: the governing party looks to the White House for direction, and voters judge the party by the president.</td></tr>
 <tr><th scope="row">National committee chair</th><td data-label="Who (as of this report)">Ken Martin (DNC, elected Feb. 1, 2025). Joe Gruters (RNC, elected Aug. 22, 2025, after Michael Whatley left to run for the Senate in North Carolina; see 5.1).</td><td data-label="What they actually control">Fundraising, the national convention, and party rules and messaging. The DNC has no direct authority over elected officials.</td></tr>
-<tr><th scope="row">Congressional leaders</th><td data-label="Who (as of this report)">John Thune (Senate Republicans), Chuck Schumer (Senate Democrats), Hakeem Jeffries (House Democrats).</td><td data-label="What they actually control">Their own chamber&#39;s caucus: floor schedule and tactics. They do not speak for the whole party and do not choose its presidential nominee.</td></tr>
+<tr><th scope="row">Congressional leaders</th><td data-label="Who (as of this report)">John Thune (Senate Republicans), Chuck Schumer (Senate Democrats), Hakeem Jeffries (House Democrats, nominee for speaker), Jim Jordan (incoming House Republican leader).<sup id="fnref-31-2"><a href="#ref-31">[31]</a></sup></td><td data-label="What they actually control">Their own chamber&#39;s caucus: floor schedule and tactics. They do not speak for the whole party and do not choose its presidential nominee.</td></tr>
 <tr><th scope="row">State parties and governors</th><td data-label="Who (as of this report)">50 state party organizations; state committee chairs sit on the national committee.</td><td data-label="What they actually control">Their own organizations, under state law, including the state&#39;s primary or caucus rules.</td></tr>
 </tbody>
 </table>
-<h3 id="sec7-2">7.2 Four structural reasons</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span>Four structural reasons</h3>
 <ol>
 <li><strong>Separation of powers.</strong> A parliamentary leader&#39;s power rests on making or breaking the government. In the United States, the president is elected separately from Congress, cannot be brought down by a vote of no confidence (removal requires impeachment), and cannot dissolve it. The Constitution does not mention parties at all. A member of Congress owes the seat to local voters, so no one in Washington can enforce a party line the way a prime minister can.</li>
 <li><strong>Federalism.</strong> Each of the 50 states runs its own elections and has its own state party under state law. The national committees were created as coordinating bodies: the DNC in 1848 and the RNC in 1856. The DNC&#39;s charter gives it &ldquo;general responsibility for the affairs of the Democratic Party between National Conventions,&rdquo; but it sets the rules for caucuses and primaries that the states usually run themselves.<sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup><sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></li>
 <li><strong>Primaries took nominations away from party bosses.</strong> After the chaotic 1968 Democratic convention, the DNC&#39;s McGovern&ndash;Fraser Commission required state parties to open delegate selection, and the result was a shift from insider-run conventions and caucuses to primary elections. Because state primary laws generally cover all parties, Republicans were swept along. George McGovern, who led the commission, later summarized the change: &ldquo;I opened up the doors of the Democratic Party, and 20 million people walked out.&rdquo; Voters in each state, not a leader, decide who carries the party&#39;s label.<sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></li>
 <li><strong>Big tents in a two-party system.</strong> This one is my interpretation rather than a finding from the sources. Winner-take-all elections push every faction into one of two tents. A party that has to win Maine, Georgia, and Texas on the same night has to tolerate candidates who differ a great deal, and a leader who enforced one line would risk losing some of those states.</li>
 </ol>
-<h3 id="sec7-3">7.3 So who leads when nobody does?</h3>
+<h3 id="sec7-3"><span class="ntag">7.3</span>So who leads when nobody does?</h3>
 <p>In practice, leadership is occupied rather than appointed. While a party holds the White House, the president is its de facto leader, which is why a bad night for Republicans reads as a verdict on Trump, and why his &ldquo;wasn&#39;t on the Ballot&rdquo; post is, in effect, an argument about whose verdict this was.<sup id="fnref-7-20"><a href="#ref-7">[7]</a></sup></p>
 <p>The party out of the White House has no such figure. Its voice is a shifting cast of congressional leaders, governors, former presidents, and, eventually, whoever wins the presidential primaries; the nominee then becomes the party&#39;s de facto leader. Pelosi&#39;s endorsement of Jeffries for speaker is the more typical way authority is conferred: by the members of one chamber, one office at a time.<sup id="fnref-7-21"><a href="#ref-7">[7]</a></sup></p>
 <p>So the missing party leader is less a gap than a design choice. The system hands out pieces of leadership to different people and lets a presidency and a primary fill in the rest. For anyone following Washington from Tokyo, the better question is not &ldquo;Who leads the party?&rdquo; but &ldquo;Who controls this particular lever?&rdquo;</p>
 <div class="refs">
 <h2>Sources and Editorial Notes</h2>
-<p>This report synthesizes coverage from major U.S. news organizations and was last updated on Dec. 2, 2026. The election-night figures draw on NBC News&#39;s Senate and House results pages (both updated 9:29 AM EST on Nov. 5), CNBC&#39;s Election Desk (page updated 5:23 PM EST), and CBS News&#39;s live updates. The Nov. 11 update adds a Yahoo News tracker of uncalled races (updated 6:41 PM EST on Nov. 10), California Today&#39;s master guide (Associated Press tallies as of 9:00 PM EST on Nov. 8), CBS News&#39;s Senate live updates (7:23 PM EST on Nov. 7), KTUU&#39;s Alaska report (Nov. 5), and a KCRA report (Nov. 7). The Nov. 12 update adds the Mississippi call, taken from MS NOW and Yahoo News; NPR and Mississippi Today headlines returned by search confirm the AP call, but those pages could not be retrieved. The Nov. 21 update adds a Yahoo News final-results article (updated Nov. 20) for the Senate total, the five open House races, and the governorships, plus NBC News&#39;s House results page and a New York Times article carried by WRAL (Nov. 18) for the House count and the North Carolina and Minnesota recounts. The Nov. 23 update refreshes only the four open or closed House races listed under &ldquo;House races still open,&rdquo; using the linked WWNO, WAFB, Tennessee Lookout, MPR News, and WBTV reports (read as search summaries, not as full pages); it does not change the House or Senate totals, which still rest on the Nov. 20 Yahoo News figures. The Alaska call date comes from search results naming the AP, PBS, and Alaska Public Media; those pages were not retrieved, and NBC&#39;s page was read through a partly summarized fetch. The Washington Post&#39;s Nov. 18 article was blocked. The AP figures reach this page through those secondary sites, not from the AP directly, and NBC&#39;s and CNBC&#39;s own pages were not retrieved again. Because the pages were retrieved at different times, figures may not be mutually consistent; for example, the uncalled-House-race count was seven (New York Times, Nov. 17) and five (NBC and Yahoo) in sources a few days apart, and the Alaska percentages and vote margins come from different snapshots. CNN&#39;s pages could not be fetched directly, so CNN&#39;s position is taken from its published headline and summaries as returned by search. Vote shares are partial tallies, and the NBC Senate table does not label every candidate&#39;s party, so labels here follow the battleground cards and the other outlets. The background in the Coffee Break column comes from encyclopedia entries and is a general account, not a legal analysis. The Dec. 2 update adds a Yahoo News article (updated Nov. 25) for the House count of 259 and the three open races, PBS News (AP) for the Dec. 1 Senate Democratic leadership vote, and search summaries of local and public-media reports (MPR News, KTTC, the Post Bulletin, and others) for the first days of the Minnesota recount; those recount pages were not read in full. The AP&#39;s own House results page could not be retrieved, so the AP calls reach this page through Yahoo News. Final seat counts and certified winners should be tracked via official state election authorities and ongoing live decision desk updates.</p>
+<p>This report synthesizes coverage from major U.S. news organizations and was last updated on Dec. 13, 2026. The election-night figures draw on NBC News&#39;s Senate and House results pages (both updated 9:29 AM EST on Nov. 5), CNBC&#39;s Election Desk (page updated 5:23 PM EST), and CBS News&#39;s live updates. The Nov. 11 update adds a Yahoo News tracker of uncalled races (updated 6:41 PM EST on Nov. 10), California Today&#39;s master guide (Associated Press tallies as of 9:00 PM EST on Nov. 8), CBS News&#39;s Senate live updates (7:23 PM EST on Nov. 7), KTUU&#39;s Alaska report (Nov. 5), and a KCRA report (Nov. 7). The Nov. 12 update adds the Mississippi call, taken from MS NOW and Yahoo News; NPR and Mississippi Today headlines returned by search confirm the AP call, but those pages could not be retrieved. The Nov. 21 update adds a Yahoo News final-results article (updated Nov. 20) for the Senate total, the five open House races, and the governorships, plus NBC News&#39;s House results page and a New York Times article carried by WRAL (Nov. 18) for the House count and the North Carolina and Minnesota recounts. The Nov. 23 update refreshes only the four open or closed House races listed under &ldquo;House races still open,&rdquo; using the linked WWNO, WAFB, Tennessee Lookout, MPR News, and WBTV reports (read as search summaries, not as full pages); it does not change the House or Senate totals, which still rest on the Nov. 20 Yahoo News figures. The Alaska call date comes from search results naming the AP, PBS, and Alaska Public Media; those pages were not retrieved, and NBC&#39;s page was read through a partly summarized fetch. The Washington Post&#39;s Nov. 18 article was blocked. The AP figures reach this page through those secondary sites, not from the AP directly, and NBC&#39;s and CNBC&#39;s own pages were not retrieved again. Because the pages were retrieved at different times, figures may not be mutually consistent; for example, the uncalled-House-race count was seven (New York Times, Nov. 17) and five (NBC and Yahoo) in sources a few days apart, and the Alaska percentages and vote margins come from different snapshots. CNN&#39;s pages could not be fetched directly, so CNN&#39;s position is taken from its published headline and summaries as returned by search. Vote shares are partial tallies, and the NBC Senate table does not label every candidate&#39;s party, so labels here follow the battleground cards and the other outlets. The background in the Coffee Break column comes from encyclopedia entries and is a general account, not a legal analysis. The Dec. 2 update adds a Yahoo News article (updated Nov. 25) for the House count of 259 and the three open races, PBS News (AP) for the Dec. 1 Senate Democratic leadership vote, and search summaries of local and public-media reports (MPR News, KTTC, the Post Bulletin, and others) for the first days of the Minnesota recount; those recount pages were not read in full. The AP&#39;s own House results page could not be retrieved, so the AP calls reach this page through Yahoo News. The Dec. 13 update adds the AP and Roll Call reports on the Louisiana runoffs, NBC News&#39;s House results and runoff pages, FOX 9 and KTTC on the Minnesota certification, Anchorage Daily News on the Alaska certification, a Mississippi Clarion Ledger article carried by Yahoo and the Mississippi Secretary of State&#39;s certification page for the Mississippi totals, and NPR on the House leadership votes. Some earlier notes above describe the sources as they stood when first retrieved. Louisiana&#39;s runoff counts are unofficial; certified winners should be checked with the state election authorities.</p>
 <p class="note">Click ^ beside each item to return to the passage that cites it. Where a source is cited in several places, the letters a, b, c after ^ link to each citation in turn.</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> <sup><a href="#fnref-1-8">h</a></sup> <sup><a href="#fnref-1-9">i</a></sup> <sup><a href="#fnref-1-10">j</a></sup> <sup><a href="#fnref-1-11">k</a></sup> <sup><a href="#fnref-1-12">l</a></sup> CNBC, &quot;Midterm elections 2026 live updates.&quot; House and Senate projections, Election Desk ratings, governors, and CNBC Voter Poll findings. <a href="https://www.cnbc.com/2026/11/03/midterm-elections-2026-live-updates.html" target="_blank" rel="noopener">CNBC</a></li>
@@ -933,21 +999,85 @@ All figures are preliminary until certified. CNN&#39;s own pages could not be re
 <li id="ref-8"><a href="#fnref-8-1">^</a> Wikipedia, <em>Democratic National Committee</em>. Founding in 1848, the chair&#39;s role, the committee&#39;s lack of direct authority over elected officials, and the current chair. <a href="https://en.wikipedia.org/wiki/Democratic_National_Committee" target="_blank" rel="noopener">Wikipedia</a></li>
 <li id="ref-9"><a href="#fnref-9-1">^</a> Wikipedia, <em>McGovern&ndash;Fraser Commission</em>. The 1968-era delegate-selection reforms and the shift to primaries. <a href="https://en.wikipedia.org/wiki/McGovern%E2%80%93Fraser_Commission" target="_blank" rel="noopener">Wikipedia</a></li>
 <li id="ref-10"><a href="#fnref-10-1">^</a> Wikipedia, <em>Republican National Committee</em>. Founding in 1856, the current chair, and the committee&#39;s role. <a href="https://en.wikipedia.org/wiki/Republican_National_Committee" target="_blank" rel="noopener">Wikipedia</a></li>
-<li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> <sup><a href="#fnref-11-3">c</a></sup> <sup><a href="#fnref-11-4">d</a></sup> <sup><a href="#fnref-11-5">e</a></sup> <sup><a href="#fnref-11-6">f</a></sup> Yahoo News, &quot;Lots of 2026 midterm races haven&#39;t been called yet. Here&#39;s where things stand right now.&quot; Updated Nov. 10, 2026; AP-based totals and the list of uncalled House, Senate, and governor races. <a href="https://www.yahoo.com/news/politics/article/lots-of-2026-midterm-races-havent-been-called-yet-heres-where-things-stand-right-now-235850171.html" target="_blank" rel="noopener">Yahoo News</a></li>
-<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> <sup><a href="#fnref-12-3">c</a></sup> <sup><a href="#fnref-12-4">d</a></sup> <sup><a href="#fnref-12-5">e</a></sup> <sup><a href="#fnref-12-6">f</a></sup> California Today, &quot;2026 Midterm election results master guide.&quot; Dated Nov. 9, 2026; AP tallies as of 9:00 PM EST on Nov. 8, governor counts, and the Alaska and Mississippi calendars. <a href="https://californiatoday.com/guides/elections/2026-midterm-election-results-master-guide/" target="_blank" rel="noopener">California Today</a></li>
+<li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> <sup><a href="#fnref-11-3">c</a></sup> <sup><a href="#fnref-11-4">d</a></sup> <sup><a href="#fnref-11-5">e</a></sup> Yahoo News, &quot;Lots of 2026 midterm races haven&#39;t been called yet. Here&#39;s where things stand right now.&quot; Updated Nov. 10, 2026; AP-based totals and the list of uncalled House, Senate, and governor races. <a href="https://www.yahoo.com/news/politics/article/lots-of-2026-midterm-races-havent-been-called-yet-heres-where-things-stand-right-now-235850171.html" target="_blank" rel="noopener">Yahoo News</a></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> <sup><a href="#fnref-12-3">c</a></sup> <sup><a href="#fnref-12-4">d</a></sup> <sup><a href="#fnref-12-5">e</a></sup> California Today, &quot;2026 Midterm election results master guide.&quot; Dated Nov. 9, 2026; AP tallies as of 9:00 PM EST on Nov. 8, governor counts, and the Alaska and Mississippi calendars. <a href="https://californiatoday.com/guides/elections/2026-midterm-election-results-master-guide/" target="_blank" rel="noopener">California Today</a></li>
 <li id="ref-13">^ <sup><a href="#fnref-13-1">a</a></sup> <sup><a href="#fnref-13-2">b</a></sup> <sup><a href="#fnref-13-3">c</a></sup> CBS News, &quot;2026 Senate midterm election results as Democrats win control, Schumer vows &#39;legislative razor wire&#39; against Trump.&quot; Live updates through Nov. 7, 2026; Senate totals, the Mississippi and Alaska status, and Senate Democratic leadership. <a href="https://www.cbsnews.com/live-updates/senate-election-results-2026/" target="_blank" rel="noopener">CBS News Senate live updates</a></li>
 <li id="ref-14"><a href="#fnref-14-1">^</a> KTUU (Alaska&#39;s News Source), &quot;Peltola and Sullivan campaigns project wins while a quarter of ballots are outstanding.&quot; Published Nov. 5, 2026; vote counts, ranked-choice rules, and the campaigns&#39; claims. <a href="https://www.alaskasnewssource.com/2026/11/06/peltola-sullivan-campaigns-project-wins-while-quarter-ballots-are-outstanding/" target="_blank" rel="noopener">Alaska&#39;s News Source</a></li>
 <li id="ref-15"><a href="#fnref-15-1">^</a> KCRA, &quot;Mississippi, Alaska Senate races still too close to call post-midterms.&quot; Updated Nov. 7, 2026; officials&#39; estimate of outstanding Mississippi votes. <a href="https://www.kcra.com/article/mississippi-alaska-senate-races-still-too-close-to-call/74364418" target="_blank" rel="noopener">KCRA</a></li>
 <li id="ref-16">^ <sup><a href="#fnref-16-1">a</a></sup> <sup><a href="#fnref-16-2">b</a></sup> <sup><a href="#fnref-16-3">c</a></sup> MS NOW, &quot;Scott Colom wins Mississippi Senate race in major victory for Democrats.&quot; Nov. 11, 2026; AP call, 4,669-vote margin, Hyde-Smith concession, Senate total of 55. <a href="https://www.ms.now/news/scott-colom-mississippi-senate-race-defeat-hyde-smith" target="_blank" rel="noopener">MS NOW</a></li>
 <li id="ref-17">^ <sup><a href="#fnref-17-1">a</a></sup> <sup><a href="#fnref-17-2">b</a></sup> <sup><a href="#fnref-17-3">c</a></sup> <sup><a href="#fnref-17-4">d</a></sup> Yahoo News, &quot;Mississippi Senate results: Scott Colom narrowly defeats Cindy Hyde-Smith, flipping another seat for Democrats in midterm elections.&quot; Nov. 11, 2026; AP percentages, historic firsts, and the Alaska count at about 84%. <a href="https://www.yahoo.com/news/politics/article/mississippi-senate-latest-scott-coloms-lead-over-cindy-hyde-smith-tops-3000-votes-as-deadline-looms-150352218.html" target="_blank" rel="noopener">Yahoo News</a></li>
 <li id="ref-18">^ <sup><a href="#fnref-18-1">a</a></sup> <sup><a href="#fnref-18-2">b</a></sup> <sup><a href="#fnref-18-3">c</a></sup> Yahoo News, &quot;Final 2026 midterm election results: Democrats clinch 56-seat Senate majority with Peltola&#39;s Alaska win. What they can &mdash; and can&#39;t &mdash; do next.&quot; Updated Nov. 20, 2026; Senate total, Alaska, the five open House races, and governorships. <a href="https://yahoo.com/news/politics/article/final-2026-midterm-election-results-democrats-clinch-56-seat-senate-majority-with-peltolas-alaska-win-what-they-can--and-cant--do-next-184618858.html" target="_blank" rel="noopener">Yahoo News</a></li>
-<li id="ref-19">^ <sup><a href="#fnref-19-1">a</a></sup> <sup><a href="#fnref-19-2">b</a></sup> NBC News, &quot;U.S. House Elections 2026 Live Results&quot; (page stamped 8:12 PM ET, undated; read partly through a summary). House count of 257 Democrats and 173 Republicans, the five uncalled seats, and a headline on the Justice Department&#39;s Alaska lawsuit. <a href="https://www.nbcnews.com/politics/2026-elections/house-results" target="_blank" rel="noopener">NBC News</a></li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> NBC News, &quot;U.S. House Elections 2026 Live Results&quot; (page stamped 8:12 PM ET, undated; read partly through a summary). House count of 257 Democrats and 173 Republicans, the five uncalled seats, and a headline on the Justice Department&#39;s Alaska lawsuit. <a href="https://www.nbcnews.com/politics/2026-elections/house-results" target="_blank" rel="noopener">NBC News</a></li>
 <li id="ref-20"><a href="#fnref-20-1">^</a> The New York Times, via WRAL, &quot;With House Democratic majority still growing, recounts are starting in close NC races.&quot; Posted Nov. 18, 2026; 257 Democratic seats, seven races uncalled by the AP, and the North Carolina and Minnesota recounts. <a href="https://www.wral.com/news/nccapitol/elections-recounts-house-races-north-carolina-minnesota-november-2026/" target="_blank" rel="noopener">WRAL</a></li>
 <li id="ref-21">^ <sup><a href="#fnref-21-1">a</a></sup> <sup><a href="#fnref-21-2">b</a></sup> Yahoo News, &quot;Final 2026 midterm election results: Democrats flip another seat to expand their historic House majority. What they can and can&#39;t do next.&quot; Updated Nov. 25, 2026; at least 259 Democratic House seats, the AP calls in North Carolina&#39;s 5th (Nov. 22) and Tennessee&#39;s 4th (Nov. 24), and three open races. <a href="https://www.yahoo.com/news/politics/article/final-2026-midterm-election-results-democrats-reach-258-house-seats-their-most-since-1992-as-foxx-concedes-in-north-carolina-what-they-can-and-cant-do-next-182515399.html" target="_blank" rel="noopener">Yahoo News</a></li>
 <li id="ref-22"><a href="#fnref-22-1">^</a> PBS News (Associated Press), &quot;Schumer is reelected Democratic leader, defeating an insurgent challenge from Van Hollen.&quot; Dec. 1, 2026. The 38-to-12 count comes from The Hill (<a href="https://thehill.com/homenews/senate/6251833-schumer-defeats-van-hollen/" target="_blank" rel="noopener">The Hill</a>), read as a search summary. <a href="https://www.pbs.org/newshour/politics/schumer-is-reelected-democratic-leader-defeating-an-insurgent-challenge-from-van-hollen" target="_blank" rel="noopener">PBS News</a></li>
+<li id="ref-23">^ <sup><a href="#fnref-23-1">a</a></sup> <sup><a href="#fnref-23-2">b</a></sup> <sup><a href="#fnref-23-3">c</a></sup> <sup><a href="#fnref-23-4">d</a></sup> <sup><a href="#fnref-23-5">e</a></sup> Associated Press, &quot;Republicans win 2 Louisiana runoffs, the last US House contests of the midterms.&quot; Dec. 13, 2026 (Japan time); winners, the 260-to-175 House count, and the redistricting background. <a href="https://apnews.com/article/louisiana-runoff-elections-house-b9fba71a11be23b2fb1c936eb7151830" target="_blank" rel="noopener">AP News</a></li>
+<li id="ref-24">^ <sup><a href="#fnref-24-1">a</a></sup> <sup><a href="#fnref-24-2">b</a></sup> <sup><a href="#fnref-24-3">c</a></sup> <sup><a href="#fnref-24-4">d</a></sup> <sup><a href="#fnref-24-5">e</a></sup> Roll Call, &quot;Republicans win Louisiana runoffs in final House races of 2026.&quot; Dec. 12, 2026; runoff shares at more than 95% counted and the final House count. <a href="https://www.rollcall.com/2026/12/12/louisiana-republicans-runoff-elections-miguez-firment" target="_blank" rel="noopener">Roll Call</a></li>
+<li id="ref-25">^ <sup><a href="#fnref-25-1">a</a></sup> <sup><a href="#fnref-25-2">b</a></sup> <sup><a href="#fnref-25-3">c</a></sup> <sup><a href="#fnref-25-4">d</a></sup> <sup><a href="#fnref-25-5">e</a></sup> <sup><a href="#fnref-25-6">f</a></sup> NBC News, &quot;2026 House Results: Democrats win 260 seats&quot; and the Louisiana runoff pages; seat count, flips, and district results. <a href="https://www.nbcnews.com/politics/2026-elections/house-results" target="_blank" rel="noopener">NBC News House results</a> <a href="https://www.nbcnews.com/politics/2026-elections/louisiana-us-house-district-5-runoff-results" target="_blank" rel="noopener">LA-5</a> <a href="https://www.nbcnews.com/politics/2026-elections/louisiana-us-house-district-6-runoff-results" target="_blank" rel="noopener">LA-6</a></li>
+<li id="ref-26">^ <sup><a href="#fnref-26-1">a</a></sup> <sup><a href="#fnref-26-2">b</a></sup> <sup><a href="#fnref-26-3">c</a></sup> <sup><a href="#fnref-26-4">d</a></sup> FOX 9, &quot;Minnesota&#39;s 1st Congressional District: Finstad concession paves way for Johnson victory.&quot; Dec. 8, 2026; AP call on Dec. 3, withdrawn challenges, and certification. <a href="https://www.fox9.com/news/minnesotas-1st-congressional-district-finstad-concedes-paving-way-johnson-victory-dec-8-2026" target="_blank" rel="noopener">FOX 9</a></li>
+<li id="ref-27">^ <sup><a href="#fnref-27-1">a</a></sup> <sup><a href="#fnref-27-2">b</a></sup> KTTC, &quot;Finstad releases first statement after losing 1st Congressional District race.&quot; Dec. 8, 2026; the 317-vote certified margin. <a href="https://www.kttc.com/2026/12/08/finstad-releases-first-statement-after-losing-1st-congressional-district-race/" target="_blank" rel="noopener">KTTC</a></li>
+<li id="ref-28">^ <sup><a href="#fnref-28-1">a</a></sup> <sup><a href="#fnref-28-2">b</a></sup> <sup><a href="#fnref-28-3">c</a></sup> Anchorage Daily News, &quot;Division of Elections certifies Alaska election results.&quot; Nov. 23, 2026 (updated); Senate, governor, and at-large House totals. <a href="https://www.adn.com/politics/2026/11/23/division-of-elections-certifies-alaska-election-results/" target="_blank" rel="noopener">Anchorage Daily News</a></li>
+<li id="ref-29">^ <sup><a href="#fnref-29-1">a</a></sup> <sup><a href="#fnref-29-2">b</a></sup> Mississippi Clarion Ledger (via Yahoo News), &quot;See new vote count for winner Scott Colom in MS US Senate election.&quot; Updated Nov. 17, 2026; the Secretary of State&#39;s county totals. <a href="https://www.yahoo.com/news/politics/articles/see-final-vote-count-winner-202835070.html" target="_blank" rel="noopener">Yahoo News</a></li>
+<li id="ref-30">^ <sup><a href="#fnref-30-1">a</a></sup> <sup><a href="#fnref-30-2">b</a></sup> Mississippi Secretary of State, &quot;Official 2026 General Election Certified Results&quot; (list of certifications, including United States Senator). <a href="https://www.sos.ms.gov/elections/electionresults_aspx/elections_results_2026_certified.aspx" target="_blank" rel="noopener">Mississippi SOS</a></li>
+<li id="ref-31">^ <sup><a href="#fnref-31-1">a</a></sup> <sup><a href="#fnref-31-2">b</a></sup> NPR, &quot;Democrats formally nominate Hakeem Jeffries for speaker of the House.&quot; Nov. 18, 2026; Jeffries&#39;s nomination and Jordan&#39;s selection. <a href="https://www.npr.org/2026/11/18/nx-s1-6043183/hakeem-jeffries-house-democrats-leadership-votes" target="_blank" rel="noopener">NPR</a></li>
 </ol>
 </div>
-<p class="meta">Data as of Dec. 2, 2026 (House count: Nov. 25; Minnesota recount status: Dec. 1&ndash;2; this is not a final edition, because House races in Louisiana&#39;s 5th and 6th (Dec. 12 runoffs) and Minnesota&#39;s 1st (recount under way; certification Dec. 8) remain open). Real-time race calls and vote tabulations are continuously updating; verify final congressional composition and certified winners through official state election authorities and ongoing news coverage.</p>
+<p class="meta">Data as of Dec. 13, 2026. All congressional races are decided; Louisiana&#39;s Dec. 12 runoff counts are unofficial until certified. Verify certified winners through official state election authorities and ongoing news coverage.</p>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>
