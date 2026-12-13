@@ -534,14 +534,14 @@ netsh wlan show profiles</code></pre>
 </ul>
 <ul>
 <li>Windows Backup を使わない設定 : デスクトップが出たら、ほかの作業の前に、次の 1 から 3 を行う。 Microsoft は、条件を満たす PC（ Windows 11 の 26H2 以降で、 EU の DMA の対象外などで、バックアップのポリシーが未設定のもの）では、バックアップを既定でオンにする、と告知した。 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 告知は、管理された PC 向けの「 Windows settings backup and restore 」についての記事で、この PC（ビルド 26300 ）に当てはまるかは、未確認である。同じ記事は、ポリシーを明示的に無効にした設定は、既定より優先される、と述べる。そこで、設定として「使わない」を明示しておく。</li>
-<li>1 画面で止める : 「設定」→「アカウント」→「 Windows バックアップ」（英語の表示では Accounts → Windows backup ）を開く。 <sup id="fnref-11-3"><a href="#ref-11">[11]</a></sup> 「アプリを記憶する」（ Remember my apps ）と「設定を記憶する」（ Remember my preferences ）を、オフにする。 OneDrive のフォルダーのバックアップは、「同期設定の管理」（ Manage sync settings ）で、すべてのフォルダーをオフにする。日本語の画面の文言は、未確認である。ローカルアカウントでは、この画面に、これらの項目が出ないことがある（推測）。出なければ、 2 へ進む。</li>
-<li>2 レジストリで固定する : 管理者の PowerShell で、次を実行する。この値は、この PC の、すべての Microsoft アカウントについて、「アプリを記憶する」と「設定を記憶する」を使えなくする。 <sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup>
+<li>1 画面で止める : 「設定」→「アカウント」→「 Windows バックアップ」（英語の表示では Accounts → Windows backup ）を開く。 <sup id="fnref-11-3"><a href="#ref-11">[11]</a></sup> 「アプリを記憶」（ Remember my apps ）と「自分の設定を保存する」（ Remember my preferences ）を、オフにする。 OneDrive のフォルダーのバックアップは、「 OneDrive フォルダーを同期しています」の「同期の設定」（英語の資料では Manage sync settings ）で、すべてのフォルダーをオフにする。日本語の文言は、 2 を実行した後の実機の画面による。この PC は、ローカルアカウントでサインインし、 Microsoft のアプリに Microsoft アカウントを使っている状態（推測）で、これらの項目が画面に出た。項目が出ないときや、操作できないときは、 2 へ進む。</li>
+<li>2 レジストリで固定する : 管理者の PowerShell で、次を実行する。この値は、この PC の、すべての Microsoft アカウントについて、「アプリを記憶」と「自分の設定を保存する」を使えなくする。 <sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup>
 <pre class="term"><code>reg add "HKLM\SOFTWARE\Microsoft\PolicyManager\default\Experience\AllowSyncMySettings" /v value /t REG_DWORD /d 0 /f
 reg query "HKLM\SOFTWARE\Microsoft\PolicyManager\default\Experience\AllowSyncMySettings" /v value</code></pre>
 </li>
-<li>3 確かめる : 2 行目の結果に、「 value REG_DWORD 0x0 」と出れば、設定できている。再起動のあと、 1 の画面で、項目がオフか、操作できない状態になっていることも、確かめる（実機では、未確認）。</li>
+<li>3 確かめる : 2 行目の結果に、「 value REG_DWORD 0x0 」と出れば、設定できている。再起動のあと、 1 の画面で、項目がオフか、操作できない状態になっていることも、確かめる。実機では、 2 つの項目は操作できなくなったが、表示は「オン」のままだった。画面の表示だけでは、バックアップが止まったかは分からない（ 8.4 ）。</li>
 <li>出典の限り : 2 の値は、 Windows 11 のフォーラムの手順（ Microsoft の資料ではない）による。 <sup id="fnref-16-3"><a href="#ref-16">[16]</a></sup> Microsoft の公式な方法は、「同期しない」（ Do not sync ）のグループポリシーか、 MDM のポリシーで、この設定を無効にすることである。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> Home には、グループポリシーのエディターが、標準では無いので、この文書は、レジストリを使う。 Windows の更新で、値が効かなくなる可能性がある。</li>
-<li>保存済みの分を消す : 過去に Windows Backup を使っていて、保存した分を消したいときは、 Microsoft アカウントの「デバイス」のページを開き、下の「クラウドで同期された設定」（ Cloud synced settings ）で、「保存された設定を消去」（ Clear stored settings ）を選ぶ。 <sup id="fnref-11-4"><a href="#ref-11">[11]</a></sup> 日本語の画面の文言は、未確認である。対象は、そのアカウントの保存分であり、ほかの PC のものも含むと思われる（推測）。ほかの PC で、まだ復元に使うなら、この操作は、しない。</li>
+<li>保存済みの分を消す : 過去に Windows Backup を使っていて、保存した分を消したいときは、 Microsoft アカウントの「デバイス」のページを開き、下の「クラウドに同期された設定」（ Cloud synced settings ）で、「同期された設定の消去」（ Clear stored settings ）を選ぶ。 <sup id="fnref-11-4"><a href="#ref-11">[11]</a></sup> 日本語の文言は、実際の画面による。消去は、実行していない。対象は、そのアカウントの保存分であり、ほかの PC のものも含むと思われる（推測）。ほかの PC で、まだ復元に使うなら、この操作は、しない。</li>
 </ul>
 </li>
 <li><strong>ネットワークにつなぐ。</strong>ケーブルを挿すか、 Wi-Fi につなぐ。つながらないときは、手順 9 で用意したドライバーを入れる。
@@ -1333,7 +1333,7 @@ netsh wlan show profiles</code></pre>
 <tr><td data-label="手順">12 ・ 16</td><td data-label="確かめたこと">Wi-Fi の情報（ <code>netsh wlan show profiles</code> ）</td><td data-label="結果">退避先の控え（ 12 月 12 日）では 2 件、いまは 1 件である。控えは、消す前のものである。本人は、 Wi-Fi の情報を消して、確かめた。</td><td data-label="判定">確認済み（本人の記録）</td></tr>
 <tr><td data-label="手順">13 ・ 14</td><td data-label="確かめたこと">初期化</td><td data-label="結果">Windows の導入日時が、 2026-12-13 01:55 になっている。</td><td data-label="判定">確認済み</td></tr>
 <tr><td data-label="手順">15 ・ 17 から 19</td><td data-label="確かめたこと">ローカルアカウントを作った道</td><td data-label="結果">アカウントはローカルである。本人は、方法 A （手順 17 ）で作った。方法 B と方法 C は、使っていない。</td><td data-label="判定">確認済み（本人の記録）</td></tr>
-<tr><td data-label="手順">20</td><td data-label="確かめたこと">レジストリ <code>AllowSyncMySettings</code> の <code>value</code></td><td data-label="結果">12:15 の調べでは <code>0x1</code> だった。手順 20 の 2 を実行して、 <code>0x0</code> になった（ 8.4 ）。「設定」の画面の状態は、見ていない。</td><td data-label="判定">確認済み（一部）</td></tr>
+<tr><td data-label="手順">20</td><td data-label="確かめたこと">レジストリ <code>AllowSyncMySettings</code> の <code>value</code>、「 Windows バックアップ」の画面、バックアップのタスク</td><td data-label="結果">12:15 の調べでは <code>0x1</code> だった。手順 20 の 2 を実行して、 <code>0x0</code> になり、再起動の後も <code>0x0</code> である。画面の 2 つの項目は操作できないが、表示は「オン」である。バックアップが止まったかは、未確認（ 8.4 ）。</td><td data-label="判定">確認済み（一部）</td></tr>
 <tr><td data-label="手順">21</td><td data-label="確かめたこと">ネットワーク</td><td data-label="結果">Wi-Fi でつながっている。</td><td data-label="判定">確認済み</td></tr>
 <tr><td data-label="手順">22 ・ 23</td><td data-label="確かめたこと">暗号化の状態</td><td data-label="結果">完全に解除されていて、保護はオフである。手順 23 は要らない（ 8.4 ）。</td><td data-label="判定">確認済み（本人の記録）</td></tr>
 <tr><td data-label="手順">24</td><td data-label="確かめたこと">Windows Update</td><td data-label="結果">再起動の待ちはない。 Intel のドライバーの更新が 2 件、残っていた。</td><td data-label="判定">確認済み（一部）</td></tr>
@@ -1360,10 +1360,14 @@ netsh wlan show profiles</code></pre>
 <li><strong>PowerShell の文字コードを UTF-8 にする。</strong>取り込みのログの日本語が、文字化けしていた。 PowerShell が、 winget の UTF-8 の出力を、シフト JIS （コードページ 932 ）として読んだためである。 PowerShell 7 のプロファイル（ <code>$PROFILE</code> ）に、次の行を書いた。 Windows PowerShell 5.1 には、効かない。
 <pre class="term"><code>[Console]::InputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()</code></pre>
 </li>
+<li><strong>Windows Backup の状態を確かめる（手順 20 の 3 ）。</strong>再起動の後、 18:31 の「 Windows バックアップ」の画面では、「アプリを記憶」と「自分の設定を保存する」が、操作できないが「オン」で、「一部は、 organization によって管理されています」と出ていた。同じ画面の上部には、アプリの一覧と基本設定が「バックアップされました」とあるが、いつのものかは分からない。 18 時台の調べでは、タスクスケジューラの <code>AppListBackup</code> の <code>Backup</code> ・ <code>BackupNonMaintenance</code> と、 <code>CloudRestore</code> の <code>Backup</code> は、一度も実行されていなかった（結果は 267011 ）。 Microsoft アカウントの「デバイス」のページには、確認した範囲では、保存の日時が出ない。</li>
 </ol>
 <p>残っていることは、次のとおりである。</p>
 <ul>
-<li>再起動のあとに、「設定」の「 Windows バックアップ」の項目が、オフか、操作できないことを確かめる（手順 20 の 3 ）。</li>
+<li>Windows Backup が実際に止まっているかは、未確認である。数日後に、次を実行して、タスクが未実行のままかを見る。未実行でも、ほかの仕組みで保存されていないとは、言い切れない。次に初期化するときは、復元を選ばず、新しい PC として設定する。
+<pre class="term"><code>Get-ScheduledTask -TaskPath '\Microsoft\Windows\AppListBackup\','\Microsoft\Windows\CloudRestore\' |
+  Get-ScheduledTaskInfo | Format-Table TaskName, LastRunTime, LastTaskResult</code></pre>
+</li>
 <li>セキュアブートの証明書の更新が、ファームウェアの既知の問題でブロックされた、という記録が出ている。未解決である。メーカーの BIOS の更新を確かめる。</li>
 </ul>
 
