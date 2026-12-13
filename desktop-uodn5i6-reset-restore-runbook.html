@@ -281,6 +281,14 @@
 </ol>
 </li>
 <li><a href="#sec7">資料 : winget-export の内容</a></li>
+<li><a href="#sec8">対処完了後の状態</a>
+<ol>
+<li><a href="#sec8-1">調べた時点と方法</a></li>
+<li><a href="#sec8-2">初期化の前との比較</a></li>
+<li><a href="#sec8-3">手順ごとの確認の結果</a></li>
+<li><a href="#sec8-4">その後の作業と、残っていること</a></li>
+</ol>
+</li>
 </ol>
 </nav>
 
@@ -320,7 +328,7 @@
 </div>
 <div class="point"><p>守る約束は三つ。（ 1 ）退避は、 PC の外へ置く。（ 2 ）アプリの再導入は、 winget だけを使い、 Chocolatey は入れない。（ 3 ） Python は、 Python Install Manager の 3.14 を、一つだけ入れる。</p></div>
 <p>各手順は、「打つもの」「結果」「違うとき」の順に書いてある。手順の番号は、文書の最後まで通し番号である。途中で中断したときは、番号を控えておけば、そこから再開できる。</p>
-<p>作業が終わったら、実機の状態を調べて、この文書に「対処完了後の状態」の章を足す予定である。そのための記録の取り方は、第 5.7 節に、初期化の前の値は、第 6.8 節に書いた。</p>
+<p>作業のあとの実機の状態は、第 8 章にまとめた。記録の取り方は、第 5.7 節に、初期化の前の値は、第 6.8 節に書いた。</p>
 
 <h2 id="sec2"><span class="gtag">2</span> 初期化の前に</h2>
 <p>初期化をすると、 PC の中身は消える。ここでの退避は、あとから取り戻せない。退避先は、 PC の外（ OneDrive 、外付けのディスク、 USB メモリ）にする。</p>
@@ -675,7 +683,12 @@ python $HOME\OneDrive\00_inbox\dotclaude\scripts\sync_dotclaude.py --apply</code
 <li>結果 : 下見に、 <code>~/.claude</code> へのコピーが並ぶ。 <code>--apply</code> のあと、 <code>$HOME\.claude\scripts\requirements.txt</code> がある。</li>
 <li>違うとき : OneDrive のフォルダが、ホーム直下の <code>OneDrive</code> でなければ、 <code>--remote</code> でその場所を指定する。</li>
 <li>戻らないもの : 手順 5 と 7 で退避したもの。次のように、手で戻す。個人のファイルと Obsidian の保管庫は、元の場所へ複製する。 <code>.gitconfig</code> と <code>.ssh</code> はホームの直下へ、 PowerShell のプロファイルと Windows Terminal の設定は元の場所へ戻す。 <code>settings.json</code> 、 <code>.claude.json</code> 、 <code>~/.claude/projects</code> は、 Claude Code を入れたあと（手順 35 ）、起動する前に戻す。</li>
-<li>リポジトリ : <code>git clone</code> で、元の場所へ取り直す。手順 6 で複製した管理外のファイルは、そのあとで戻す。 GitHub へのサインインの情報は、初期化で消える。 <code>gh auth login</code> で入り直し、 <code>git config --global --list</code> で、ユーザー名とメールアドレスが出ることを確かめる。</li>
+<li>リポジトリ : <code>git clone</code> で、元の場所へ取り直す。手順 6 で複製した管理外のファイルは、そのあとで戻す。 GitHub へのサインインの情報は、初期化で消える。 <code>gh auth login</code> で入り直し、 <code>git config --global --list</code> で、ユーザー名とメールアドレスが出ることを確かめる。 clone の打ち方は、次のとおりである。 <code>Documents\GitHub</code> に、リポジトリを戻す。 GitHub のサイトで、各リポジトリの URL を確かめる。
+<pre class="term"><code>cd $HOME\Documents
+mkdir GitHub
+cd GitHub
+git clone https://github.com/&lt;アカウント名&gt;/&lt;リポジトリ名&gt;.git</code></pre>
+リポジトリが複数あるときは、最後の行を、一つずつ繰り返す。</li>
 </ul>
 </li>
 <li><strong>Python のライブラリを入れる。</strong>ユーザー領域（ <code>--user</code> ）に入れる。公式文書は、 Python を更新すると、ランタイムに直接入れたパッケージが消えることがあると述べる。 <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> ユーザー領域は、ランタイムの外にあるので、この影響を受けにくいはずである（推測）。
@@ -1085,7 +1098,7 @@ netsh wlan show profiles</code></pre>
 </table>
 
 <h3 id="sec6-8"><span class="ntag">6.8</span> 完了後に見比べる値</h3>
-<p>2026-12-12 に、初期化前のこの PC で、読み取りだけで取得した。完了後の章で、「いま」の値を横に足す。</p>
+<p>2026-12-12 に、初期化前のこの PC で、読み取りだけで取得した。「いま」の値は、第 8 章の表 10 に並べた。</p>
 <table class="cards">
 <caption>表 9 : 完了後に見比べる、初期化の前の値</caption>
 <thead><tr><th>項目</th><th>初期化の前</th></tr></thead>
@@ -1276,6 +1289,83 @@ netsh wlan show profiles</code></pre>
 	],
 	"WinGetVersion" : "1.30.320"
 }</code></pre>
+
+<h2 id="sec8"><span class="gtag">8</span> 対処完了後の状態</h2>
+<p>この章は、手順をおおよそ実行したあとの、実機の状態の記録である。初期化の前の値（第 6.8 節）と、同じ項目を見比べられるようにした。第 1 章から第 5 章にある「初期化のあとの実機では、まだ試していない」という記述は、書いたときのままである。この章が、確かめた分の結果にあたる。</p>
+<h3 id="sec8-1"><span class="ntag">8.1</span> 調べた時点と方法</h3>
+<p>2026-12-13 の 12:15 ごろ（ JST ）に、初期化のあとの同じ PC で、読み取りを中心に取得した。この調べでは、管理者の権限は使っていない。管理者の権限が要る確認と操作は、本人が実行して、出力を控えた。これは「本人の記録」と書く。同じ日の午後に行った作業の結果は、 8.4 に書き、表にも反映した。 Wi-Fi の名前は、公開する文書なので、載せない。</p>
+<h3 id="sec8-2"><span class="ntag">8.2</span> 初期化の前との比較</h3>
+<p>バージョンの違いの多くは、手順 27 が <code>--ignore-versions</code> で最新版を入れたためである。暗号化は、表 9 では「未確認」だが、退避先に残した初期化の前の出力では、完全に解除されていた。</p>
+<table class="cards">
+<caption>表 10 : 初期化の前と、いまの比較</caption>
+<thead><tr><th>項目</th><th>初期化の前（ 2026-12-12 ）</th><th>いま（ 2026-12-13 ）</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">PC 名</td><td data-label="初期化の前（ 2026-12-12 ）">DESKTOP-UODN5I6</td><td data-label="いま（ 2026-12-13 ）">DESKTOP-E81LHQQ （変わった）</td></tr>
+<tr><td data-label="項目">Windows</td><td data-label="初期化の前（ 2026-12-12 ）">11 Home 、 26H2 、ビルド 26300.10248</td><td data-label="いま（ 2026-12-13 ）">11 Home 、 26H2 、ビルド 26300.10251 。導入は 2026-12-13 01:55</td></tr>
+<tr><td data-label="項目">C ドライブ</td><td data-label="初期化の前（ 2026-12-12 ）">空き 123.3 GB 、使用 114 GB</td><td data-label="いま（ 2026-12-13 ）">空き 145 GB 、使用 92.3 GB （個人のファイルを一部戻す前）</td></tr>
+<tr><td data-label="項目">アカウントの種類</td><td data-label="初期化の前（ 2026-12-12 ）">ローカルアカウント</td><td data-label="いま（ 2026-12-13 ）">ローカルアカウント</td></tr>
+<tr><td data-label="項目">Python</td><td data-label="初期化の前（ 2026-12-12 ）">二つ（ 3.14.7 と 3.14.4 ）</td><td data-label="いま（ 2026-12-13 ）">3.15.3 の一つ</td></tr>
+<tr><td data-label="項目">pip</td><td data-label="初期化の前（ 2026-12-12 ）">26.2.1 、 26.1.1</td><td data-label="いま（ 2026-12-13 ）">26.3</td></tr>
+<tr><td data-label="項目">Python のライブラリ</td><td data-label="初期化の前（ 2026-12-12 ）">56 件と 59 件</td><td data-label="いま（ 2026-12-13 ）">19 件（ pip を含む。 pip 以外の 18 件は、ユーザー領域）</td></tr>
+<tr><td data-label="項目">winget</td><td data-label="初期化の前（ 2026-12-12 ）">1.30.320</td><td data-label="いま（ 2026-12-13 ）">1.30.320 （同じ）</td></tr>
+<tr><td data-label="項目">Git</td><td data-label="初期化の前（ 2026-12-12 ）">2.54.0</td><td data-label="いま（ 2026-12-13 ）">2.56.1</td></tr>
+<tr><td data-label="項目">GitHub CLI</td><td data-label="初期化の前（ 2026-12-12 ）">2.96.0 （サインイン済み）</td><td data-label="いま（ 2026-12-13 ）">2.106.1 （サインイン済み。 8.4 ）</td></tr>
+<tr><td data-label="項目">Node.js</td><td data-label="初期化の前（ 2026-12-12 ）">24.22.1</td><td data-label="いま（ 2026-12-13 ）">24.22.3</td></tr>
+<tr><td data-label="項目">Pandoc</td><td data-label="初期化の前（ 2026-12-12 ）">3.10</td><td data-label="いま（ 2026-12-13 ）">3.14</td></tr>
+<tr><td data-label="項目">PowerShell</td><td data-label="初期化の前（ 2026-12-12 ）">7.7.1</td><td data-label="いま（ 2026-12-13 ）">7.7.1 （同じ）</td></tr>
+<tr><td data-label="項目">pdftotext ・ pdftoppm</td><td data-label="初期化の前（ 2026-12-12 ）">使える（ MiKTeX の部品）</td><td data-label="いま（ 2026-12-13 ）">使える（同じ）</td></tr>
+<tr><td data-label="項目">Claude Code</td><td data-label="初期化の前（ 2026-12-12 ）">2.1.346</td><td data-label="いま（ 2026-12-13 ）">2.1.346 （同じ）</td></tr>
+<tr><td data-label="項目">Google Chrome</td><td data-label="初期化の前（ 2026-12-12 ）">158.0.8127.108</td><td data-label="いま（ 2026-12-13 ）">159.0.8154.59</td></tr>
+<tr><td data-label="項目">AllowSyncMySettings の value</td><td data-label="初期化の前（ 2026-12-12 ）">0x1</td><td data-label="いま（ 2026-12-13 ）">0x0 (8.4)</td></tr>
+<tr><td data-label="項目">デバイスの暗号化</td><td data-label="初期化の前（ 2026-12-12 ）">未確認</td><td data-label="いま（ 2026-12-13 ）">完全に解除（本人の記録。 8.4 ）</td></tr>
+</tbody>
+</table>
+<h3 id="sec8-3"><span class="ntag">8.3</span> 手順ごとの確認の結果</h3>
+<p>判定は、「確認済み」「差異あり」「未確認」などで書く。「未確認」は、この調べ方では確かめられなかったもので、できていない、という意味ではない。手順 1 から 16 は、初期化の前や最中の作業なので、残っている控えと、いまの状態から分かる範囲にとどまる。</p>
+<table class="cards">
+<caption>表 11 : 手順ごとの確認の結果</caption>
+<thead><tr><th>手順</th><th>確かめたこと</th><th>結果</th><th>判定</th></tr></thead>
+<tbody>
+<tr><td data-label="手順">2 から 4</td><td data-label="確かめたこと">ライブラリと winget の一覧、 <code>~/.claude</code> の退避</td><td data-label="結果">二つの <code>requirements</code> のファイルと <code>winget-export.json</code> が退避先にある。 OneDrive 側の <code>dotclaude</code> は、いまの <code>~/.claude</code> の同期の対象と一致する。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">5 ・ 7</td><td data-label="確かめたこと">個人のファイル、設定ファイルと鍵の退避</td><td data-label="結果">ドキュメント、デスクトップ、 Git と SSH の設定、 Claude Code の設定がある。 <code>~/.claude/projects</code> は、退避先に見当たらない。本人は、不要と判断した。</td><td data-label="判定"><strong>差異あり</strong>（手順 7 ）</td></tr>
+<tr><td data-label="手順">8</td><td data-label="確かめたこと">暗号化の状態の控え</td><td data-label="結果">初期化の前の <code>manage-bde</code> の出力が残っている。完全に解除されていた。サインインの情報の控えは、確かめていない。</td><td data-label="判定">確認済み（一部）</td></tr>
+<tr><td data-label="手順">1 ・ 6 ・ 9 から 11</td><td data-label="確かめたこと">この文書の退避、リポジトリの残り、ドライバーなど</td><td data-label="結果">あとからは確かめられない。</td><td data-label="判定">未確認</td></tr>
+<tr><td data-label="手順">12 ・ 16</td><td data-label="確かめたこと">Wi-Fi の情報（ <code>netsh wlan show profiles</code> ）</td><td data-label="結果">退避先の控え（ 12 月 12 日）では 2 件、いまは 1 件である。控えは、消す前のものである。本人は、 Wi-Fi の情報を消して、確かめた。</td><td data-label="判定">確認済み（本人の記録）</td></tr>
+<tr><td data-label="手順">13 ・ 14</td><td data-label="確かめたこと">初期化</td><td data-label="結果">Windows の導入日時が、 2026-12-13 01:55 になっている。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">15 ・ 17 から 19</td><td data-label="確かめたこと">ローカルアカウントを作った道</td><td data-label="結果">アカウントはローカルである。本人は、方法 A （手順 17 ）で作った。方法 B と方法 C は、使っていない。</td><td data-label="判定">確認済み（本人の記録）</td></tr>
+<tr><td data-label="手順">20</td><td data-label="確かめたこと">レジストリ <code>AllowSyncMySettings</code> の <code>value</code></td><td data-label="結果">12:15 の調べでは <code>0x1</code> だった。手順 20 の 2 を実行して、 <code>0x0</code> になった（ 8.4 ）。「設定」の画面の状態は、見ていない。</td><td data-label="判定">確認済み（一部）</td></tr>
+<tr><td data-label="手順">21</td><td data-label="確かめたこと">ネットワーク</td><td data-label="結果">Wi-Fi でつながっている。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">22 ・ 23</td><td data-label="確かめたこと">暗号化の状態</td><td data-label="結果">完全に解除されていて、保護はオフである。手順 23 は要らない（ 8.4 ）。</td><td data-label="判定">確認済み（本人の記録）</td></tr>
+<tr><td data-label="手順">24</td><td data-label="確かめたこと">Windows Update</td><td data-label="結果">再起動の待ちはない。 Intel のドライバーの更新が 2 件、残っていた。</td><td data-label="判定">確認済み（一部）</td></tr>
+<tr><td data-label="手順">25 ・ 26</td><td data-label="確かめたこと">winget と一覧のファイル</td><td data-label="結果">winget は v1.30.320 。 <code>winget-export.json</code> は、ダウンロードのフォルダに 3704 バイトである。 SHA-256 は、照合していない。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">27</td><td data-label="確かめたこと">取り込みで入ったもの</td><td data-label="結果">第 7 章の一覧の 34 件は、すべて <code>winget list</code> に出る。取り込みのログには、 Adobe Acrobat Reader のインストーラーが 1 度失敗した記録がある（終了コード 3221226356 ）。いまは入っている。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">28</td><td data-label="確かめたこと"><code>git</code> ・ <code>node</code></td><td data-label="結果">Git 2.56.1 と Node.js 24.22.3 が動く。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">29 から 31</td><td data-label="確かめたこと">Python が一つであること</td><td data-label="結果">ランタイムは 3.15.3 の一つで、 <code>python</code> ・ <code>python3</code> ・ <code>py</code> が同じ場所を指す。手順 30 の 3.14 ではない。</td><td data-label="判定"><strong>差異あり</strong>（版が 3.15 ）</td></tr>
+<tr><td data-label="手順">32</td><td data-label="確かめたこと"><code>~/.claude</code> 、設定、リポジトリ、個人のファイル</td><td data-label="結果"><code>~/.claude</code> の同期の対象は OneDrive 側と一致し、 <code>.gitconfig</code> と <code>.ssh</code> がある。 <code>Documents\GitHub</code> に 5 個のリポジトリがあり、未コミットと未プッシュはなかった。デスクトップの <code>.bat</code> と Obsidian の保管庫は、あとで戻した（ 8.4 ）。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">33</td><td data-label="確かめたこと">ライブラリ</td><td data-label="結果">一覧の 9 件は、すべて入っている。 <code>pip check</code> で、不整合は出ない。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">34</td><td data-label="確かめたこと">一覧にないライブラリ</td><td data-label="結果">markitdown ・ pdfplumber などは、入っていない。</td><td data-label="判定">未実施（任意）</td></tr>
+<tr><td data-label="手順">35</td><td data-label="確かめたこと">手で入れるもの</td><td data-label="結果">Claude Code 2.1.346 （ <code>$HOME\.local\bin</code> は PATH にある）、 Google Chrome 、 Microsoft 365 、秀丸エディタ 9.60 、 Control Center が入っている。 LINE は、入っていない。</td><td data-label="判定">確認済み</td></tr>
+<tr><td data-label="手順">36</td><td data-label="確かめたこと">全体の確認</td><td data-label="結果"><code>winget list</code> 、 <code>pip list</code> 、 Git は、上の各行のとおりである。 Wi-Fi は 1 件で、名前は照合していない。</td><td data-label="判定">確認済み（一部）</td></tr>
+</tbody>
+</table>
+<p>PC 名は、 DESKTOP-E81LHQQ に変わったままで、戻していない。</p>
+<h3 id="sec8-4"><span class="ntag">8.4</span> その後の作業と、残っていること</h3>
+<p>12:15 の調べのあと、同じ日に行ったことは、次のとおりである。</p>
+<ol>
+<li><strong>暗号化とコンポーネントストアを確かめる。</strong>本人が、管理者の PowerShell で実行した。 <code>manage-bde -status C:</code> は、「暗号化は完全に解除されています」「保護はオフです」と出た。 <code>DISM /Online /Cleanup-Image /ScanHealth</code> は、破損は検出されない、と出た。初期化の前には修復できる破損があり、 <code>RestoreHealth</code> が 0x800f0915 で失敗していたが、初期化で解消した。</li>
+<li><strong>Windows Backup を固定する。</strong>手順 20 の 2 を実行し、 <code>value</code> が <code>0x0</code> になったことを確かめた。</li>
+<li><strong>GitHub にサインインする。</strong> <code>gh auth login</code> でサインインした。何も送らない <code>git push --dry-run</code> が、入力を求められずに通った。</li>
+<li><strong>デスクトップの <code>.bat</code> を戻す。</strong>二つのファイルを戻した。中身を読んで、呼び出す先があることを確かめた。実行は、確かめていない。</li>
+<li><strong>Obsidian の保管庫を戻す。</strong> <code>robocopy</code> で退避先から複製し、件数・大きさ・更新日時が一致した。 Obsidian で開き、 Obsidian Sync の同期を終えた。</li>
+<li><strong>PowerShell の文字コードを UTF-8 にする。</strong>取り込みのログの日本語が、文字化けしていた。 PowerShell が、 winget の UTF-8 の出力を、シフト JIS （コードページ 932 ）として読んだためである。 PowerShell 7 のプロファイル（ <code>$PROFILE</code> ）に、次の行を書いた。 Windows PowerShell 5.1 には、効かない。
+<pre class="term"><code>[Console]::InputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new()</code></pre>
+</li>
+</ol>
+<p>残っていることは、次のとおりである。</p>
+<ul>
+<li>再起動のあとに、「設定」の「 Windows バックアップ」の項目が、オフか、操作できないことを確かめる（手順 20 の 3 ）。</li>
+<li>セキュアブートの証明書の更新が、ファームウェアの既知の問題でブロックされた、という記録が出ている。未解決である。メーカーの BIOS の更新を確かめる。</li>
+</ul>
 
 <div class="refs">
 <h2>参考文献・資料</h2>
