@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>Claude Code 依頼文カタログ――成果・条件・確認の三行で頼む</title>
+<style>
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+  /* ここから、この文書に固有の部品 : 依頼文のひな形(選択欄・書き換える欄・コピー)と検索。色は上の変数だけを使う */
+  [hidden], .hide { display: none !important; }
+  kbd { font-size: .85em; background: var(--bg); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: .05em .45em; }
+  .howto p, .howto ol { margin: 0; }
+  main > .step { margin: 1.4em 0 .3em; }
+  main > .step .tag { margin-right: .6em; }
+
+  .ask, .sample { margin: 1.2em 0 1.4em; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; }
+  .ask { box-shadow: var(--shadow); }
+
+  /* 選択欄 */
+  .builder { display: grid; gap: .5em; margin: 0; padding: .9em 1.2em; background: var(--box); border-bottom: 1px solid var(--line); border-radius: 13px 13px 0 0; font-size: .92rem; line-height: 1.6; }
+  .builder .row { display: flex; flex-wrap: wrap; align-items: center; gap: .4em .9em; min-width: 0; }
+  .builder .name { flex: none; min-width: 8em; font-weight: 700; }
+  .builder .chk { display: inline-flex; align-items: center; gap: .5em; cursor: pointer; }
+  .builder input[type="checkbox"] { flex: none; width: 1.15em; height: 1.15em; margin: 0; accent-color: var(--accent); }
+  .builder select, .builder input[type="text"], .search input {
+    font: inherit; color: var(--text); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 8px; padding: .35em .6em; min-width: 0; max-width: 100%;
+  }
+  .builder input[type="text"] { flex: 1 1 16em; }
+  .builder :disabled { opacity: .5; }
+
+  /* 依頼文 : 行の役割(成果・条件・確認)は ::before で出すので、コピーには入らない */
+  .prompt { padding: 1em 1.2em; line-height: 1.85; }
+  .prompt > p { margin: 0; }
+  .prompt > p:not([hidden]) ~ p { margin-top: .6em; }
+  .prompt > .hint { color: var(--muted); }
+  .prompt > p[data-part] { position: relative; padding-left: 4.6em; }
+  .prompt > p[data-part]::before {
+    content: attr(data-part); position: absolute; left: 0; top: .42em; min-width: 4.4em; text-align: center;
+    font-weight: 700; font-size: .78rem; line-height: 1.75; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px;
+  }
+  .prompt > p + p.raw { margin-top: 1em; }
+  .prompt code { background: none; border: 0; padding: 0; font-size: .95em; }
+  .prompt.term { background: var(--text); color: var(--bg); border-radius: 13px 13px 0 0; }
+  .builder + .prompt.term { border-radius: 0; }
+
+  /* 書き換える欄 : 黄の破線 = これから書く、紺の実線 = 書き換えた */
+  .ph {
+    background: var(--note-bg); border: 1px dashed var(--line); border-radius: 6px; padding: .08em .35em;
+    cursor: text; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  .ph:hover { border-color: var(--accent); }
+  .ph.filled { background: var(--accent-soft); border: 1px solid var(--accent); }
+  .ph.multi { display: block; white-space: pre-wrap; margin: .4em 0; padding: .5em .8em; }
+  .ph.multi + br { display: none; }
+
+  /* 行数と字数・戻す・コピー */
+  .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5em .7em; padding: .6em 1.2em .7em; border-top: 1px solid var(--line); }
+  .meter { margin-right: auto; font-size: .82rem; line-height: 1.6; color: var(--muted); }
+  .meter.over { background: var(--note-bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: .1em .6em; }
+  .btn { font: inherit; font-size: .88rem; font-weight: 700; line-height: 1.5; padding: .45em 1.3em; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  .btn:hover { opacity: .88; }
+  .btn.sub { background: var(--bg); color: var(--accent); }
+
+  /* 検索 : 目次の先頭に置く */
+  .search { display: flex; align-items: center; gap: .5em; margin: 0 0 1em; }
+  .search input { flex: 1 1 auto; font-size: .9rem; }
+  .search-status { margin: 0 0 .8em; font-size: .82rem; line-height: 1.5; color: var(--muted); }
+  .search-status:empty { display: none; }
+  /* 絞り込みで隠した目次の項目も、番号には数える */
+  nav.toc li.hide { display: list-item !important; visibility: hidden; height: 0; margin: 0; overflow: hidden; }
+  .no-result { margin: 2em 0; font-weight: 700; }
+
+  /* 知らせ */
+  #toast {
+    position: fixed; left: 50%; bottom: 1.5rem; z-index: 60; width: max-content; max-width: calc(100vw - 2rem);
+    background: var(--accent); color: var(--accent-ink); border-radius: 10px; padding: .6em 1.2em; font-size: .9rem; line-height: 1.6;
+    opacity: 0; pointer-events: none; transform: translate(-50%, .8em); transition: opacity .2s, transform .2s;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (min-width: 1240px) {
+    /* 固定した目次をスクロールしても、検索は上に残す。影は、目次の枠の余白を覆うため */
+    nav.toc { scroll-padding-top: 4.5rem; }
+    .search { position: sticky; top: 0; z-index: 1; margin: 0 -18px .6em; padding: 0 18px .6em; background: var(--bg); box-shadow: 0 -1rem 0 var(--bg); }
+  }
+  @media (max-width: 640px) {
+    .builder, .prompt, .tools { padding-left: 14px; padding-right: 14px; }
+    .builder .name { min-width: 100%; }
+    .builder .chk { padding: .2em 0; }
+    .prompt > p[data-part] { padding-left: 0; }
+    .prompt > p[data-part]::before { position: static; display: table; margin: 0 0 .25em; padding: 0 .6em; min-width: 0; }
+    .btn { padding: .6em 1.4em; }
+  }
+  @media print { .builder, .tools, .search, .search-status, #toast { display: none !important; } .ask { box-shadow: none; } }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">依頼文のひな形集</p>
+<h1>Claude Code 依頼文カタログ<br>――成果・条件・確認の三行で頼む</h1>
+<p class="subtitle">A Catalog of Request Templates for Claude Code: Outcome, Conditions, and Check in Three Lines</p>
+<div class="lede">
+<p>Claude Code への依頼は、成果・条件・確認の三行に分けて書くと伝わりやすい。何ができあがればよいか。どこまで触れてよいか。何を確かめて終わりとするか。この三つが決まっていれば、 Claude が推測で埋める部分はそれだけ小さくなる。</p>
+<p>この文書は、その形に揃えた依頼文のひな形集である。黄色の欄を用件に合わせて書き換え、コピーして貼れば、そのまま使える。</p>
+</div>
+<div class="meta"><strong>【前提】</strong> ひな形は、筆者の作業フォルダ・スキル・コマンドと、 <code>CLAUDE.md</code> の規則に合わせてある。製品の仕様と出典は 2026 年 12 月 15 日に確かめた。筆者の解釈にあたる箇所は、そうと分かる書き方にした。</div>
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">依頼文は、成果・条件・確認の三行で書く</a>
+<ol>
+<li><a href="#sec1-1">三行は、それぞれ別の失敗を防ぐ</a></li>
+<li><a href="#sec1-2">伝わりにくい言い方を置き換える</a></li>
+<li><a href="#sec1-3">三行・ 800 字までなら、打った言葉として届く</a></li>
+</ol>
+</li>
+<li><a href="#sec2">始めと終わりを、決まった形で済ませる</a>
+<ol>
+<li><a href="#sec2-1">作業フォルダで起動する</a></li>
+<li><a href="#sec2-2">手元を最新にする</a></li>
+<li><a href="#sec2-3">仕上げの承認を、先に渡す</a></li>
+<li><a href="#sec2-4">コミットして、 push する</a></li>
+</ol>
+</li>
+<li><a href="#sec3">問いや素材から、新しい文書を起こす</a>
+<ol>
+<li><a href="#sec3-1">疑問に一つ答える、短いメモを作る</a></li>
+<li><a href="#sec3-2">調べた結果を、ノートにまとめる</a></li>
+<li><a href="#sec3-3">素材や下書きから、記事を仕上げる</a></li>
+</ol>
+</li>
+<li><a href="#sec4">書いたものを確かめる</a>
+<ol>
+<li><a href="#sec4-1">ファクトチェックの報告書を作る</a></li>
+<li><a href="#sec4-2">指摘を採否し、反映する</a></li>
+</ol>
+</li>
+<li><a href="#sec5">書いたものを直す</a>
+<ol>
+<li><a href="#sec5-1">一か所だけを直す</a></li>
+<li><a href="#sec5-2">一文を掘り下げて、章を一つ足す</a></li>
+<li><a href="#sec5-3">全体を書き直す</a></li>
+<li><a href="#sec5-4">検証・比較・書き直しを、三段階で進める</a></li>
+</ol>
+</li>
+<li><a href="#sec6">何本もの記事をまとめて扱う</a>
+<ol>
+<li><a href="#sec6-1">複数の記事を、一本に組み直す</a></li>
+<li><a href="#sec6-2">何本もの意匠を、並行して揃える</a></li>
+<li><a href="#sec6-3">括弧の食い違いを洗い出す</a></li>
+<li><a href="#sec6-4">読点の多い文を、一本ずつ直す</a></li>
+</ol>
+</li>
+<li><a href="#sec7">図・意匠・写真で、見せ方を整える</a>
+<ol>
+<li><a href="#sec7-1">文書に図を加える</a></li>
+<li><a href="#sec7-2">一本の意匠を整える</a></li>
+<li><a href="#sec7-3">写真の寸法を揃え、日付を入れる</a></li>
+<li><a href="#sec7-4">画像に文章を載せて、投稿用にする</a></li>
+</ol>
+</li>
+<li><a href="#sec8">外の文章を、手元に取り込む</a>
+<ol>
+<li><a href="#sec8-1">記事の要点を、ノートにする</a></li>
+<li><a href="#sec8-2">記事の全文を、一枚につないで残す</a></li>
+<li><a href="#sec8-3">投稿を翻訳して残す</a></li>
+<li><a href="#sec8-4">ニュースとメールを、まとめて取り込む</a></li>
+</ol>
+</li>
+<li><a href="#sec9">大きな仕事を、分けて渡す</a>
+<ol>
+<li><a href="#sec9-1">独立した作業を、並行させる</a></li>
+<li><a href="#sec9-2">指示書を作る</a></li>
+<li><a href="#sec9-3">指示書を渡して、実行させる</a></li>
+</ol>
+</li>
+<li><a href="#sec10">ひな形にない用件も、三行の白紙から書く</a></li>
+</ol>
+</nav>
+<div class="box howto">
+<p><strong>使い方</strong></p>
+<ol>
+<li>目次か検索（ <kbd>/</kbd> キー）で、頼みたいことを探す。</li>
+<li>黄色の欄をクリックして書き換える。 <kbd>Enter</kbd> で確定し、 <kbd>Esc</kbd> で元の文に戻る。同じ節にある同じ名前の欄には、同じ内容が入る。選択欄のあるひな形では、選んだ内容に合わせて文面が変わる。</li>
+<li>「コピー」で写し、 Claude Code に貼って送る。仕上げまで任せる日は、 <a href="#sec2-3">2.3</a> の承認の文も続けて貼る。</li>
+</ol>
+</div>
+
+<h2 id="sec1"><span class="gtag">1</span> 依頼文は、成果・条件・確認の三行で書く</h2>
+<p>伝わる依頼文に、凝った言い回しは要らない。公式の指針が挙げる要点は、三つにまとめられる。手順ではなく結果を述べ、材料と範囲を渡し、 Claude が自分で合否を判定できる確かめ方を添えることである <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup><sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。この文書では、三つを「成果」「条件」「確認」と呼び、一行ずつに割り当てる。</p>
+
+<h3 id="sec1-1"><span class="ntag">1.1</span> 三行は、それぞれ別の失敗を防ぐ</h3>
+<p>三行のどれが欠けても、依頼は通じる。ただし、欠けた行に応じた失敗が起きやすくなると考えられる。</p>
+<table class="cards">
+<caption>表 1 : 三行の役割</caption>
+<thead><tr><th>行</th><th>書くこと</th><th>欠けたときに起きやすいこと</th></tr></thead>
+<tbody>
+<tr><td data-label="行">成果</td><td data-label="書くこと">何をどうするか。ファイル名と保存先まで書く</td><td data-label="欠けたときに起きやすいこと">提案だけで終わる。思わぬ場所に保存される</td></tr>
+<tr><td data-label="行">条件</td><td data-label="書くこと">触れてよい範囲、使う材料、そう頼む理由</td><td data-label="欠けたときに起きやすいこと">頼んでいない所まで変わる。前提を推測で補われる</td></tr>
+<tr><td data-label="行">確認</td><td data-label="書くこと">合否の分かる確かめ方と、報告してほしいこと</td><td data-label="欠けたときに起きやすいこと">できたつもりで終わる。抜けに気づけない</td></tr>
+</tbody>
+</table>
+<p>たとえば「導入をもっとよくしてください」という依頼は、三行では次のようになる。</p>
+<div class="prompt sample">
+<p data-part="成果">report.html の導入を、いまの半分の長さに書き直し、上書き保存してください。</p>
+<p data-part="条件">変えてよいのは導入だけです。第 3 章が前提にしているので、図 1 への言及は残してください。</p>
+<p data-part="確認">変更前と変更後の字数を報告し、導入のほかに差分がないことを確かめてください。</p>
+</div>
+<p>条件に理由を添えるのは、飾りではない。公式の指針は「省略記号を使うな」と命じる代わりに、「読み上げソフトが発音できないので使わない」と伝える例を挙げ、 Claude は説明から一般化できると述べている <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。理由が分かっていれば、書いていない場面でも判断がぶれにくい。</p>
+<p>反対に、書かなくてよいものもある。 <code>CLAUDE.md</code> の規則は、会話の始めに読み込まれる。バックアップの取り方や報告の形式を、依頼文でくり返す必要はない。二か所に書けば、片方を直したときに食い違う。矛盾した指示があると、 Claude はどちらか一方を恣意的に選ぶことがある <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。依頼文に書くのは、今回に限った事情だけでよい。</p>
+
+<h3 id="sec1-2"><span class="ntag">1.2</span> 伝わりにくい言い方を置き換える</h3>
+<p>同じ用件でも、言い方によって結果は変わる。使いがちな言い方と置き換えの例を、理由とともに挙げる。</p>
+<table class="cards">
+<caption>表 2 : 言い方の置き換え</caption>
+<thead><tr><th>言い方</th><th>置き換えの例</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td data-label="言い方">「改善できますか」「改善したいです」</td><td data-label="置き換えの例">「直して、上書き保存してください」「まだ変更せず、案だけを出してください」</td><td data-label="理由">頼み方によっては、提案だけで終わることがある <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="言い方">「よく確認してください」</td><td data-label="置き換えの例">「脚注の番号と参考文献の番号が一致することを確かめてください」</td><td data-label="理由">具体的な確かめ方があれば、通るまで自分で直せる <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。漠然とした再確認の指示は、結果を良くせずに手間だけを増やすとされる（ Opus 5 の指針） <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></td></tr>
+<tr><td data-label="言い方">「徹底的に」「よく考えて」</td><td data-label="置き換えの例"><code>/effort</code> で考える量を上げる。その回だけなら <code>ultrathink</code> を添える</td><td data-label="理由">考える量を決めるのは設定である。言葉は、その範囲の中で後押しするにとどまる <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup></td></tr>
+<tr><td data-label="言い方">「絶対に」「必ず」のくり返し</td><td data-label="置き換えの例">理由を添えて、一度だけ書く</td><td data-label="理由">強調を重ねると、規則を当てはめすぎることがある <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup></td></tr>
+<tr><td data-label="言い方">「硬い文章にしないでください」</td><td data-label="置き換えの例">「中学生に話すような文章にしてください」</td><td data-label="理由">避けたい形より、望む形を書くほうが伝わる <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="言い方">「全部お任せします」</td><td data-label="置き換えの例">任せる操作を一つずつ挙げる（ <a href="#sec2-3">2.3</a> ）</td><td data-label="理由">「自由に」では曖昧すぎるため、承認の要らない操作を列挙するよう勧められている（ Fable 5.2 の指針） <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></td></tr>
+<tr><td data-label="言い方">「続けて」「それで」</td><td data-label="置き換えの例">「案 1 から 5 を承認します。適用して、次の記事へ進んでください」</td><td data-label="理由">何への返事かが、言葉だけで分かる（ Fable 5.2 の指針） <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></td></tr>
+<tr><td data-label="言い方">「使えるスキルがあれば使って」</td><td data-label="置き換えの例">「スキル html-article-style を使ってください」</td><td data-label="理由">相手が Claude Code だと決まっているなら、有無を条件にせず名指しできる</td></tr>
+</tbody>
+</table>
+<p>モデル名を添えた根拠は、そのモデルで確かめられた結果である。ほかのモデルに当てはめるときは、自分の用件で試してから使うよう案内されている <sup id="fnref-3-4"><a href="#ref-3">[3]</a></sup> 。</p>
+
+<h3 id="sec1-3"><span class="ntag">1.3</span> 三行・ 800 字までなら、打った言葉として届く</h3>
+<p>貼り付けには境目がある。三行以内で 800 字以内の文章は、そのまま入力欄に入る。どちらかを超えると <code>[Pasted text #1 +12 lines]</code> のような印に畳まれ、 Claude には「ほかから貼り付けた文章」として届く <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。ここでいう行は改行で区切った単位で、画面の端での折り返しは数えないと考えられる。</p>
+<p>この違いは、承認を渡すときに効いてくる。 Anthropic はアプリの開発者に向けて、貼り付けられた文章の中の指示には、本人の言葉が求めている場合にだけ従わせる書き方を勧めている <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。 Claude Code がどこまで区別するかは、確かめた範囲の公式文書には書かれていない。それでも、承認のような大事な一言は、打った言葉として届けるほうが確実だと考えられる。</p>
+<p>そこで、ひな形はできるだけ三行に収めた。文面の左下に出る行数と字数が、その目安である。境目を超えるひな形では、貼ったあとに「この依頼を実行してください」と一行打ち添える。</p>
+<p>用件が変わるときは、 <code>/clear</code> で会話を切り替える。同じ直しを二度頼んでも合わないときも、切り替えどきである。重ねて直させるより、分かったことを織り込んだ依頼文で始め直すほうがよい <sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup> 。</p>
+
+<h2 id="sec2"><span class="gtag">2</span> 始めと終わりを、決まった形で済ませる</h2>
+<p>どの作業にも、前と後に同じ段取りがある。フォルダを開き、手元を最新にし、終わったら確かめて公開する。この部分を決まった形にしておけば、依頼文には用件だけを書けばよい。</p>
+
+<h3 id="sec2-1"><span class="ntag">2.1</span> 作業フォルダで起動する</h3>
+<p>Claude Code は、起動したフォルダを作業の範囲とし、そこにある <code>CLAUDE.md</code> を読み込む。場所さえ正しければ、ファイルは名前だけで指せる。次の一行は、ターミナル（ Windows は PowerShell 7 、 Mac は zsh ）に貼る。</p>
+<div class="ask" id="ask-cd">
+<form class="builder" id="cd-form" aria-label="移動先と OS を選ぶ">
+<div class="row"><label class="name" for="cd-dir">移動先</label><select id="cd-dir" name="dir"><option value="Documents/GitHub/library">library （ Git で管理）</option><option value="Documents/GitHub/reading">reading （ Git で管理）</option><option value="Documents/_scratch">_scratch</option><option value="obsidian">Obsidian のフォルダ</option></select></div>
+<div class="row" id="cd-vault-row"><label class="name" for="cd-vault">Obsidian のパス</label><input type="text" id="cd-vault" name="vault" value="~/Documents/ObsidianVault/2026/202612" spellcheck="false"></div>
+<div class="row"><label class="name" for="cd-os">OS</label><select id="cd-os" name="os"><option value="windows">Windows</option><option value="mac">Mac</option></select></div>
+<div class="row"><label class="chk"><input type="checkbox" name="launch" checked>続けて Claude Code を起動する</label></div>
+</form>
+<div class="prompt cmd term"><p><code id="cd-out">cd ~\Documents\GitHub\library &amp;&amp; claude</code></p></div>
+</div>
+<p>フォルダが見つからなければ、 <code>&amp;&amp;</code> の後ろは実行されない。違う場所で起動してしまう失敗を、これで防げる。起動したあとで場所を変えるなら、 <code>/cd</code> にパスを添えて打つ。会話は途切れずに続く <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。</p>
+
+<h3 id="sec2-2"><span class="ntag">2.2</span> 手元を最新にする</h3>
+<p>ほかの PC で進めた続きから始めるときは、先にリモートとの差を確かめる。</p>
+<div class="ask"><div class="prompt cmd"><p>/gitpull</p></div></div>
+<p>取り込むのは、手元が遅れているだけのときに限られる。未コミットの変更や履歴の分岐があれば、止まって報告する。「必要なら <code>git pull</code> する」とだけ書くと、どんなときに必要なのかを Claude が決めることになる。そのため、止まる条件まで書いてある。</p>
+<p>コマンドは、入力の先頭に置いたときだけ、そのまま実行される <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。筆者のコマンドが入っていない環境では、同じ中身の次の文を貼る。</p>
+<div class="ask"><div class="prompt"><p lang="en">Run `git fetch`, then `git status`. If the local branch is only behind its upstream, run `git pull` to update. If there are uncommitted changes or the local and remote branches have diverged, do not pull; report the situation and stop.</p></div></div>
+
+<h3 id="sec2-3"><span class="ntag">2.3</span> 仕上げの承認を、先に渡す</h3>
+<p>筆者の <code>CLAUDE.md</code> は、作業を小さく区切って確認を取ることと、削除の前に承認を得ることを求めている。安全ではあるが、最後まで任せたい日には、そのたびに手が止まる。そこで、任せる操作を依頼のときに名指ししておく。次の文は、ひな形のあとに続けて貼る。</p>
+<div class="ask" id="ask-preauth">
+<form class="builder" id="preauth-form" aria-label="先に承認する操作を選ぶ">
+<div class="row"><label class="name" for="pa-place">作業する場所</label><select id="pa-place" name="place"><option value="reading">reading</option><option value="library">library</option><option value="other">それ以外</option></select></div>
+<div class="row"><label class="chk"><input type="checkbox" name="through" checked>途中で確認を挟まずに進める</label></div>
+<div class="row"><label class="chk"><input type="checkbox" name="parens" checked>括弧の統一化</label></div>
+<div class="row"><label class="chk"><input type="checkbox" name="browser" checked>ブラウザでの表示確認</label><select name="kind" aria-label="確認に使うブラウザ"><option value="chrome">Claude in Chrome</option><option value="fallback">Claude in Chrome （つながらなければヘッドレス）</option><option value="headless">ヘッドレスの Chrome</option><option value="webkit">WebKit （ Safari 系）</option></select></div>
+<div class="row"><label class="chk"><input type="checkbox" name="index" checked>索引などへの反映</label><input type="text" name="target" value="portal.html ・ README.md ・ future-article-themes.md" aria-label="反映先のファイル" placeholder="例 : index.html" spellcheck="false"></div>
+<div class="row"><label class="chk"><input type="checkbox" name="push" checked>コミットと push</label></div>
+<div class="row"><label class="chk"><input type="checkbox" name="temp" checked>一時ファイルの削除</label><select name="backup" aria-label="バックアップの扱い"><option value="keep">バックアップは残す</option><option value="drop">バックアップも消す</option></select></div>
+</form>
+<div class="prompt" id="preauth-out">
+<p data-part="進め方">途中で確認を挟まずに最後まで進め、次の仕上げもこの順に、承認を待たずに行ってください。</p>
+<p data-part="仕上げ">①この依頼で作成・変更した HTML の括弧の統一化（ normalize_parens_unify.py の適用）②ブラウザ拡張（ Claude in Chrome ）を使った、幅 390px と 1280px での表示確認 ③ portal.html ・ README.md ・ future-article-themes.md への反映 ④この依頼の変更の、コミットから push まで ⑤この会話であなたが作った一時ファイルの削除（バックアップは残す）</p>
+<p data-part="範囲">ここに挙げていない削除と公開は、対象を示して承認を求めてください。</p>
+</div>
+</div>
+<p>この文が省くのは、規則にもとづく確認である。操作の許可を求める画面が出るかどうかは、別に権限モードで決まる <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。</p>
+<p>auto モードでは、承認の書き方が判定にも使われる。公式文書は、「リポジトリを片づけて」と頼んでも強制 push まで認めたことにはならない、という例を挙げている <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。操作と対象を具体的に書いた承認ほど、確かに届く。削除のような操作を何度もくり返させるなら、続けて認める旨も書く。一度の承認は、一回の破壊的な操作にしか及ばないためである <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> 。</p>
+<p>逆に、長い作業で越えさせたくない線は、言葉だけに頼らないほうがよい。会話で伝えた禁止は、文脈が圧縮されると失われることがある。絶対に止めたい操作は、拒否の規則（ <code>permissions.deny</code> ）に書く <sup id="fnref-11-3"><a href="#ref-11">[11]</a></sup> 。</p>
+
+<h3 id="sec2-4"><span class="ntag">2.4</span> コミットして、 push する</h3>
+<p>承認の文を付けずに作業を終えたときは、最後にこのコマンドを打つ。変更を見せてから、まとまりごとにコミットし、 push まで進む。</p>
+<div class="ask"><div class="prompt cmd"><p>/gitpush</p></div></div>
+<p>コマンドのない環境では、次の文を貼る。 <code>git diff</code> は、まだ Git に登録していないファイルを表示しない。新しい記事を見落とさないように、未登録のファイルも一覧する <code>git status</code> と併用し <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 、中身を開いて見せるところまで頼んである。</p>
+<div class="ask"><div class="prompt"><p lang="en">Run `git status` and `git diff`, and open any untracked files, to show me what changed. If anything looks unintended or sensitive, such as credentials or `.env` files, tell me and stop before committing. Otherwise, commit the changes with clear, descriptive messages, in English unless the repository's CLAUDE.md says otherwise, and split unrelated changes into separate commits. Push the current branch to its remote tracking branch. If the push is rejected because the remote has new commits, stop and tell me rather than force-pushing.</p></div></div>
+
+<h2 id="sec3"><span class="gtag">3</span> 問いや素材から、新しい文書を起こす</h2>
+<p>書き始めの材料は、疑問一つのこともあれば、長い計画書のこともある。材料が少ないほど、 Claude に任せる部分は広がる。そのぶん、読者と分量だけは先に決めておきたい。「簡潔に」と書くより「 1,500 字前後」と書くほうが、仕上がりを判定しやすい。</p>
+
+<h3 id="sec3-1"><span class="ntag">3.1</span> 疑問に一つ答える、短いメモを作る</h3>
+<p>知りたいことがはっきりしていて、手早く読める説明が一枚ほしいときに使う。</p>
+<div class="ask"><div class="prompt">
+<p data-part="成果"><span class="ph">[ 対象：例 アプリ・サービス・言葉 ]</span> について、「 <span class="ph">[ 晴らしたい疑問 ]</span> 」に答える短い紹介記事を、 HTML ファイルで一本作ってください。</p>
+<p data-part="条件">読者は <span class="ph">[ 読者：例 その言葉を初めて聞いた人 ]</span> で、本文は <span class="ph">[ 分量：例 1,500 字前後 ]</span> に収めてください。構成とファイル名は任せるので、確認を挟まずに仕上げてください。</p>
+<p data-part="確認">最初の段落だけで、疑問への答えが分かるようにしてください。答えの根拠には出典を付け、確かめられなかった点はそう書いてください。</p>
+</div></div>
+
+<h3 id="sec3-2"><span class="ntag">3.2</span> 調べた結果を、ノートにまとめる</h3>
+<p>用語や製品について、いくつもの情報源を見比べた解説を Obsidian に残したいときに使う。</p>
+<div class="ask"><div class="prompt">
+<p data-part="成果"><span class="ph">[ 調べる対象：例 用語・概念・製品 ]</span> を調べ、 Obsidian のノート一本にまとめて <span class="ph">[ 保存先フォルダ ]</span> に保存してください。</p>
+<p data-part="条件">情報源は <span class="ph">[ 優先する情報源：例 公式文書・辞書・論文 ]</span> を優先し、見出しは <span class="ph">[ 見出しの並び：例 要点、背景、仕組み、用例、出典 ]</span> の順にしてください。タグは「 <span class="ph">[ タグ ]</span> 」を付けてください。</p>
+<p data-part="確認">事実には出典のリンクを付けてください。情報源どうしの食い違いと、確かめられなかった点は、どちらかに寄せずにノートへ書き残してください。</p>
+</div></div>
+<p>調べものでは、分からなかったことの扱いを先に決めておくとよい。分からないと認めてよい旨を明示すると、誤った情報は大きく減らせるとされる <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。最後の一文は、そのためにある。</p>
+<p>英単語や語句なら、見出し語を名前にしたノートを先に置き、拡充だけを頼むほうが早い。ノートの型は、スキル <code>obsidian-note</code> が持っている。</p>
+<div class="ask"><div class="prompt"><p><span class="ph">[ 見出し語：例 park]</span>.md をチェックして、拡充してください。</p></div></div>
+
+<h3 id="sec3-3"><span class="ntag">3.3</span> 素材や下書きから、記事を仕上げる</h3>
+<p>渡すものが、これから書くための素材なのか、整えるだけの下書きなのか。どちらかによって、 Claude に許す範囲は大きく変わる。最初に選び分ける。</p>
+<div class="ask">
+<form class="builder" aria-label="渡すものと仕上がりを選ぶ">
+<div class="row"><label class="name" for="ar-src">渡すもの</label><select id="ar-src" name="src"><option value="material">素材（計画・資料・メモ）</option><option value="draft">下書き</option></select></div>
+<div class="row"><label class="name" for="ar-out">仕上がり</label><select id="ar-out" name="out"><option value="html">HTML の記事</option><option value="md">Markdown の原稿</option></select></div>
+<div class="row" data-when="src:material"><label class="chk"><input type="checkbox" name="bridge" checked>既存の記事をつなぐ位置づけにする</label></div>
+</form>
+<div class="prompt">
+<p data-part="成果"><span data-when="src:material"><span class="ph">[ 素材ファイル ]</span> の「 <span class="ph">[ 章番号や見出し ]</span> 」を主題に記事を書き、</span><span data-when="src:draft" hidden>下書き <span class="ph">[ 原稿ファイル ]</span> を清書し、</span><span data-when="out:html"> HTML ファイル <span class="ph">[ 出力ファイル名：例 article.html]</span> として保存してください。</span><span data-when="out:md" hidden> Markdown ファイル <span class="ph">[ 出力ファイル名：例 article.md]</span> として保存してください。章は <code>##</code> 、節は <code>###</code> で立ててください。</span></p>
+<p data-part="条件"><span data-when="src:material">読者は <span class="ph">[ 読者 ]</span> で、本文は見出し・表・参考文献を除いて <span class="ph">[ 最低の字数 ]</span> 字以上を目安とします。</span><span data-when="src:material&amp;bridge">既存の記事どうしをつなぐ位置づけなので、関係する記事を先に読み、同じ説明はくり返さずにリンクで案内してください。</span><span data-when="src:draft" hidden>手を入れてよいのは <span class="ph">[ 許す範囲：例 語句と段落の順序まで ]</span> で、原稿の主張は変えないでください。読者は <span class="ph">[ 読者 ]</span> です。</span></p>
+<p data-part="確認"><span data-when="src:material">出典で裏付けた事実とあなたの解釈を書き分け、裏付けの取れない主張は、本文に入れずに一覧で報告してください。字数が届かないときは、水増しせずに実数と理由を報告してください。</span><span data-when="src:draft" hidden>事実の記述は出典に当たり、確かめられたものには脚注を付けてください。確かめられなかったものは、断定を避けた書き方に直し、一覧で報告してください。</span></p>
+</div>
+</div>
+<p>字数の下限だけを渡すと、同じ内容の言い換えで埋められやすい。届かないときの扱いまで書くのは、水増しを防ぐためである。</p>
+
+<h2 id="sec4"><span class="gtag">4</span> 書いたものを確かめる</h2>
+<p>事実の確認は、書く作業と切り離して頼むほうがよい。書いた会話は、自分の理屈を知っているぶん穴に気づきにくい。いきさつを知らない新しい会話なら、その理屈に引きずられずに見直せる <sup id="fnref-2-6"><a href="#ref-2">[2]</a></sup> 。この章のひな形は、 <code>/clear</code> のあとか、新しい会話で使う。</p>
+
+<h3 id="sec4-1"><span class="ntag">4.1</span> ファクトチェックの報告書を作る</h3>
+<p>本文には触れさせず、主張ごとの判定を表で受け取る。どの文書を確かめるかまで任せたいときは、選び方だけを渡す。</p>
+<div class="ask">
+<form class="builder" aria-label="対象の決め方を選ぶ">
+<div class="row"><label class="name" for="fc-target">対象</label><select id="fc-target" name="target"><option value="named">文書を指定する</option><option value="pick">選ぶところから任せる</option></select></div>
+</form>
+<div class="prompt">
+<p data-part="成果"><span data-when="target:named"><span class="ph">[ 対象ファイル ]</span> にある検証できる主張をファクトチェックし、報告書を作ってください。</span><span data-when="target:pick" hidden>作業フォルダの HTML 文書から <span class="ph">[ 選び方：例 更新が最も古いもの ]</span> を一本選んでファクトチェックし、選んだ理由を添えた報告書を作ってください。</span>報告書は <code>factcheck-文書名.md</code> という形の名前で保存し、文書そのものはまだ変更しないでください。</p>
+<p data-part="条件">一次資料・公的機関・学術論文を優先して当たり、主張ごとに、該当箇所・判定・根拠の URL ・修正案を表にしてください。判定は、確認済み・誤り・情報が古い・未確認・解釈の五つから選んでください。</p>
+<p data-part="確認">軽い指摘も省かずにすべて載せ、直す優先度を付けてください。根拠が見つからない主張は、推測で埋めずに「未確認」としてください。論理の飛躍、用語の揺れ、内容を発展させる案は、事実確認とは別の節に分けてください。</p>
+</div>
+</div>
+<p>「重大な誤りだけ」と絞ると、 Claude は言葉どおりに受け取り、報告を減らすことがある。すべて挙げさせてから選ぶほうが、取りこぼしは少ない。もとはコードレビューについての指針だが <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> 、文書の点検にも当てはまると考えられる。</p>
+
+<h3 id="sec4-2"><span class="ntag">4.2</span> 指摘を採否し、反映する</h3>
+<p>報告書の指摘にも、誤りはありうる。そのまま反映させず、一件ずつ判断させる。判断だけで止めるのか、反映まで進めるのかは、頼む時点で決めておく。</p>
+<div class="ask">
+<form class="builder" aria-label="どこまで頼むかを選ぶ">
+<div class="row"><label class="name" for="ad-scope">頼む範囲</label><select id="ad-scope" name="scope"><option value="judge">判断まで</option><option value="apply">反映まで</option></select></div>
+</form>
+<div class="prompt">
+<p data-part="成果"><span class="ph">[ 報告書：例 factcheck-article.md]</span> の指摘を一件ずつ検討し、採用・一部採用・見送りの判断と理由を表にしてください。<span data-when="scope:judge">表を示したところで止まり、 <span class="ph">[ 対象ファイル ]</span> はまだ変更しないでください。</span><span data-when="scope:apply" hidden>続けて、採用した分だけを <span class="ph">[ 対象ファイル ]</span> に反映してください。</span></p>
+<p data-part="条件">指摘のほうが誤っていることもあります。根拠に挙がっている出典を自分で開き、確かめてから判断してください。</p>
+<p data-part="確認"><span data-when="scope:judge">判断に迷う指摘には、何が分かれば決められるかを書いてください。</span><span data-when="scope:apply" hidden>直した箇所を、変更前と変更後を並べて報告してください。見送った指摘の箇所は、元のまま残してください。</span></p>
+</div>
+</div>
+
+<h2 id="sec5"><span class="gtag">5</span> 書いたものを直す</h2>
+<p>直す依頼で食い違いやすいのは、どこまで変えてよいかである。この章は、変える範囲の狭い順に並べた。迷ったときは狭いほうから試せば、やり直しも小さく済む。</p>
+
+<h3 id="sec5-1"><span class="ntag">5.1</span> 一か所だけを直す</h3>
+<p>段落や節を指定して、要約・統合・言い換えなどを頼む。変えてよい所と残す所を、対にして書くのが要点である。</p>
+<div class="ask">
+<form class="builder" aria-label="保存のしかたを選ぶ">
+<div class="row"><label class="name" for="pt-save">保存</label><select id="pt-save" name="save"><option value="new">別のファイルにする</option><option value="over">上書きする</option></select></div>
+</form>
+<div class="prompt">
+<p data-part="成果"><span class="ph">[ 対象ファイル ]</span> の <span class="ph">[ 箇所：例 3.2 の第二段落 ]</span> だけを、 <span class="ph">[ どう直すか：例 半分の長さに要約して ]</span> ください。<span data-when="save:new">結果は、別のファイル <span class="ph">[ 出力ファイル名 ]</span> に保存してください。</span><span data-when="save:over" hidden>結果は、上書き保存してください。</span></p>
+<p data-part="条件">変えてよいのは <span class="ph">[ 変えてよい所：例 語順と言い回し ]</span> で、 <span class="ph">[ 残す所：例 主張と脚注の番号 ]</span> は保ってください。ほかの箇所で気づいた問題は、直さずに報告してください。</p>
+<p data-part="確認">変更前と変更後を並べて見せ、指定した箇所のほかに差分がないことを確かめてください。</p>
+</div>
+</div>
+
+<h3 id="sec5-2"><span class="ntag">5.2</span> 一文を掘り下げて、章を一つ足す</h3>
+<p>本文の中に、もっと詳しく知りたい一文があるときに使う。起点の一文は原文から写し、背景は自分の言葉で添える。</p>
+<div class="ask"><div class="prompt">
+<p data-part="成果"><span class="ph">[ 対象ファイル ]</span> の「 <span class="ph">[ 起点となる一文 ]</span> 」を掘り下げる章を一つ書き、文書に加えてください。</p>
+<p data-part="条件">掘り下げるのは <span class="ph">[ 語句や期間 ]</span> で、 <span class="ph">[ 背景の説明：例 オバマ政権 8 年の前半 ]</span> にあたります。この説明が原文や史実と食い違うときは、どちらかに合わせずに、書き始める前に知らせてください。</p>
+<p data-part="確認">新しい章の事実には、出典を付けてください。章を足して崩れた所（目次・番号・脚注・ほかの章との重複・分量の釣り合い）も直し、変えた箇所を一覧で報告してください。</p>
+</div></div>
+<p>自分の説明のほうが間違っていることもある。 Claude が食い違いを黙ってどちらかへ寄せると、誤りが一章分に広がる。書き始める前に知らせるよう頼むのは、そのためである。</p>
+
+<h3 id="sec5-3"><span class="ntag">5.3</span> 全体を書き直す</h3>
+<p>同じ書き直しでも、目的によって、許す変更と確かめることが違う。目的を選ぶと、文面が切り替わる。</p>
+<div class="ask">
+<form class="builder" aria-label="書き直しの目的を選ぶ">
+<div class="row"><label class="name" for="rw-purpose">目的</label><select id="rw-purpose" name="purpose"><option value="verify">事実を確かめてから、読み物にする</option><option value="rebuild">粉々にして、一から組み立て直す</option><option value="humanities">人文・社会科学の観点を加える</option><option value="full">読者に合わせて全面的に改める</option></select></div>
+<div class="row" data-when="purpose:humanities" hidden><span class="name">分野</span><label class="chk"><input type="checkbox" name="field" value="政治学" checked>政治学</label><label class="chk"><input type="checkbox" name="field" value="論理学" checked>論理学</label><label class="chk"><input type="checkbox" name="field" value="心理学" checked>心理学</label><label class="chk"><input type="checkbox" name="field" value="哲学" checked>哲学</label></div>
+<div class="row" data-when="purpose:humanities" hidden><label class="name" for="rw-other">ほかの分野</label><input type="text" id="rw-other" name="other" placeholder="例 : 社会学"></div>
+<div class="row" data-when="purpose:humanities" hidden><label class="name" for="rw-scale">改稿の幅</label><select id="rw-scale" name="scale"><option value="large">大幅な改稿と増補を許す</option><option value="small">骨格を保つ</option></select></div>
+</form>
+<div class="prompt">
+<p data-part="成果" data-when="purpose:verify"><span class="ph">[ 対象ファイル ]</span> をファクトチェックしてから読み物として書き直し、 <span class="ph">[ 出力ファイル名 ]</span> に保存してください。確認の結果は、別のファイル <span class="ph">[ 報告書：例 factcheck-article.md]</span> に残してください。</p>
+<p data-part="条件" data-when="purpose:verify">章立てを含めて、大きく変えて構いません。確かめられなかったことは断定せず、事実と解釈を書き分けてください。</p>
+<p data-part="確認" data-when="purpose:verify">誤りとして直した箇所と、元の文書から落とした内容を、理由とともに報告してください。</p>
+<p data-part="成果" data-when="purpose:rebuild" hidden><span class="ph">[ 対象ファイル ]</span> を一から組み立て直し、 <span class="ph">[ 出力ファイル名 ]</span> に保存してください。</p>
+<p data-part="条件" data-when="purpose:rebuild" hidden>比喩で言えば、すべてをミキサーにかけて粉々にし、破片を拾い集めて組み直す作業です。元の順番や章立ては引き継がず、主題から構成を立て直してください。文章にはスキル <code>engaging-writing</code> を、意匠にはスキル <code>html-article-style</code> を使ってください。</p>
+<p data-part="確認" data-when="purpose:rebuild" hidden>検証できる記述は出典で確かめ、古くなったものは今日の時点の情報に改めてください。直した箇所と、元の文書から落とした内容を、理由とともに報告してください。</p>
+<p data-part="成果" data-when="purpose:humanities" hidden><span class="ph">[ 対象ファイル ]</span> を、<span data-join="field other" data-empty="内容に合う分野">政治学・論理学・心理学・哲学</span>の知見を取り入れた論考に書き直し、 <span class="ph">[ 出力ファイル名 ]</span> に保存してください。</p>
+<p data-part="条件" data-when="purpose:humanities" hidden>取り入れる知見は、「 <span class="ph">[ 論考で答える問い ]</span> 」に答えるためのものです。問いに関係の薄い分野は、無理に入れないでください。<span data-when="scale:large">大幅に改稿し、増補して構いません。</span><span data-when="scale:small" hidden>元の骨格を保ち、加筆は各章で二段落までにしてください。</span></p>
+<p data-part="確認" data-when="purpose:humanities" hidden>概念や研究を引くときは、実在を確かめた出典を付けてください。元からあった主張と新しく加えた分析を読み分けられるように書き、落とした内容を報告してください。</p>
+<p data-part="成果" data-when="purpose:full" hidden><span class="ph">[ 対象ファイル ]</span> を、 <span class="ph">[ 読者 ]</span> に「 <span class="ph">[ 伝えたいこと ]</span> 」が伝わるように全面的に書き直し、新しい HTML ファイルとして保存してください。ファイル名は、内容に合わせて決めてください。</p>
+<p data-part="条件" data-when="purpose:full" hidden>構成と分量は <span class="ph">[ 許す範囲：例 半分に縮めてもよい ]</span> とし、 <span class="ph">[ 残すもの：例 年表と参考文献 ]</span> は残してください。</p>
+<p data-part="確認" data-when="purpose:full" hidden>事実の記述は出典に当たり、確かめられなかった点は断定しないでください。元の文書から落とした内容を、理由とともに報告してください。</p>
+</div>
+</div>
+<p>書き直しでは、消えた内容ほど気づきにくい。そこで、どの目的の文面にも、落とした内容を報告させる一文を入れてある。</p>
+
+<h3 id="sec5-4"><span class="ntag">5.4</span> 検証・比較・書き直しを、三段階で進める</h3>
+<p>一度の書き直しでは物足りない文書に使う。事実を確かめて直す。新旧を読み比べる。読者を決めて書き直す。三つを別々に頼み、前の段階の成果を次の材料にする。</p>
+<p class="step"><span class="tag">段階 1</span> 事実を確かめ、その結果を取り込んで全体を編集し直す。</p>
+<div class="ask"><div class="prompt">
+<p data-part="成果"><span class="ph">[ 対象ファイル 1]</span> をファクトチェックし、その結果を取り込んで全体を編集し直した版を、 <span class="ph">[ 対象ファイル 2]</span> として保存してください。</p>
+<p data-part="条件">大幅な書き換えになって構いません。あとで新旧を読み比べるので、 <span class="ph">[ 対象ファイル 1]</span> は変えずに残してください。</p>
+<p data-part="確認">事実として直した箇所を、根拠の出典とともに報告してください。</p>
+</div></div>
+<p class="step"><span class="tag">段階 2</span> <code>/clear</code> で会話を切り替えてから、新旧を読み比べさせる。書いた本人に、自分の版を採点させないためである。ほかの AI が直した版を渡してもよい。</p>
+<div class="ask"><div class="prompt">
+<p data-part="成果"><span class="ph">[ 対象ファイル 1]</span> と、それを編集し直した <span class="ph">[ 対象ファイル 2]</span> を読み比べ、どちらがどの点で優れているかを評価してください。ファイルは、まだ変更しないでください。</p>
+<p data-part="条件">観点は、事実の正確さ・論の運び・読みやすさの三つです。よくなった点だけでなく、書き直しで失われた点も挙げてください。</p>
+<p data-part="確認">結論を先に述べ、そう判断した箇所を両方の文書から引いて示してください。</p>
+</div></div>
+<p class="step"><span class="tag">段階 3</span> 段階 2 と同じ会話で、評価を踏まえて書き直させる。</p>
+<div class="ask"><div class="prompt">
+<p data-part="成果">いまの評価を踏まえて <span class="ph">[ 対象ファイル 2]</span> を全面的に書き直し、 <span class="ph">[ 対象ファイル 3]</span> として保存してください。</p>
+<p data-part="条件">読者は <span class="ph">[ 読者像：例 統計を学んだことのない 30 代の会社員 ]</span> とします。読者像は、言葉の難しさと例を選ぶための基準です。文書の中には書かないでください。</p>
+<p data-part="確認">先ほど挙げた問題を、それぞれどう解消したかを報告してください。</p>
+</div></div>
+
+<h2 id="sec6"><span class="gtag">6</span> 何本もの記事をまとめて扱う</h2>
+<p>記事が増えると、同じ話の重なりや表記のばらつきが目立ってくる。この章には、一本にまとめる依頼、揃える依頼、洗い出して直す依頼を置く。</p>
+
+<h3 id="sec6-1"><span class="ntag">6.1</span> 複数の記事を、一本に組み直す</h3>
+<p>ただ統合を頼むと、元の記事を順に並べただけの合本になりやすい。「ミキサーにかけて粉々にする」という比喩は、元の章立てを捨ててよいと伝えるためにある。</p>
+<div class="ask">
+<form class="builder" aria-label="統合の条件を選ぶ">
+<div class="row"><label class="name" for="mx-count">統合後の本数</label><select id="mx-count" name="count"><option value="one">一本</option><option value="two">主題が割れるなら二本</option></select></div>
+<div class="row"><label class="chk"><input type="checkbox" name="fresh" checked>最新の情報に改め、事実を確かめる</label></div>
+<div class="row"><label class="chk"><input type="checkbox" name="writing" checked>文章のスキル（ engaging-writing ）</label></div>
+<div class="row"><label class="chk"><input type="checkbox" name="design" checked>意匠のスキル（ html-article-style ）</label></div>
+<div class="row"><label class="chk"><input type="checkbox" name="svg" checked>SVG の図</label></div>
+<div class="row"><label class="chk"><input type="checkbox" name="map">OpenStreetMap から描く地図</label></div>
+<div class="row"><label class="name" for="mx-source">統合元の記事</label><select id="mx-source" name="source"><option value="keep">残す</option><option value="delete">確かめたあとで削除する</option></select></div>
+</form>
+<div class="prompt">
+<p data-part="成果"><span class="ph">[ 統合する記事：例 a.html 、 b.html 、 c.html]</span> を統合し、一本の大きな記事 <span class="ph">[ 出力ファイル名 ]</span> にしてください。<span data-when="count:two" hidden>主題が二つに割れるときだけ、二本に分けて構いません。</span></p>
+<p data-part="条件">比喩で言えば、すべてをミキサーにかけて粉々にし、破片を拾い集めて組み立て直す統合です。元の順番や章立ては引き継がず、主題から構成を立て直してください。<span data-when="writing">文章にはスキル <code>engaging-writing</code> を使ってください。</span><span data-when="design">意匠にはスキル <code>html-article-style</code> を使ってください。</span><span data-when="svg">図のほうが早く伝わる箇所には、 SVG の図を入れてください。</span><span data-when="map" hidden>地図は OpenStreetMap のデータから描き起こし、図のそばに「 © OpenStreetMap contributors 」の表示と、著作権ページへのリンクを置いてください。</span></p>
+<p data-part="確認"><span data-when="fresh">検証できる記述はすべて出典で確かめ、古くなったものは今日の時点の情報に改めてください。</span>落とした内容と、記事どうしの食い違いをどう解いたかを報告してください。<span data-when="source:keep">統合元の記事は、残してください。</span><span data-when="source:delete" hidden>新しい記事の表示を確かめたら、上に挙げた統合元の記事を削除してください。この削除は承認済みです。</span></p>
+</div>
+</div>
+<p>粉々にすれば、こぼれ落ちるものも出る。落とした内容を報告させておくと、必要なものをあとから拾い戻せる。統合元の扱いも、書かなければ Claude が決めることになるので、残すか消すかを選ぶ形にした。</p>
+<p>OpenStreetMap の地図データは自由に使えるが、条件が二つある。貢献者を表示することと、データが ODbL というライセンスで提供されていると明示することである <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。著作権ページへのリンクは、後者を満たすために置く。</p>
+
+<h3 id="sec6-2"><span class="ntag">6.2</span> 何本もの意匠を、並行して揃える</h3>
+<p>互いに独立した文書なら、一本ずつ別のサブエージェントに任せて同時に進められる。並行させるときの考え方は、 <a href="#sec9-1">9.1</a> にまとめた。</p>
+<div class="ask"><div class="prompt">
+<p data-part="成果"><span class="ph">[ 対象ファイルの一覧 ]</span> を、一本ずつ別のサブエージェントに任せて並行して見直し、意匠をスキル <code>html-article-style</code> に揃えてください。</p>
+<p data-part="条件">見た目だけでなく、部品と構成が内容に合っているかも見て直してください。とくに <span class="ph">[ 重点：例 リード文とメタ情報帯 ]</span> は、中身から読み直してください。索引のような共有のファイルは、担当には任せず、最後にあなたが更新してください。</p>
+<p data-part="確認">いまのままでよい文書は、変更せずにその理由を報告してください。括弧の統一化は下見までとし、変更の候補を文書ごとの一覧で見せてください。</p>
+</div></div>
+
+<h3 id="sec6-3"><span class="ntag">6.3</span> 括弧の食い違いを洗い出す</h3>
+<p>開き括弧と閉じ括弧で全角と半角が食い違う箇所を、作業フォルダの HTML すべてから探す。結果は CSV に書き出され、 HTML は変わらない。</p>
+<div class="ask"><div class="prompt cmd"><p>/scan-parens</p></div></div>
+<p>直すところまで続けるなら、結果を見たあとで次のように頼む。</p>
+<div class="ask"><div class="prompt"><p>いま検出した食い違いを、 <code>normalize_parens_unify.py</code> で直してください。先に <code>--dry-run</code> の差分を見せ、私が承認したあとで適用してください。</p></div></div>
+
+<h3 id="sec6-4"><span class="ntag">6.4</span> 読点の多い文を、一本ずつ直す</h3>
+<p>機械で読点を削ると、読み違いが生まれる。そこで、書き換え案を元の文と並べて見せてもらい、承認した案だけを適用する。手順の細部は共通資料 <code>notation.md</code> にあるので、依頼文では場所を示すだけでよい。</p>
+<div class="ask"><div class="prompt">
+<p data-part="成果"><span class="ph">[ 対象フォルダ ]</span> で読点の多い文が最も多い記事を一本選び、該当する文の書き換え案に番号を振って、元の文と並べて見せてください。</p>
+<p data-part="条件">手順は <code>~/.claude/skills/_shared/notation.md</code> の「読点」の節に従ってください。意味は変えず、言葉を足した所には印を付けてください。書き換え済みの記事（ <span class="ph">[ 記事の名前：例 なし ]</span> ）は、選ばないでください。</p>
+<p data-part="確認">案を見せたところで止まり、私が承認した案だけを適用してください。適用したら再走査の結果を報告し、次の記事へ進んでよいかを尋ねてください。</p>
+</div></div>
+<p>案を見たあとは、番号を挙げて返事をする。「続けて」だけでは、どの案を認めたのかが伝わらない。</p>
+<div class="ask"><div class="prompt"><p>案 <span class="ph">[ 番号：例 1 から 5 と 7]</span> を承認します。適用して再走査の結果を報告し、次の記事の案を見せてください。</p></div></div>
+<p>この依頼は承認を挟むことに意味があるので、 <a href="#sec2-3">2.3</a> の文は付けない。引用や長い列挙のように直さず残した文は、再走査でもまた検出される。別の会話で続けるときに書き換え済みの記事を伝えるのは、同じ記事が選ばれるのを防ぐためである。</p>
+
+<h2 id="sec7"><span class="gtag">7</span> 図・意匠・写真で、見せ方を整える</h2>
+<p>見た目の良し悪しは、言葉では決めにくい。一方で、文字が読めるか、はみ出していないか、寸法が合っているかは、開けば確かめられる。この章のひな形では、仕上がりを Claude 自身に開かせる。</p>
+
+<h3 id="sec7-1"><span class="ntag">7.1</span> 文書に図を加える</h3>
+<p>文章だけの説明を、対比・階層・時系列などの図で補いたいときに使う。形式は SVG と決めてある。拡大しても崩れず、図の中の文字も検索できるためである。</p>
+<div class="ask">
+<form class="builder" aria-label="保存のしかたを選ぶ">
+<div class="row"><label class="name" for="dg-save">保存</label><select id="dg-save" name="save"><option value="new">別のファイルにする</option><option value="over">上書きする</option></select></div>
+</form>
+<div class="prompt">
+<p data-part="成果"><span class="ph">[ 対象ファイル ]</span> に、「 <span class="ph">[ 伝えたいこと：例 三つの案の違い ]</span> 」が一目で分かる SVG の図を加え、<span data-when="save:new">別のファイル <span class="ph">[ 出力ファイル名 ]</span> に保存してください。</span><span data-when="save:over" hidden>上書き保存してください。</span></p>
+<p data-part="条件">図の形は、対比・階層・時系列など、内容の構造に合うものを選んでください。本文の文章は変えず、図は、文章より早く伝わる箇所に絞ってください。</p>
+<p data-part="確認">幅 390px と 1280px の両方で開き、図の文字が読めることと、はみ出しがないことを確かめてください。入れた図と、それぞれの狙いを報告してください。</p>
+</div>
+</div>
+
+<h3 id="sec7-2"><span class="ntag">7.2</span> 一本の意匠を整える</h3>
+<p>意匠の規約と仕上げの検査は、スキルが持っている。依頼文に書くのは、意匠のほかに頼みたい作業だけでよい。 <code>library</code> と <code>reading</code> では、以前の意匠で作った記事も、手を入れる機会に <code>html-article-style</code> へ移す決まりになっている。</p>
+<div class="ask">
+<form class="builder" aria-label="あわせて頼む作業と保存のしかたを選ぶ">
+<div class="row"><label class="chk"><input type="checkbox" name="section" checked>内容に合わせて節を立てる</label></div>
+<div class="row"><label class="chk"><input type="checkbox" name="move">導入の一部を本文へ移す</label></div>
+<div class="row"><label class="chk"><input type="checkbox" name="intro">目次の前に紹介文を置く</label></div>
+<div class="row"><label class="chk"><input type="checkbox" name="summary">表題の直後に要約を置く</label><select name="lang" data-needs="summary" aria-label="要約の言語"><option value="日本語">日本語</option><option value="英語">英語</option></select></div>
+<div class="row"><label class="chk"><input type="checkbox" name="card">索引にカードを加える</label></div>
+<div class="row"><label class="name" for="st-save">保存</label><select id="st-save" name="save"><option value="new">別のファイルにする</option><option value="over">上書きする</option></select></div>
+</form>
+<div class="prompt">
+<p data-part="成果"><span class="ph">[ 対象ファイル ]</span> の意匠をスキル <code>html-article-style</code> に揃え、<span data-when="save:new">別のファイル <span class="ph">[ 出力ファイル名 ]</span> に保存してください。</span><span data-when="save:over" hidden>上書き保存してください。</span></p>
+<p data-part="条件"><span data-when="section">内容の切れ目に合わせて節を立ててください。</span><span data-when="move" hidden>導入の <span class="ph">[ 移す箇所 ]</span> は、本文の適切な節へ移してください。</span><span data-when="intro" hidden>目次の前に、 <span class="ph">[ 字数の上限 ]</span> 字以内の紹介文を置いてください。</span><span data-when="summary" hidden>表題の直後に、<span data-slot="lang">日本語</span>の短い要約を置いてください。</span><span data-when="card" hidden>この文書のカードを、 <span class="ph">[ 索引のファイル：例 index.html]</span> に加えてください。</span>ここに挙げた作業のほかは、本文の文言を変えないでください。</p>
+<p data-part="確認">目次・見出し・脚注のリンクがすべて正しい場所へ飛ぶことを確かめ、意匠に合わせて変えた箇所を報告してください。</p>
+</div>
+</div>
+
+<h3 id="sec7-3"><span class="ntag">7.3</span> 写真の寸法を揃え、日付を入れる</h3>
+<p>写真を拡大・縮小し、決まった寸法に揃えて、右下に日付を入れる。はじめから入っている 1074 × 1524 ピクセルは、 L 判（ 89 × 127mm ）のプリントで推奨される画素数である <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。</p>
+<div class="ask">
+<form class="builder" aria-label="加工の内容を選ぶ">
+<div class="row"><label class="name" for="ph-scale">大きさ</label><select id="ph-scale" name="scale"><option value="拡大">拡大する</option><option value="縮小">縮小する</option></select></div>
+<div class="row"><label class="name" for="ph-fit">寸法の合わせ方</label><select id="ph-fit" name="fit"><option value="上下を切り落とし">上下を切り落とす</option><option value="左右を切り落とし">左右を切り落とす</option><option value="上下を切り落としてから周りに白い余白を足し">上下を切り落とし、余白を足す</option><option value="左右を切り落としてから周りに白い余白を足し">左右を切り落とし、余白を足す</option><option value="周りに白い余白を足し">余白だけを足す</option></select></div>
+<div class="row"><label class="name" for="ph-size">仕上がり</label><select id="ph-size" name="size"><option value="land">L 判の横向き（縦 1074 × 横 1524 ）</option><option value="port">L 判の縦向き（縦 1524 × 横 1074 ）</option><option value="free">ほかの寸法</option></select></div>
+</form>
+<div class="prompt">
+<p data-part="成果">写真 <span class="ph">[ 写真ファイル ]</span> に次の加工を順に施し、フォルダ <span class="ph">[ 出力フォルダ ]</span> （なければ作成）に保存してください。①縦横とも <span class="ph">[ 倍率 ]</span> 倍に<span data-slot="scale">拡大</span>する ②<span data-slot="fit">上下を切り落とし</span>、<span data-when="size:land">縦 1074 × 横 1524 ピクセル</span><span data-when="size:port" hidden>縦 1524 × 横 1074 ピクセル</span><span data-when="size:free" hidden>縦 <span class="ph">[ 縦 ]</span> × 横 <span class="ph">[ 横 ]</span> ピクセル</span>にする ③右下に、日付「 <span class="ph">[ 年月日：例 2026.12.15]</span> 」を白の太字で入れる</p>
+<p data-part="条件">加える変更はこの三つだけとし、色の補正・修整・描き直しはしないでください。元のファイルは、そのまま残してください。</p>
+<p data-part="確認">仕上がりの画像を開き、寸法が指定どおりで、主な被写体と日付が切れていないことを確かめてください。この倍率では寸法に届かないときは、加工を止めて、届く倍率を知らせてください。</p>
+</div>
+</div>
+<p>同じ会話で次の写真を頼むときは、変わるところだけを伝える。</p>
+<div class="ask"><div class="prompt"><p>続けて、写真 <span class="ph">[ 次の写真ファイル ]</span> も同じ手順で加工してください。倍率は <span class="ph">[ 次の倍率 ]</span> 、日付は「 <span class="ph">[ 次の日付 ]</span> 」とし、寸法は <span class="ph">[ 次の合わせ方：例 左右を切り落として ]</span> 合わせてください。</p></div></div>
+
+<h3 id="sec7-4"><span class="ntag">7.4</span> 画像に文章を載せて、投稿用にする</h3>
+<p>SNS に投稿する画像へ、文章を縦書きや横書きで載せる。依頼と文章を取り違えられないように、載せる文章は目印で囲む。指示と材料が混ざる依頼では、こうしたタグが読み違いを減らすとされる <sup id="fnref-3-5"><a href="#ref-3">[3]</a></sup> 。</p>
+<div class="ask">
+<form class="builder" aria-label="文字の向きを選ぶ">
+<div class="row"><label class="name" for="cp-dir">文字の向き</label><select id="cp-dir" name="dir"><option value="縦書き">縦書き</option><option value="横書き">横書き</option></select></div>
+</form>
+<div class="prompt">
+<p data-part="成果">画像 <span class="ph">[ 画像ファイル ]</span> に、下の <code>&lt;文章&gt;</code> で囲んだ文章を<span data-slot="dir">縦書き</span>で載せ、 <span class="ph">[ 投稿先：例 Instagram のストーリーズ ]</span> に投稿できる画像にして、フォルダ <span class="ph">[ 出力フォルダ ]</span> （なければ作成）に保存してください。元のファイルは、そのまま残してください。</p>
+<p data-part="条件">画像の寸法と、文字を置かない余白は、投稿先の公式の推奨値を調べて合わせ、主な被写体は切らないでください。文章は改行の位置も含めて一字も変えず、背景の上で読める色と大きさにしてください。</p>
+<p data-part="確認">仕上がりの画像を開き、文字の欠け・数字の向き・かぎ括弧の位置を確かめてください。採った寸法と、切り落とした範囲や足した余白を報告してください。</p>
+<p class="raw"><code>&lt;文章&gt;</code><br><span class="ph multi">[ 載せる文章（ここに貼ると、改行もそのまま残る） ]</span><br><code>&lt;/文章&gt;</code></p>
+</div>
+</div>
+<p>ストーリーズの画面では、端に近い部分がプロフィールのアイコンやボタンに隠れることがある。 Meta の広告向けの仕様は、上から約 14% 、下から約 35% 、左右それぞれ約 6% の範囲に、文字やロゴを置かないよう求めている <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。広告でない投稿でも、目安にはなるだろう。</p>
+
+<h2 id="sec8"><span class="gtag">8</span> 外の文章を、手元に取り込む</h2>
+<p>ウェブの記事では、広告や関連リンクの間に本文が埋もれている。取り込む依頼で決めるのは、何を残すかと、抜けをどう見つけるかである。ブラウザ拡張 <code>Claude in Chrome</code> は、ふだん使う Chrome のログイン状態のまま動く。ログインや人間確認の画面では止まるので、そこだけは自分で済ませる <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。 Mac では、筆者の <code>CLAUDE.md</code> の定めにより、デスクトップアプリの内蔵ブラウザーに読み替えられる。</p>
+<div class="caution"><p>他人の文章の保存や翻訳は、私的に使う範囲なら、著作権法で原則として認められている。公開サイトのリポジトリ（ <code>library</code> と <code>reading</code> ）に置くと、その範囲を外れる <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。取り込んだものは、手元のフォルダか Obsidian に保存する。</p></div>
+
+<h3 id="sec8-1"><span class="ntag">8.1</span> 記事の要点を、ノートにする</h3>
+<p>あとで読み返すために、記事の中身だけを短く残したいときに使う。</p>
+<div class="ask"><div class="prompt">
+<p data-part="成果"><span class="ph">[URL （複数なら、読む順に並べる） ]</span> をブラウザ拡張（ Claude in Chrome ）で読み、内容をまとめた Obsidian のノートを <span class="ph">[ 保存先フォルダ ]</span> に保存してください。</p>
+<p data-part="条件">要点は、元の記事の論の順に沿って自分の言葉でまとめ、外せない言い回しだけを短く引用してください。あなたの補足や評価は、別の見出しに分けてください。</p>
+<p data-part="確認">続きもののページは、最後まで読んだことを確かめてください。開けなかったページや途中で切れた箇所は、ノートに記したうえで報告してください。</p>
+</div></div>
+
+<h3 id="sec8-2"><span class="ntag">8.2</span> 記事の全文を、一枚につないで残す</h3>
+<p>全文が要るときは、 URL を渡すより、ページを保存したファイルを渡すほうが確実である。ブラウザ越しに読んだ文章は、 Claude が打ち直して書き写すことになり、長い記事では抜けや言い換えが混じりうる。保存したファイルなら、スクリプトがそのまま取り出せる。</p>
+<p class="step"><span class="tag">手順 1</span> ブラウザで各ページを開き、 <kbd>Ctrl</kbd> + <kbd>S</kbd> （ Mac は <kbd>⌘</kbd> + <kbd>S</kbd> ）で作業フォルダに保存する。名前は <code>page1.html</code> 、 <code>page2.html</code> のように、番号順に付ける。</p>
+<p class="step"><span class="tag">手順 2</span> 番号順につなぐ。広告や関連記事を除くこと、表記の規則を当てないことは、スキルに書いてあるので頼まなくてよい。</p>
+<div class="ask"><div class="prompt"><p>作業フォルダの <span class="ph">[ ファイル：例 page1.html から page3.html まで ]</span> を、スキル <code>merge-article-pages</code> で一枚の HTML <span class="ph">[ 出力ファイル名：例 combined.html]</span> につないでください。</p></div></div>
+<p class="step"><span class="tag">手順 3</span> 仕上がりを見て問題がなければ、 Obsidian のノートに変える。</p>
+<div class="ask"><div class="prompt">
+<p data-part="成果"><span class="ph">[ つないだファイル：例 combined.html]</span> を、 Obsidian のノート <span class="ph">[ ノートのファイル名：例 article.md]</span> に変換してください。</p>
+<p data-part="条件">本文は打ち直さず、スクリプトで変換してください。フロントマターの末尾に、元の記事の場所として <code>source:</code> <span class="ph">[ 元の URL]</span> を加えてください。</p>
+<p data-part="確認">見出し・段落・画像の数が、変換の前後で一致することを確かめてください。</p>
+</div></div>
+
+<h3 id="sec8-3"><span class="ntag">8.3</span> 投稿を翻訳して残す</h3>
+<p>外国語の投稿を、原文の場所が分かる形で手元に残すときに使う。</p>
+<div class="ask"><div class="prompt">
+<p data-part="成果"><span class="ph">[ 投稿の URL]</span> の本文を日本語に訳し、 HTML ファイル <span class="ph">[ 出力ファイル名 ]</span> に保存してください。</p>
+<p data-part="条件">訳すのは投稿者本人の本文だけとし、返信・広告・引用された投稿は除いてください。冒頭に、投稿者名・投稿日時・原文へのリンク・翻訳であることを書いてください。</p>
+<p data-part="確認">意味が一つに決まらない箇所には、原語を添えた注を付けてください。どこまでが本文か判別できないときは、保存する前に尋ねてください。</p>
+</div></div>
+
+<h3 id="sec8-4"><span class="ntag">8.4</span> ニュースとメールを、まとめて取り込む</h3>
+<p>日々くり返す取り込みは、コマンドになっている。 <code>/digest</code> は、直近 24 時間のニュースを RSS で集め、言語のグループごとに HTML へまとめる。日本語・英語・中国語のほかは、和訳に置き換わる。</p>
+<div class="ask"><div class="prompt cmd"><p>/digest</p></div></div>
+<p><code>/gmail-recent</code> は、 Gmail に届いた Axios のメールを一通ずつ和訳して保存し、保存できたものを既読にする。期間を省くと、直近 48 時間が対象になる。</p>
+<div class="ask"><div class="prompt cmd"><p>/gmail-recent <span class="ph">[ 期間：例 72h]</span></p></div></div>
+
+<h2 id="sec9"><span class="gtag">9</span> 大きな仕事を、分けて渡す</h2>
+<p>一つの会話で抱えきれない仕事には、渡し方が二つある。独立した作業に割って同時に進めるか、指示書に書き出して別の会話に引き継ぐかである。</p>
+
+<h3 id="sec9-1"><span class="ntag">9.1</span> 独立した作業を、並行させる</h3>
+<p>並行させたいときは、「サブエージェントに任せて」と名指しで頼む。サブエージェントは、それぞれが独立した文脈で動く <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 。だから、必要な情報を担当ごとに渡すことと、同じファイルを触らせないことが欠かせない。</p>
+<div class="ask"><div class="prompt">
+<p data-part="成果">次の作業を、それぞれ別のサブエージェントに任せて並行して進めてください： <span class="ph">[ 作業の一覧：例 ① A の調査 ② B の調査 ③ C の調査 ]</span></p>
+<p data-part="条件">担当ごとに、目的・対象のファイル・成果物の形を書いて渡し、自分の担当のファイルだけを編集させてください。索引のような共有のファイルは、全員が終えてからあなたが更新してください。</p>
+<p data-part="確認">作業ごとの結果・成果物の場所・やり残しを、一つの表にまとめて報告してください。</p>
+</div></div>
+<p>サブエージェントは、それぞれがトークンを使う <sup id="fnref-20-2"><a href="#ref-20">[20]</a></sup> 。短い作業を細かく割ると、かえって高くつくことがある。長い作業どうしなら、会話ごと分ける方法もある。 Git のリポジトリでは、 <code>claude -w 作業名</code> で起動すると作業ツリーが分かれ、編集がぶつからない <sup id="fnref-2-7"><a href="#ref-2">[2]</a></sup> 。</p>
+
+<h3 id="sec9-2"><span class="ntag">9.2</span> 指示書を作る</h3>
+<p>別の会話の Claude は、いまの会話を知らない。長い仕事を任せるときは、判断に必要なことをすべて書いた指示書を先に作る。構成と標準の文言は、スキル <code>shijisho</code> が持っている。</p>
+<div class="ask"><div class="prompt">
+<p data-part="成果"><span class="ph">[ 任せる作業：例 連載記事の執筆 ]</span> を別の会話の Claude Code に任せるための指示書を、スキル <code>shijisho</code> で作ってください。</p>
+<p data-part="条件">成果物は <span class="ph">[ 成果物：例 HTML の記事三本 ]</span> で、主題と必須の条件は <span class="ph">[ 主題と条件：例 選挙制度の比較。出典は一次資料を優先する ]</span> です。入力資料は <span class="ph">[ 資料：例 なし ]</span> 、分量は <span class="ph">[ 分量：例 一本 8,000 字以上 ]</span> とします。</p>
+<p data-part="確認">指示書には、完了の条件と、承認を待たずに進めてよい操作（ <span class="ph">[ 操作：例 索引への反映と、コミットから push まで ]</span> ）を書き入れてください。</p>
+</div></div>
+<p>決めていない項目には、スキルが初期値を置き、その一覧を報告する。渡す前に、一覧だけは目を通しておく。</p>
+
+<h3 id="sec9-3"><span class="ntag">9.3</span> 指示書を渡して、実行させる</h3>
+<p>作業フォルダで新しい会話を始め、指示書の名前を挙げて頼む。</p>
+<div class="ask"><div class="prompt"><p>指示書 <span class="ph">[ 指示書のファイル名：例 INSTRUCTIONS-20261215-0900.html]</span> を読み、書かれた条件に従って最後まで実行してください。着手できない条件や矛盾があれば、始める前に知らせてください。</p></div></div>
+<p>指示書をフォルダの直下に置けば、名前を省いても通じる。会話の始めに最新の <code>INSTRUCTIONS-*.html</code> を読むよう、筆者の <code>CLAUDE.md</code> に書いてあるためである。 Claude Code に備わった機能ではないので、ほかの環境では名前を挙げる。何本もの記事を扱う指示書は、一本ずつ頼む。</p>
+<div class="ask"><div class="prompt"><p>最新の INSTRUCTIONS に従って、 <span class="ph">[ 何本目か：例 1 本目 ]</span> を書いてください。仕上げは、コミットから push までと、この会話であなたが作った一時ファイルの削除まで、承認を待たずに行ってください。</p></div></div>
+<p>途中で止まらせたくないときは、 <code>/goal</code> で完了の条件を渡す。ターンが終わるたびに別のモデルが条件を確かめ、満たすまで作業を続けさせる。判定に使われるのは会話に現れた内容だけなので、条件は「〜を応答に示した」という形で書く <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 。</p>
+<div class="ask"><div class="prompt cmd"><p>/goal <span class="ph">[ 完了の条件：例 指示書の完了条件をすべて満たし、その根拠を応答に示した ]</span></p></div></div>
+
+<h2 id="sec10"><span class="gtag">10</span> ひな形にない用件も、三行の白紙から書く</h2>
+<p>ここまでに合うひな形がなければ、次の三行を埋めるところから始める。埋められない欄があれば、そこがまだ決まっていない所である。</p>
+<div class="ask"><div class="prompt">
+<p data-part="成果"><span class="ph">[ 何をどうするか：例 会議の議事録を作り、 minutes.md に保存して ]</span> ください。</p>
+<p data-part="条件">材料は <span class="ph">[ 材料：例 memo.txt]</span> です。触れてよいのは <span class="ph">[ 範囲：例 minutes.md だけ ]</span> です。理由は、 <span class="ph">[ 理由：例 ほかの議事録は公開済みだから ]</span> です。</p>
+<p data-part="確認"><span class="ph">[ 合否の分かる確かめ方：例 決定事項と担当者が、材料と一致すること ]</span> を確かめ、結果を報告してください。確かめられなかった点は、推測で埋めずにそう書いてください。</p>
+</div></div>
+<p>欄がいくつも埋まらないときは、先に Claude を聞き手にする。仕様が書けるところまで質問させるやり方は、公式の指針でも勧められている <sup id="fnref-2-8"><a href="#ref-2">[2]</a></sup> 。</p>
+<div class="ask"><div class="prompt"><p><span class="ph">[ やりたいこと ]</span> を頼みたいのですが、まだ決めきれていません。「何を作るか」「どこまで触れてよいか」「何を確かめて終わりとするか」が決まるまで、一度に三つまで質問してください。決まったら、作業には入らずに、三行の依頼文にまとめて見せてください。</p></div></div>
+<p>同じひな形を何度も貼るようになったら、スキルにする頃合いである <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup> 。うまくいった会話の終わりに次の文を送れば、以後は名前を打つだけで済む。</p>
+<div class="ask"><div class="prompt"><p>この会話で進めた手順を、 <code>/</code><span class="ph">[ スキル名：例 monthly-report]</span> で呼び出せるスキルにして、 <code>~/.claude/skills</code> に保存してください。毎回変わる所は引数で受け取る形にし、保存する前に内容を見せてください。</p></div></div>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1"><a href="#fnref-1-1">^</a> Anthropic, "Prompt library," <em>Claude Code Docs</em>. 依頼文の型と例。 <a href="https://code.claude.com/docs/en/prompt-library">Claude Code Docs</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <sup><a href="#fnref-2-5">e</a></sup> <sup><a href="#fnref-2-6">f</a></sup> <sup><a href="#fnref-2-7">g</a></sup> <sup><a href="#fnref-2-8">h</a></sup> Anthropic, "Best practices for Claude Code," <em>Claude Code Docs</em>. 確かめ方の渡し方、考える量の設定、会話の切り替え、第三者の目による見直しなど。 <a href="https://code.claude.com/docs/en/best-practices">Claude Code Docs</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> <sup><a href="#fnref-3-4">d</a></sup> <sup><a href="#fnref-3-5">e</a></sup> Anthropic, "Prompting best practices," <em>Claude Platform Docs</em>. 理由の添え方、望む形の伝え方、タグによる区切りなど。 <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Claude Platform Docs</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> Anthropic, "How Claude remembers your project," <em>Claude Code Docs</em>. <code>CLAUDE.md</code> の読み込みと、矛盾する指示の扱い。 <a href="https://code.claude.com/docs/en/memory">Claude Code Docs</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> Anthropic, "Prompting Claude Opus 5," <em>Claude Platform Docs</em>. 漠然とした再確認の指示と、報告を絞る指示の影響。 <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5">Claude Platform Docs</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> Anthropic, "Prompting Claude Fable 5.2," <em>Claude Platform Docs</em>. 承認の要らない操作の列挙と、返事の書き方。 <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2">Claude Platform Docs</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> Anthropic, "Configure your terminal for Claude Code," <em>Claude Code Docs</em>. 貼り付けが畳まれる条件と、その扱い。 <a href="https://code.claude.com/docs/en/terminal-config">Claude Code Docs</a></li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> Anthropic, "Prompting Claude Opus 5.5," <em>Claude Platform Docs</em>. 貼り付けられた文章の中の指示の扱い。 <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5">Claude Platform Docs</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> Anthropic, "Commands," <em>Claude Code Docs</em>. <code>/cd</code> と <code>/clear</code> の働き。 <a href="https://code.claude.com/docs/en/commands">Claude Code Docs</a></li>
+<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> Anthropic, "Extend Claude with skills," <em>Claude Code Docs</em>. 名前で直接呼び出す条件と、スキルを作る目安。 <a href="https://code.claude.com/docs/en/skills">Claude Code Docs</a></li>
+<li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> <sup><a href="#fnref-11-3">c</a></sup> Anthropic, "Choose a permission mode," <em>Claude Code Docs</em>. 権限モードの違いと、会話で伝えた承認や禁止の届く範囲。 <a href="https://code.claude.com/docs/en/permission-modes">Claude Code Docs</a></li>
+<li id="ref-12"><a href="#fnref-12-1">^</a> Anthropic, "Configure auto mode," <em>Claude Code Docs</em>. 明示した意図として扱われる依頼の範囲。 <a href="https://code.claude.com/docs/en/auto-mode-config">Claude Code Docs</a></li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> Git Project, "git-status," <em>Git Documentation</em>. 追跡していないファイルの表示。 <a href="https://git-scm.com/docs/git-status">git-scm.com</a></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> Anthropic, "Reduce hallucinations," <em>Claude Platform Docs</em>. 分からないと認めてよい旨を伝える効果。 <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">Claude Platform Docs</a></li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> OpenStreetMap 「著作権とライセンス」。 <a href="https://www.openstreetmap.org/copyright/ja">OpenStreetMap</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> カメラのキタムラ「写真プリント 価格・納期・お支払い方法」。サイズごとの推奨画素数。 <a href="https://www.kitamura-print.com/print/digicameprint/price.html">カメラのキタムラ</a></li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> Meta 「 Instagram ストーリーズに配信する「認知度アップ」を目的とする画像広告の仕様」『 Meta 広告ガイド』。 <a href="https://www.facebook.com/business/ads-guide/update/image/instagram-story">Meta 広告ガイド</a></li>
+<li id="ref-18"><a href="#fnref-18-1">^</a> Anthropic, "Use Claude Code with Chrome," <em>Claude Code Docs</em>. ログイン状態の共有と、人間確認での停止。 <a href="https://code.claude.com/docs/en/chrome">Claude Code Docs</a></li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> 「著作権法」（昭和 45 年法律第 48 号）第 30 条第 1 項、第 47 条の 6 、第 49 条。 <a href="https://laws.e-gov.go.jp/law/345AC0000000048">e-Gov 法令検索</a></li>
+<li id="ref-20">^ <sup><a href="#fnref-20-1">a</a></sup> <sup><a href="#fnref-20-2">b</a></sup> Anthropic, "Create custom subagents," <em>Claude Code Docs</em>. 独立した文脈で動くことと、トークンの消費。 <a href="https://code.claude.com/docs/en/sub-agents">Claude Code Docs</a></li>
+<li id="ref-21"><a href="#fnref-21-1">^</a> Anthropic, "Keep Claude working toward a goal," <em>Claude Code Docs</em>. 完了の条件を判定するしくみ。 <a href="https://code.claude.com/docs/en/goal">Claude Code Docs</a></li>
+</ol>
+<p class="endnote">ウェブの資料は、すべて 2026 年 12 月 15 日に閲覧した。 Claude Code と各モデルの仕様は、更新によって変わることがある。</p>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+<script>
+(function () {
+  var doc = document, main = doc.querySelector('main'), toc = doc.querySelector('nav.toc');
+  var MAX_LINES = 3, MAX_CHARS = 800;   /* これを超える貼り付けは、 Claude Code で印に畳まれる */
+
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function make(tag, cls, text) {
+    var el = doc.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  /* ---------- 知らせ ---------- */
+  var toast = make('div'), toastTimer;
+  toast.id = 'toast'; toast.setAttribute('role', 'status');
+  doc.body.appendChild(toast);
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2800);
+  }
+
+  /* ---------- クリップボード ---------- */
+  function fallbackCopy(text) {
+    var ta = make('textarea'), ok = false;
+    ta.value = text;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    doc.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try { ok = doc.execCommand('copy'); } catch (e) { ok = false; }
+    doc.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  /* ---------- 依頼文を、貼り付ける文字列にする ----------
+     段落 1 つを 1 行にし、隠した行は除く。欄の前後の半角スペースは、書き換えた結果が日本語どうしの並びになるときだけ取る */
+  var JA = '[\\u3000-\\u30ff\\u3400-\\u9fff\\uff00-\\uffef]';
+  var headGap = new RegExp('(' + JA + ') \\u0001(?=' + JA + ')', 'g');
+  var tailGap = new RegExp('(' + JA + ')\\u0002 (?=' + JA + ')', 'g');
+  function plain(prompt) {
+    var lines = [];
+    each(prompt.children, function (p) {
+      var s = '';
+      if (p.hidden || p.classList.contains('hint')) return;
+      (function walk(node) {
+        each(node.childNodes, function (n) {
+          if (n.nodeType === 3) s += n.nodeValue.replace(/\s+/g, ' ');
+          else if (n.nodeType !== 1 || n.hidden) return;
+          else if (n.tagName === 'BR') s += '\n';
+          else if (n.classList.contains('ph')) s += '\u0001' + n.textContent + '\u0002';
+          else walk(n);
+        });
+      })(p);
+      s = s.replace(headGap, '$1').replace(tailGap, '$1').replace(/[\u0001\u0002]/g, '').trim();
+      if (s) lines.push(s);
+    });
+    return lines.join('\n');
+  }
+  function isOver(text) { return text.split('\n').length > MAX_LINES || text.length > MAX_CHARS; }
+
+  /* ---------- 書き換える欄 ---------- */
+  var asks = doc.querySelectorAll('.ask'), chips = doc.querySelectorAll('.ask .ph'), editable = 'true';
+  try {
+    var probe = make('span');
+    probe.contentEditable = 'plaintext-only';
+    if (probe.contentEditable === 'plaintext-only') editable = 'plaintext-only';
+  } catch (e) { editable = 'true'; }
+
+  each(asks, function (ask) {
+    var h = ask;
+    while (h && !/^H[23]$/.test(h.tagName)) h = h.previousElementSibling;
+    ask.dataset.unit = h ? h.id : '';
+  });
+  function put(p, v) {
+    p.textContent = p.dataset.now = v;
+    p.classList.toggle('filled', v !== p.dataset.orig);
+  }
+  function settle(p) {
+    var was = p.dataset.now, unit = p.closest('.ask').dataset.unit;
+    var v = p.classList.contains('multi') ? p.innerText.replace(/\r/g, '').replace(/^\n+|\s+$/g, '') : p.textContent.replace(/\s+/g, ' ').trim();
+    put(p, v || p.dataset.orig);
+    if (p.dataset.now === was) return;
+    /* 同じ節にある同じ名前の欄へ写す。別の内容に書き換えてある欄は、そのままにする */
+    each(chips, function (q) {
+      if (q !== p && q.dataset.orig === p.dataset.orig && q.dataset.now === was && q.closest('.ask').dataset.unit === unit) put(q, p.dataset.now);
+    });
+    each(asks, function (a) { if (a.dataset.unit === unit) refresh(a); });
+  }
+  each(chips, function (p) {
+    var name = p.textContent.replace(/^\[\s*|\s*\]$/g, '');
+    p.dataset.orig = p.dataset.now = p.textContent = '[' + name + ']';
+    p.contentEditable = editable;
+    p.spellcheck = false;
+    p.setAttribute('role', 'textbox');
+    p.setAttribute('aria-label', '書き換える欄 : ' + name);
+    if (p.classList.contains('multi')) p.setAttribute('aria-multiline', 'true');
+  });
+  function chipOf(t) { return t && t.nodeType === 1 && t.isContentEditable && t.classList.contains('ph') ? t : null; }
+  doc.addEventListener('focusin', function (e) {
+    var p = chipOf(e.target);
+    if (!p || p.classList.contains('filled')) return;
+    setTimeout(function () {   /* クリックでカーソルが置かれたあとに、全体を選ぶ */
+      if (doc.activeElement !== p) return;
+      var r = doc.createRange(), s = window.getSelection();
+      r.selectNodeContents(p);
+      s.removeAllRanges(); s.addRange(r);
+    }, 0);
+  });
+  doc.addEventListener('focusout', function (e) { var p = chipOf(e.target); if (p) settle(p); });
+  doc.addEventListener('keydown', function (e) {
+    var p = chipOf(e.target);
+    if (!p || e.isComposing || e.keyCode === 229) return;   /* 日本語の変換を確定する Enter では、欄を閉じない */
+    if (e.key === 'Enter' && !p.classList.contains('multi')) { e.preventDefault(); p.blur(); }
+    if (e.key === 'Escape') { p.textContent = p.dataset.orig; p.blur(); }
+  });
+  doc.addEventListener('paste', function (e) {
+    var p = chipOf(e.target.nodeType === 1 ? e.target : e.target.parentNode), t;
+    if (!p || editable === 'plaintext-only') return;
+    e.preventDefault();
+    t = (e.clipboardData || window.clipboardData).getData('text');
+    doc.execCommand('insertText', false, p.classList.contains('multi') ? t : t.replace(/\s+/g, ' '));
+  });
+
+  /* ---------- 行数と字数・戻す・コピー ---------- */
+  function refresh(ask) {
+    var ui = ask.ui, text, over;
+    if (!ui) return;
+    ui.reset.hidden = !ui.prompt.querySelector('.ph.filled');
+    if (!ui.meter) return;
+    text = plain(ui.prompt); over = isOver(text);
+    ui.meter.textContent = text ? text.split('\n').length + ' 行・ ' + text.length + ' 字' + (over ? '――貼ったあとに、一行打ち添える' : '') : '';
+    ui.meter.classList.toggle('over', over);
+  }
+  each(asks, function (ask) {
+    var prompt = ask.querySelector('.prompt'), tools = make('div', 'tools'), ui = { prompt: prompt }, copy = make('button', 'btn', 'コピー');
+    if (!prompt.classList.contains('cmd')) {
+      ui.meter = make('span', 'meter');
+      tools.appendChild(ui.meter);
+    }
+    ui.reset = make('button', 'btn sub', '戻す');
+    ui.reset.type = copy.type = 'button';
+    ui.reset.setAttribute('aria-label', '書き換えた欄を、元の文に戻す');
+    ui.reset.addEventListener('click', function () {
+      each(prompt.querySelectorAll('.ph'), function (p) { put(p, p.dataset.orig); });
+      refresh(ask);
+    });
+    copy.addEventListener('click', function () {
+      var text = plain(prompt), left = 0;
+      if (!text) { say('写す文がありません。選択欄に印を付けてください。'); return; }
+      each(prompt.querySelectorAll('.ph:not(.filled)'), function (p) { if (p.getClientRects().length) left++; });
+      copyText(text, function (ok) {
+        say(!ok ? 'コピーできませんでした。文面を選んで写してください。'
+          : left ? 'コピーしました。書き換えていない欄が ' + left + ' か所あります。'
+          : isOver(text) ? 'コピーしました。貼ったあとに、一行打ち添えてください。'
+          : 'コピーしました。');
+      });
+    });
+    tools.appendChild(ui.reset);
+    tools.appendChild(copy);
+    ask.appendChild(tools);
+    ask.ui = ui;
+  });
+
+  /* ---------- 選択欄に合わせて、文面を切り替える ----------
+     data-when="名前" : 印が付いているとき    data-when="名前:値" : その値のとき    「 & 」で重ねる
+     data-slot="名前" : 選んだ値を差し込む    data-join="名前 名前" : 印と入力をつないで差し込む
+     data-needs="名前" : その印がないときは使えない
+     隠すだけで消さないので、欄に書いた内容は、選び直しても残る */
+  function bindForm(form, build) {
+    form.addEventListener('input', build);
+    form.addEventListener('change', build);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    build();
+  }
+  each(asks, function (ask) {
+    var form = ask.querySelector('form.builder'), f;
+    if (!form || form.id) return;   /* id のある form は、下で個別に組み立てる */
+    f = form.elements;
+    function value(name) { return f[name].type === 'checkbox' ? (f[name].checked ? 'on' : '') : f[name].value; }
+    function holds(rule) {
+      return rule.split('&').every(function (r) {
+        var kv = r.split(':');
+        return kv.length > 1 ? value(kv[0]) === kv[1] : value(kv[0]) !== '';
+      });
+    }
+    bindForm(form, function () {
+      each(ask.querySelectorAll('[data-when]'), function (el) { el.hidden = !holds(el.dataset.when); });
+      each(ask.querySelectorAll('[data-slot]'), function (el) { el.textContent = value(el.dataset.slot); });
+      each(ask.querySelectorAll('[data-needs]'), function (el) { el.disabled = !holds(el.dataset.needs); });
+      each(ask.querySelectorAll('[data-join]'), function (el) {
+        var words = [];
+        el.dataset.join.split(' ').forEach(function (name) {
+          each(form.querySelectorAll('[name="' + name + '"]'), function (c) {
+            if (c.type === 'checkbox' ? c.checked : c.value.trim()) words.push(c.value.trim());
+          });
+        });
+        el.textContent = words.join('・') || el.dataset.empty;
+      });
+      refresh(ask);
+    });
+  });
+
+  /* ---------- 作業フォルダへ移る一行 ---------- */
+  var cd = doc.getElementById('cd-form'), pa = doc.getElementById('preauth-form');
+  /* 記号を含むパスは引用符で囲む。 Mac の ~/ は引用符の外に出す。 PowerShell の角括弧は -LiteralPath でないと通らない */
+  function quotePath(path, win) {
+    if (!/[\s'"`$&|;()<>{}\[\]*?!#,@]/.test(path)) return path;
+    if (win) return (/[\[\]*?`]/.test(path) ? '-LiteralPath ' : '') + "'" + path.replace(/'/g, "''") + "'";
+    var home = path.indexOf('~/') === 0 ? '~/' : '';
+    return home + "'" + path.slice(home.length).replace(/'/g, "'\\''") + "'";
+  }
+  if (cd) (function () {
+    var f = cd.elements, now = new Date(), month = now.getFullYear() + ('0' + (now.getMonth() + 1)).slice(-2);
+    var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    f.vault.value = f.vault.defaultValue = '~/Documents/ObsidianVault/' + now.getFullYear() + '/' + month;
+    if (/mac/i.test(platform)) f.os.value = 'mac';
+    bindForm(cd, function () {
+      var win = f.os.value === 'windows', custom = f.dir.value === 'obsidian';
+      var path = custom ? (f.vault.value.trim().replace(/^["']|["']$/g, '') || f.vault.defaultValue) : '~/' + f.dir.value;
+      doc.getElementById('cd-vault-row').hidden = !custom;
+      path = win ? path.replace(/\//g, '\\') : path.replace(/\\/g, '/');
+      doc.getElementById('cd-out').textContent = 'cd ' + quotePath(path, win) + (f.launch.checked ? ' && claude' : '');
+      refresh(cd.closest('.ask'));
+    });
+  })();
+
+  /* ---------- 承認の文 ---------- */
+  if (pa) (function () {
+    var f = pa.elements, out = doc.getElementById('preauth-out').children;
+    var chrome = 'ブラウザ拡張（ Claude in Chrome ）を使った、幅 390px と 1280px での表示確認';
+    var shelf = {
+      library: 'index.html ・ README.md ・ future-article-themes.md',
+      reading: 'portal.html ・ README.md ・ future-article-themes.md',
+      other: ''
+    };
+    var kinds = {
+      chrome: chrome,
+      fallback: chrome + '（つながらなければ、待たずにヘッドレスの Chrome で代える）',
+      headless: 'ヘッドレスの Chrome を使った、幅 390px と 1280px での表示確認',
+      webkit: 'check_layout_webkit.py を使った、 WebKit （ Safari 系）での表示確認'
+    };
+    f.place.addEventListener('change', function () {
+      f.target.value = shelf[f.place.value];
+      f.index.checked = f.push.checked = f.place.value !== 'other';
+    });
+    bindForm(pa, function () {
+      var items = [], on = f.through.checked, to = f.target.value.trim() || '索引のファイル';
+      f.kind.disabled = !f.browser.checked;
+      f.target.disabled = !f.index.checked;
+      f.backup.disabled = !f.temp.checked;
+      if (f.parens.checked) items.push('この依頼で作成・変更した HTML の括弧の統一化（ normalize_parens_unify.py の適用）');
+      if (f.browser.checked) items.push(kinds[f.kind.value]);
+      if (f.index.checked) items.push(to + (/[!-~]$/.test(to) ? ' ' : '') + 'への反映');
+      if (f.push.checked) items.push('この依頼の変更の、コミットから push まで');
+      if (f.temp.checked) items.push('この会話であなたが作った一時ファイルの削除（バックアップ' + (f.backup.value === 'keep' ? 'は残す' : 'も含む') + '）');
+      out[0].textContent = items.length
+        ? (on ? '途中で確認を挟まずに最後まで進め、次の仕上げもこの順に、承認を待たずに行ってください。' : '作業が済んだら、次の仕上げをこの順に、承認を待たずに行ってください。')
+        : (on ? '途中で確認を挟まずに、最後まで進めてください。' : '（任せる操作に印を付けると、ここに文ができる）');
+      out[0].classList.toggle('hint', !items.length && !on);
+      out[1].textContent = items.map(function (t, i) { return '①②③④⑤'.charAt(i) + (/^[!-~]/.test(t) ? ' ' : '') + t; }).join(' ').replace(/） /g, '）');
+      out[1].hidden = !items.length;
+      out[2].textContent = (items.length ? 'ここに挙げていない' : '') + '削除と公開は、対象を示して承認を求めてください。';
+      out[2].hidden = !items.length && !on;
+      refresh(pa.closest('.ask'));
+    });
+  })();
+  each(asks, refresh);
+
+  /* ---------- 検索 ----------
+     章の前書きと節を、それぞれ一つの単位にして、当てはまらない単位を隠す */
+  var units = [], front = [], chapter = null, unit = null, refs = doc.querySelector('.refs');
+  each(main.children, function (el) {
+    if (el === toc || el === refs) return;
+    if (el.tagName === 'H2') chapter = { head: el, id: el.id };
+    if (/^H[23]$/.test(el.tagName)) { unit = { id: el.id, chapter: chapter, els: [el] }; units.push(unit); return; }
+    (unit ? unit.els : front).push(el);
+  });
+  units.forEach(function (u) { u.text = u.els.map(function (el) { return el.textContent; }).join(' ').toLowerCase(); });
+
+  var box = make('div', 'search'), input = make('input'), status = make('p', 'search-status'), empty = make('p', 'no-result hide', '当てはまる箇所がありません。語句を変えて、もう一度探してください。');
+  input.type = 'search'; input.id = 'q'; input.placeholder = 'ひな形を検索'; input.autocomplete = 'off';
+  input.setAttribute('aria-label', 'ひな形を検索');
+  status.setAttribute('aria-live', 'polite');
+  box.appendChild(input);
+  box.appendChild(make('kbd', '', '/'));
+  toc.insertBefore(status, toc.firstChild);
+  toc.insertBefore(box, status);
+  main.insertBefore(empty, units[0].els[0]);
+
+  function clearMarks() {
+    each(doc.querySelectorAll('mark.hit'), function (m) {
+      var p = m.parentNode;
+      p.replaceChild(doc.createTextNode(m.textContent), m);
+      p.normalize();
+    });
+  }
+  function markText(el, term) {
+    var walker = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), hits = [], n;
+    while ((n = walker.nextNode())) {
+      if (n.nodeValue.toLowerCase().indexOf(term) > -1 && !n.parentNode.closest('.ph, .tools, select')) hits.push(n);
+    }
+    hits.forEach(function (t) {
+      var s = t.nodeValue, low = s.toLowerCase(), frag = doc.createDocumentFragment(), i = 0, j;
+      while ((j = low.indexOf(term, i)) > -1) {
+        frag.appendChild(doc.createTextNode(s.slice(i, j)));
+        frag.appendChild(make('mark', 'hit', s.slice(j, j + term.length)));
+        i = j + term.length;
+      }
+      frag.appendChild(doc.createTextNode(s.slice(i)));
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+  var place = null;   /* 絞り込む前に読んでいた位置 */
+  function applyFilter() {
+    var term = input.value.trim().toLowerCase(), count = 0, open = {}, seen = null, seenTop = 0;
+    if (term && place === null) place = window.scrollY;
+    if (!term && place !== null && window.scrollY > 0) {   /* 結果を読み進めていたら、いま見えている所を覚えておく */
+      units.forEach(function (u) {
+        u.els.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (!seen && r.height && r.bottom > 0) { seen = el; seenTop = r.top; }
+        });
+      });
+    }
+    clearMarks();
+    units.forEach(function (u) {
+      u.ok = !term || u.text.indexOf(term) > -1;
+      if (u.ok) { count++; open[u.chapter.id] = true; }
+    });
+    units.forEach(function (u) {
+      var link = toc.querySelector('a[href="#' + u.id + '"]'), shown = u.id === u.chapter.id ? open[u.id] : u.ok;
+      u.els.forEach(function (el) {
+        el.classList.toggle('hide', el === u.chapter.head ? !open[u.chapter.id] : !u.ok);
+        if (term && u.ok) markText(el, term);
+      });
+      if (link) link.parentNode.classList.toggle('hide', !shown);
+    });
+    front.forEach(function (el) { el.classList.toggle('hide', !!term); });
+    if (refs) refs.classList.toggle('hide', !!term);
+    empty.classList.toggle('hide', count > 0);
+    status.textContent = term ? count + ' か所が当てはまる（ Esc で解除）' : '';
+    if (seen) window.scrollBy({ top: seen.getBoundingClientRect().top - seenTop, behavior: 'instant' });
+    else if (term || place !== null) window.scrollTo({ top: term ? 0 : place, behavior: 'instant' });
+    if (!term) place = null;
+  }
+  input.addEventListener('input', applyFilter);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { input.value = ''; applyFilter(); input.blur(); }
+  });
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'), to = a && doc.getElementById(a.getAttribute('href').slice(1));
+    if (to && !to.getClientRects().length) { input.value = ''; applyFilter(); }   /* 絞り込みで隠れた所へのリンク */
+  });
+  doc.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    e.preventDefault();
+    input.focus(); input.select();
+  });
+})();
+</script>
+</body>
+</html>
