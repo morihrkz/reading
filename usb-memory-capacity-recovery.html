@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>256MB と認識される USB メモリ――区画の作り直しによる復旧の記録</title>
+<style>
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">トラブル対処記録</p>
+<h1>256MB と認識される USB メモリ<br>――区画の作り直しによる復旧の記録</h1>
+<p class="subtitle">A Record of Restoring the Capacity of a USB Flash Drive by Repartitioning</p>
+<div class="lede">
+<p>Windows PC を OS レベルで初期化して再セットアップしたあと、 4GB の USB メモリが 256MB と認識されるようになった。調べると、機器は正常で、内部が複数の区画に分かれていた。区画をすべて消して一つに作り直し、元の容量に戻すことができた。</p>
+</div>
+<div class="meta">
+<p><strong>【方法と限界】</strong>対処日は 2026 年 12 月 14 日。根拠は、画面の画像と、読み取り専用の調査コマンドおよび diskpart の出力である。区画が分割された原因は特定できていない。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">現象</a></li>
+<li><a href="#sec2">調査</a>
+<ol>
+<li><a href="#sec2-1">区画の構成</a></li>
+<li><a href="#sec2-2">F: ドライブの正体</a></li>
+</ol>
+</li>
+<li><a href="#sec3">考えられる原因</a></li>
+<li><a href="#sec4">復旧の手順</a>
+<ol>
+<li><a href="#sec4-1">事前の確認</a></li>
+<li><a href="#sec4-2">対象ディスクの確認</a></li>
+<li><a href="#sec4-3">区画の消去と作り直し</a></li>
+</ol>
+</li>
+<li><a href="#sec5">結果</a></li>
+<li><a href="#sec6">今後への備え</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1"><span class="gtag">1</span> 現象</h2>
+<p>PC の初期化と再セットアップのあと、 USB メモリの容量が 256MB と表示されるようになった。以前は同じ PC と同じ USB メモリの組み合わせで、 4GB と認識されていた。次の画像は、フォーマット画面の表示である。</p>
+<p style="text-indent:0"><img src="data:image/png;base64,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" alt="USB ドライブ（E:）のフォーマット画面。容量は 256 MB 、ファイルシステムは FAT" width="294" height="523" style="max-width:100%;height:auto"></p>
+
+<h2 id="sec2"><span class="gtag">2</span> 調査</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span> 区画の構成</h3>
+<p>フォーマット画面の「容量」が示すのは、選んだ区画の大きさである可能性があった。そこで PowerShell の <code>Get-Disk</code> と <code>Get-Partition</code> で、機器全体と区画を分けて調べた。どちらも読み取りだけのコマンドである。</p>
+<p>機器は ELECOM MF-STU2 で、全体の大きさは約 4.04GB だった。 Windows の表示では約 3.76GB にあたる。状態は正常（ Healthy ）で、区画の方式は GPT だった。</p>
+<table class="cards">
+<caption>表 1 : 初期化前の区画</caption>
+<thead><tr><th>区画</th><th>ドライブ</th><th>大きさ</th><th>中身</th></tr></thead>
+<tbody>
+<tr><td data-label="区画">区画 1</td><td data-label="ドライブ">E:</td><td data-label="大きさ">256MB</td><td data-label="中身">FAT （ほぼ空）</td></tr>
+<tr><td data-label="区画">区画 2</td><td data-label="ドライブ">なし</td><td data-label="大きさ">約 255MB</td><td data-label="中身">システム区画（起動用の種類）</td></tr>
+<tr><td data-label="区画">区画 3</td><td data-label="ドライブ">F:</td><td data-label="大きさ">約 512MB</td><td data-label="中身">Windows が読める形式がない（ RAW ）</td></tr>
+<tr><td data-label="区画">未割り当て</td><td data-label="ドライブ">なし</td><td data-label="大きさ">約 2.8GB</td><td data-label="中身">どの区画にも使われていない</td></tr>
+</tbody>
+</table>
+<div class="point"><p>画面の 256MB は区画 1 の大きさだった。区画の中をフォーマットし直しても、容量は戻らない。</p></div>
+
+<h3 id="sec2-2"><span class="ntag">2.2</span>F: ドライブの正体</h3>
+<p>以前はなかった F: ドライブが現れていることも、不思議な点だった。これは PC に増えた機器ではなく、同じ USB メモリの区画 3 である。区画が分かれたことで、区画ごとにドライブ文字が割り当てられたと考えられる。区画 2 はシステム区画のため、ドライブ文字が付いていなかった。</p>
+
+<h2 id="sec3"><span class="gtag">3</span> 考えられる原因</h2>
+<table class="cards">
+<caption>表 2 : 原因の候補</caption>
+<thead><tr><th>候補</th><th>可能性</th><th>判断の理由</th></tr></thead>
+<tbody>
+<tr><td data-label="候補">何かのツールによる書き換え</td><td data-label="可能性">有力</td><td data-label="判断の理由">起動用や回復用の USB を作る操作では、区画が作り直されることがある。区画の構成も起動用の書き込み跡のように見える。</td></tr>
+<tr><td data-label="候補">OS の初期化そのもの</td><td data-label="可能性">低い</td><td data-label="判断の理由">通常の初期化や再セットアップは、 USB メモリの区画を変えない。</td></tr>
+<tr><td data-label="候補">故障やドライバー</td><td data-label="可能性">低い</td><td data-label="判断の理由">全体の容量が正しく読めており、区画の並びも整っている。</td></tr>
+</tbody>
+</table>
+<p>どのツールがいつ書き換えたのかは、得られた情報からは特定できなかった。</p>
+
+<h2 id="sec4"><span class="gtag">4</span> 復旧の手順</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span> 事前の確認</h3>
+<p>区画を作り直すと、 USB メモリの中のデータはすべて失われる。 F: は読めないだけで、空とは限らない。今回は、残したいデータがないことを確認してから進めた。</p>
+
+<h3 id="sec4-2"><span class="ntag">4.2</span> 対象ディスクの確認</h3>
+<p>「ターミナル（管理者）」で、次のコマンドを 1 行ずつ実行した。この 4 行は、ディスクの内容を変更しない。</p>
+<pre class="term"><code>diskpart
+list disk
+select disk 1
+detail disk</code></pre>
+<p>diskpart は、ドライブ文字ではなくディスク番号で対象を選ぶ。 <code>detail disk</code> の表示で、次の点を確かめた。</p>
+<ul>
+<li>機器名が ELECOM MF-STU2 USB Device である。</li>
+<li>大きさが 3854 MB である（ <code>list disk</code> の表示）。</li>
+<li>ボリュームに E: と F: がある。</li>
+<li>起動ディスクではない（ Boot Disk : No ）。</li>
+</ul>
+<p>C: のある内蔵 SSD はディスク 0 であり、今回の操作の対象外であることも確かめた。</p>
+<div class="must"><p><code>clean</code> は、選択中のディスクを確認なしで消す。番号と大きさを目で確かめてから実行する。 diskpart を閉じたり USB メモリを挿し直したりした場合は、ディスクの選択からやり直す。</p></div>
+<div class="note"><p><code>list disk</code> の <code>*</code> は 2 種類ある。右端の Gpt 列の <code>*</code> は区画の方式を示し、選択中を示すのは左端の <code>*</code> である。</p></div>
+
+<h3 id="sec4-3"><span class="ntag">4.3</span> 区画の消去と作り直し</h3>
+<p>左端の <code>*</code> がディスク 1 に付いていることを確かめてから、次のコマンドを実行した。すべて成功した。</p>
+<pre class="term"><code>list disk
+clean
+convert mbr
+create partition primary
+format fs=fat32 quick
+assign
+list volume
+exit</code></pre>
+<table class="cards">
+<caption>表 3 : コマンドの働き</caption>
+<thead><tr><th>コマンド</th><th>働き</th></tr></thead>
+<tbody>
+<tr><td data-label="コマンド"><code>clean</code></td><td data-label="働き">区画の情報を消す</td></tr>
+<tr><td data-label="コマンド"><code>convert mbr</code></td><td data-label="働き">区画の方式を MBR にする（古い機器でも読みやすい）</td></tr>
+<tr><td data-label="コマンド"><code>create partition primary</code></td><td data-label="働き">区画を一つ作る</td></tr>
+<tr><td data-label="コマンド"><code>format fs=fat32 quick</code></td><td data-label="働き">FAT32 でクイックフォーマットする</td></tr>
+<tr><td data-label="コマンド"><code>assign</code></td><td data-label="働き">ドライブ文字を割り当てる</td></tr>
+</tbody>
+</table>
+<p>USB メモリでは <code>convert mbr</code> が失敗することがある。その場合は飛ばして、次の行に進めばよい。今回は成功した。</p>
+
+<h2 id="sec5"><span class="gtag">5</span> 結果</h2>
+<table class="cards">
+<caption>表 4 : 初期化の前後</caption>
+<thead><tr><th>項目</th><th>初期化前</th><th>初期化後</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">区画</td><td data-label="初期化前">3 区画と未割り当て</td><td data-label="初期化後">1 区画</td></tr>
+<tr><td data-label="項目">区画の方式</td><td data-label="初期化前">GPT</td><td data-label="初期化後">MBR</td></tr>
+<tr><td data-label="項目">使える大きさ</td><td data-label="初期化前">E: の 256MB</td><td data-label="初期化後">3853 MB （約 3.76GB ）</td></tr>
+<tr><td data-label="項目">ドライブ文字</td><td data-label="初期化前">E: と F:</td><td data-label="初期化後">F: のみ</td></tr>
+</tbody>
+</table>
+<p>初期化後のドライブ文字が F: なのは、 <code>assign</code> の実行時に割り当てられたためで、異常ではない。必要なら「ディスクの管理」で変更できる。</p>
+<p>仕上げに次の三点を確認し、すべて問題がなかった。</p>
+<ol>
+<li>エクスプローラーで容量が正しく表示される。</li>
+<li>ファイルをコピーできる。</li>
+<li>取り外して挿し直したあとも、ファイルを開ける。</li>
+</ol>
+
+<h2 id="sec6"><span class="gtag">6</span> 今後への備え</h2>
+<ul>
+<li>起動用や回復用の USB を作るときは、書き込み先の機器名と容量を確かめてから実行する。</li>
+<li>容量が小さく表示されたら、まず「ディスクの管理」で区画の構成を見る。</li>
+<li>区画を消す前に、残したいデータがないかを確かめる。</li>
+</ul>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
