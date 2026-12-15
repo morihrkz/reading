@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>Python のライブラリの置き場所の解説</title>
+<style>
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">解説 ・ Python ・ macOS</p>
+<h1>Python のライブラリはどこに置かれるのか<br>――この Mac の実測と CLAUDE.md の規則を読み解く</h1>
+<p class="subtitle">A beginner's guide to where Python libraries are installed</p>
+<div class="lede">
+<p>Python のライブラリは、一か所にまとまっているのではなく、複数の「棚」に分かれて置かれる。この文書は、その棚の種類と、見分け方を、初心者向けに説明する。あわせて、この Mac で実際に確かめた結果と、 CLAUDE.md にある Python の規則の意味を解説する。</p>
+</div>
+<div class="meta">
+<p><strong>【方法と限界】</strong> 数値と場所は、 2026 年 12 月 15 日にこの Mac で実測したものである。 Windows の 2 台は実測していない。規則の「理由」のうち、 CLAUDE.md に明記されていないものは、「推測」と断って書いた。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">はじめに押さえる言葉</a>
+<ol>
+<li><a href="#sec1-1">Python 本体とライブラリ</a></li>
+<li><a href="#sec1-2">pip と site-packages</a></li>
+</ol>
+</li>
+<li><a href="#sec2">置き場所は複数ある</a>
+<ol>
+<li><a href="#sec2-1">三つの棚</a></li>
+<li><a href="#sec2-2">版ごとに別の棚</a></li>
+</ol>
+</li>
+<li><a href="#sec3">この Mac で確かめた結果</a>
+<ol>
+<li><a href="#sec3-1">pip list -v の読み方</a></li>
+<li><a href="#sec3-2">見落としが起きた経緯</a></li>
+</ol>
+</li>
+<li><a href="#sec4">CLAUDE.md の規則を読み解く</a>
+<ol>
+<li><a href="#sec4-1">規則の一覧と意味</a></li>
+<li><a href="#sec4-2">規則と実態の食い違い</a></li>
+</ol>
+</li>
+<li><a href="#sec5">自分で確かめるコマンド</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1"><span class="gtag">1</span> はじめに押さえる言葉</h2>
+<h3 id="sec1-1"><span class="ntag">1.1</span>Python 本体とライブラリ</h3>
+<p>Python 本体は、プログラムを動かす「工房」である。ライブラリ（パッケージともいう）は、その工房で使う「道具」である。たとえば beautifulsoup4 は、 Web ページの HTML を読み解く道具である。</p>
+<p>道具は、あとから足せる。足りない道具を、必要に応じて入れていくのが、 Python の普通の使い方である。</p>
+<h3 id="sec1-2"><span class="ntag">1.2</span>pip と site-packages</h3>
+<p>道具を入れる係が <code>pip</code> である。 <code>pip</code> は Python に付属している。「道具を入れるための道具」と考えるとよい。</p>
+<p>入れた道具をしまう棚の名前が <code>site-packages</code> である。フォルダの名前であり、場所は一つではない。次の章で見るように、棚は複数ある。</p>
+<div class="point">
+<p>ライブラリは、 <code>site-packages</code> というフォルダに置かれる。そのフォルダが複数あるので、「どこに入っているか」を確かめる必要がある。</p>
+</div>
+
+<h2 id="sec2"><span class="gtag">2</span> 置き場所は複数ある</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span> 三つの棚</h3>
+<p>主な置き場所は、三種類ある。</p>
+<table class="cards">
+<caption>表 1 : ライブラリの主な置き場所</caption>
+<thead><tr><th>置き場所</th><th>たとえ</th><th>特徴</th><th>この Mac の例</th></tr></thead>
+<tbody>
+<tr><td data-label="置き場所">① システム側（ Python 本体と同じ場所）</td><td data-label="たとえ">工房の共用棚</td><td data-label="特徴">その Python を使うすべての作業から見える。書き込みに権限が要ることがある。</td><td data-label="この Mac の例"><code>/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages</code></td></tr>
+<tr><td data-label="置き場所">② ユーザー領域（ <code>--user</code> ）</td><td data-label="たとえ">自分専用の引き出し</td><td data-label="特徴">自分のアカウントだけに入る。本体を汚さない。</td><td data-label="この Mac の例"><code>~/Library/Python/3.15/lib/python/site-packages</code> （今は存在しない）</td></tr>
+<tr><td data-label="置き場所">③ 仮想環境</td><td data-label="たとえ">案件ごとの別の工房</td><td data-label="特徴">案件ごとに道具を分けたいときに作る。作った時点の Python の写しである。</td><td data-label="この Mac の例">今回は調べていない。</td></tr>
+</tbody>
+</table>
+<p>①と②の違いは、「入れるときに <code>--user</code> を付けたかどうか」で決まる。付ければ②に入り、付けなければ①に入る。</p>
+<div class="caution">
+<p>Homebrew で入れた Python は、①への書き込みを拒否することがある（ <code>externally-managed-environment</code> というエラー）。この Mac の Python は、 python.org のインストーラー版なので、この制限は出ていない。</p>
+</div>
+<h3 id="sec2-2"><span class="ntag">2.2</span> 版ごとに別の棚</h3>
+<p>棚は、 Python の版（ 3.14 、 3.15 など）ごとに別である。 3.14 に入れた道具は、 3.15 には引き継がれない。</p>
+<p>そのため、 Python を新しい版へ替えるときは、道具の一覧（名簿）を作り、新しい版へ入れ直す。名簿は <code>pip freeze</code> で作る。今日読んだ指示書の 4.4 と 4.6 は、この手順を定めていた。</p>
+<p>仮想環境も、作った版の写しなので、本体を替えると動かなくなる。作り直しが必要である。</p>
+
+<h2 id="sec3"><span class="gtag">3</span> この Mac で確かめた結果</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span>pip list -v の読み方</h3>
+<p><code>pip list -v</code> を実行すると、各ライブラリの置き場所が出る。この Mac の結果は、次のとおりである。</p>
+<table class="cards">
+<caption>表 2 : この Mac のライブラリ（ 2026 年 12 月 15 日の実測）</caption>
+<thead><tr><th>Package</th><th>Version</th><th>Location</th><th>Installer</th></tr></thead>
+<tbody>
+<tr><td data-label="Package">beautifulsoup4</td><td data-label="Version">4.15.0</td><td data-label="Location">システム側（①）</td><td data-label="Installer">pip</td></tr>
+<tr><td data-label="Package">lxml</td><td data-label="Version">6.1.3</td><td data-label="Location">システム側（①）</td><td data-label="Installer">pip</td></tr>
+<tr><td data-label="Package">soupsieve</td><td data-label="Version">4.1</td><td data-label="Location">システム側（①）</td><td data-label="Installer">pip</td></tr>
+<tr><td data-label="Package">typing_extensions</td><td data-label="Version">4.16.0</td><td data-label="Location">システム側（①）</td><td data-label="Installer">pip</td></tr>
+<tr><td data-label="Package">pip</td><td data-label="Version">26.2.2</td><td data-label="Location">システム側（①）</td><td data-label="Installer">pip</td></tr>
+</tbody>
+</table>
+<p>表の「 Location 」は、実際には長いパスが出る。紙面の都合で、すべて同じ場所（ <code>/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages</code> ）なので、「システム側（①）」と略した。</p>
+<ul>
+<li><strong>Package ・ Version</strong> : 道具の名前と版である。</li>
+<li><strong>Location</strong> : 道具が置いてある棚である。ここが、②のユーザー領域なら、 <code>~/Library/Python/...</code> のような場所になる。</li>
+<li><strong>Installer</strong> : 入れた方法である。すべて <code>pip</code> なので、 <code>pip install</code> で入れたものである。</li>
+</ul>
+<p>五つとも、システム側の棚にある。ユーザー領域に置かれたものは、一つもない。ユーザー領域のフォルダ（ <code>~/Library/Python</code> ）自体が、存在しない。</p>
+<p>道具の役割は、次のとおりである。 beautifulsoup4 は HTML を解析する。 lxml と soupsieve は、 beautifulsoup4 が内部で使う部品である。 typing_extensions は、型の補助をする部品である。</p>
+<div class="note">
+<p>「 <code>--user</code> を付けずに入れたので、システム側に入った」というのは、置き場所からの推測である。いつ、どう入れたかは、確認していない。</p>
+</div>
+
+<h3 id="sec3-2"><span class="ntag">3.2</span> 見落としが起きた経緯</h3>
+<p>最初に私（ Claude ）は、 <code>pip list --user</code> だけを実行し、結果が空だったので、「ユーザー領域には、ライブラリが一つも入っていない」と報告した。これは、事実としては正しい。</p>
+<p>しかし、 CLAUDE.md には、「 <code>pip list</code> で確かめる前に『入っていない』と判断しない」とある。 <code>--user</code> は②の棚だけを見るので、①に入っているものは映らない。 <code>--user</code> を外した <code>pip list</code> は、①と②の両方を見る。</p>
+<div class="point">
+<p><code>pip list --user</code> が空でも、ライブラリがないとは限らない。確かめるときは、 <code>pip list</code> （ <code>--user</code> なし）か、場所つきの <code>pip list -v</code> を使う。</p>
+</div>
+
+<h2 id="sec4"><span class="gtag">4</span>CLAUDE.md の規則を読み解く</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span> 規則の一覧と意味</h3>
+<p>CLAUDE.md の「環境」にある「 Python のライブラリ」の規則を、意味とともに整理する。</p>
+<table class="cards">
+<caption>表 3 : Python のライブラリに関する規則</caption>
+<thead><tr><th>規則</th><th>意味</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td data-label="規則">ライブラリは、ユーザー領域（ <code>--user</code> ）に入れて使う。</td><td data-label="意味">②の棚に入れる。</td><td data-label="理由">CLAUDE.md には明記がない。推測では、本体を汚さず、本体の入れ替えの影響を受けにくくするためである。</td></tr>
+<tr><td data-label="規則">使う前に <code>python -m pip list</code> で確かめる。確かめる前に「入っていない」と判断しない。</td><td data-label="意味">入っているかどうかは、実測で決める。</td><td data-label="理由">記憶や思い込みで判断すると、入っているものを入れ直したり、逆に見落としたりするため。</td></tr>
+<tr><td data-label="規則">自作のスクリプトは、通常の <code>python</code> で実行する。 <code>-I</code> は、ダウンロードしたファイルや展開したアーカイブを読む Python にだけ付ける。</td><td data-label="意味">ふだんは、ライブラリが見える普通の起動をする。</td><td data-label="理由"><code>-I</code> はユーザー領域を読み込まないため、②に入れたライブラリが「見つからない」と表示される。</td></tr>
+<tr><td data-label="規則">足りないものは <code>python -m pip install --user 名前</code> で入れる（ Mac は <code>python3</code> ）。入れる前に、何をどこへ入れるかを知らせ、承認を得る。</td><td data-label="意味">勝手に入れない。入れ先を事前に示す。</td><td data-label="理由">環境を無断で変えないための、確認の手順である。</td></tr>
+</tbody>
+</table>
+<p>三番目の規則にある <code>-I</code> は、「隔離モード」である。ユーザー領域や環境変数を読まずに、 Python を起動する。出所の分からないファイルを読むときに、余計な影響を受けないための安全策である。</p>
+<p>ただし、 <code>-I</code> が読まないのは、②のユーザー領域である。①のシステム側は、読まれる。この Mac のライブラリは①にあるので、 <code>-I</code> を付けても、見つかる。一方、②に入れたライブラリは、 <code>-I</code> では見つからない。</p>
+
+<h3 id="sec4-2"><span class="ntag">4.2</span> 規則と実態の食い違い</h3>
+<p>規則は「②に入れる」だが、この Mac の実態は「①に入っている」である。食い違いが、一つある。</p>
+<table class="cards">
+<caption>表 4 : 食い違いの整理</caption>
+<thead><tr><th>項目</th><th>規則</th><th>この Mac の実態</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">入れ先</td><td data-label="規則">②ユーザー領域</td><td data-label="この Mac の実態">①システム側</td></tr>
+<tr><td data-label="項目">確かめ方</td><td data-label="規則"><code>pip list</code></td><td data-label="この Mac の実態"><code>pip list --user</code> では空になる。</td></tr>
+</tbody>
+</table>
+<p>選択肢は二つある。</p>
+<ul>
+<li><strong>①から②へ揃える。</strong> 規則どおりになる。入れ直しの手間が、一度だけ要る。</li>
+<li><strong>この Mac は①のままにする。</strong> 手間はないが、規則に「 Mac は例外」と書く必要がある。</li>
+</ul>
+<p>この件は、現在、<mark>保留</mark>にしてある。 Python とライブラリには、何も変更を加えていない。 CLAUDE.md の Mac の記述は、実態に合わせて訂正済みである。</p>
+
+<h2 id="sec5"><span class="gtag">5</span> 自分で確かめるコマンド</h2>
+<p>次のコマンドは、どれも読み取りだけで、何も変更しない。 Mac のターミナルで、そのまま実行できる。</p>
+<table class="cards">
+<caption>表 5 : 確かめるコマンド</caption>
+<thead><tr><th>知りたいこと</th><th>コマンド</th></tr></thead>
+<tbody>
+<tr><td data-label="知りたいこと">Python の版と場所</td><td data-label="コマンド"><code class="term">python3 --version</code> と <code class="term">which -a python3</code></td></tr>
+<tr><td data-label="知りたいこと">入っているライブラリと、その場所</td><td data-label="コマンド"><code class="term">python3 -m pip list -v</code></td></tr>
+<tr><td data-label="知りたいこと">ユーザー領域だけの一覧</td><td data-label="コマンド"><code class="term">python3 -m pip list --user</code></td></tr>
+<tr><td data-label="知りたいこと">棚の場所（システム側・ユーザー領域）</td><td data-label="コマンド"><code class="term">python3 -c "import site;print(site.getsitepackages());print(site.getusersitepackages())"</code></td></tr>
+<tr><td data-label="知りたいこと">あるライブラリが、どこから読まれるか</td><td data-label="コマンド"><code class="term">python3 -c "import bs4;print(bs4.__file__)"</code></td></tr>
+</tbody>
+</table>
+<p>Windows の PowerShell では、 <code>python3</code> を <code>python</code> に読み替える。</p>
+<div class="point">
+<p>迷ったときは、 <code>python3 -m pip list -v</code> を実行し、「 Location 」の列を読む。その場所が、道具のしまわれている棚である。</p>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
