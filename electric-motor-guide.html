@@ -1,84 +1,234 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>電動機と発電機の原理</title>
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
+<title>電動機と発電機の原理</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
   /* ことば集(dl.words) */
   dl.words { margin: 1rem 0; }
   dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
@@ -117,60 +267,11 @@
   svg .s-red { stroke: var(--must); stroke-width: 2; }
   svg .s-rule { stroke: var(--line); stroke-width: 2; }
   svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
-  }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .try { margin: 1.2rem 0; padding: .7rem 1rem; border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; display: block; font-weight: bold; letter-spacing: .08em; color: var(--accent); }
+  .try > p { margin: .3rem 0 0; }
   @media (max-width: 640px) {
-    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
     table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
-    table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
     table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
     table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
     table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
@@ -179,75 +280,13 @@
     table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
     table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
   }
-  /* この文書に固有の部品(contrast の色に置き換えたもの) */
-  /* アニメーション(この文書の図。色は contrast の変数へ置き換えた) */
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .needle{transform-origin:0 0;animation:needle 8s infinite;animation-delay:.9s;animation-fill-mode:backwards}
-  @keyframes needle{0%{transform:rotate(0)}25%{transform:rotate(90deg)}50%{transform:rotate(180deg)}75%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
-  .pole{animation:pole 8s infinite}
-  @keyframes pole{0%{fill:var(--red)}12%{fill:var(--red)}25%{fill:var(--rule)}37%{fill:var(--rule)}50%{fill:var(--navy)}62%{fill:var(--navy)}75%{fill:var(--rule)}87%{fill:var(--rule)}100%{fill:var(--red)}}
-  .p-top{animation-delay:0s}.p-right{animation-delay:-6s}.p-bottom{animation-delay:-4s}.p-left{animation-delay:-2s}
-  .gen-magnet{transform-origin:0 0;animation:spin 3s linear infinite}
-  .glow{animation:glow 1.5s ease-in-out infinite}
-  @keyframes glow{0%,100%{opacity:.15}50%{opacity:1}}
-  .crank{transform-origin:0 0;animation:spin 3s linear infinite}
-  .fan{transform-origin:0 0;animation:spin 1.2s linear infinite}
-  .dc-rot{transform-origin:0 0;animation:dcrot 4s linear infinite}
-  @keyframes dcrot{from{transform:rotate(-90deg)}to{transform:rotate(270deg)}}
-  .dc-a{animation:dca 4s linear infinite;fill:var(--red)}
-  .dc-b{animation:dcb 4s linear infinite;fill:var(--navy)}
-  @keyframes dca{0%,24.9%{fill:var(--red)}25%,74.9%{fill:var(--navy)}75%,100%{fill:var(--red)}}
-  @keyframes dcb{0%,24.9%{fill:var(--navy)}25%,74.9%{fill:var(--red)}75%,100%{fill:var(--navy)}}
-  .dc-flip{fill:var(--ink);animation:dcflip 4s linear infinite;opacity:0}
-  @keyframes dcflip{0%,24%{opacity:0}26%,32%{opacity:1}36%,74%{opacity:0}76%,82%{opacity:1}86%,100%{opacity:0}}
-  .cm-rot{transform-origin:0 0;animation:spin 6s linear infinite}
-  .cm-l1{animation:cml1 6s linear infinite}
-  .cm-l2{animation:cml2 6s linear infinite;opacity:0}
-  @keyframes cml1{0%,24.9%{opacity:1}25%,74.9%{opacity:0}75%,100%{opacity:1}}
-  @keyframes cml2{0%,24.9%{opacity:0}25%,74.9%{opacity:1}75%,100%{opacity:0}}
-  .flow{animation:flow 1.5s linear infinite alternate}
-  @keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-85}}
-  /* 停止ボタン(CSS だけ) */
-  .anim-stop{position:absolute;opacity:0;width:1px;height:1px}
-  .anim-btn{position:sticky;top:8px;z-index:10;display:flex;justify-content:flex-end;margin:12px 0 0;pointer-events:none}
-  .anim-btn label{pointer-events:auto;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--navy);color:#fff;border:3px solid var(--ink);font-weight:bold;font-size:18px;cursor:pointer}
-  .anim-btn .off{display:none}
-  .anim-stop:focus-visible ~ main .anim-btn label{outline:4px solid var(--ink);outline-offset:3px}
-  .anim-stop:checked ~ main .anim-btn .on{display:none}
-  .anim-stop:checked ~ main .anim-btn .off{display:inline}
-  .anim-stop:checked ~ main svg *{animation-play-state:paused !important}
-  /* 図の色・文字・幅(この文書固有) */
-  svg .f-rule{fill:var(--rule)}
-  svg .s-yellow{stroke:var(--yellow)} svg .s-fat{stroke-width:14}
-  /* 整流子の図だけの色(図内の文字が「オレンジ」「緑」と色名を言うので、実際の橙と緑にする。 contrast の配色表にない例外) */
-  svg .s-orange{stroke:#f26b00} svg .s-green{stroke:#1f8a3b}
-  svg .t.orange{fill:#993a00} svg .t.green{fill:#005f26}
-  svg .t.red{fill:var(--red)} svg .t.navy{fill:var(--navy)}
-  figure svg.vert{width:min(100%,360px)}
-  svg.w200 .t,svg.w240 .t,svg.w260 .t,svg.w320 .t{font-size:16px}
-  svg.w400 .t{font-size:20px}
-  svg.w640 .t{font-size:20px}
-  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
-  .grid4 figure{margin:0}
-  .grid4 .step{font-size:16px;line-height:1.6;text-align:center;margin-top:4px}
-  .grid4 .step b{display:block;color:var(--navy)}
-  @media(max-width:640px){.grid4{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:480px){.grid4{grid-template-columns:1fr}}
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0}
-  .card{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px;text-align:center;line-height:1.6;font-size:18px}
-  .c-red{color:var(--red);font-weight:bold} .c-navy{color:var(--navy);font-weight:bold} .c-gray{color:var(--muted);font-weight:bold}
-  .tnote { font-size: 17px; color: var(--muted); }
-  /* 本文が図の色を「紺」「青」と呼ぶため、この文書の図では紺を保つ */
-  svg{--navy:#00205b}
-  svg .f-navy{fill:var(--navy)}
-  svg .s-navy{stroke:var(--navy)}
-.c-navy{--navy:#00205b}
+  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
+  /* この文書に固有の部品(contrast の色に置き換えたもの) */ /* アニメーション(この文書の図。色は contrast の変数へ置き換えた) */ @keyframes spin{to{transform:rotate(360deg)}} .needle{transform-origin:0 0;animation:needle 8s infinite;animation-delay:.9s;animation-fill-mode:backwards} @keyframes needle{0%{transform:rotate(0)}25%{transform:rotate(90deg)}50%{transform:rotate(180deg)}75%{transform:rotate(270deg)}100%{transform:rotate(360deg)}} .pole{animation:pole 8s infinite} @keyframes pole{0%{fill:var(--red)}12%{fill:var(--red)}25%{fill:var(--rule)}37%{fill:var(--rule)}50%{fill:var(--navy)}62%{fill:var(--navy)}75%{fill:var(--rule)}87%{fill:var(--rule)}100%{fill:var(--red)}} .p-top{animation-delay:0s}.p-right{animation-delay:-6s}.p-bottom{animation-delay:-4s}.p-left{animation-delay:-2s} .gen-magnet{transform-origin:0 0;animation:spin 3s linear infinite} .glow{animation:glow 1.5s ease-in-out infinite} @keyframes glow{0%,100%{opacity:.15}50%{opacity:1}} .crank{transform-origin:0 0;animation:spin 3s linear infinite} .fan{transform-origin:0 0;animation:spin 1.2s linear infinite} .dc-rot{transform-origin:0 0;animation:dcrot 4s linear infinite} @keyframes dcrot{from{transform:rotate(-90deg)}to{transform:rotate(270deg)}} .dc-a{animation:dca 4s linear infinite;fill:var(--red)} .dc-b{animation:dcb 4s linear infinite;fill:var(--navy)} @keyframes dca{0%,24.9%{fill:var(--red)}25%,74.9%{fill:var(--navy)}75%,100%{fill:var(--red)}} @keyframes dcb{0%,24.9%{fill:var(--navy)}25%,74.9%{fill:var(--red)}75%,100%{fill:var(--navy)}} .dc-flip{fill:var(--ink);animation:dcflip 4s linear infinite;opacity:0} @keyframes dcflip{0%,24%{opacity:0}26%,32%{opacity:1}36%,74%{opacity:0}76%,82%{opacity:1}86%,100%{opacity:0}} .cm-rot{transform-origin:0 0;animation:spin 6s linear infinite} .cm-l1{animation:cml1 6s linear infinite} .cm-l2{animation:cml2 6s linear infinite;opacity:0} @keyframes cml1{0%,24.9%{opacity:1}25%,74.9%{opacity:0}75%,100%{opacity:1}} @keyframes cml2{0%,24.9%{opacity:0}25%,74.9%{opacity:1}75%,100%{opacity:0}} .flow{animation:flow 1.5s linear infinite alternate} @keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-85}} /* 停止ボタン(CSS だけ) */ .anim-stop{position:absolute;opacity:0;width:1px;height:1px} .anim-btn{position:sticky;top:8px;z-index:10;display:flex;justify-content:flex-end;margin:12px 0 0;pointer-events:none} .anim-btn label{pointer-events:auto;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--navy);color:#fff;border:3px solid var(--ink);font-weight:bold;font-size:18px;cursor:pointer} .anim-btn .off{display:none} .anim-stop:focus-visible ~ main .anim-btn label{outline:4px solid var(--ink);outline-offset:3px} .anim-stop:checked ~ main .anim-btn .on{display:none} .anim-stop:checked ~ main .anim-btn .off{display:inline} .anim-stop:checked ~ main svg *{animation-play-state:paused !important} /* 図の色・文字・幅(この文書固有) */ svg .f-rule{fill:var(--rule)} svg .s-yellow{stroke:var(--yellow)} svg .s-fat{stroke-width:14} /* 整流子の図だけの色(図内の文字が「オレンジ」「緑」と色名を言うので、実際の橙と緑にする。 contrast の配色表にない例外) */ svg .s-orange{stroke:#f26b00} svg .s-green{stroke:#1f8a3b} svg .t.orange{fill:#993a00} svg .t.green{fill:#005f26} svg .t.red{fill:var(--red)} svg .t.navy{fill:var(--navy)} figure svg.vert{width:min(100%,360px)} svg.w200 .t,svg.w240 .t,svg.w260 .t,svg.w320 .t{font-size:16px} svg.w400 .t{font-size:20px} svg.w640 .t{font-size:20px} .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0} .grid4 figure{margin:0} .grid4 .step{font-size:16px;line-height:1.6;text-align:center;margin-top:4px} .grid4 .step b{display:block;color:var(--navy)} @media(max-width:640px){.grid4{grid-template-columns:repeat(2,1fr)}} @media(max-width:480px){.grid4{grid-template-columns:1fr}} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:16px 0} .card{background:#fff;border:3px solid var(--ink);border-radius:14px;padding:10px;text-align:center;line-height:1.6;font-size:18px} .c-red{color:var(--red);font-weight:bold} .c-navy{color:var(--navy);font-weight:bold} .c-gray{color:var(--muted);font-weight:bold} .tnote { font-size: 17px; color: var(--muted); } /* 本文が図の色を「紺」「青」と呼ぶため、この文書の図では紺を保つ */ svg{--navy:#00205b} svg .f-navy{fill:var(--navy)} svg .s-navy{stroke:var(--navy)} .c-navy{--navy:#00205b}
 </style>
 </head>
 <body>
 <input type="checkbox" id="anim-stop" class="anim-stop">
 
-<!-- 共通の矢じるし -->
 <svg width="0" height="0" aria-hidden="true">
   <defs>
     <marker id="ar-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000"/></marker>
@@ -255,14 +294,8 @@
     <marker id="ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7480"/></marker>
     <marker id="ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b3001b"/></marker>
 
-    <!-- 電磁石の土台（くぎ・コイル・電池） -->
-    
-
-    <!-- モーターの固定された磁石 -->
-    
-  </defs>
+    </defs>
 </svg>
-
 <main>
 <svg class="w120" viewBox="-60 -60 120 120" width="110" height="110" role="img" aria-label="回るプロペラ">
     <circle class="f-white" r="52" opacity=".5"/>
@@ -294,7 +327,7 @@
 </nav>
 
 <!-- 0 -->
-<h2 id="sec1">1.  電動機とは</h2>
+<h2 id="sec1"><span class="gtag">1</span>電動機とは</h2>
   <p>電動機（モーター）とは、<b>電気エネルギーを回転運動の力学的エネルギーに変換する機械</b>である。身のまわりの機器から産業設備まで、きわめて広く用いられている。</p>
   <div class="cards">
     <div class="card">扇風機</div>
@@ -321,7 +354,7 @@
   </figure>
 
 <!-- 1 -->
-<h2 id="sec2">2.  磁気と電流の関係</h2>
+<h2 id="sec2"><span class="gtag">2</span>磁気と電流の関係</h2>
 
   <h3>① 磁極の間に働く力</h3>
   <p>磁石には、 <b>N 極</b>（図では赤）と <b>S 極</b>（図では青）の二つの磁極がある。二つの磁石を近づけると、<b>異種の磁極どうしは引き合い、同種の磁極どうしは反発する</b>。</p>
@@ -400,7 +433,7 @@
   </div>
 
 <!-- 2 -->
-<h2 id="sec3">3.  直流電動機の動作原理</h2>
+<h2 id="sec3"><span class="gtag">3</span>直流電動機の動作原理</h2>
   <p>直流とは、電池のように<b>向きが時間的に変化しない電流</b>である。直流電動機は、次の二つの要素で構成される。</p>
   <ul>
     <li><b>固定子（ステータ）</b>……静止部。 N 極と S 極が向かい合い、磁界を作る。</li>
@@ -555,7 +588,7 @@
   <p>ブラシと整流子は摺動接触するため、摩耗や火花（スパーク）が生じる。これが直流電動機の欠点である。そこで、ブラシをもたない<b>ブラシレスモーター</b>が開発されている。ブラシレスモーターでは、電流の切り替えを電子回路が担う。</p>
 
 <!-- 3 -->
-<h2 id="sec4">4.  電動機発展の歴史</h2>
+<h2 id="sec4"><span class="gtag">4</span>電動機発展の歴史</h2>
   <p>電動機は、特定の一人の発明者によって一度に完成したものではなく、多くの研究者・技術者による改良の積み重ねによって発展してきた。</p>
   <ul class="tl">
     <li><span class="yr">1821 年</span><b>マイケル・ファラデー</b>（イギリス）<br>電流と磁石の相互作用によって導体が連続回転することを初めて実証した。電動機の原型とされる装置である。</li>
@@ -566,7 +599,7 @@
   </ul>
 
 <!-- 4 -->
-<h2 id="sec5">5.  直流と交流</h2>
+<h2 id="sec5"><span class="gtag">5</span>直流と交流</h2>
   <p>次に、電動機に供給する電気の性質を整理する。電流には、時間変化の仕方により二種類がある。</p>
   <ul>
     <li><b>直流 (DC)</b>……流れる向きが<b>一定</b>である。電池やバッテリーが供給する電気がこれにあたる。</li>
@@ -609,7 +642,7 @@
   <p>交流が 1 秒間に繰り返す周期の数を<b>周波数</b>といい、単位はヘルツ (Hz) で表す。日本の商用電源の周波数は、東日本で 50 Hz 、西日本で 60 Hz である。なお、 1 周期の間に電流の向きは 2 回反転するため、 50 Hz では 1 秒間に 100 回、向きが入れ替わる。</p>
 
 <!-- 5 -->
-<h2 id="sec6">6.  交流電動機の動作原理</h2>
+<h2 id="sec6"><span class="gtag">6</span>交流電動機の動作原理</h2>
   <p>交流電動機には、ブラシも整流子も必要ない。電流の向きが周期的に変化する<b>交流の性質</b>を、そのまま利用できるからである。</p>
   <p>電動機の外側の固定子に複数のコイルを配置し、位相を少しずつずらした交流（実際には<b>三相交流</b>）を流す。すると、合成磁界の <b>N 極の位置が空間的に回転していく</b>。これを<b>回転磁界</b>という。内側の回転子は、この回転磁界に引かれて回転する。</p>
   <p>方位磁針の近くで磁石を回すと、針がそれに追従して回る。これと同じ現象である。</p>
@@ -645,7 +678,7 @@
   <p>ただし、このように回転速度が電源周波数で決まるため、かつては速度制御が困難であった。現在では、<b>インバーター</b>（直流を任意の周波数・電圧の交流に変換する電力変換回路）によって周波数を自由に制御でき、周波数を上げれば高速に、下げれば低速に回転させることができる。</p>
 
 <!-- 6 -->
-<h2 id="sec7">7.  直流電動機と交流電動機の比較</h2>
+<h2 id="sec7"><span class="gtag">7</span>直流電動機と交流電動機の比較</h2>
   <table class="cardrow">
     <thead><tr><th>比較項目</th><th>直流電動機 (DC)</th><th>交流電動機 (AC)</th></tr></thead>
     <tbody>
@@ -660,7 +693,7 @@
   <p class="tnote">※現在広く使われているブラシレス DC モーターは、ブラシがないため、交流電動機と同様に耐久性が高い。</p>
 
 <!-- 7 -->
-<h2 id="sec8">8.  電動機の発電機としての動作</h2>
+<h2 id="sec8"><span class="gtag">8</span>電動機の発電機としての動作</h2>
   <p>ここまで、電動機を、電気エネルギーを回転運動に変換する装置として扱ってきた。この変換は可逆であり、同じ構造の機械が逆の働きも行う。</p>
   <p>電動機は、電流を供給すると<b>回転する</b>。逆に、外力で電動機の軸を<b>回転させる</b>と、端子間に<b>起電力が発生する</b>。回転運動を電気エネルギーに変換する機械を<b>発電機</b>という。電動機と発電機は、<b>同一の構造がもつ二つの動作モード</b>とみなすことができる。</p>
   <figure>
@@ -751,7 +784,7 @@
   <p>家庭や工場に供給される電力の大部分は、水・蒸気・風などの力で大型の交流発電機を回転させて得られている。</p>
 
 <!-- 8 -->
-<h2 id="sec9">9.  電気自動車と回生ブレーキ</h2>
+<h2 id="sec9"><span class="gtag">9</span>電気自動車と回生ブレーキ</h2>
   <p>電気自動車 (EV) やハイブリッド車の駆動用電動機は、<b>一台で二つの役割</b>を果たす。</p>
   <ul>
     <li><b><ruby>力行<rt>リキコウ</rt></ruby>（加速）時</b>：バッテリーの電気エネルギーで電動機を回転させ、車輪を駆動する（<ruby>力行<rt>リキコウ</rt></ruby>とは、電動機が電力を使って動力を出している状態をいう）。</li>
@@ -795,16 +828,22 @@
   <p>バッテリーは直流、駆動用電動機は交流を用いることが多いため、両者の間に置かれる<b>インバーター</b>が、直流と交流の相互変換を行う。従来のブレーキが運動エネルギーを熱として捨てていたのに対し、回生ブレーキはそれを電気エネルギーとして回収できるため、エネルギー効率の向上に寄与する。</p>
 
 <!-- 9 -->
-<h2 id="sec10">10.  演習問題と用語集</h2>
+<h2 id="sec10"><span class="gtag">10</span>演習問題と用語集</h2>
   <h3>演習問題（設問をクリックすると解答が表示される）</h3>
   <div class="quiz">
-    <details><summary>Q1 ． N 極どうしを近づけると、どのような力が働くか。</summary><p><span class="ans">解答：</span>斥力（反発力）が働く。</p></details>
-    <details><summary>Q2 ．直流電動機において、電流の向きを切り替える部品は何か。</summary><p><span class="ans">解答：</span>ブラシと整流子。</p></details>
-    <details><summary>Q3 ．向きが周期的に入れ替わる電流を何というか。</summary><p><span class="ans">解答：</span>交流 (AC) 。</p></details>
-    <details><summary>Q4 ．電動機の軸を外力で回転させると、どうなるか。</summary><p><span class="ans">解答：</span>起電力が発生する。電動機が発電機として動作する。</p></details>
-    <details><summary>Q5 ．電気自動車が制動時に運動エネルギーを電力として回収する方式を何というか。</summary><p><span class="ans">解答：</span>回生ブレーキ（回生制動）。</p></details>
-    <details><summary>Q6 ．極数 4 の同期電動機を 50 Hz の電源で運転したとき、同期速度は何 min<sup>−1</sup> か。</summary><p><span class="ans">解答：</span> <i>n</i><sub>s</sub> = 120<i>f</i> / <i>p</i> = 120 × 50 / 4 = 1500 min<sup>−1</sup> 。</p></details>
-  </div>
+<p><strong>Q1 ． N 極どうしを近づけると、どのような力が働くか。</strong></p>
+<p><span class="ans">解答：</span>斥力（反発力）が働く。</p>
+<p><strong>Q2 ．直流電動機において、電流の向きを切り替える部品は何か。</strong></p>
+<p><span class="ans">解答：</span>ブラシと整流子。</p>
+<p><strong>Q3 ．向きが周期的に入れ替わる電流を何というか。</strong></p>
+<p><span class="ans">解答：</span>交流 (AC) 。</p>
+<p><strong>Q4 ．電動機の軸を外力で回転させると、どうなるか。</strong></p>
+<p><span class="ans">解答：</span>起電力が発生する。電動機が発電機として動作する。</p>
+<p><strong>Q5 ．電気自動車が制動時に運動エネルギーを電力として回収する方式を何というか。</strong></p>
+<p><span class="ans">解答：</span>回生ブレーキ（回生制動）。</p>
+<p><strong>Q6 ．極数 4 の同期電動機を 50 Hz の電源で運転したとき、同期速度は何 min<sup>−1</sup> か。</strong></p>
+<p><span class="ans">解答：</span> <i>n</i><sub>s</sub> = 120<i>f</i> / <i>p</i> = 120 × 50 / 4 = 1500 min<sup>−1</sup> 。</p>
+</div>
 
   <h3>用語集</h3>
   <dl class="words">
@@ -824,5 +863,60 @@
     <p>まとめ：<b>電気と磁気は相互に変換される</b>。電流は磁界を作り、磁界中の電流には力が働く（電動機の原理）。また、磁束が変化すると起電力が生じる（発電機の原理）。この二つの現象によって、電動機は回転力を生み、発電機は電気を作る。</p>
   </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>
