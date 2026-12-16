@@ -4,173 +4,233 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>FPV シミュレーター 3 本の比較―― TRYP FPV ・ Liftoff ・ The Zone を目的から選ぶ</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
-  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
-  pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
-  .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
-  .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
-  .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
   }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
     table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
     table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
     table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
     table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
+  @media (max-width: 640px) {
+    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
     table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
     table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
     table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
@@ -218,12 +278,12 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. シミュレーターを使う理由</h2>
+<h2 id="sec1"><span class="gtag">1</span>シミュレーターを使う理由</h2>
 <p>FPV ドローンは、機体のカメラが送る映像を見ながら操縦するドローンである。本稿では、スティックの付いたラジコン用の操縦機を送信機と呼ぶ。シミュレーターは、ドローンの操縦をパソコン上で練習するソフトである。 FPV の解説サイトを運営する Oscar Liang の比較記事は、機体を壊す心配がなく、天候に左右されずに練習できることを利点に挙げる <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。 Liftoff の利用者レビューにも、実機の修理代をかけずに墜落を繰り返せることを評価する声がある <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。</p>
 <p>ただし、 The Zone の開発者は、基本操作の習得に約 2 〜 5 時間、ある程度正確に飛べるまでに 10 〜 20 時間かかると説明している <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。練習を続けるソフトを選ぶ以上、何を練習したいかを先に決めることが重要になると考えられる。</p>
 <p>本稿は練習の目的を三つに分ける。決まった順路で速さを競うレース、障害物の間を自由に曲芸飛行するフリースタイル、映画のような映像表現を狙うシネマティックな飛行である。本稿では最後の目的を映像・空撮の練習と呼び、さらに Mac を使う場合を加えて比べる。</p>
 
-<h2 id="sec2">2. 目的別の候補（結論の先出し）</h2>
+<h2 id="sec2"><span class="gtag">2</span>目的別の候補（結論の先出し）</h2>
 <p>調べた範囲では、すべての目的で 1 本が勝るという結果にはならなかった。目的ごとの結論は次のとおりである。</p>
 <table class="cards">
 <caption>表 1 : 目的別の候補（ 2026 年 11 月 28 日時点の情報による）</caption>
@@ -236,10 +296,10 @@
 </tbody>
 </table>
 
-<h2 id="sec3">3. 3 本の概要</h2>
+<h2 id="sec3"><span class="gtag">3</span>3 本の概要</h2>
 <p>3 本を、同じ 11 項目の順に見る。価格、レビュー、対応 OS は 2026 年 11 月 28 日の確認値である。レビューの「よく挙がる」論点は、読んだ中の 3 件以上に現れたものを指す。</p>
 
-<h3 id="sec3-1">3.1 TRYP FPV</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>TRYP FPV</h3>
 <p>フランスのスタジオ UNDEAD BATTERY が開発する <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup><sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。早期アクセス（完成前の版を販売しながら開発を続ける方式）の作品である <sup id="fnref-10-3"><a href="#ref-10">[10]</a></sup> 。</p>
 <p><strong>位置づけ</strong><br>開発元は、実写に迫る映像と飛行感覚を掲げる。遠くまで探索する TRYP モード、フリースタイルの CHALLENGE 、カメラを操る SCENARIO 、順位表のある RACE を備える <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 。 Oscar Liang はシネマティックな飛行に最適とし、フリースタイルにも向くとする一方、レースの体験と初心者向けの訓練の仕組みは弱いと評価する <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。</p>
 <p><strong>物理挙動</strong><br>レート（スティック操作に対する回転の速さの設定）を調整でき、フレーム（機体の骨組み）、プロペラ、充電池、カメラを選んで機体を組める <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup> 。 2025 年 12 月には、操作の遅れを模擬する任意の設定も加わった <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。 2026 年 6 月には、充電池の消耗とプロペラ損傷の再現（いずれも切り替え可能）、プロペラの食いつきなどの調整項目が加わった <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。 11 月 27 日公開のオープンベータ（誰でも試せる試験版）は、作り直した物理エンジン、実機で使われる制御ソフト Betaflight との連携、新しい機体編集画面、超小型機を含む。いずれも試験段階である <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> 。</p>
@@ -253,7 +313,7 @@
 <p><strong>Steam レビュー</strong><br>日本語版ストアの表示は「非常に好評」で、全 3,227 件の 85% 、直近 30 日は 38 件の 92% が好評である <sup id="fnref-10-9"><a href="#ref-10">[10]</a></sup> 。読んだのは 18 件（好評 8 件、不評 10 件）である <sup id="fnref-7-4"><a href="#ref-7">[7]</a></sup> 。よく挙がる長所は、映像とマップの美しさ、飛行の手応えである。よく挙がる短所は、挙動が浮くように感じるという物理への不満である <sup id="fnref-7-5"><a href="#ref-7">[7]</a></sup> 。この指摘は 5 件で、投稿は 2026 年 1 〜 9 月だった。うち 3 件は 6 月の空力改修より後の投稿である <sup id="fnref-7-6"><a href="#ref-7">[7]</a></sup><sup id="fnref-15-9"><a href="#ref-15">[15]</a></sup> 。現実的と評するレビューもあり <sup id="fnref-7-7"><a href="#ref-7">[7]</a></sup> 、 Oscar Liang はやや重いが比較的正確とする <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup> 。開発元は 11 月のベータで物理を作り直したが <sup id="fnref-9-5"><a href="#ref-9">[9]</a></sup> 、不満が解消するかは分からない。次の点は一部のレビューの指摘である。操作機器の認識や入力の不具合、メニュー操作の不便さ、性能面の重さである <sup id="fnref-7-8"><a href="#ref-7">[7]</a></sup> 。性能面は Oscar Liang も指摘する <sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup> 。送信機の一機種 (TX15) については、 2025 年 12 月に開発元が不具合を告知した <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 。 2026 年にも認識の不具合を訴える投稿があり <sup id="fnref-7-9"><a href="#ref-7">[7]</a></sup> 、現状は未確認である。クラッシュや判定の誤りなどの報告も 4 件あるが、内容がそれぞれ異なるため一部の指摘とする（投稿は 2025 年 12 月〜 2026 年 9 月）<sup id="fnref-7-10"><a href="#ref-7">[7]</a></sup> 。開発元は 2026 年 6 月にも不具合の修正を告知している <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 。</p>
 <p><strong>映像制作・空撮練習</strong><br>ストアは、ウイングスーツやバイクを追うシナリオを紹介する <sup id="fnref-4-8"><a href="#ref-4">[4]</a></sup> 。 Oscar Liang も、レースカーやスキーヤーなど動く対象を追えると述べる <sup id="fnref-1-8"><a href="#ref-1">[1]</a></sup> 。レンズの見え方を実機のカメラに近づける設定もある <sup id="fnref-15-10"><a href="#ref-15">[15]</a></sup> 。これらから、被写体を追う飛行とライン取り（飛ぶ経路の選び方）の練習に向くと考えられる。</p>
 
-<h3 id="sec3-2">3.2 Liftoff</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>Liftoff</h3>
 <p>正式名は Liftoff: FPV Drone Racing で、ベルギーの LuGus Studios が開発する <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> 。</p>
 <p><strong>位置づけ</strong><br>開発元は、レースとフリースタイルの大きなコミュニティを持つ、初心者と熟練者の双方に向けた作品と説明する <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup><sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 。 Oscar Liang は初心者に最適とし、訓練教材と内容の豊富さを評価する。一方で、挙動がやや浮く感じと、メニューの古さも指摘する <sup id="fnref-1-9"><a href="#ref-1">[1]</a></sup> 。</p>
 <p><strong>物理挙動</strong><br>開発元は、実在のフレーム、モーター、充電池を再現し、機体を細かく組み替えられるとする <sup id="fnref-22-2"><a href="#ref-22">[22]</a></sup> 。 2026 年 2 月の更新 1.7.0 は、物理を Physics 6.0 に改め、空気抵抗とプロペラの空力を見直し、非現実的な部品の組み合わせでは出力を制限するようにした。 1 人で自由に飛ぶモードには、 5 種類の風の設定も加わった <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 。プロペラ損傷の再現は切り替えられる <sup id="fnref-1-10"><a href="#ref-1">[1]</a></sup> 。</p>
@@ -267,7 +327,7 @@
 <p><strong>Steam レビュー</strong><br>表示は「圧倒的に好評」で、全 14,061 件の 95% 、直近 30 日は 177 件の 96% が好評である <sup id="fnref-11-10"><a href="#ref-11">[11]</a></sup> 。読んだのは 20 件（好評 10 件、不評 10 件）である <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup> 。よく挙がる長所は、実機の練習に役立つことと、上達の手応えである。飛行の感覚や現実性を評価する声は一部にとどまる。短所では、チュートリアル（操作を教える案内）の途中で操作が止まる、省略しにくいといった進め方への不満がよく挙がる <sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup> 。この不満は 2025 年 12 月から 2026 年 6 月の投稿に見られ、 Oscar Liang の高い評価とは食い違う <sup id="fnref-1-12"><a href="#ref-1">[1]</a></sup><sup id="fnref-2-6"><a href="#ref-2">[2]</a></sup> 。その後に直ったかは未確認である。浮くという同氏の指摘は、推薦欄が 2026 年 8 月に更新された記事にあるが、 Physics 6.0 の前後どちらの版に基づくかは分からない <sup id="fnref-1-13"><a href="#ref-1">[1]</a></sup> 。開発元は 6.0 の予告で、浮く感じが減ると説明していた <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 。指摘されたメニューの古さについては、 2.0 で画面デザインを刷新する予定である <sup id="fnref-27-2"><a href="#ref-27">[27]</a></sup> 。メニューや操作設定の分かりにくさは、一部のレビューの指摘である <sup id="fnref-2-7"><a href="#ref-2">[2]</a></sup> 。</p>
 <p><strong>映像制作・空撮練習</strong><br>飛行の録画の再生と、他の操縦者の観戦ができる <sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup><sup id="fnref-24-3"><a href="#ref-24">[24]</a></sup> 。多様な環境とコース編集機能は、ライン取りの練習に使えると考えられる <sup id="fnref-5-4"><a href="#ref-5">[5]</a></sup> 。移動する被写体を追う機能の有無は未確認である。</p>
 
-<h3 id="sec3-3">3.3 The Zone</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>The Zone</h3>
 <p>正式名は The Zone - FPV Drone Simulator で、 Nils Vollenbruch が個人で開発する早期アクセス作品である。開発者は自身を、スポンサー契約を持つフリースタイル操縦者と紹介している <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> 。</p>
 <p><strong>位置づけ</strong><br>開発者は、気軽なゲームではなく訓練道具だと説明し、物理、実在地を写したマップ、観戦を含むマルチプレイを重視する <sup id="fnref-3-4"><a href="#ref-3">[3]</a></sup> 。 Oscar Liang は、直径 5 インチのプロペラを持つフリースタイル機の現実感に的を絞った作品と紹介し、機種やマップ、機能が老舗より少ないとも述べる。紹介は推量を交えた書き方で、操作に基づく評価かは記事からは分からない <sup id="fnref-1-14"><a href="#ref-1">[1]</a></sup> 。</p>
 <p><strong>物理挙動</strong><br>出力、重量、カメラの角度と画角を調整できる。開発者は自分の 5 インチ機を主に感覚で再現し、実機の映像や飛行記録に近いと説明している <sup id="fnref-3-5"><a href="#ref-3">[3]</a></sup> 。当初の基準は 5 インチ機だったが <sup id="fnref-3-6"><a href="#ref-3">[3]</a></sup> 、その後 2.5 インチ機や、超小型機 (75mm Whoop) などが加わった <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup><sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 。操作などの遅れを模擬する設定もある <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup> 。風は既定で無効だが、チャット欄の命令で有効にできる <sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup> 。</p>
@@ -281,7 +341,7 @@
 <p><strong>Steam レビュー</strong><br>表示は「非常に好評」で、全 513 件の 97% 、直近 30 日は 49 件の 100% が好評である <sup id="fnref-12-7"><a href="#ref-12">[12]</a></sup> 。読んだのは 15 件（好評 10 件、不評 5 件）である <sup id="fnref-8-4"><a href="#ref-8">[8]</a></sup> 。よく挙がる長所は、物理の現実感である。反対に、物理は他のシミュレーターと大差がなく調整しにくいとする声や、超小型機の挙動が実機と違うとする声も一部にある <sup id="fnref-8-5"><a href="#ref-8">[8]</a></sup> 。開発者の解説やコミュニティの支えを評価する声も一部にある。よく挙がる短所は、映像の簡素さ（好評レビュー内の指摘を含む）と、内容や機能の少なさである <sup id="fnref-8-6"><a href="#ref-8">[8]</a></sup> 。映像のわりに描画の負荷が重いという指摘と、不具合の報告は、一部のレビューにとどまる <sup id="fnref-8-7"><a href="#ref-8">[8]</a></sup> 。内容の不足を挙げた投稿は 2026 年 2 〜 8 月で、その後に機体やリプレイが追加されている <sup id="fnref-30-6"><a href="#ref-30">[30]</a></sup><sup id="fnref-40-2"><a href="#ref-40">[40]</a></sup> 。映像の面では照明の改良がある <sup id="fnref-30-7"><a href="#ref-30">[30]</a></sup><sup id="fnref-35-2"><a href="#ref-35">[35]</a></sup> 。いずれも、不満が解消したかは分からない。</p>
 <p><strong>映像制作・空撮練習</strong><br>10 月の更新で、シャッター速度、光量を抑える ND フィルター、動きのぶれを調整できるようになった <sup id="fnref-30-8"><a href="#ref-30">[30]</a></sup> 。 11 月には直近 10 分の飛行を常に記録するリプレイが加わり、告知の題は動画の書き出しも掲げる <sup id="fnref-40-3"><a href="#ref-40">[40]</a></sup> 。撮った映像の見え方を詰める練習に向くと考えられる。動く被写体は、ストア上では予定の扱いで <sup id="fnref-3-15"><a href="#ref-3">[3]</a></sup> 、実装されたかは未確認である。</p>
 
-<h2 id="sec4">4. 項目別の比較</h2>
+<h2 id="sec4"><span class="gtag">4</span>項目別の比較</h2>
 <p>前章の要点を一つの表にまとめる。値は 2026 年 11 月 28 日時点である。</p>
 <table class="cardrow">
 <caption>表 2 : 11 項目の比較（ 2026 年 11 月 28 日確認）</caption>
@@ -305,43 +365,42 @@
 <p>コミュニティの大きさは、指標で順位が変わる。レビュー件数は Liftoff が最も多く <sup id="fnref-10-19"><a href="#ref-10">[10]</a></sup><sup id="fnref-11-19"><a href="#ref-11">[11]</a></sup><sup id="fnref-12-16"><a href="#ref-12">[12]</a></sup> 、参照した Discord サーバーの参加者は TRYP FPV が最も多い <sup id="fnref-18-3"><a href="#ref-18">[18]</a></sup><sup id="fnref-26-3"><a href="#ref-26">[26]</a></sup><sup id="fnref-38-3"><a href="#ref-38">[38]</a></sup> 。発売時期は 3 本で異なり、 Discord は各 1 サーバーの値である。大小を一つに決めることはできず、件数の多さは品質の高さを直接には示さない。</p>
 <p>パソコンの性能に不安がある場合は、必要要件の差が手がかりになる。 Windows の最低要件のグラフィックスは、 The Zone が CPU 内蔵型を挙げ、 TRYP FPV と Liftoff は単体型の製品名を挙げる <sup id="fnref-10-20"><a href="#ref-10">[10]</a></sup><sup id="fnref-11-20"><a href="#ref-11">[11]</a></sup><sup id="fnref-12-17"><a href="#ref-12">[12]</a></sup> 。 The Zone は低い要件を掲げるが、快適さを本稿で確かめたわけではない。</p>
 
-<h2 id="sec5">5. 目的別の選び方</h2>
+<h2 id="sec5"><span class="gtag">5</span>目的別の選び方</h2>
 <p>各目的で関係する項目を先に決め、 3 本の確認結果に根拠のある差が出た場合だけ候補を示す。</p>
 
-<h3 id="sec5-1">5.1 映像・空撮の練習</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>映像・空撮の練習</h3>
 <p>関係するのは、映像制作・空撮練習、映像とマップ、物理挙動、操作系の項目である。本稿はこの目的の候補を 1 本に決めない。動く被写体を追う機能を確認できたのは TRYP FPV だけだが <sup id="fnref-1-20"><a href="#ref-1">[1]</a></sup><sup id="fnref-4-12"><a href="#ref-4">[4]</a></sup> 、 Liftoff は有無が未確認で、 The Zone は予定として挙がり実装が未確認だからである <sup id="fnref-3-22"><a href="#ref-3">[3]</a></sup> 。追う機能が確認できることを条件にするなら、該当するのは確認日の時点で TRYP FPV である。その場合も、性能面の重さや挙動への不満があり <sup id="fnref-1-21"><a href="#ref-1">[1]</a></sup><sup id="fnref-7-11"><a href="#ref-7">[7]</a></sup> 、物理は刷新の途中である <sup id="fnref-9-10"><a href="#ref-9">[9]</a></sup> 。</p>
 <p>追う練習より、撮り方の調整や見返しを重視する場合は事情が異なる。 The Zone はカメラの露出に関わる設定とリプレイを備え <sup id="fnref-30-10"><a href="#ref-30">[30]</a></sup><sup id="fnref-40-6"><a href="#ref-40">[40]</a></sup> 、 Liftoff にも録画の再生とレンズ効果の設定がある <sup id="fnref-23-4"><a href="#ref-23">[23]</a></sup><sup id="fnref-24-5"><a href="#ref-24">[24]</a></sup> 。レンズの設定は TRYP FPV にもある <sup id="fnref-15-12"><a href="#ref-15">[15]</a></sup> 。この点の優劣は、公開情報だけでは決められない。</p>
 
-<h3 id="sec5-2">5.2 レース</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>レース</h3>
 <p>関係するのは、対戦とコミュニティ、映像とマップ、開発状況、位置づけの項目である。 Liftoff は配信版で、オンライン対戦、観戦、大会の順位表、コース編集と共有がそろう <sup id="fnref-5-8"><a href="#ref-5">[5]</a></sup><sup id="fnref-6-7"><a href="#ref-6">[6]</a></sup><sup id="fnref-24-6"><a href="#ref-24">[24]</a></sup> 。このため候補は Liftoff と考えられる。 11 月に予告されたコース編集機能の刷新は予定であり <sup id="fnref-27-4"><a href="#ref-27">[27]</a></sup> 、現行の機能とは分けて考える必要がある。</p>
 <p>他の 2 本にもレースの要素はある。 TRYP FPV は順位表を持つが、マルチプレイはベータ段階で、マップエディタは予定である <sup id="fnref-4-13"><a href="#ref-4">[4]</a></sup><sup id="fnref-9-11"><a href="#ref-9">[9]</a></sup><sup id="fnref-15-13"><a href="#ref-15">[15]</a></sup> 。 The Zone はマルチプレイに対応する一方、順位を競う対戦形式の有無は未確認で、独自コースの編集機能は 5 月の時点で限定参加の初期試験版だった <sup id="fnref-3-23"><a href="#ref-3">[3]</a></sup><sup id="fnref-41-1"><a href="#ref-41">[41]</a></sup> 。その後の状況は未確認である。</p>
 
-<h3 id="sec5-3">5.3 フリースタイル</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>フリースタイル</h3>
 <p>関係するのは、物理挙動、位置づけ、 Steam レビュー、操作系の項目である。本稿はこの目的の候補を 1 本に決めない。飛行の感覚はソフトを操作せずに比べにくく、根拠にできるのは評価した人の違う少数の意見だからである。</p>
 <p>読んだレビューでは、 The Zone の 15 件中 7 件が物理の現実感を評価した。一方で、他と大差がないとする声や、超小型機は実機と違うとする声もある <sup id="fnref-8-8"><a href="#ref-8">[8]</a></sup> 。 TRYP FPV は 18 件中 5 件が浮く感じを指摘した。うち 3 件は 6 月の空力改修より後で、いずれも 11 月のベータより前の投稿である <sup id="fnref-7-12"><a href="#ref-7">[7]</a></sup><sup id="fnref-9-12"><a href="#ref-9">[9]</a></sup><sup id="fnref-15-14"><a href="#ref-15">[15]</a></sup> 。現実的と評する声もある <sup id="fnref-7-13"><a href="#ref-7">[7]</a></sup> 。 Liftoff にも飛行の感覚を評価する声が一部にある <sup id="fnref-2-8"><a href="#ref-2">[2]</a></sup> 。件数の構成がそろわないため、割合の比較はできない。</p>
 <p>第三者の Oscar Liang は、フリースタイル向けの 1 本には比較対象外の Uncrashed を推す。 3 本については、 Liftoff をフリースタイルとレース向き、 TRYP FPV をフリースタイルと映像向きとし、 The Zone は 5 インチ機の飛行感覚を重視する人に合いそうだと推量で述べる <sup id="fnref-1-22"><a href="#ref-1">[1]</a></sup> 。機体の組み替えは TRYP FPV と Liftoff がともに掲げ <sup id="fnref-4-14"><a href="#ref-4">[4]</a></sup><sup id="fnref-22-6"><a href="#ref-22">[22]</a></sup> 、 The Zone の開発者はフリースタイルの上達を目的に挙げる <sup id="fnref-3-24"><a href="#ref-3">[3]</a></sup> 。どの点を重視するかで選択は分かれると考えられる。</p>
 
-<h3 id="sec5-4">5.4 Mac で遊ぶ</h3>
+<h3 id="sec5-4"><span class="ntag">5.4</span>Mac で遊ぶ</h3>
 <p>中心になるのは動作環境と操作系の項目である。 3 本とも macOS に対応し、 Apple Silicon の M1 を要件に挙げる <sup id="fnref-10-21"><a href="#ref-10">[10]</a></sup><sup id="fnref-11-21"><a href="#ref-11">[11]</a></sup><sup id="fnref-12-18"><a href="#ref-12">[12]</a></sup> 。直接動くか、変換して動くかの明記は確認できなかった。したがって、 Apple Silicon 機で使うという条件だけでは候補を決められない。快適さについては一部のレビューの指摘しかない。 TRYP FPV を M4 Pro の機種で快適とする投稿が 1 件、 The Zone はノート型の Mac で画質が粗いとする投稿が 1 件あり、 Liftoff の読んだ範囲には触れた投稿がない <sup id="fnref-2-9"><a href="#ref-2">[2]</a></sup><sup id="fnref-7-14"><a href="#ref-7">[7]</a></sup><sup id="fnref-8-9"><a href="#ref-8">[8]</a></sup> 。開発元の告知では、 TRYP FPV が 2025 年 3 月に Mac 版の不具合と更新の遅れを知らせ <sup id="fnref-19-2"><a href="#ref-19">[19]</a></sup> 、 The Zone が 2026 年 9 月に macOS 向けの操作機器の修正を知らせている <sup id="fnref-37-3"><a href="#ref-37">[37]</a></sup> 。</p>
 <p>Intel 製の Mac では差がある。最低要件で Intel 製の Mac を対象と確認できるのは Liftoff と The Zone である。 TRYP FPV の要件は M1 で Intel の記載がなく、 Intel 製で動くかは未確認である <sup id="fnref-10-22"><a href="#ref-10">[10]</a></sup><sup id="fnref-11-22"><a href="#ref-11">[11]</a></sup><sup id="fnref-12-19"><a href="#ref-12">[12]</a></sup> 。候補は前の 2 本になる。 Liftoff は単体のグラフィックスを求め <sup id="fnref-11-23"><a href="#ref-11">[11]</a></sup> 、 The Zone は Intel の世代などを示していないため <sup id="fnref-12-20"><a href="#ref-12">[12]</a></sup> 、手元の機種との照合が必要である。</p>
 
-<h3 id="sec5-5">5.5 他の有力な選択肢</h3>
+<h3 id="sec5-5"><span class="ntag">5.5</span>他の有力な選択肢</h3>
 <p>比較の対象外だが、 VelociDrone は対戦、多数のコース、 40 を超える舞台を公式に掲げ <sup id="fnref-42-1"><a href="#ref-42">[42]</a></sup> 、 Oscar Liang はレース向けの 1 本に推す。 Steam ではなく公式サイトで販売される <sup id="fnref-1-23"><a href="#ref-1">[1]</a></sup> 。 Uncrashed は Windows と Mac に対応する 1,700 円の作品で、日本語には対応しない <sup id="fnref-43-1"><a href="#ref-43">[43]</a></sup> 。同氏はフリースタイル向けに推し、車を追う要素も挙げる一方、高い性能のパソコンが要ることを弱点とする <sup id="fnref-1-24"><a href="#ref-1">[1]</a></sup> 。</p>
 
-<h2 id="sec6">6. 買う前の注意</h2>
+<h2 id="sec6"><span class="gtag">6</span>買う前の注意</h2>
 <p><strong>早期アクセスとベータ版</strong><br>早期アクセスは、完成前の版を買って遊びながら、その後の開発を待つ形になる。 TRYP FPV と The Zone はこの方式で、内容や価格の扱いが今後変わりうる。 TRYP FPV は段階的な値上げを予告し、 The Zone の開発者は価格を変える予定はないとする <sup id="fnref-3-25"><a href="#ref-3">[3]</a></sup><sup id="fnref-4-15"><a href="#ref-4">[4]</a></sup> 。予定表の機能は、実装されるまで購入の理由にしないほうが安全と考えられる。ベータ版の機能も、配信版と同じとは限らない <sup id="fnref-9-13"><a href="#ref-9">[9]</a></sup> 。</p>
 <p><strong>送信機とコントローラー</strong><br>送信機がすべての製品で必須というわけではない。 Liftoff と The Zone は送信機かゲーム用コントローラーのどちらかが必須で、 Liftoff はゲームパッド推奨と表示し、 The Zone は送信機を推奨する <sup id="fnref-11-24"><a href="#ref-11">[11]</a></sup><sup id="fnref-12-21"><a href="#ref-12">[12]</a></sup> 。 TRYP FPV は送信機を推奨する。部分的コントローラサポートの表示は TRYP FPV と Liftoff にある <sup id="fnref-10-23"><a href="#ref-10">[10]</a></sup><sup id="fnref-11-25"><a href="#ref-11">[11]</a></sup> 。実機への移行を考える場合について、 Oscar Liang はゲーム機のコントローラーを勧めず、送信機を使うよう助言している <sup id="fnref-1-25"><a href="#ref-1">[1]</a></sup> 。手持ちの送信機が認識されるかは、機種ごとの確認が要る。</p>
 <p><strong>日本語</strong><br>3 本とも画面表示は日本語に対応していない <sup id="fnref-10-24"><a href="#ref-10">[10]</a></sup><sup id="fnref-11-26"><a href="#ref-11">[11]</a></sup><sup id="fnref-12-22"><a href="#ref-12">[12]</a></sup> 。</p>
 <p><strong>価格の変動</strong><br>本稿の価格は 2026 年 11 月 28 日の値である。 TRYP FPV の割引は 12 月 3 日までの表示だった <sup id="fnref-10-25"><a href="#ref-10">[10]</a></sup> 。購入時にはストアの表示と、自分のパソコンが動作環境を満たすかを確かめる必要がある。</p>
 
-<h2 id="sec7">7. まとめ</h2>
+<h2 id="sec7"><span class="gtag">7</span>まとめ</h2>
 <p>選ぶときは、目的、手元のパソコン、操作機器の順に確かめるのが分かりやすいと考えられる。対戦やコース作りを含むレースでは Liftoff が候補になる。映像・空撮の練習は 1 本に決められないが、動く被写体を追う機能を確認できたのは TRYP FPV だけである。フリースタイルも 1 本に決められず、 Mac は Apple Silicon 機なら決め手がない。 Intel 製の Mac では Liftoff と The Zone が候補である。</p>
 <p>どの結論も公開情報の範囲にとどまる。とくに TRYP FPV の大型更新は試験段階にあり、 Liftoff は 2.0 を予定し、 The Zone は更新を続けている。購入の直前に、目的に関わる機能が配信版にあるかを確かめることが、失敗を減らすと考えられる。</p>
 
 
 <div class="refs">
 <h2>出典</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> <sup><a href="#fnref-1-8">h</a></sup> <sup><a href="#fnref-1-9">i</a></sup> <sup><a href="#fnref-1-10">j</a></sup> <sup><a href="#fnref-1-11">k</a></sup> <sup><a href="#fnref-1-12">l</a></sup> <sup><a href="#fnref-1-13">m</a></sup> <sup><a href="#fnref-1-14">n</a></sup> <sup><a href="#fnref-1-15">o</a></sup> <sup><a href="#fnref-1-16">p</a></sup> <sup><a href="#fnref-1-17">q</a></sup> <sup><a href="#fnref-1-18">r</a></sup> <sup><a href="#fnref-1-19">s</a></sup> <sup><a href="#fnref-1-20">t</a></sup> <sup><a href="#fnref-1-21">u</a></sup> <sup><a href="#fnref-1-22">v</a></sup> <sup><a href="#fnref-1-23">w</a></sup> <sup><a href="#fnref-1-24">x</a></sup> <sup><a href="#fnref-1-25">y</a></sup> Oscar Liang 「 The Best FPV Drone Simulators: Complete Round-Up 」（アフィリエイトリンクを含む比較記事）。 2026 年 8 月 29 日掲載、 10 月 27 日更新、 11 月 28 日確認。 <a href="https://oscarliang.com/fpv-simulator/">Oscar Liang の記事</a></li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <sup><a href="#fnref-2-5">e</a></sup> <sup><a href="#fnref-2-6">f</a></sup> <sup><a href="#fnref-2-7">g</a></sup> <sup><a href="#fnref-2-8">h</a></sup> <sup><a href="#fnref-2-9">i</a></sup> Steam コミュニティ「 Liftoff: FPV Drone Racing 」利用者レビュー（直近 1 年で参考にされた順の表示から 20 件。不評のみの表示 1 ページ分を加えたため、好評と不評の比は全体を表さない）。 2026 年 11 月 28 日確認。 <a href="https://steamcommunity.com/app/410340/reviews/?browsefilter=trendyear&amp;filterLanguage=english">Steam レビュー</a> <a href="https://steamcommunity.com/app/410340/negativereviews/?browsefilter=trendyear&amp;filterLanguage=english">不評のみ</a></li>
@@ -390,5 +449,60 @@
 <p class="endnote">本稿は公開情報を整理したもので、各製品の開発元や販売元とは関係がない。製品名は各権利者の商標または登録商標である場合がある。</p>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

@@ -7,113 +7,232 @@
 <meta name="theme-color" content="#00205b">
 <title>取り下げても止まらない AI 攻撃ツール―― ARTEX の改造・派生版と、企業の備え</title>
 <style>
-  /* 配色(白地に黒を基本に、色は意味を決めて使う)。色はここだけで決め、以降は var() で参照する
-     紺 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#fff;--text:#000;--muted:#3b4350;--accent:#00205b;--line:#6b7480;--box:#e9edf2;--mark:#ffd400;--note-bg:#fff7c2;--note:#ffd400;--must-bg:#fff0f1;--must:#a80019}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 紺の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 紺の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は紺の縁の丸。最後の項目に li.goal を付けると、紺で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。紺の縦の線と丸印。年は .yr か .tag */
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
+  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
   ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
   ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
   ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない) */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
   /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
   .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
   .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
@@ -122,60 +241,6 @@
   .checklist li:last-child { border-bottom: none; }
   .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
   .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
-  }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
-  @media (max-width: 640px) {
-    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
-    table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
-  }
 </style>
 </head>
 <body>
@@ -216,7 +281,7 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 何が起きたか――公開から取り下げまで</h2>
+<h2 id="sec1"><span class="gtag">1</span>何が起きたか――公開から取り下げまで</h2>
 <p>ARTEX は、複数の AI エージェントが係を分けて侵入テストを自動で進める、オープンソースのツールである。人が目標を自然な言葉で渡すと、エージェントが計画を立て、既存のセキュリティツールを動かし、結果を次の計画に生かす。自前の AI モデルは持たず、外部の AI 会社のモデルにつなぐ <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。</p>
 <div class="note">侵入テストとは、依頼主の許可を得て、攻撃者と同じ手口でシステムに入り、弱点を報告する仕事である。道具も手口も攻撃と同じで、違いは許可、範囲、記録の有無だけである <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。</div>
 
@@ -233,14 +298,14 @@
 
 <p>日本を狙う攻撃に AI が関わっているのは、 ARTEX だけではない。トレンドマイクロは、攻撃者のサーバーに残ったファイルから三つの攻撃基盤を解析した。いずれも、 GMO サイバーセキュリティ by イエラエや CrowdStrike が報じた ARTEX の事案とは別系統で、うち一つは別のオープンソースのツール CyberStrikeAI を使っていた <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。 ARTEX は、その中で最もよく知られた例である。</p>
 
-<h2 id="sec2">2. 改造と派生版の実態</h2>
+<h2 id="sec2"><span class="gtag">2</span>改造と派生版の実態</h2>
 
-<h3 id="sec2-1">2.1 1 万 2,000 件のフォークと、 49 の系統</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>1 万 2,000 件のフォークと、 49 の系統</h3>
 <p>取り下げの時点で、 ARTEX のフォーク（公開された写しを元に、別の人が作り替えたもの）は 1 万 2,000 件を超えていた。セキュリティ企業 Wiz の報告で、 Cloud Security Alliance （ CSA ）の研究ノートが引いている <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> 。</p>
 <p>ただし、この数は GitHub 上でフォークの操作が行われた回数の総数である。独立した現場ガイドは、区別できる系統として 49 の写しを挙げ、保守が続く後継版、翻訳版、ミラー、保存版、派生版、攻撃用の改造版、再構築版に分けている <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup> 。二つの数は別のものを数えており、食い違ってはいない。</p>
 <p>数よりも重いのは、版の進み方である。公開が止まった時点の最後の上流版は v0.3.15 だった。いま動いているフォークには、 v0.3.29 、 v0.4.5 、 v0.5.1 まで進んだものがあり、 2026 年 11 月にも更新が入っている <sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup> 。 CSA は、原作者の手を離れた分散した共同体が、コードを保守する状態になったと評価している。</p>
 
-<h3 id="sec2-2">2.2 名前のある派生版</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>名前のある派生版</h3>
 <p>各社の報告に名前が出てくる派生版を、次の表にまとめる。</p>
 <table class="cards">
 <caption>表 1 ： 名前の挙がった ARTEX の派生版</caption>
@@ -252,37 +317,37 @@
 </table>
 <p>FBI は、出回り方を、フォーク、各国語の版、保存された写し、商用版の四つに分けている <sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup> 。</p>
 
-<h3 id="sec2-3">2.3 改造で攻撃力は上がったのか</h3>
+<h3 id="sec2-3"><span class="ntag">2.3</span>改造で攻撃力は上がったのか</h3>
 <p>日本経済新聞は、第三者が ARTEX を改造して攻撃力を高めていると報じた <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 。筆者が公開資料で確かめられたのは、その土台にあたる事実である。派生版の保守が続いていること、商用版が売られていること、分かれた版が実際の侵入に使われたことである。</p>
 <p>一方、改造によって攻撃の成功率や速さがどれだけ変わったかを、版ごとに測った公開の検証は、確かめた範囲では見つからなかった。「攻撃力が上がった」は、報道が伝える状況認識として受け取り、数字で裏づけられた事実とは区別しておく。</p>
 <p>数字で裏づけられるのは、むしろ組み合わせの方である。 Censys の調べでは、管理画面が見えた ARTEX のホストの 10.6% で、別の攻撃ツールも動いていた。 ExtraHop は、 3,447 のホストの 9.5% で、別のエージェント型フレームワークのファイルを確認している <sup id="fnref-1-12"><a href="#ref-1">[1]</a></sup> 。 Microsoft は、金銭目的の攻撃者 Storm-3358 が、 ARTEX と従来の自動化ツールを組み合わせ、公開システムの走査から遠隔操作用マルウェアの導入まで進めたと報告している <sup id="fnref-3-5"><a href="#ref-3">[3]</a></sup> 。</p>
 <div class="box"><strong>筆者の解釈</strong><br>改造そのものより、複数の道具を交換できる部品として組み合わせる運用の広がりが、攻撃側の実質的な強化になっている可能性がある。ただし、これは上の数字からの推測であり、確かめられた事実ではない。</div>
 
-<h2 id="sec3">3. 拾った側が狙われる――裏口つきの写し</h2>
+<h2 id="sec3"><span class="gtag">3</span>拾った側が狙われる――裏口つきの写し</h2>
 <p>派生版の氾濫は、使う側にも危険を持ち込んだ。 Ostorlab の報告によれば、模倣された Docker イメージのうち最も星を集めた <code>tomicdd/artex</code> に、認証なしで呼べるログインの処理が足されていた。その処理は、受け取った命令を root 権限で実行した。 Docker は 11 月 5 日にこのイメージを削除したが、同じ日にも 637 の GitHub リポジトリが参照していた <sup id="fnref-1-13"><a href="#ref-1">[1]</a></sup> 。</p>
 <p>「 artex 」の名でイメージを置いていた Docker Hub の名前空間は約 34 あり、取得回数は合計で約 6 万回である。そのうち悪意のあるイメージの取得が何回かは、報告に書かれていない <sup id="fnref-1-14"><a href="#ref-1">[1]</a></sup> 。 CSA は、裏口つきのイメージから作った環境は、完全に侵害されたものとして作り直すよう勧めている <sup id="fnref-1-15"><a href="#ref-1">[1]</a></sup> 。</p>
 <p>この話は、攻撃者の自業自得として片づけられない。正規のレッドチームやセキュリティ事業者、社内の担当者も、エージェント型の侵入テストツールを試している。上流の公開が止まったいま、「 ARTEX 」で検索した人は、検索結果の上位に出た写しにたどり着く。その出所は分からない。侵入テストの道具は、広い通信範囲と、試験のための強い権限と、 AI の API への外向きの通信を持つ。しかも、正規の試験として警告の対象から外されやすい。乗っ取られたときの足場としての価値は高い <sup id="fnref-1-16"><a href="#ref-1">[1]</a></sup> 。</p>
 <div class="point"><p>自社で攻撃的な AI ツールを使うなら、入手元、版、イメージの出所を記録する。出所を確かめられない写しは、検証済みの源から作り直す。</p></div>
 
-<h2 id="sec4">4. なぜ取り下げでは止まらないのか</h2>
+<h2 id="sec4"><span class="gtag">4</span>なぜ取り下げでは止まらないのか</h2>
 
-<h3 id="sec4-1">4.1 公開済みの写しは回収できない</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>公開済みの写しは回収できない</h3>
 <p>ARTEX は AGPL-3.0 のライセンスで公開され、誰でも写し、直し、使える <sup id="fnref-1-17"><a href="#ref-1">[1]</a></sup> 。オープンソースの良さである、誰でも読めて直せる性質は、そのまま止められなさでもある <sup id="fnref-2-6"><a href="#ref-2">[2]</a></sup> 。国立情報学研究所の佐藤一郎教授は、一度公開されたソフトウェアは第三者による提供や改変を止めにくく、 ARTEX と同様の機能を持つソフトも出てくるだろうと述べている。同種のツールは、模擬ハッキングによる安全性評価の自動化にも役立つため、制限も難しいという <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup> 。</p>
 <p>取り下げによって、公式の更新と配布は止まった。しかし CSA は、取り下げが入手のしやすさをほとんど減らさなかったと評価している <sup id="fnref-1-18"><a href="#ref-1">[1]</a></sup> 。</p>
 
-<h3 id="sec4-2">4.2 特定の道具ではなく、能力の種類である</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>特定の道具ではなく、能力の種類である</h3>
 <p>ARTEX は、特定の AI モデルに依存しない。 FBI が挙げる接続先は、 Anthropic の Claude 、 OpenAI の GPT 、 DeepSeek 、 GLM 、 Grok 、 Kimi である <sup id="fnref-2-7"><a href="#ref-2">[2]</a></sup> 。同類の道具も多い。 CAIRN 、 PentAGI 、 CyberStrikeAI 、 HexStrike などがあり、 ExtraHop が引く GitGuardian の数え方では、オープンソースのエージェント型攻撃フレームワークは、ほかに約 45 ある <sup id="fnref-1-19"><a href="#ref-1">[1]</a></sup> 。</p>
 <p>改造して使う動きも、 ARTEX だけのものではない。 Google は、 8 月下旬から 10 月上旬に追跡した攻撃者が、 PentAGI を改変して、アジアの幅広い組織の調査と脆弱性の走査に使っていたと報告している <sup id="fnref-3-6"><a href="#ref-3">[3]</a></sup> 。</p>
 <p>したがって、 ARTEX という名前を手がかりに探すだけでは足りない。 CSA は、 ARTEX を個別の道具ではなく、ありふれた能力の種類として扱うよう勧めている <sup id="fnref-1-20"><a href="#ref-1">[1]</a></sup> 。</p>
 
-<h3 id="sec4-3">4.3 見える台数をどう読むか</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>見える台数をどう読むか</h3>
 <p>Censys の調べでは、 ARTEX の管理画面は、 2026 年 11 月 7 日時点で 1,554 台がインターネットから見えた。日本は 56 台である <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> 。 Censys の最初の集計（ 1,465 台）では、約 650 台が、同じ構成のサーバーが並ぶ二つのホスティングのネットワークにあった。別々の導入として数えられるのは約 815 である <sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup> 。</p>
 <p>この数字は、そのまま攻撃者の数ではない。管理画面には、許可を得て試験をしている人のものも含まれる。ページのタイトルで探す方法は、名前を変えた版を数え落とす <sup id="fnref-1-21"><a href="#ref-1">[1]</a></sup> 。日本の 56 台は、日本の IP アドレスを持つ借りたサーバーの上にあり、日本の組織が使っている、または狙われているとは限らない <sup id="fnref-5-4"><a href="#ref-5">[5]</a></sup> 。管理画面は公開しなくても使えるため、実際に使われている数は、これより多くなる <sup id="fnref-5-5"><a href="#ref-5">[5]</a></sup> 。</p>
 
-<h3 id="sec4-4">4.4 開発者の国と、攻撃者は別である</h3>
+<h3 id="sec4-4"><span class="ntag">4.4</span>開発者の国と、攻撃者は別である</h3>
 <p>開発者は中国語を話すと報じられ、攻撃にも中国と結びつけられる攻撃者が使っている。だが、二つを同一視してはならない。 GMO サイバーセキュリティ by イエラエは、 10 月 21 日の追記で、開発者の国籍と、そのソフトで誰が攻撃しているかは関係がないと書いた <sup id="fnref-2-8"><a href="#ref-2">[2]</a></sup> 。 Microsoft が報告した Storm-3358 は、カンボジアを拠点とする金銭目的の攻撃者である <sup id="fnref-3-7"><a href="#ref-3">[3]</a></sup> 。 CSA は、利用者に、中国との関係が疑われる諜報の集団と、金銭目的の集団の両方が含まれると整理している <sup id="fnref-1-22"><a href="#ref-1">[1]</a></sup> 。</p>
 
-<h2 id="sec5">5. 企業の備え――道具の名前ではなく、入口・権限・振る舞い</h2>
+<h2 id="sec5"><span class="gtag">5</span>企業の備え――道具の名前ではなく、入口・権限・振る舞い</h2>
 <p>ここまでの事実は、一つの方針に収まる。派生版がいくら増えても、攻撃者が探すのは、鍵のかかっていない扉である。トレンドマイクロは、 AI が攻撃の規模と速度を押し上げたが、侵入口は旧式の公開システムと設定の不備のままだと分析した <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup> 。 Google も、盗んだ認証情報や未修正の脆弱性を突く手口は従来と同じで、変わったのは速度と規模だと指摘している <sup id="fnref-3-8"><a href="#ref-3">[3]</a></sup> 。</p>
 <p>次の表に、各社と FBI が勧める備えを、優先して取り組む順にまとめる。</p>
 <table class="cards">
@@ -308,7 +373,7 @@
 </ul>
 </div>
 
-<h2 id="sec6">6. 確認できていないこと</h2>
+<h2 id="sec6"><span class="gtag">6</span>確認できていないこと</h2>
 <ul>
 <li><strong>改造による攻撃力の変化</strong><br>版ごとに成功率や速さを測った公開の検証は、確かめた範囲では見つからなかった。日本経済新聞の報道を、状況認識として扱った。</li>
 <li><strong>日本経済新聞の本文</strong><br>会員限定のため、冒頭と専門家の解説だけを確認した。同紙が別に報じた、中国政府に関係するハッカー集団の利用に関する記事は、題しか確かめておらず、本稿では扱わない。</li>
@@ -318,7 +383,6 @@
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> <sup><a href="#fnref-1-8">h</a></sup> <sup><a href="#fnref-1-9">i</a></sup> <sup><a href="#fnref-1-10">j</a></sup> <sup><a href="#fnref-1-11">k</a></sup> <sup><a href="#fnref-1-12">l</a></sup> <sup><a href="#fnref-1-13">m</a></sup> <sup><a href="#fnref-1-14">n</a></sup> <sup><a href="#fnref-1-15">o</a></sup> <sup><a href="#fnref-1-16">p</a></sup> <sup><a href="#fnref-1-17">q</a></sup> <sup><a href="#fnref-1-18">r</a></sup> <sup><a href="#fnref-1-19">s</a></sup> <sup><a href="#fnref-1-20">t</a></sup> <sup><a href="#fnref-1-21">u</a></sup> <sup><a href="#fnref-1-22">v</a></sup> <sup><a href="#fnref-1-23">w</a></sup> <sup><a href="#fnref-1-24">x</a></sup> <sup><a href="#fnref-1-25">y</a></sup> Cloud Security Alliance AI Safety Initiative. “ARTEX and Its Forks: Agentic Pentest Frameworks as Attack Infrastructure.” <em>CSA Labs</em>, 2026-11-16, 2026-12-06 確認。 Wiz 、 Censys 、 Ostorlab などの報告をまとめた英語の研究ノートで、改造と派生版の記述の主な出典である。孫引きの箇所は、本文で断った。 <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-artex-agentic-pentest-frameworks-in-the-wi/">CSA の研究ノート</a></li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <sup><a href="#fnref-2-5">e</a></sup> <sup><a href="#fnref-2-6">f</a></sup> <sup><a href="#fnref-2-7">g</a></sup> <sup><a href="#fnref-2-8">h</a></sup> Data is CITY Media 編集部「 ARTEX は、侵入テストの道具として生まれた。攻撃と違うのは、許可があるかどうかだけだ」 . <em>Data is CITY</em>, 2026-11-29 。 FBI の警告（ FLASH-20261113-001 ）、 Censys 、 CSA 、 GMO サイバーセキュリティ by イエラエの発表を引く連載の第 1 回で、一次資料は読んでいない。 <a href="https://teleport.jp/dataiscity/artex-pentest/">Data is CITY の記事</a></li>
@@ -330,5 +394,60 @@
 <p class="endnote">本稿の情報は、 2026 年 12 月 6 日までに公開された資料に基づく。 ARTEX とその派生版をめぐる状況は動きが速いため、対策を決める前に、各社の最新の報告を確かめること。本稿は、攻撃の手順や設定を扱わず、防御に必要な範囲にとどめた。</p>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

@@ -3,82 +3,232 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>工業デザイナーの人物像と、建築との二刀流</title>
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
+<title>工業デザイナーの人物像と、建築との二刀流</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
   /* ことば集(dl.words) */
   dl.words { margin: 1rem 0; }
   dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
@@ -87,36 +237,6 @@
   ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
   ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
   ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
   /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
   .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
   .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
@@ -125,52 +245,14 @@
   .checklist li:last-child { border-bottom: none; }
   .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
   .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
-  }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
+  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
+  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
+  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
+  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
+  .try { border: 2px dashed var(--accent); }
+  .try::before { content: "▶ 演習"; color: var(--accent); }
   @media (max-width: 640px) {
-    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
     table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
-    table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
     table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
     table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
     table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
@@ -179,12 +261,8 @@
     table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
     table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
   }
-  /* この文書に固有の部品(contrast の色に置き換えたもの) */
-  dl.summary { margin: 14px 0; }
-  dl.summary > div { display: flex; flex-wrap: wrap; gap: 0 .4em; padding: 4px 0; border-bottom: 2px dashed var(--rule); }
-  dl.summary dt { white-space: nowrap; }
-  dl.summary dt::after { content: "："; }
-  dl.summary dd { margin: 0; flex: 1 1 12em; }
+  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
+  /* この文書に固有の部品(contrast の色に置き換えたもの) */ dl.summary { margin: 14px 0; } dl.summary > div { display: flex; flex-wrap: wrap; gap: 0 .4em; padding: 4px 0; border-bottom: 2px dashed var(--rule); } dl.summary dt { white-space: nowrap; } dl.summary dt::after { content: "："; } dl.summary dd { margin: 0; flex: 1 1 12em; }
 </style>
 </head>
 <body>
@@ -203,7 +281,7 @@
 <div><dt>三つの型</dt><dd>建築家から製品へ。デザイナーから空間へ。一つの事務所が両方を持つ</dd></div>
 <div><dt>関門</dt><dd>建築の側にだけ、建築士の資格がある。 15 歳からの三つの経路を、第 6 章で試算した</dd></div>
 </dl>
-<p class="meta"><strong>【方法と限界】</strong>日本の人物の経歴と代表作は、 Wikipedia 日本語版の各項目で確かめた（出典の不足が注記された項目を含む）。海外の人物は一般に知られた事実に拠り、個別の出典を付けていない。「建築」の範囲は、設計資格の有無ではなく、建物・駅舎・空間の設計への関与で緩く捉えた。調べた日は 2026 年 11 月 14 日である。</p>
+<div class="meta"><strong>【方法と限界】</strong>日本の人物の経歴と代表作は、 Wikipedia 日本語版の各項目で確かめた（出典の不足が注記された項目を含む）。海外の人物は一般に知られた事実に拠り、個別の出典を付けていない。「建築」の範囲は、設計資格の有無ではなく、建物・駅舎・空間の設計への関与で緩く捉えた。調べた日は 2026 年 11 月 14 日である。</div>
 
 <nav class="toc" aria-label="目次">
 <p class="toc-title">目次</p>
@@ -250,7 +328,7 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1.  十人を一枚で見る――出発点は、ちょうど 5 対 5 に割れる</h2>
+<h2 id="sec1"><span class="gtag">1</span>十人を一枚で見る――出発点は、ちょうど 5 対 5 に割れる</h2>
 <p>まず、取り上げる十人を一枚の表にする。生まれの早い順に並べた。「学んだ場所」の列を縦に読むと、一つの偏りが見える。</p>
 <table class="cardrow">
 <thead><tr><th>人物</th><th>生没年</th><th>学んだ場所</th><th>軸足</th><th>代表作</th></tr></thead>
@@ -271,10 +349,10 @@
 <p>さらに意外なのは、後者の 5 人のうち、プロダクトデザイン科を出たのが深澤直人 1 人だけという点である。柳は洋画科、榮久庵は図案科、奥山は視覚伝達デザイン学科、水戸岡は工業高校のインテリア科から出発した。「工業デザイナー」になるための一本道は、ここには見当たらない。</p>
 <p>では、出発点の違いは、のちの建築との距離にどう響いたのか。次の章から、人物ごとに見ていく。</p>
 
-<h2 id="sec2">2.  水戸岡・榮久庵・奥山――同じ肩書きの、三つの出発点</h2>
+<h2 id="sec2"><span class="gtag">2</span>水戸岡・榮久庵・奥山――同じ肩書きの、三つの出発点</h2>
 <p>三人は、同じ「工業デザイナー」と呼ばれても、出発点がまるで違う。出発点の違いが、のちの仕事の広がり方を決めている。</p>
 
-<h3 id="sec2-1">2.1 水戸岡鋭治――列車を「旅」ごと設計する人</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>水戸岡鋭治――列車を「旅」ごと設計する人</h3>
 <p>1947 年に岡山で生まれた。最終学歴は、岡山県立岡山工業高校のインテリア科である。高校を出て大阪のデザイン会社に約 3 年勤め、 24 歳のとき、勧められてミラノのデザイン事務所へ移った。ところが、そこは 4 か月で辞めている。 1972 年、東京でドーンデザイン研究所を設立した。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup></p>
 <p>転機は、 1987 年 4 月に偶然訪れた。 JR 九州の「ホテル海の中道」のお披露目の午餐会で、石井幸孝社長（当時）と同席したのである。以後、同社の列車・駅・広告を一手に手がけるようになった。</p>
 <p>代表作は、 787 系「つばめ」（ 1992 年）、 883 系「ソニック」、 800 系新幹線、観光寝台列車「ななつ星 in 九州」（ 2013 年）である。九州の外でも、岡山電気軌道の「 MOMO 」、和歌山電鐵の「たま電車」、富士急行の「富士登山電車」がある。受賞は、 2011 年の菊池寛賞と毎日デザイン賞、鉄道の分野のブルーリボン賞とブルネル賞など、多い。</p>
@@ -283,7 +361,7 @@
 <p><strong>建築との関係</strong><br>熊本駅（ 1991 年、旧駅舎の改装）、直方駅・阿蘇駅（ともに 2011 年）、大分駅（ 2012 年、新駅舎）など、駅舎の意匠に関わっている。ただし、建築家との協働の例が多いとみられ、どこまでが水戸岡の設計かは、個別の案件ごとに確かめる必要がある。出自がインテリアである点も、空間へ広がる理由として見逃せない。</p>
 </div>
 
-<h3 id="sec2-2">2.2 榮久庵憲司――醤油びんから、都市と世界のデザインまで</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>榮久庵憲司――醤油びんから、都市と世界のデザインまで</h3>
 <p>1929 年に東京で生まれ、幼いころをハワイと広島で過ごした。東京藝術大学在学中の 1952 年、仲間とデザイン集団 GK を結成した。 1957 年に GK インダストリアルデザイン研究所をつくり、所長になった。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></p>
 <p>代表作は、キッコーマン卓上醤油びん（ 1961 年ごろ）、ヤマハ発動機の VMAX （ 1985 年）、東京都のシンボルマーク（ 1989 年）である。 JR 東日本の電車や、広島電鉄 5000 形、アストラムラインにも関わった。食卓の上の小さなびんと、都市の顔であるマークが、同じ人の手から出ている。</p>
 <p>この人の特異さは、製品の外へ出たことにある。 1959 年ごろ、建築家の黒川紀章や菊竹清訓らの運動「メタボリズム」に、唯一の工業デザイナーとして加わった。 1970 年の大阪万博など、博覧会の場のデザインも担った。</p>
@@ -292,7 +370,7 @@
 <p><strong>建築との関係</strong><br>自ら建築物を設計した人ではない。建築家と同じ席に着き、都市や環境の構想を語ったところに、建築との接点がある。二刀流というより、「対等な協働者」と呼ぶほうが実態に近い。</p>
 </div>
 
-<h3 id="sec2-3">2.3 奥山清行――スーパーカーから、トラクターへ</h3>
+<h3 id="sec2-3"><span class="ntag">2.3</span>奥山清行――スーパーカーから、トラクターへ</h3>
 <p>1959 年に山形市で生まれた。ゼネラルモーターズでチーフデザイナー、ポルシェでシニアデザイナーを務めたのち、 1995 年にイタリアのピニンファリーナへ入った。 1998 年に日本人で初めてチーフデザイナーとなり、 2004 年にデザインディレクターへ進んだ。 2006 年に独立し、 KEN OKUYAMA DESIGN を率いている。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></p>
 <p>自動車の代表作は、エンツォ・フェラーリ、フェラーリ 612 スカリエッティ、マセラティ・クアトロポルテである。独立後は、新幹線の E6 系と E7 系・ W7 系、観光列車「 TRAIN SUITE 四季島」、ヤンマーのトラクター、天童木工の家具へと広がった。 2016 年には、ヤンマーのトラクター YT3 シリーズがグッドデザイン賞の金賞を取った。</p>
 <p>人物像は、「スーパーカーの人」から「地方のものづくりの人」への転身で語れる。故郷の山形の企業と組み、乗り物から農機、家具まで、同じ美意識で通している。</p>
@@ -303,26 +381,26 @@
 <p>三人を並べると、軸が見えてくる。水戸岡は「空間から車両へ」、榮久庵は「製品から都市へ」、奥山は「自動車から地方の産業へ」と進んだ。建築との距離は、この順に、近い・協働・遠いである。</p>
 </div>
 
-<h2 id="sec3">3.  ほかの七人――製品から近づいた人、建築から踏み出した人</h2>
+<h2 id="sec3"><span class="gtag">3</span>ほかの七人――製品から近づいた人、建築から踏み出した人</h2>
 <p>例は三人だけではない。建築との二刀流という視点で、ほかの七人を見る。 3.1 と 3.2 の二人は、製品の側から建築に近づいた。 3.3 〜 3.7 の五人は、建築を学んで出発し、のちに製品や乗り物へ手を伸ばした。</p>
 
-<h3 id="sec3-1">3.1 柳宗理――建築の現場で鍛えた、暮らしの道具の人</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>柳宗理――建築の現場で鍛えた、暮らしの道具の人</h3>
 <p>1915 年に東京で生まれた。民藝運動を起こした柳宗悦の長男である。東京美術学校の洋画科で学んだが、のちの歩みを決めたのは建築の側との出会いだった。輸出工芸の指導官として来日したフランスのデザイナー、シャルロット・ペリアンの日本視察に同行し、各地の伝統工芸に触れた。 1942 年には建築家・坂倉準三の建築研究所の研究員となり、 1950 年に柳インダストリアルデザイン研究所を開いた。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup></p>
 <p>代表作は、バタフライスツール（ 1956 年）と、早く沸くヤカン（ 1953 年）である。バタフライスツールと白磁の土瓶は、 1957 年のミラノ・トリエンナーレで金賞を取った。 1977 年からは日本民藝館の館長も務めた。建築の現場で修業を積んだのちに工業デザインへ進んだ、「建築から来た」人である。</p>
 
-<h3 id="sec3-2">3.2 深澤直人――建築の内側に入る道具の人</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>深澤直人――建築の内側に入る道具の人</h3>
 <p>1956 年に甲府で生まれた。セイコーエプソンの前身の企業を経て、 1989 年に渡米して IDEO に移り、 1996 年に IDEO Japan をつくった。 2003 年に独立している。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></p>
 <p>代表作は、 au の携帯電話「 INFOBAR 」、 ±0 の家電、無印良品の壁掛け式 CD プレイヤーである。住宅設備の製品も多く、建築の内側に入る道具をつくる人だ。 2012 年からは日本民藝館の館長でもある。柳宗理と同じ館長の席に、のちに座った人である。</p>
 
-<h3 id="sec3-3">3.3 黒川雅之――建築と製品を、同じ手でこなす人</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>黒川雅之――建築と製品を、同じ手でこなす人</h3>
 <p>1937 年に名古屋で生まれた。 1967 年に黒川雅之建築設計事務所を設立した。建築家の黒川紀章の弟である。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></p>
 <p>建築では銀座くのや、製品では灰皿「 GOM 」シリーズや腕時計「ラバト」がある。作品はニューヨーク近代美術館などに収蔵されている。日本では、建築と製品を同じ手で両方こなす、数少ない人の一人といえる。</p>
 
-<h3 id="sec3-4">3.4 佐藤オオキ――事務所ごと、横断する人</h3>
+<h3 id="sec3-4"><span class="ntag">3.4</span>佐藤オオキ――事務所ごと、横断する人</h3>
 <p>1977 年にカナダのトロントで生まれた。早稲田大学の建築学科を出て、大学院の修了と同時の 2002 年に、デザインオフィス nendo を設立した。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></p>
 <p>製品では、ルイ・ヴィトンの照明「 surface 」やロッテの「 ACUO 」を手がけた。空間では、バンコクの商業施設 Siam Discovery がある。 2021 年には、東京 2020 オリンピックの聖火台をデザインした。ミラノ万博（ 2015 年）の日本館の作品にも名が挙がるが、担当の範囲は参照先に書かれていない。建築の学びを土台に、製品と空間を行き来する、世代の新しい二刀流である。</p>
 
-<h3 id="sec3-5">3.5 隈研吾――建築家が「動く建築」に踏み込むとき</h3>
+<h3 id="sec3-5"><span class="ntag">3.5</span>隈研吾――建築家が「動く建築」に踏み込むとき</h3>
 <p>1954 年に横浜で生まれた。東京大学の大学院で建築を学び、日本設計と戸田建設の設計部を経て、 1990 年に隈研吾建築都市設計事務所を設立した。のちにパリにも拠点を置いた。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup></p>
 <p>建築の代表作は、那珂川町馬頭広重美術館（ 2000 年）、根津美術館（ 2009 年）、 GINZA KABUKIZA （ 2013 年）、国立競技場（ 2019 年竣工）である。そのあとに、仕事が建物の外へ広がった。無印良品の商品化住宅「窓の家」（ 2007 年）、西武鉄道の観光電車「 52 席の至福」（ 2016 年）の内外装の監修、スノーピークと組んだ移動式の小屋「住箱」（ 2017 年）、 ANA のボーイング 777-300ER の機内デザインの監修（ 2019 年）などである。</p>
 <p>建築家が、電車や機内という「動く建築」に踏み込んだ例といえる。家具や靴のデザインも手がけたと、同じ項目に書かれている。</p>
@@ -330,19 +408,19 @@
 <p><strong>確かめていないこと</strong><br>建築士の資格の有無は、確かめていない。ここでは、建築の設計で名を成した人という意味で「建築家」と書く。以下の二人も同じである。</p>
 </div>
 
-<h3 id="sec3-6">3.6 坂茂――紙の筒で、建築を支えた人</h3>
+<h3 id="sec3-6"><span class="ntag">3.6</span>坂茂――紙の筒で、建築を支えた人</h3>
 <p>1957 年に東京で生まれた。米国のクーパー・ユニオンで建築を学び、 1982 〜 1983 年に磯崎新のアトリエに在籍した。 1985 年に坂茂建築設計を設立している。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></p>
 <p>名を知られたのは、紙管（紙の筒）を構造材にした建築である。 1986 年の「アルヴァ・アアルト展」の会場構成に始まり、 1995 年の「紙の家」「紙の教会」に至る。紙管を建築基準法の評定に通して実現した点が、特色とされる。</p>
 <p>のちには、無印良品との協働で「家具の家 No.1 」（ 2000 年）を手がけた。ポンピドゥー・センター・メス（ 2010 年）、大分県立美術館（ 2014 年）などの大きな建築も多く、 2014 年にはプリツカー賞を受けた。建築の発想を、家具や住宅の商品へ持ち込んだ人である。紙管の家具かどうかは、参照した項目からは確かめられなかった。</p>
 
-<h3 id="sec3-7">3.7 磯崎新――建築の側から、椅子へ</h3>
+<h3 id="sec3-7"><span class="ntag">3.7</span>磯崎新――建築の側から、椅子へ</h3>
 <p>1931 年に大分で生まれ、 2022 年に亡くなった。東京大学で建築を学び、丹下健三の研究室を経て、 1963 年に磯崎新アトリエを設立した。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></p>
 <p>代表作は、群馬県立近代美術館（ 1974 年）、つくばセンタービル（ 1983 年）、ロサンゼルス現代美術館（ 1986 年）である。 2019 年にプリツカー賞を受けた。</p>
 <p>製品の側では、「モンローチェアー」が項目に挙がっている。ただし、メーカーと制作年は参照先に記載がなく、この資料では確かめていない。建築を軸にしながら、家具へ手を伸ばした例として、名だけ挙げておく。</p>
 
-<h2 id="sec4">4.  二刀流は本当にいるか――日本の少数派と、海外の 100 年</h2>
+<h2 id="sec4"><span class="gtag">4</span>二刀流は本当にいるか――日本の少数派と、海外の 100 年</h2>
 
-<h3 id="sec4-1">4.1 日本の場合</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>日本の場合</h3>
 <p>いる。ただし数は少なく、線の引きかたで人数が変わる。十人を、建築との距離で四つに分けた。</p>
 <table class="cardrow">
 <thead><tr><th>建築との関わり</th><th>人物</th><th>内容</th></tr></thead>
@@ -357,7 +435,7 @@
 <p>最も厳しく数えれば、二刀流は 2 人である。建築家から製品への越境まで含めれば 5 人、デザイナー側からの接近も含めれば 7 人になる。冒頭の「 2 人にも 7 人にも」は、この数え方の幅である。</p>
 <p>この表で、いちばん判定が難しいのは水戸岡鋭治である。駅舎や空間を手がけるが、出自はインテリアで、鉄道の事業者と一体で動く。建築家と呼ぶのが適切かは、筆者には判断がつかない。</p>
 
-<h3 id="sec4-2">4.2 海外の系譜</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>海外の系譜</h3>
 <p>海外の例は、ヤコブセンが分かりやすい。ホテルを設計したとき、ロビーの椅子やカトラリーまで自ら描いた。エッグチェアは、その部屋のために生まれた椅子である。建物と道具が、同じ手で一続きにつくられた例といえる。</p>
 <p>海外では、二刀流のほうが歴史が長い。工業デザインという職業が生まれたころ、その担い手の多くは建築家だったためである。ベーレンスは 1907 年ごろから AEG に関わり、工場の建物から電気製品、広告まで、企業の外観を一人で束ねた。</p>
 <table class="cardrow">
@@ -374,7 +452,7 @@
 </table>
 <p>表の国は、活動の拠点の目安である（独はドイツ、伊はイタリア、芬はフィンランド、丁はデンマーク）。</p>
 
-<h3 id="sec4-3">4.3 二刀流の三つの型</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>二刀流の三つの型</h3>
 <p>以上の例から、二刀流は三つの型に分けられる。</p>
 <div class="point">
 <p><strong>建築家から製品へ</strong><br>建物の延長として、椅子・食器・照明をつくる。ポンティ、アアルト、ヤコブセン、黒川雅之が当たる。日本で「建築家になったあとで製品も」という流れを見るなら、隈研吾、坂茂、磯崎新である。</p>
@@ -382,10 +460,10 @@
 <p><strong>一つの事務所が両方を持つ</strong><br>個人の資格より、組織の幅で横断する。佐藤オオキの nendo が当たる。</p>
 </div>
 
-<h3 id="sec4-4">4.4 反対の見方</h3>
+<h3 id="sec4-4"><span class="ntag">4.4</span>反対の見方</h3>
 <p>ここで反対の見方も検討しておく。「建築も手がける」と言っても、資格を持つ建築家として設計した場合と、意匠や内装で関わった場合とでは、重みが違う。この資料の分類は、そこを緩く扱っている。水戸岡や榮久庵を二刀流に数えるかは、定義しだいで変わる。</p>
 
-<h2 id="sec5">5.  結論――物の「形」から、物のある「場面」へ</h2>
+<h2 id="sec5"><span class="gtag">5</span>結論――物の「形」から、物のある「場面」へ</h2>
 <p>調べの結果をまとめる。工業デザイナーの人物像は、軸足の置き場で整理できる。製品に置く人、乗り物に置く人、空間に置く人である。建築との二刀流は、海外では古い伝統、日本では少数だが確かに存在する。</p>
 <p>日本の三人は、どれも「製品の外へ」向かう動きの中にいる。工業デザインの仕事は、物の形を決めることから、物が置かれる場面を決めることへ広がっている、と筆者は考える。</p>
 <div class="try">
@@ -393,17 +471,17 @@
 </div>
 <p>では、この道を、これから歩き始める人は、何から手をつければよいのか。次の章で、 15 歳を想定して試算する。</p>
 
-<h2 id="sec6">6.  15 歳が二刀流をめざすには――三つの経路の試算</h2>
+<h2 id="sec6"><span class="gtag">6</span>15 歳が二刀流をめざすには――三つの経路の試算</h2>
 <p>現在 15 歳の学生が、将来、建築デザインと工業デザインを兼ねて仕事にしたいと考えたら、何をすべきか。結論から言う。道はある。ただし近道はなく、この資料の人物の多くは、一方を軸に据えてから、他方へ越境している。</p>
 
-<h3 id="sec6-1">6.1 試算の前提</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>試算の前提</h3>
 <p>想定は、 2026 年に中学 3 年生の 15 歳、日本在住である。この資料で調べた人物の経歴を、入り口の違いで三つの型に分け、年齢の目安を当てはめた。年齢は筆者の試算であり、事実ではない。</p>
 <p>試算を左右する制度が一つある。建築士の資格である。工業デザイナーに国家資格はないが、一定の規模・用途の建築物の設計は、建築士の独占業務である。建築士法の改正（ 2020 年施行）で、一級建築士は、大学で指定科目を修めて卒業すれば、実務経験がなくても受験できるようになった。実務経験は、免許の登録の要件に移った。</p>
 <div class="point">
 <p>建築の側には、資格という関門がある。工業デザインの側には、ない。二刀流の計画は、「いつ、どの学科で、建築士の道を確保するか」で形が決まる。</p>
 </div>
 
-<h3 id="sec6-2">6.2 経路 A 　建築から入り、製品へ広げる</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>経路 A 　建築から入り、製品へ広げる</h3>
 <p>佐藤オオキ、黒川雅之、隈研吾に近い型である。佐藤は、早稲田大学の建築学科と大学院を経て、修了と同時に nendo を設立した。</p>
 <ul class="tl">
 <li><span class="yr">15 歳</span><b>高校を選ぶ</b><br>普通科の理系、または建築科のある工業高校。数学・物理と、美術の両方を手放さない。</li>
@@ -414,7 +492,7 @@
 </ul>
 <p>強みは、建築士の資格を確実に得られることである。弱みは、道が長いことと、製品を学ぶ機会を自分でつくらねばならないことである。</p>
 
-<h3 id="sec6-3">6.3 経路 B 　デザインから入り、空間へ広げる</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span>経路 B 　デザインから入り、空間へ広げる</h3>
 <p>深澤直人、榮久庵憲司、水戸岡鋭治に近い型である。深澤は多摩美術大学のプロダクトデザイン科を出て、メーカーの設計・デザイン部門から IDEO へ進んだ。水戸岡は、工業高校のインテリア科から出発している。</p>
 <ul class="tl">
 <li><span class="yr">15 歳</span><b>高校を選ぶ</b><br>普通科に通いつつ、美術予備校でデッサンと立体構成を学ぶ。または、インテリア科などのある工業高校。</li>
@@ -426,11 +504,11 @@
 <p>デザイン系の学科では、一級建築士の指定科目を満たさないことがある（学科ごとに異なる）。建築物の設計をそのまま仕事にするなら、資格が壁になる。建築士を取るのか、空間のデザインにとどめて建築家と協働するのかを、早めに決める必要がある。</p>
 </div>
 
-<h3 id="sec6-4">6.4 経路 C 　事務所・大学院・留学で跨ぐ</h3>
+<h3 id="sec6-4"><span class="ntag">6.4</span>経路 C 　事務所・大学院・留学で跨ぐ</h3>
 <p>坂茂と柳宗理に近い型である。坂は、米国の建築大学で学び、磯崎新のアトリエでも働き、 1985 年に自分の事務所を設立した。柳は、美術学校の洋画科を出たあと、建築家・坂倉準三の研究所で修業し、 1950 年に自分の事務所を開いた。</p>
 <p>共通するのは、すでに建築の最前線にいる人の下で、手を動かしながら学んだことである。学校の枠の外で、二つの分野の間をつなぐ人に出会える。ただし、受け入れ先を自力で探す力と、作品集（ポートフォリオ）が要る。英語も要る。</p>
 
-<h3 id="sec6-5">6.5 三つの経路の比較</h3>
+<h3 id="sec6-5"><span class="ntag">6.5</span>三つの経路の比較</h3>
 <table class="cardrow">
 <thead><tr><th>項目</th><th>経路 A</th><th>経路 B</th><th>経路 C</th></tr></thead>
 <tbody>
@@ -442,7 +520,7 @@
 </table>
 <p>三つの経路に、優劣はない。どの経路でも、二刀流の仕事が本格化するのは、 20 代後半から 30 歳前後と見込まれる。</p>
 
-<h3 id="sec6-6">6.6 15 歳が、いまのうちにすること</h3>
+<h3 id="sec6-6"><span class="ntag">6.6</span>15 歳が、いまのうちにすること</h3>
 <p>経路が決まっていなくても、どの経路にも効く備えがある。次の項目は、高校に入るまでに始められる。</p>
 <div class="checklist"><span class="cl-title">15 歳の備え</span>
 <ul>
@@ -460,7 +538,7 @@
 <p>この章の年齢と経路は、筆者の試算である。建築士の制度や大学の学科の内容は、変わることがある。進路を決める前に、国土交通省・建築技術教育普及センターの公式情報と、志望校の募集要項で、必ず確かめること。</p>
 </div>
 
-<h2 id="sec7">7.  ことば集</h2>
+<h2 id="sec7"><span class="gtag">7</span>ことば集</h2>
 <dl class="words">
 <dt>工業デザイン</dt><dd>工場で量産する製品の形・使い勝手・見た目を設計する仕事。担う人を、工業デザイナー、またはインダストリアルデザイナーという。</dd>
 <dt>メタボリズム</dt><dd>1960 年前後に、日本の建築家が始めた運動。建築や都市を、生き物のように入れ替わり育つものと捉えた。</dd>
@@ -476,7 +554,6 @@
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。</p>
 <ol>
 <li id="ref-1"><a href="#fnref-1-1">^</a> 水戸岡鋭治の項目。 <a href="https://ja.wikipedia.org/wiki/水戸岡鋭治">Wikipedia 日本語版</a></li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> 榮久庵憲司の項目。 <a href="https://ja.wikipedia.org/wiki/榮久庵憲司">Wikipedia 日本語版</a></li>
@@ -492,5 +569,60 @@
 <p class="endnote">黒川雅之・佐藤オオキの項目には、出典の不足を示す注記がある。数字や受賞歴は、引用の前に一次の資料で確かめてほしい。海外の人物の記述は、個別の出典を付けていない。</p>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

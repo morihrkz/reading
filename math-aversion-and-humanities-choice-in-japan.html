@@ -4,96 +4,231 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
 <title>「数学が苦手だから文系へ」は多いのか――データで測る仮説の当否と、減らすための設計</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
   /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
      f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
   figure { margin: 1.2rem 0; }
@@ -117,68 +252,6 @@
   svg .s-red { stroke: var(--must); stroke-width: 2; }
   svg .s-rule { stroke: var(--line); stroke-width: 2; }
   svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
-  }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
-  @media (max-width: 640px) {
-    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
-    table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
-  }
 </style>
 </head>
 <body>
@@ -246,7 +319,7 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 結論――仮説は三つの主張に分けて判定する</h2>
+<h2 id="sec1"><span class="gtag">1</span>結論――仮説は三つの主張に分けて判定する</h2>
 <p>「理系に進みたかったが、数学が苦手なので文系へ」という一文には、三つの主張が重なっている。苦手であること、苦手が理由であること、本当は理系を望んでいたことである。それぞれに必要な証拠は異なる。まとめて肯定も否定もできない。</p>
 <table class="cards">
 <caption>表 1 仮説を構成する三つの主張と、本稿の判定</caption>
@@ -259,8 +332,8 @@
 </table>
 <p>以下では、まず文系の規模を確かめ、次に三つの主張を順に調べる。そのうえで、数学以外の要因と、減らすための手立てを検討する。</p>
 
-<h2 id="sec2">2. 前提を測る――数学の力は高いのに、進路は文系に傾く</h2>
-<h3 id="sec2-1">2.1 学部学生の 45% は人文科学と社会科学に在籍する</h3>
+<h2 id="sec2"><span class="gtag">2</span>前提を測る――数学の力は高いのに、進路は文系に傾く</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span>学部学生の 45% は人文科学と社会科学に在籍する</h3>
 <p>2025 年度の学校基本調査では、大学の学部学生は 264 万 5,837 人である。このうち人文科学は 35 万 6,648 人、社会科学は 84 万 4,823 人で、合わせて全体の 45.4% を占める <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。理学・工学・農学の合計は、その半分にも届かない。</p>
 <table class="cards">
 <caption>表 2 大学の学部学生の分野別構成（ 2025 年度。構成比は筆者の計算）</caption>
@@ -275,7 +348,7 @@
 </table>
 <p>表の数値は在籍者であり、入学者ではない。なお、 2026 年度の調査は速報が 2026 年 8 月に公表されたが、全項目の確定値は同年 12 月に公表する予定とされている <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。分野別の最新値は、その時点で更新される。</p>
 <p>高校の段階でも傾きは明らかである。 2024 年度の普通科高校（全日制・定時制）の最終学年では、文系が 51.4% 、理系が 30.8% 、コース分けをしていない学校の生徒が 17.8% だった <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。国際的にみると、日本の学士課程卒業者のうち理工系（自然科学・技術・工学・数学。以下 STEM ）は 20% で、 OECD 全体の 23% を下回る <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。</p>
-<h3 id="sec2-2">2.2 得点は上位、数学への意欲は平均以下</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>得点は上位、数学への意欲は平均以下</h3>
 <p>数学の力が足りないわけではない。 15 歳を対象とする OECD の学習到達度調査 (PISA) の 2025 年調査で、日本の数学的リテラシーは 525 点、 OECD 加盟 38 か国で 1 位だった。ただし、習熟度の低い層は 2022 年の 12.0% から 16.1% へ有意に増えている <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。平均の高さは、つまずく生徒の少なさを保証しない。</p>
 <p>中学 2 年を対象とする国際数学・理科教育動向調査 (TIMSS) の 2023 年調査も、同じ構図を示す。数学の得点は 595 点で、 44 か国中 4 位である。ところが意欲の指標は、国際平均に届かないものが多い <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。</p>
 <table class="cards">
@@ -290,20 +363,20 @@
 </table>
 <p>国際平均は参加国の顔ぶれに左右されるため、細かな差を読みすぎてはならない。それでも、職業についての開きは大きい。役立つと認める生徒は平均並みにいるのに、数学を使う仕事を望む生徒の割合は、国際平均の半分に届かない。では苦手意識は、進路をどこまで動かすのか。</p>
 
-<h2 id="sec3">3. 苦手意識は文系選択をどこまで動かすか</h2>
-<h3 id="sec3-1">3.1 調査は苦手意識の大きさを示す</h3>
+<h2 id="sec3"><span class="gtag">3</span>苦手意識は文系選択をどこまで動かすか</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span>調査は苦手意識の大きさを示す</h3>
 <p>学習管理アプリの運営会社であるスタディプラスは、 2023 年 6 月から 7 月に利用者の高校生・大学生を調べた。文系を選んだ 1,221 人が理由として最も多く挙げたのは「理系科目が苦手だったから」で、 49.9% だった（複数回答）。同じ会社が同年 11 月に行った自由記述の分析でも、理系を避ける趣旨の理由を書いた者は文系の 36.0% にのぼり、文系を避ける趣旨の理由を書いた理系の 10.2% を大きく上回った <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。</p>
 <p>学校内の調査も同じ方向を指す。広島市の男子校で、高校 1 ・ 2 年生 240 人の回答を集計した研究では、文理を選ぶ最大の理由として「教科の得意・不得意」を挙げた者が、文系で 64% 、理系で 57% だった。最も苦手な教科は、文系では数学が 54% 、理科が 25% を占めた。理系では英語が 47% で最も多い <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。</p>
 <p>この結果には見落としやすい点がある。得意・不得意で進路を決めるのは、文系だけではない。理系を選ぶ側にも、苦手な教科を避ける力が働いていると考えられる。</p>
-<h3 id="sec3-2">3.2 ただし、数字を全国に広げることはできない</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>ただし、数字を全国に広げることはできない</h3>
 <p>前項の調査には限界がある。アプリ利用者の回答は全国の高校生を代表しない。一つの学校の結果は、ほかの学校に当てはまるとは限らない。また「理系科目」には理科も含まれ、 49.9% を数学だけの影響と読むことはできない。</p>
 <p>尋ね方によって比重は変わる。内閣府の委託で高校生を対象に行われた 2021 年度の調査では、進路を希望する理由として「興味・関心があるから」を挙げた者が女子 64.0% 、男子 57.4% で最も多く、「自身の得意科目で判断したから」は女子 13.0% 、男子 15.9% にとどまった <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。こちらは希望する進路の理由を尋ねた複数回答で、文理の選択理由とは問いが異なる。女子を志望先で分けると、得意科目で判断した者は理学部・工学部の志望者で 23.0% 、文系学部の志望者で 17.7% だった <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> 。苦手意識が重要な要因であることは認められるが、文系進学者の何割がそれだけで決めたかは、分からない。</p>
-<h3 id="sec3-3">3.3 追跡データも、教科の得意・不得意との結びつきを示す</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>追跡データも、教科の得意・不得意との結びつきを示す</h3>
 <p>同じ子どもを長期に追った分析もある。 2001 年生まれを対象とする国の縦断調査を使った 2025 年の研究は、 4 年制大学の進学者について学部選択の要因を調べた。高校 1 年で数学が得意な者は理系学部（保健を含む）を選ぶ確率が 11.2 ポイント高く、理科が得意な者は 18.7 ポイント高かった。逆に国語が得意な者は 11.9 ポイント、社会が得意な者は 13.9 ポイント低い <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。</p>
 <p>これは他の条件をそろえた相関の分析で、因果関係を確定するものではない。示されているのは「数学が苦手」の影響だけではなく、どの教科が得意かの組み合わせと進路との結びつきである。では、苦手意識を抱えて文系を選んだ者は、本当は理系に行きたかったのか。</p>
 
-<h2 id="sec4">4. 「本当は理系に行きたかった」者は多いのか</h2>
-<h3 id="sec4-1">4.1 文系コースで自分を理系寄りと考える者は 8%</h3>
+<h2 id="sec4"><span class="gtag">4</span>「本当は理系に行きたかった」者は多いのか</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span>文系コースで自分を理系寄りと考える者は 8%</h3>
 <p>国立教育政策研究所は 2011 年 9 月、全国の中学 3 年生と高校 1 年生・ 3 年生を調査し、 2013 年に最終報告をまとめた。高校 3 年生の回答は 3 万 3,127 人分である。ここに、仮説の後半を調べる手がかりがある。</p>
 <p>自分を「理系」「どちらかといえば理系」と考える生徒は、理系コースでは 75% だったが、文系コースでは 8% だった。逆に「文系」「どちらかといえば文系」と考える生徒は、文系コースで 83% 、理系コースで 13% である <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。</p>
 <figure>
@@ -326,7 +399,7 @@
 </figure>
 <p>8% は小さいが、人数にすると無視できない。報告書が推定する高校 3 年の文系コースの生徒は 43 万 3,263 人であり、その 8% は約 3.5 万人にあたる（筆者の試算）。調査の時点で、この規模の生徒が自己認識と異なるコースにいた計算になる。ただし、この数字は大学進学者に限ったものではなく、理由が数学かどうかも示さない。</p>
 <div class="caution"><p>内閣府の政策資料は、この結果を「理系志向だけど文系コースにいる 8% 」と図に記している <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。原報告書によれば、分母は文系コースの高校 3 年生である。理系志向の生徒のうちの 8% でも、全生徒の 8% でもない。</p></div>
-<h3 id="sec4-2">4.2 理系寄りは中 3 と高 3 で同じ割合、「よくわからない」が減る</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>理系寄りは中 3 と高 3 で同じ割合、「よくわからない」が減る</h3>
 <p>学年による違いをみると、理系寄りの割合は中学 3 年と高校 3 年で変わらない。増えるのは文系寄りで、減るのは「よくわからない」である <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> 。</p>
 <table class="cards">
 <caption>表 4 学年別にみた文系・理系の自己認識（ 2011 年調査。「どちらかといえば」を含む）</caption>
@@ -338,7 +411,7 @@
 </tbody>
 </table>
 <p>理系を望んでいた大勢が文系へ流れた、という姿はこの表からは見えない。ただし注意が要る。これは同じ月に別々の学年を調べた横断調査で、同じ生徒を追いかけたものではない。内閣府の資料は「わからない」と答えた層が文系志向に移ったと説明するが <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> 、個人の移動を確かめた結果ではなく、推定と理解すべきである。</p>
-<h3 id="sec4-3">4.3 望みが育つ前に閉じる経路は、測られていない</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span>望みが育つ前に閉じる経路は、測られていない</h3>
 <p>では仮説の後半は誤りなのか。そこまでは言えない。数学のつまずきが進路を狭める道筋には、少なくとも二つが考えられる。理系を望んだあとで諦める経路と、望む気持ちが育つ前に候補から消える経路である。</p>
 <figure>
 <svg viewBox="0 0 480 300" role="img" aria-label="数学のつまずきから、望んだが諦める経路Aと、望みが育たない経路Bに分かれる。経路Bは測られていない。">
@@ -363,10 +436,10 @@
 <p>人は、手の届かないと感じたものを、初めから望まなかったと考え直すことがある。そうであれば、諦めた生徒の一部は調査で「文系寄り」と答え、 8% には現れない。中学 2 年で数学を使う職業を望む割合が 22% にとどまることは、早い段階で候補が絞られている可能性を示唆する <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup> 。もっとも、これは相関であり、苦手意識が原因だと証明するものではない。</p>
 <p>以上から、仮説は次のように言い直すのが妥当と考えられる。数学や理科の苦手意識を抱えて文系を選ぶ者は多いと推測される。しかし、理系を望みながら諦めた者が多数だとは確認できない。望むに至らなかった者がどれほどいるかは、まだ分かっていない。それでは、数学のほかに何が分かれ道をつくるのか。</p>
 
-<h2 id="sec5">5. 反対説の検討――数学だけが原因ではない</h2>
-<h3 id="sec5-1">5.1 費用が理系を遠ざける</h3>
+<h2 id="sec5"><span class="gtag">5</span>反対説の検討――数学だけが原因ではない</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span>費用が理系を遠ざける</h3>
 <p>理系は学費がかさみやすい。国立教育政策研究所の紀要に載った研究は、世帯年収 400 万円未満で大学進学を予定する高校 3 年生を分析した。その結果、自宅外から私立大学に通うことを避ける生徒ほど、理工農系以外を志望しやすいという因果関係が推定された <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。数学の得手不得手とは別に、費用が理系を遠ざける経路があると考えられる。</p>
-<h3 id="sec5-2">5.2 入試は数学を避けられる形になっている</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>入試は数学を避けられる形になっている</h3>
 <p>2025 年度入試について、文部科学省の委託調査は、大学入学共通テストを利用する選抜区分での数学の扱いをまとめている <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。国立と私立の差は著しい。</p>
 <table class="cards">
 <caption>表 5 共通テストを利用する選抜区分のうち、数学を必須とする割合（ 2025 年度入試）</caption>
@@ -378,41 +451,41 @@
 </tbody>
 </table>
 <p>私立大学では、人文科学の 85.2% 、社会科学の 86.6% の区分が数学を選択科目としている。割合は区分の数で数えたもので、募集人員の割合ではなく、大学ごとの個別試験も含まない。数学を避けられる制度が苦手意識を固定している可能性はある。同時に、苦手な生徒に進学の道を開いているともいえる。この表だけでは、どちらの作用が強いかは判断できない。</p>
-<h3 id="sec5-3">5.3 相対的な得意と性別の影響は、論争が続く</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>相対的な得意と性別の影響は、論争が続く</h3>
 <p>生徒は自分の中で教科を比べて進路を決める、という説がある。 64 か国・約 30 万人の PISA データを分析した 2019 年の研究は、読解と数学の得点差を考慮すると、数学を多く使う進路への意欲の男女差が約 75% 縮むと報告した <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。しかし 2023 年の追試研究では、新しいデータを使うと、この得点差で説明できる男女差は、進路の意欲で 0.4 ～ 10.2% 、米国の実際の大学専攻で約 12% にとどまった <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。著者らは、進路の選び方の測り方などが違いを生んだ可能性を挙げる。決着したとは言いがたい。</p>
 <p>性別の差そのものは国内でも確認される。先の 2011 年調査で、高校 3 年の理系寄りの割合は男子 40% 、女子 20% だった <sup id="fnref-11-3"><a href="#ref-11">[11]</a></sup> 。中央教育審議会の部会は、理数の得点に男女の大きな差がない一方で、数学への自信や科学分野への志向には差があると指摘する <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> 。</p>
-<h3 id="sec5-4">5.4 定員の構成は、好みだけでは動かない</h3>
+<h3 id="sec5-4"><span class="ntag">5.4</span>定員の構成は、好みだけでは動かない</h3>
 <p>大学の定員の構成が変わらなければ、志望が変わっても理系の在籍者は増えにくい。国は理系などの成長分野へ学部を転換する大学を基金で支援している。 2025 年度補正予算で 200 億円を積み増し、 1,000 億円規模で再始動した <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> 。大規模な転換を支援する枠は、文系学部の定員を減らすことを要件としている <sup id="fnref-18-2"><a href="#ref-18">[18]</a></sup> 。苦手意識の対策は、受け皿の整備と並べて考える必要がある。</p>
 
-<h2 id="sec6">6. 「理系は得だ」と説けば解決するのか</h2>
+<h2 id="sec6"><span class="gtag">6</span>「理系は得だ」と説けば解決するのか</h2>
 <p>文部科学省の高校改革の基本方針は、理系出身者の所得が高いというデータに触れている <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> 。引用元の 2011 年の分析では、男性の平均年収は文系出身者が 559.02 万円、理系出身者が 600.99 万円だった（いずれも平均 46 歳）<sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup> 。ただし、これは主に出身学部で分けた比較である。</p>
 <p>能力の代理指標と高校での経験をそろえた 2019 年の研究では、理系の賃金の上乗せは男性 3.2% 、女性 11.7% と推定された。著者は、この値を因果的な効果ではなく、あくまで相関と断っている <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup> 。「理系の人は所得が高い」と「理系に進めば所得が上がる」は、別の主張である。</p>
 <p>数学の学習そのものに効果があるとする因果研究もある。米国では、州の数学の卒業要件が引き上げられたことで、黒人生徒の数学履修と後の所得が増え、追加の 1 科目あたりの収益は約 10% と推定された。一方、白人生徒には変化がみられなかった <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> 。効果は誰にでも同じではない。所得の話だけで生徒を動かそうとするのは、根拠の面でも危うい。</p>
 
-<h2 id="sec7">7. 減らすための設計――数学で選択肢を閉じない</h2>
+<h2 id="sec7"><span class="gtag">7</span>減らすための設計――数学で選択肢を閉じない</h2>
 <p>目標の置き方が出発点になる。文系の人数を減らすこと自体を目標にすると、苦手な生徒を理系に押し込むか、名称だけを変えることになりかねない。減らすべきは、数学を理由に、望まないまま、あるいは検討しないまま進路が決まる状態である。以下は、そのための手立てを筆者が整理したものである。</p>
-<h3 id="sec7-1">7.1 つまずきを早く見つけ、戻れるようにする</h3>
+<h3 id="sec7-1"><span class="ntag">7.1</span>つまずきを早く見つけ、戻れるようにする</h3>
 <p>数学は積み上げの教科である。中央教育審議会の部会が 2026 年 10 月にまとめた報告は、ある単元の定着不足が後の学習に響き、学習の困難が雪だるま式に増える傾向を指摘する <sup id="fnref-17-2"><a href="#ref-17">[17]</a></sup> 。同じ報告は、高校の進路選択を契機に、私立文系の志望者などが数学の学習を諦める現状があるとの指摘も載せている <sup id="fnref-17-3"><a href="#ref-17">[17]</a></sup> 。先のアプリ調査でも、数学の苦手を自覚する時期は小中学校が大半を占めるが、高校になってからという者も 2 割を超えた <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 。</p>
 <p>手立てとしては、割合・比・分数・関数などの理解を節目ごとに診断し、分からない箇所まで戻る時間を時間割に組み込むことが考えられる。数学への不安に働きかける介入については、 50 研究をまとめた分析で、不安の軽減と成績の向上に中程度の効果（効果量 0.47 と 0.50 ）が報告されている <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup> 。ただし対象や方法は研究ごとに異なり、日本の学校での効果を直接示すものではない。診断を生徒の振り分けに使わないことも条件になる。</p>
-<h3 id="sec7-2">7.2 数学の意味と出口を見せる</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span>数学の意味と出口を見せる</h3>
 <p>日本の生徒は、数学を現実の場面で使う自信が低い。 2022 年の PISA で、実生活の課題に絡めて数学的な解を求める自信があると答えた生徒は 30.0% で、 OECD 平均の 52.5% を大きく下回った <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 。</p>
 <p>次期学習指導要領の案には、必履修の数学Ⅰに「社会を読み解く数学」と「数学ガイダンス」を新設し、数学 A ・ B ・ C を一つの選択科目にまとめる内容が盛り込まれている <sup id="fnref-17-4"><a href="#ref-17">[17]</a></sup> 。答申と告示の前の段階であり、実施の内容は変わりうる。</p>
 <p>海外には、小さな働きかけの効果を調べた実験がある。米国ウィスコンシン州の 181 家族を対象に、理数科目の役立ちを伝える資料を保護者へ届けた実験では、子の大学入学試験 (ACT) の数学・理科の得点が 12 パーセンタイル分高くなった。高校での理数の学びを介して、 5 年後の理系キャリアの追求にも間接的につながったという <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> 。能力は伸ばせるという考え方を伝える全米規模の短い介入では、翌年に上級の数学を履修する生徒が 33% から 36% に増えた。後者の履修の分析は、事前に計画されていない探索的なものである <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup> 。効果はあるとしても大きくはなく、授業の改善に代わるものではない。</p>
-<h3 id="sec7-3">7.3 分ける時期を遅らせ、引き返す道を残す</h3>
+<h3 id="sec7-3"><span class="ntag">7.3</span>分ける時期を遅らせ、引き返す道を残す</h3>
 <p>2011 年の調査では、高校の 3 校に 2 校が文理のコースを分けていた。選択の時期は 1 年の 10 月から 12 月が最も多く、分かれるのは 2 年の 4 月からが大半だった <sup id="fnref-11-4"><a href="#ref-11">[11]</a></sup> 。研究所の分析を紹介した報道によれば、 2 年で選んで 3 年から分かれる学校の生徒は、 1 年で選んで 2 年から分かれる学校の生徒より、教科への好感度や重視度が高い傾向にあった。同時に、コース選択を設ける学校は、設けない学校よりも好感度が高かった <sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup> 。</p>
 <p>この結果は、分割を遅らせる意義を示唆する一方、コースを廃止すれば解決するという主張は支えない。学校の特性が異なるため、因果関係とも言い切れない。文部科学省は、将来的に文理の区分がなくなることを目指しつつ、コース変更を可能にするなどの柔軟な対応も検討する必要があるとしている <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> 。変更を認めるなら、移った生徒が未履修の数学を補える仕組みが欠かせない。</p>
-<h3 id="sec7-4">7.4 入試は、一律の強制と自由な回避の間で設計する</h3>
+<h3 id="sec7-4"><span class="ntag">7.4</span>入試は、一律の強制と自由な回避の間で設計する</h3>
 <p>中央教育審議会の部会は、高校数学の学びの成果が大学入試で適切に評価されるよう、高校と大学の対話を求めている。方法として、共通テストや個別試験のほか、数学の科目の履修・修得を出願時に確認することも例に挙げる <sup id="fnref-17-5"><a href="#ref-17">[17]</a></sup> 。大学側の動きもある。青山学院大学経済学部は 2027 年度入試で方式を新設し、数学を必須とする方式の募集人員が約 355 名中約 235 名となると報じられた <sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup> 。</p>
 <p>制度を急に変えた国の経験は参考になる。フランスは 2019 年の高校改革で科目の選択制を広げ、数学を全員の共通科目から外した。フランス数学会の副会長でもある研究者の分析では、理科系の学びを厚く履修して普通バカロレアを得る者の割合は、改革前の 52% から 2022 年に 27% へ下がり、理科系の履修者の減り方は、男子の 30% に対して女子は 60% だった <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup> 。政府は 2022 年 11 月、数学の専門科目を選ばない高校 2 年相当の生徒に、 2023 年の新学年から週 1 時間半の数学を必修として戻すと発表した <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> 。</p>
 <p>韓国は反対の方向、つまり試験の統合を進めている。 2028 年度の大学入試から数学などの選択科目をなくすため、理系志向の受験生が文系学部で有利になる傾向が強まると、現地の予備校は予測している <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> 。まだ実施前の予測である。二つの例からは、自由化は避ける道を広げ、一律化は別の生徒を押し出しうる、という教訓が引き出せる。</p>
 <p>日本で現実的なのは、段階を踏むことだと考えられる。まず各学部が、入学後に必要な数学を具体的に公表する。次に、その内容に合わせて履修確認や必須方式を広げる。同時に、入学後の学び直しを用意する。</p>
-<h3 id="sec7-5">7.5 費用の壁を下げる</h3>
+<h3 id="sec7-5"><span class="ntag">7.5</span>費用の壁を下げる</h3>
 <p>理系を望み、力もある生徒が費用で諦めるなら、授業改善では解決しない。 5.1 の研究は、授業料の減免や奨学金だけでは、自宅外通学の費用を賄いきれないことを指摘する <sup id="fnref-13-2"><a href="#ref-13">[13]</a></sup> 。住居費まで含めた支援と、通える範囲の理系の学びの確保が検討に値する。</p>
-<h3 id="sec7-6">7.6 成果は比率ではなく、追跡で測る</h3>
+<h3 id="sec7-6"><span class="ntag">7.6</span>成果は比率ではなく、追跡で測る</h3>
 <p>基本方針は、 2040 年の普通科高校で文系と理系の生徒の割合が同程度になることを目標に掲げる <sup id="fnref-3-4"><a href="#ref-3">[3]</a></sup> 。方向を示す指標にはなるが、比率だけでは、生徒が納得して選んだかどうかは分からない。コースの名称や分け方が変われば、数字も動く。</p>
 <p>同じ子どもを追う調査の土台は、 3.3 で触れた国の縦断調査のようにすでにある <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup> 。筆者は、中学 3 年から大学進学後まで追う調査に、三つの問いを組み込むことを提案する。その時点で関心のある分野、実際の進路、そして数学を理由に候補から外した分野の有無である。これにより、 4 章で測れなかった経路 B に光が当たり、仮説の当否も施策の効果も検証しやすくなる。</p>
 
-<h2 id="sec8">8. 誰が何から始めるか</h2>
+<h2 id="sec8"><span class="gtag">8</span>誰が何から始めるか</h2>
 <p>手立ては、主体ごとに分けると動かしやすい。根拠の強さには差があるため、小さく試して確かめることが前提になる。</p>
 <table class="cards">
 <caption>表 6 主体別の最初の一手（筆者の提案）</caption>
@@ -425,12 +498,12 @@
 </tbody>
 </table>
 
-<h2 id="sec9">9. 結び――「諦めた多数」より「考える前に消える選択肢」</h2>
+<h2 id="sec9"><span class="gtag">9</span>結び――「諦めた多数」より「考える前に消える選択肢」</h2>
 <p>冒頭の仮説に答える。数学の苦手意識が文系選択に影響していることは、おおむね認められる。しかし、文系進学者のおそらく多くが理系を望みながら諦めた、とまでは言えない。利用できる全国データは、少なくとも高校 3 年の自己認識の上では、そうした生徒が少数であることを示している。</p>
 <p>本稿の限界は三つある。中心となる全国調査は 2011 年のもので、その後の教育課程や入試の変化を反映していない。追跡データは教科の得意と学部選択の関係を示すが、数学を理由に理系の望みを手放したかを直接尋ねた資料は、本稿の調査では見つからなかった。苦手意識を扱う近年の調査には、代表性の弱いものが含まれる。</p>
 <p>それでも、取るべき方向は定められる。つまずきは早く見つける。進路は引き返せるようにする。成果は追いかけて確かめる。数学の得点が低いから文系へ、という道をなくすことはできなくても、その道しか見えない生徒を減らすことはできると考えられる。</p>
 
-<h2 id="sec10">10. 付記――ファクトチェックの記録</h2>
+<h2 id="sec10"><span class="gtag">10</span>付記――ファクトチェックの記録</h2>
 <p>執筆の過程で照合した主な言い回しと、確認の結果を記す。</p>
 <table class="cards">
 <caption>表 7 流通する言い回しと確認結果</caption>
@@ -448,7 +521,6 @@
 
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> 文部科学省「令和 7 年度学校基本調査」高等教育機関・関係学科別学生数、 2025 年。 <a href="https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040392729&amp;fileKind=0">e-Stat 統計表 (Excel)</a></li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> 文部科学省「令和 8 年度学校基本統計（学校基本調査の結果）速報値」 2026 年 8 月 26 日。 <a href="https://www.mext.go.jp/content/20260826-mxt_chousa01-000050842_01.pdf">文部科学省 公表資料</a></li>
@@ -484,5 +556,60 @@
 <p class="endnote">本稿は公開資料に基づく考察であり、特定の生徒への進路の助言ではない。情報は 2026 年 11 月 27 日時点のもので、統計の確定値や審議中の制度は、その後に変わることがある。</p>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

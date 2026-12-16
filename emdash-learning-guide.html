@@ -3,120 +3,232 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EmDash 入門――アカウントの作成から、最初の記事の公開まで</title>
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
+<title>EmDash 入門――アカウントの作成から、最初の記事の公開まで</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
-  figure { margin: 1.2rem 0; }
-  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
-  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
-  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
-  figcaption .cap { display: block; font-weight: bold; }
-  svg .t { fill: var(--text); font-size: 1.5rem; }
-  svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
-  svg .nf { fill: none; }
-  svg .f-ink { fill: var(--text); }
-  svg .f-accent, svg .f-navy { fill: var(--accent); }
-  svg .f-yellow { fill: var(--mark); }
-  svg .f-red { fill: var(--must); }
-  svg .f-gray { fill: var(--box); }
-  svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
-  svg .s-ink { stroke: var(--text); stroke-width: 2; }
-  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
-  svg .s-red { stroke: var(--must); stroke-width: 2; }
-  svg .s-rule { stroke: var(--line); stroke-width: 2; }
-  svg .s-thick { stroke-width: 3; }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
   /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
   .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
   .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
@@ -125,52 +237,8 @@
   .checklist li:last-child { border-bottom: none; }
   .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
   .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
-  }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
   @media (max-width: 640px) {
-    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
     table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
-    table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
     table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
     table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
     table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
@@ -242,7 +310,7 @@
 <li><a href="#sec13">この記事の限界</a></li>
 </ol>
 </nav>
-<h2 id="sec1">1. 作るもののあらましと、用意するもの</h2>
+<h2 id="sec1"><span class="gtag">1</span>作るもののあらましと、用意するもの</h2>
 <p>EmDash は、 Cloudflare が公開する MIT ライセンスの CMS （コンテンツ管理システム。 Web サイトの文章や画像を、画面から書いて管理する仕組み）である。 Astro （ Web サイトを作るための枠組み）の上に作られ、 TypeScript で書かれている <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。この記事では、この CMS を Cloudflare の次の三つの部品の上で動かす。</p>
 <table class="cardrow">
 <thead><tr><th>部品</th><th>役割</th></tr></thead>
@@ -253,7 +321,7 @@
 </tbody>
 </table>
 <p>完成すると、サイトは <code>https://（サイトの名前）.（自分の名前）.workers.dev</code> という URL （ブラウザのアドレス欄に入れる文字列）で公開され、世界のどこからでも見られるようになる。独自のドメイン（ <code>example.com</code> のような、自分専用の名前）は取らない。</p>
-<h3 id="sec1-1">1.1 用意するもの</h3>
+<h3 id="sec1-1"><span class="ntag">1.1</span>用意するもの</h3>
 <ul>
 <li>Windows または Mac の PC 。ターミナル（文字で命令を打ち込む画面）を使う。 Windows では PowerShell 、 Mac では「ターミナル」を使う。</li>
 <li>メールを受け取れるメールアドレス（ Cloudflare の登録で使う）。</li>
@@ -261,7 +329,7 @@
 <li>所要時間の目安は、順調なら 2 〜 3 時間である。</li>
 </ul>
 <p>EmDash は 2026 年 9 月に版 1.0 が公開されたばかりである <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。ネットにある古い解説は、 1.0 より前の版の手順で書かれていることがある。たとえば <code class="term">emdash dev</code> などのコマンドは、 1.0 で削除された <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。この記事に書いたコマンドと、手元の画面が食い違ったら、公式ドキュメント <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup><sup id="fnref-5-4"><a href="#ref-5">[5]</a></sup> を優先してほしい。</p>
-<h3 id="sec1-2">1.2 先に知っておく――「手元の PC 」と「 Cloudflare 」は別の場所である</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span>先に知っておく――「手元の PC 」と「 Cloudflare 」は別の場所である</h3>
 <p>この記事には、二つの場所が出てくる。ここを取り違えると、あとで「手元で書いた記事が、公開したサイトに無い」と戸惑うことになる。手を動かす前に、ここで整理しておく。</p>
 <div class="box"><strong>たとえ話――設計図と、実際のお店</strong><br><strong>手元の PC</strong> は、「設計図と模型を置いた工房」である。ここでは、いくら壊しても、誰にも見られない。 <strong>Cloudflare</strong> は、「実際に開店するお店」である。工房から設計図を送ると、同じ造りのお店が建つ。ただし、工房の模型に飾った商品（記事や画像）は、お店には運ばれない。お店に並べる商品は、お店に着いてから、お店の管理画面で並べ直す。</div>
 <p>運ばれるものと、運ばれないものを、表にまとめる。</p>
@@ -293,7 +361,7 @@
 <p><strong>初めての人には、 5 章も行うことを勧める。</strong>理由は二つある。一つ目は、 Node.js の版が合わないなどの環境の問題を、公開の前に見つけられること。二つ目は、あとで「見た目を変えて、手元で試す」ときに、手元で EmDash が動く状態を、すでに作ってあることである。 WordPress のように、レンタルサーバーに直接入れて、そのまま運用を始めるやり方に慣れた人は、「まず手元に設計図を作り、それを送る」という順番に、最初は違和感があるかもしれない。この記事は、その順番で進める。</p>
 <div class="box"><strong>ここまでの確認</strong><br>「記事は手元から運ばれない」「サイトの仕組みは手元のフォルダから送る」の二点を、自分の言葉で言える。</div>
 
-<h2 id="sec2">2. Cloudflare のアカウントを作る</h2>
+<h2 id="sec2"><span class="gtag">2</span>Cloudflare のアカウントを作る</h2>
 <p>この章の作業は、すべてブラウザで行う。</p>
 <ol>
 <li>ブラウザで <code>https://dash.cloudflare.com/sign-up</code> を開く <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。</li>
@@ -305,7 +373,7 @@
 <p>契約するプランは、無料のもので足りる。ただし、後の章で R2 を使い始める際に、支払い方法の登録を求める画面が出ることがある。この点は、公式の料金ページでは確認できなかった。 R2 の無料枠は、保存 10 GB 、書き込み系の操作が月 100 万回、読み出し系の操作が月 1,000 万回である <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 。 D1 の無料枠は、保存 5 GB 、 1 日に読む行が 500 万行、書く行が 10 万行である <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 。求められた場合は、無料枠の範囲で使い続けるつもりかを自分で決めてから、登録する。</p>
 <div class="box"><strong>ここまでの確認</strong><br>ダッシュボードにログインでき、二要素認証が有効になっている。</div>
 
-<h2 id="sec3">3. 道具をそろえる</h2>
+<h2 id="sec3"><span class="gtag">3</span>道具をそろえる</h2>
 <p>EmDash の雛形（作り始めの土台となるファイル一式）を作って動かすには、 Node.js （サーバー側で JavaScript を動かす実行環境）が要る。 EmDash の公式のはじめ方は、 Node.js 22.23.4 以上を求めている <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 。</p>
 <ol>
 <li>ターミナルを開く。 Windows では、スタートメニューで「 PowerShell 」を探して開く。 Mac では、「ターミナル」を開く。</li>
@@ -319,7 +387,7 @@ pnpm --version</code></pre>
 </ol>
 <div class="box"><strong>ここまでの確認</strong><br><code class="term">node --version</code> が 22.23.4 以上、 <code class="term">pnpm --version</code> が数字を返す。</div>
 
-<h2 id="sec4">4. 雛形を作る</h2>
+<h2 id="sec4"><span class="gtag">4</span>雛形を作る</h2>
 <p>EmDash には、公式の雛形が用意されている。雛形は、ブログ、マーケティング用のページ、作品集、汎用の Starter の四種類があり、それぞれに Cloudflare 向け（ D1 と R2 を使う）と Node.js 向け（ SQLite と PC 内の保存領域を使う）がある <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。この記事では、汎用の Starter の Cloudflare 向けを使う。</p>
 <ol>
 <li>雛形を置きたい場所へ移動する。ここでは書類フォルダを例にする。
@@ -344,23 +412,23 @@ pnpm --version</code></pre>
 <p>雛形の質問に Cloudflare の選択肢が見当たらないときは、次の方法で同じものを得る。雛形の置き場 <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup> から <code>starter-cloudflare</code> のフォルダを手元にコピーし、そのフォルダで <code class="term">pnpm install</code> を実行する。</p>
 <div class="box"><strong>ここまでの確認</strong><br><code>my-emdash-site</code> のフォルダができ、その中に <code>wrangler.jsonc</code> と <code>astro.config.mjs</code> がある。</div>
 
-<h2 id="sec5">5. 自分の PC で動かし、記事を一本公開する</h2>
+<h2 id="sec5"><span class="gtag">5</span>自分の PC で動かし、記事を一本公開する</h2>
 <p>いきなり Cloudflare に載せず、まず手元で動かす。この章は、 1.2 で説明した「練習場」にあたる。手元で動かしておくと、うまくいかないとき、原因が EmDash の側にあるのか、 Cloudflare の設定にあるのかを切り分けられるからである。</p>
 <p>この章で手元に作る記事は、練習用である。 8 章で公開したサイトには引き継がれないので、気軽に書いて、気軽に壊してよい。</p>
-<h3 id="sec5-1">5.1 起動する</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>起動する</h3>
 <ol>
 <li>次を打つ。
 <pre class="term"><code>pnpm dev</code></pre></li>
 <li>ターミナルに、手元のサイトを開くための URL が出る。通常は <code>http://localhost:4321/</code> である <sup id="fnref-4-5"><a href="#ref-4">[4]</a></sup> 。このターミナルは、閉じずに開いたままにする。</li>
 </ol>
-<h3 id="sec5-2">5.2 最初の設定を済ませる</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>最初の設定を済ませる</h3>
 <ol>
 <li>ブラウザで <code>http://localhost:4321/_emdash/admin/</code> を開く。新しいサイトでは、設定の案内（セットアップウィザード）に自動で移る <sup id="fnref-4-6"><a href="#ref-4">[4]</a></sup> 。</li>
 <li>「 Site Title 」にサイトの名前を入れる。「 Tagline 」（ひとこと説明）は空でもよい。「 Include sample content 」（見本の内容を含める）は選んだままにして、「 Continue 」を選ぶ <sup id="fnref-4-7"><a href="#ref-4">[4]</a></sup> 。</li>
 <li>「 Your Email 」にメールアドレスを入れる。名前は任意である。「 Continue 」を選ぶ <sup id="fnref-4-8"><a href="#ref-4">[4]</a></sup> 。</li>
 <li>ブラウザがパスキーの登録を求めるので、画面の案内に従って登録する。登録後、「 Open the dashboard 」を選ぶ <sup id="fnref-4-9"><a href="#ref-4">[4]</a></sup> 。</li>
 </ol>
-<h3 id="sec5-3">5.3 記事を編集して公開する</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>記事を編集して公開する</h3>
 <ol>
 <li>管理画面の「 Posts 」を開き、「 Welcome 」の記事を開く <sup id="fnref-4-10"><a href="#ref-4">[4]</a></sup> 。</li>
 <li>題を <code>Hello from EmDash</code> に変えて「 Save 」を選ぶ <sup id="fnref-4-11"><a href="#ref-4">[4]</a></sup> 。</li>
@@ -370,9 +438,9 @@ pnpm --version</code></pre>
 <p>この章の雛形は、手元で動かすときの保存先（データベースと画像）を自動で用意する。 Cloudflare 向けの雛形を手元で動かしたときの保存先の細部は、公式の記述では確認できなかった。ここで作った記事は、 Cloudflare に公開したサイトには引き継がれない（ 1.2 を参照）。公開後に、あらためて作る。</p>
 <div class="box"><strong>ここまでの確認</strong><br>手元のサイトのトップページに、題を変えた記事が表示されている。</div>
 
-<h2 id="sec6">6. 公開の前に、構成ファイルを読む</h2>
+<h2 id="sec6"><span class="gtag">6</span>公開の前に、構成ファイルを読む</h2>
 <p>手元で動いたので、 Cloudflare に載せる前に、雛形に入っている設定の意味を知っておく。ここは読むだけで、書き換えない。 <code>Ctrl + C</code> でいったん <code class="term">pnpm dev</code> を止めてから、エディターで <code>my-emdash-site</code> のフォルダを開く。</p>
-<h3 id="sec6-1">6.1 wrangler.jsonc ―― Cloudflare への指示書</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>wrangler.jsonc ―― Cloudflare への指示書</h3>
 <p>Wrangler は、 Cloudflare の設定と公開のためのコマンドである。 <code>wrangler.jsonc</code> は、何をどの名前で用意するかを書いた指示書である。公式ガイドが示す例は次のとおりである <sup id="fnref-5-5"><a href="#ref-5">[5]</a></sup> 。雛形の中身は、これと近い形のはずだが、日付や名前は雛形のほうが正しい。</p>
 <pre><code>{
   "name": "my-emdash-site",
@@ -397,12 +465,12 @@ pnpm --version</code></pre>
 </table>
 <p><code>DB</code> 、 <code>MEDIA</code> 、 <code>LOADER</code> の名前は、 EmDash が期待する名前と一致させる必要がある <sup id="fnref-5-8"><a href="#ref-5">[5]</a></sup> 。書き換えない。</p>
 <p>D1 のデータベースと R2 の保存領域は、 Cloudflare の側にまだ無くても、初回の公開で Wrangler が作る <sup id="fnref-5-9"><a href="#ref-5">[5]</a></sup> 。後の公開で同じ資源につなぎ直すため、ここに書かれた名前は変えない <sup id="fnref-5-10"><a href="#ref-5">[5]</a></sup> 。</p>
-<h3 id="sec6-2">6.2 astro.config.mjs と src/worker.ts</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>astro.config.mjs と src/worker.ts</h3>
 <p><code>astro.config.mjs</code> は、サイト全体の設定である。公式ガイドの例では、サーバーでの描画を指定し、 Cloudflare 用の部品と React （管理画面が React で作られているため必要）を有効にする。そのうえで EmDash に、データベースとして <code>d1({ binding: "DB" })</code> 、保存先として <code>r2({ binding: "MEDIA" })</code> を渡す。隔離プラグインを使わないなら、 <code>sandboxRunner: sandbox()</code> の一行は不要である <sup id="fnref-5-11"><a href="#ref-5">[5]</a></sup> 。</p>
 <p><code>src/worker.ts</code> は、定期処理の入口 <code>createScheduledHandler()</code> を接続し、プラグインの橋渡し <code>PluginBridge</code> を書き出す小さなファイルである。隔離プラグインを使わないうちも、 <code>PluginBridge</code> の書き出しは残す <sup id="fnref-5-12"><a href="#ref-5">[5]</a></sup> 。</p>
 <div class="box"><strong>ここまでの確認</strong><br>三つのファイルを開いて、上の表の項目がどこに書かれているかを指させる。</div>
 
-<h2 id="sec7">7. 暗号鍵を控える</h2>
+<h2 id="sec7"><span class="gtag">7</span>暗号鍵を控える</h2>
 <p>手元の雛形を作ったとき、作成ツールは <code>EMDASH_ENCRYPTION_KEY</code> という暗号鍵を作り、 <code>.env</code> というファイルに書いた <sup id="fnref-4-14"><a href="#ref-4">[4]</a></sup> 。この鍵は、プラグインの秘密の設定を暗号化するためのもので、失うと、暗号化した設定を読み出せなくなる <sup id="fnref-4-15"><a href="#ref-4">[4]</a></sup><sup id="fnref-5-13"><a href="#ref-5">[5]</a></sup> 。公式のはじめ方は、公開の前に控えを取ることを求めている <sup id="fnref-4-16"><a href="#ref-4">[4]</a></sup> 。</p>
 <ol>
 <li><code>.env</code> を開き、 <code>EMDASH_ENCRYPTION_KEY=</code> の右側の文字列を、パスワード管理アプリなどの安全な場所に保存する。</li>
@@ -410,11 +478,11 @@ pnpm --version</code></pre>
 </ol>
 <div class="box"><strong>ここまでの確認</strong><br>鍵の控えが、このフォルダの外にある。</div>
 
-<h2 id="sec8">8. Cloudflare に公開する</h2>
-<h3 id="sec8-1">8.1 ログインする</h3>
+<h2 id="sec8"><span class="gtag">8</span>Cloudflare に公開する</h2>
+<h3 id="sec8-1"><span class="ntag">8.1</span>ログインする</h3>
 <pre class="term"><code>pnpm wrangler login</code></pre>
 <p>ブラウザが開き、 Cloudflare への接続を許可するかを尋ねられる。 2 章で作ったアカウントでログインし、許可する。ターミナルに戻ると、ログインの成功が表示される <sup id="fnref-5-14"><a href="#ref-5">[5]</a></sup> 。</p>
-<h3 id="sec8-2">8.2 公開する</h3>
+<h3 id="sec8-2"><span class="ntag">8.2</span>公開する</h3>
 <p>雛形の README は、公開のコマンドを <code class="term">pnpm deploy</code> と案内している <sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup> 。</p>
 <pre class="term"><code>pnpm deploy</code></pre>
 <p>このコマンドが「見つからない」と表示されたときは、公式ガイドの二段の手順で同じことをする <sup id="fnref-5-15"><a href="#ref-5">[5]</a></sup> 。</p>
@@ -426,7 +494,7 @@ pnpm wrangler deploy</code></pre>
 <li>アカウントのサブドメイン（ URL のうち「自分の名前」の部分）を、まだ決めていない場合は、決めるよう促されることがある。この動作は、検索で確認したもので、公式の文面は確認していない。ここで決めた名前は、このアカウントのすべての Worker の URL に入る。あとから変えると、それらの URL がすべて変わる <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 。落ち着いて決める。</li>
 <li>成功すると、ターミナルに、公開先の URL が <code>https://（Worker の名前）.（サブドメイン）.workers.dev</code> の形で表示される <sup id="fnref-5-17"><a href="#ref-5">[5]</a></sup><sup id="fnref-7-3"><a href="#ref-7">[7]</a></sup> 。</li>
 </ul>
-<h3 id="sec8-3">8.3 すぐに管理画面の最初の設定をする</h3>
+<h3 id="sec8-3"><span class="ntag">8.3</span>すぐに管理画面の最初の設定をする</h3>
 <p>これは急ぐ作業である。公開したサイトでは、最初の設定を終えた人が管理者になる。しかも、この設定では、そのときアクセスしている URL が記録される <sup id="fnref-5-18"><a href="#ref-5">[5]</a></sup> 。公開が成功したら、サイトの URL を他人に知らせる前に、自分で設定を終える。</p>
 <ol>
 <li>表示された URL の末尾に <code>/_emdash/admin/</code> を足して、ブラウザで開く。たとえば <code>https://my-emdash-site.自分の名前.workers.dev/_emdash/admin/</code> である。入口がローカルと同じであるかは、公式の記述では確認していない。開けなければ、トップページから管理画面への案内を探す。</li>
@@ -435,15 +503,15 @@ pnpm wrangler deploy</code></pre>
 <p>最初の要求の際、 EmDash はデータベースの基本の準備を自動で行う <sup id="fnref-5-19"><a href="#ref-5">[5]</a></sup> 。最初の表示だけは、待たされることがある。</p>
 <div class="box"><strong>ここまでの確認</strong><br>公開先の URL でトップページが表示され、その管理画面にログインできている。</div>
 
-<h2 id="sec9">9. 公開したサイトに、最初の記事を書く</h2>
+<h2 id="sec9"><span class="gtag">9</span>公開したサイトに、最初の記事を書く</h2>
 <ol>
 <li>公開したサイトの管理画面で「 Posts 」を開く。 8.3 で見本の内容を含めた場合は、「 Welcome 」の記事がある。</li>
 <li>5.3 と同じ手順で、題を変え、「 Save 」と「 Publish changes 」を選ぶ。または、新しい記事を作って公開する。</li>
 <li>8.2 で表示された URL を、別のブラウザ、またはスマートフォンで開く。自分の記事が見えれば、インターネットへの公開は完了である。</li>
 </ol>
-<h3 id="sec9-1">9.1 画像で R2 を確かめる</h3>
+<h3 id="sec9-1"><span class="ntag">9.1</span>画像で R2 を確かめる</h3>
 <p>管理画面から画像を一枚アップロードし、記事に入れて公開する。公開したサイトの記事で画像が表示されれば、 R2 が働いている。</p>
-<h3 id="sec9-2">9.2 サイトを直して、公開し直す</h3>
+<h3 id="sec9-2"><span class="ntag">9.2</span>サイトを直して、公開し直す</h3>
 <p>公開したあとの変更は、「何を変えたいか」で、作業する場所が分かれる。</p>
 <table class="cardrow">
 <thead><tr><th>変えたいもの</th><th>作業する場所</th><th>手順</th></tr></thead>
@@ -463,7 +531,7 @@ pnpm wrangler deploy</code></pre>
 <p>手元の管理画面（ <code>localhost</code> ）で記事を直しても、公開したサイトの記事は変わらない。記事を直したいときは、必ず、公開したサイトの管理画面で直す。</p>
 <div class="box"><strong>ここまでの確認</strong><br>別の端末のブラウザから、自分で書いた記事と画像が見える。</div>
 
-<h2 id="sec10">10. 公開後の点検</h2>
+<h2 id="sec10"><span class="gtag">10</span>公開後の点検</h2>
 <p>最後に、次の項目を一つずつ確かめる。公式ガイドは、公開の点検として、公開ページの取得、管理画面へのログイン、メディアのアップロードと取得、定期処理の動作の確認を挙げている <sup id="fnref-5-20"><a href="#ref-5">[5]</a></sup> 。</p>
 <div class="checklist">
 <span class="cl-title">公開後の点検 チェックリスト</span>
@@ -482,7 +550,7 @@ pnpm wrangler tail</code></pre>
 </div>
 <p>これで、「アカウントを作る」から「記事を公開する」までの工程は終わりである。</p>
 
-<h2 id="sec11">11. うまくいかないとき</h2>
+<h2 id="sec11"><span class="gtag">11</span>うまくいかないとき</h2>
 <table class="cardrow">
 <thead><tr><th>症状</th><th>確かめること</th></tr></thead>
 <tbody>
@@ -496,23 +564,22 @@ pnpm wrangler tail</code></pre>
 </tbody>
 </table>
 
-<h2 id="sec12">12. この先の選択肢</h2>
+<h2 id="sec12"><span class="gtag">12</span>この先の選択肢</h2>
 <p>ここから先は、手順書の範囲を超える発展である。必要になったときに読む。</p>
-<h3 id="sec12-1">12.1 秘密の値の保存</h3>
+<h3 id="sec12-1"><span class="ntag">12.1</span>秘密の値の保存</h3>
 <p>プラグインに秘密の設定を持たせるときは、 <code class="term">pnpm wrangler secret put EMDASH_ENCRYPTION_KEY</code> のように、秘密の値を Cloudflare に保存する。値は <code>wrangler.jsonc</code> には書かない <sup id="fnref-5-29"><a href="#ref-5">[5]</a></sup> 。保存すべき値が、 7 章で控えた鍵と同じものかは、公式ガイドの記述から確認できなかった。プラグインを使う前に、原典で確かめる。</p>
-<h3 id="sec12-2">12.2 Git につなぎ、 push で自動公開する</h3>
+<h3 id="sec12-2"><span class="ntag">12.2</span>Git につなぎ、 push で自動公開する</h3>
 <p>手順は、ダッシュボードの Workers &amp; Pages で該当の Worker を開き、 Settings &gt; Builds から GitHub のリポジトリを接続する、というものである <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。 Worker を一度公開してから接続する順序になる。ダッシュボード上の Worker 名と、設定ファイルの <code>name</code> が一致しないと、ビルドは失敗する <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup> 。デプロイのコマンドの既定は <code>npx wrangler deploy</code> 、監視するブランチの既定は <code>main</code> である <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。 EmDash は公開の前に <code class="term">pnpm build</code> が要るので、ビルドのコマンドの欄に入れる必要があるはずだが、確認していない。無料プランのビルドには、月間の時間などの上限がある。</p>
-<h3 id="sec12-3">12.3 独自のドメインを足す</h3>
+<h3 id="sec12-3"><span class="ntag">12.3</span>独自のドメインを足す</h3>
 <p>公式ガイドは、 <code>workers.dev</code> の URL でサイトが応答することを確かめてから、 <code>wrangler.jsonc</code> に経路を足して、公開し直すよう述べる <sup id="fnref-5-30"><a href="#ref-5">[5]</a></sup> 。 Workers のカスタムドメインには、有効な Cloudflare のゾーン（ Cloudflare に管理を預けたドメイン）が要る <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 。ドメインの取得の手順は、この記事では扱わない。</p>
 <p><code>workers.dev</code> の URL でのアクセスを止める設定は、独自ドメインを足すまで使わない。止めると、サイトにアクセスする手段がなくなる <sup id="fnref-7-4"><a href="#ref-7">[7]</a></sup> 。</p>
-<h3 id="sec12-4">12.4 AI エージェントからの操作</h3>
+<h3 id="sec12-4"><span class="ntag">12.4</span>AI エージェントからの操作</h3>
 <p>EmDash は、 CLI と、 AI エージェントが接続して操作する窓口（ MCP サーバー）を、標準で備える <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。接続先は <code>/_emdash/api/mcp</code> である。認証には、 OAuth 2.1 、個人アクセストークン、デバイス認可の三つの方式があり、操作できる範囲はスコープ（許可の単位）で絞れる <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 。サイト全体の移転に使うツールは、管理者だけが使える <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> 。</p>
 
-<h2 id="sec13">13. この記事の限界</h2>
+<h2 id="sec13"><span class="gtag">13</span>この記事の限界</h2>
 <p>手順は公式ドキュメントのページの要約に基づくもので、原文との逐語の照合はしていない。手順を実機で通して検証してはいない。そのため、画面の文言、選択肢の名前、 Cloudflare 向けの雛形を選ぶ質問の文言には、実際と違う点があるかもしれない。確認できなかった点は、本文に明記した。また、 Cloudflare の料金プラン、無料枠、支払い方法の要否は、変更されうる。版 1.0 の公開時期は報道による情報である <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。取得日は 2026 年 10 月 24 日である。ただし Cloudflare 一般の仕様の一部は、 2026 年 10 月 7 日に取得した内容に基づく。</p>
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> EmDash, GitHub リポジトリ（取得日 2026-10-24 。一次情報）。 <a href="https://github.com/emdash-cms/emdash">GitHub リポジトリ</a></li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <em>cmswire</em>, 「 Cloudflare releases EmDash 1.0 CMS with decentralized plugin registry 」（取得日 2026-10-24 。二次情報）。 <a href="https://www.cmswire.com/digital-experience/cloudflare-releases-emdash-1-0-cms-with-decentralized-plugin-registry/">cmswire 記事</a></li>
@@ -532,5 +599,60 @@ pnpm wrangler tail</code></pre>
 <p class="endnote">※ 本記事は、公式ドキュメントの要約に基づく手順書であり、実機での通し検証はしていない。画面の文言や料金の条件は変わりうるため、食い違いがあれば公式の最新の記述を優先してほしい。</p>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>

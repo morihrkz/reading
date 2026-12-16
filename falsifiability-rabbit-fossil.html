@@ -3,97 +3,232 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>反証可能性と「ウサギの化石」――古い地層からの発見は何を意味するか</title>
 <meta name="color-scheme" content="only light">
-<meta name="theme-color" content="#3d5a52">
+<meta name="theme-color" content="#00205b">
+<title>反証可能性と「ウサギの化石」――古い地層からの発見は何を意味するか</title>
 <style>
-  /* 配色(薄い緑の基調。落ち着いた見た目のまま、読みやすくする)。色はここだけで決め、以降は var() で参照する
-     緑 : 見出し・構造　黄 : マーカーと注意　赤 : 必須・重要 */
-  :root{color-scheme:only light;--bg:#f7f8f6;--text:#242522;--muted:#65695f;--accent:#3d5a52;--line:#868a83;--box:#eceee7;--mark:#ffe27a;--note-bg:#fff6d6;--note:#d9a400;--must-bg:#fde8e6;--must:#c0392b}
-  /* 旧 contrast の色の名前の別名。変換した文書の追加 CSS を、書き換えずに使うためのもの。新しい指定には使わない */
-  :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
-  *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
-  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body { font-size: 1.2rem; line-height: 1.85; color: var(--text); background: var(--bg); margin: 0; }
-  main { padding: 2.5rem clamp(1rem, 4vw, 4rem) 4rem; max-width: none; margin: 0; }
-  a { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .2em; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  /* 冒頭部(キッカー・タイトル・副題・リード文・メタ情報帯) */
-  .kicker { font-size: 1.05rem; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin: 0 0 .4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.5; color: var(--text); }
-  .subtitle { color: var(--muted); margin: 0 0 1rem; }
-  .lede { border-left: 4px solid var(--accent); padding-left: 1rem; margin: 1rem 0; }
-  .meta { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; margin: 0 0 2.5rem; color: var(--muted); font-size: 1.05rem; line-height: 1.9; }
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
   /* 見出し */
   h1, h2, h3 { overflow-wrap: anywhere; }
-  h2 { font-size: 1.4rem; line-height: 1.6; color: #fff; background: var(--accent); padding: .35rem .8rem; margin-top: 2.6rem; border-radius: 3px; }
-  h3 { font-size: 1.3rem; line-height: 1.6; margin-top: 1.8rem; }
-  /* 段落・箇条書き(font-size は書かず、body から継承) */
-  ul, ol { margin: 0 0 1.2rem; padding-left: 1.4em; }
-  li { margin-bottom: .4em; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
-  /* 表。横スクロールを作らないため、見出しも折り返す */
-  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 1.2rem; }
-  caption { font-weight: bold; text-align: left; padding: .5rem 0; }
-  th, td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  th { background: var(--box); }
-  /* コード。長い行は折り返す */
-  code { background: var(--box); padding: .1rem .35rem; border-radius: 3px; font-size: max(.92em, 1rem); overflow-wrap: anywhere; }
-  pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--box); padding: .7rem 1rem; border-radius: 3px; margin: 0 0 20px; }
-  pre code { background: none; padding: 0; }
-  /* ターミナルに打つ文字列は黒地に白文字 */
-  pre.term { background: #000; color: #fff; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
   pre.term code { color: #fff; }
-  code.term { background: #000; color: #fff; }
-  /* 情報ボックス・注記・印 */
-  .box { background: var(--box); border: 1px solid var(--line); padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
   .box strong { color: var(--accent); }
-  .note { background: var(--note-bg); border-left: 5px solid var(--note); padding: .7rem 1rem; margin: 1rem 0; }
-  .tag, .yr { display: inline-block; font-size: 1rem; line-height: 1.6; background: var(--accent); color: #fff; padding: 0 .5rem; border-radius: 3px; margin-right: .3rem; }
-  /* 囲み。見出し語は CSS が出す(本文に書かない)。色だけに頼らず、記号と枠の形でも区別する
-     要点 = 緑の左線と枠　留意事項 = 黄の地　必須 = 赤の地　演習 = 緑の破線 */
-  .point, .caution, .must, .try { margin: 1.2rem 0; padding: .7rem 1rem; }
-  .point::before, .caution::before, .must::before, .try::before { display: block; font-weight: bold; letter-spacing: .08em; }
-  .point > p, .caution > p, .must > p, .try > p { margin: .3rem 0 0; }
-  .point { background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent); }
-  .point::before { content: "要点"; color: var(--accent); }
-  .caution { background: var(--note-bg); border-left: 5px solid var(--note); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
   .caution::before { content: "▲ 留意事項"; }
-  .must { background: var(--must-bg); border-left: 5px solid var(--must); }
   .must::before { content: "★ 必須"; color: var(--must); }
-  .try { border: 2px dashed var(--accent); }
-  .try::before { content: "▶ 演習"; color: var(--accent); }
-  /* 手順(ol.steps)。番号は緑の縁の丸。最後の項目に li.goal を付けると、緑で塗った ★ になる */
-  ol.steps { list-style: none; counter-reset: n; margin: 1.2rem 0; padding: 0; border-top: 1px solid var(--line); }
-  ol.steps > li { counter-increment: n; position: relative; min-height: 3.8rem; margin: 0; padding: .8rem 0 .8rem 3rem; border-bottom: 1px solid var(--line); }
-  ol.steps > li::before { content: counter(n); position: absolute; left: 0; top: .9rem; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--bg); color: var(--accent); border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; font-weight: bold; line-height: 1; }
-  ol.steps > li > strong:first-child { display: block; }
-  ol.steps > li > p, ol.steps > li > pre, ol.steps > li > figure { margin: .5rem 0; }
-  ol.steps > li.goal::before { content: "★"; background: var(--accent); color: #fff; }
-  /* 要旨・準備物・前提の一覧(dl.spec)。 div.hot の行は赤(最も重要な行) */
-  dl.spec { margin: 1.2rem 0; border: 1px solid var(--line); font-size: 1.1rem; }
-  dl.spec > div { display: grid; grid-template-columns: 7em 1fr; border-bottom: 1px solid var(--line); }
-  dl.spec > div:last-child { border-bottom: 0; }
-  dl.spec dt { padding: .5rem .7rem; background: var(--box); font-weight: bold; }
-  dl.spec dd { margin: 0; padding: .5rem .7rem; overflow-wrap: anywhere; }
-  dl.spec > div.hot dt, dl.spec > div.hot dd { background: var(--must-bg); }
-  dl.spec > div.hot dt { border-left: 5px solid var(--must); color: var(--must); }
-  /* ことば集(dl.words) */
-  dl.words { margin: 1rem 0; }
-  dl.words dt { font-weight: bold; color: var(--accent); margin-top: 1rem; }
-  dl.words dd { margin: .2rem 0 0; padding-left: .8rem; border-left: 3px solid var(--line); }
-  /* 年表(ul.tl)。緑の縦の線と丸印。年は .yr か .tag */
-  ul.tl { list-style: none; margin: 1.2rem 0; padding: 0 0 0 22px; border-left: 6px solid var(--accent); }
-  ul.tl > li { position: relative; margin: 0 0 18px; padding-left: 6px; }
-  ul.tl > li::before { content: ""; position: absolute; left: -34px; top: .45em; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
-  /* クイズ(div.quiz)。開くと答えが出る */
-  .quiz details { border: 1px solid var(--line); border-radius: 3px; margin: .8rem 0; }
-  .quiz summary { cursor: pointer; padding: .6rem 1rem; font-weight: bold; background: var(--box); }
-  .quiz summary:focus-visible { outline: 3px solid var(--text); outline-offset: -3px; }
-  .quiz details[open] summary { border-bottom: 1px solid var(--line); }
-  .quiz details p { margin: 0; padding: .6rem 1rem; }
-  .quiz .ans { font-weight: bold; color: var(--accent); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
   /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
      f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
   figure { margin: 1.2rem 0; }
@@ -117,60 +252,8 @@
   svg .s-red { stroke: var(--must); stroke-width: 2; }
   svg .s-rule { stroke: var(--line); stroke-width: 2; }
   svg .s-thick { stroke-width: 3; }
-  /* チェックリスト(div.checklist)。題名(.cl-title)は、内容を区別する必要があるときだけ置く。定型の注意書きは置かない */
-  .checklist { background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .6rem 1.25rem; margin: 1.2rem 0; }
-  .checklist .cl-title { display: block; font-weight: bold; color: var(--accent); margin: .4rem 0 .2rem; }
-  .checklist ul { list-style: none; padding: 0; margin: 0; }
-  .checklist li { margin: 0; padding: .5rem 0 .5rem 2.1rem; position: relative; border-bottom: 1px dashed var(--line); }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist input[type="checkbox"] { position: absolute; left: 0; top: .85rem; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-  .checklist label { cursor: pointer; }
-  /* 目次(nav.toc) */
-  .toc{background:var(--box);border:1px solid var(--line);padding:1rem 1.4rem;margin:1.5rem 0}
-  .toc>ol{columns:2;column-gap:2rem;margin:0}
-  .toc-title{font-size:1.05rem;letter-spacing:.1em;color:var(--accent);font-weight:700;margin:0 0 .6rem}
-  .toc li{font-size:1.05rem;margin-bottom:.3rem;break-inside:avoid}
-  .toc li li{color:var(--muted)}
-  .toc a{color:var(--text);text-decoration:none}
-  .toc a:hover{color:var(--accent);text-decoration:underline}
-  @media (max-width:640px){
-    .toc>ol{columns:1}
-    dl.spec > div { grid-template-columns: 5.2em 1fr; }
-  }
-  /* 脚注の参照番号 */
-  sup{font-size:.72em;line-height:0}
-  sup a{text-decoration:none}
-  sup a:hover{text-decoration:underline}
-  /* 参考文献欄(div.refs) */
-  .refs{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem}
-  .refs h2{margin-top:0}
-  .refs p{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs li{font-size:1.05rem;line-height:1.65;overflow-wrap:anywhere;word-break:break-word}
-  .refs em{font-style:italic}
-  .refs li>a:first-child{font-weight:700;text-decoration:none}
-  .refs sup a{font-style:italic;font-weight:700}
-  .refs li:target,sup:target{background:var(--mark)}
-  /* 末尾の注記 */
-  .endnote { font-size: 1.05rem; color: var(--muted); }
-  /* 表のカード化(幅 640px 以下)。 table に cards / cardspan / cardrow のいずれかを付けた表だけが対象 */
   @media (max-width: 640px) {
-    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
     table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cards tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cards td:last-child { border-bottom: 0; }
-    table.cards td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cards td:first-child { background: var(--box); font-weight: bold; font-size: 1.3rem; }
-    table.cards td:first-child::before { display: none; }
-    table.cardspan, table.cardspan tbody, table.cardspan tr, table.cardspan td { display: block; width: 100%; }
-    table.cardspan thead, table.cardspan tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardspan tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardspan td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardspan td:last-child { border-bottom: 0; }
-    table.cardspan td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardspan tr[data-group]::before { content: attr(data-group); display: block; background: var(--box); font-weight: bold; font-size: 1.3rem; padding: .45rem .7rem; border-bottom: 1px solid var(--line); }
-    table.cardspan td[rowspan] { display: none; }
     table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
     table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
     table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
@@ -179,8 +262,7 @@
     table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
     table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
   }
-  /* この文書に固有の部品(contrast の色に置き換えたもの) */
-  svg .t.sm { font-size: 20px; }
+  /* この文書に固有の部品(contrast の色に置き換えたもの) */ svg .t.sm { font-size: 20px; }
 </style>
 </head>
 <body>
@@ -258,10 +340,10 @@
 </ol>
 </nav>
 
-<h2 id="sec1">1. 話のはじまり：理論はどうなれば誤りか</h2>
+<h2 id="sec1"><span class="gtag">1</span>話のはじまり：理論はどうなれば誤りか</h2>
 <p>科学の理論には、「もしこのような証拠が見つかれば、この理論は誤りだ」と言える条件がある。これを<span class="term">反証可能性</span>という。哲学者カール・ポパーは、科学とそれ以外を分ける目安として、この考え方を強調した。</p>
 
-<h3 id="sec1-1">1.1 反証可能性とは何か</h3>
+<h3 id="sec1-1"><span class="ntag">1.1</span>反証可能性とは何か</h3>
 <p>たとえば「明日は雨が降るか、降らないかのどちらかだ」という主張は、何が起きても正しい。したがって、確かめる方法がない。一方、「このボールを離すと下に落ちる」は、上に浮かべば誤りだとわかる。後者のように、<strong>外れる可能性をもつ主張</strong>が、検証を重ねて信頼を積み上げられる。</p>
 
 <figure>
@@ -286,7 +368,7 @@
 <figcaption>「外れる可能性がある」ことは、理論の弱点ではなく、検証できるという条件である。</figcaption>
 </figure>
 
-<h3 id="sec1-2">1.2 ホールデンの逸話</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span>ホールデンの逸話</h3>
 <p>進化生物学者の J ・ B ・ S ・ホールデンが、進化論を誤りとするなら何が見つかればよいかと問われ、「先カンブリア時代の化石ウサギ」と答えたという逸話が広く引かれる。ただし、この言葉を記した一次資料は確認できていない。言い回しも伝わるうちに変わっている。ここでは、進化論が「どうなれば誤りか」を明確に指定できる理論であることの例として扱う。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup></p>
 
 <figure>
@@ -317,9 +399,9 @@
 <p><strong>要点</strong><br>この例で問題になっているのは、ウサギそのものよりも「生物が現れた順番」である。ウサギは、哺乳類であることが誰にでもわかる代表として選ばれた例にすぎない。</p>
 </div>
 
-<h2 id="sec2">2. 地層と化石：過去を読むしくみ</h2>
+<h2 id="sec2"><span class="gtag">2</span>地層と化石：過去を読むしくみ</h2>
 
-<h3 id="sec2-1">2.1 地層は下ほど古い</h3>
+<h3 id="sec2-1"><span class="ntag">2.1</span>地層は下ほど古い</h3>
 <p>地層は、川や海で運ばれた泥や砂が下から順に積もってできる。ふつうは<strong>下の層ほど古く、上の層ほど新しい</strong>。これを地層累重の法則という。化石はその層に閉じ込められているため、どの化石がどの深さから出るかを調べると、生物の登場順がわかる。</p>
 
 <figure>
@@ -361,7 +443,7 @@
 <figcaption>地層は積もった順に並ぶ。生物の遺骸が堆積物に覆われると、化石として保存されることがある。</figcaption>
 </figure>
 
-<h3 id="sec2-2">2.2 化石になるのはごく一部</h3>
+<h3 id="sec2-2"><span class="ntag">2.2</span>化石になるのはごく一部</h3>
 <p>生き物が死んでも、ほとんどは他の動物に食べられるか、腐って消える。化石になるのは、死後すぐに土砂に埋もれるなどの限られた場合だけである。そのため、化石の記録には大きな欠けがある。それでも、世界各地で多数の化石が調べられてきた結果、はっきりした登場順のパターンが見えている。</p>
 
 <figure>
@@ -379,14 +461,14 @@
 <figcaption>化石はごく一部の偶然の産物である。見つからないことだけで「いなかった」とは言えない。一方で、多数の地点を通して一貫したパターンが見られれば、それは重要な情報になる。</figcaption>
 </figure>
 
-<h2 id="sec3">3. 年代はどうやって知るのか</h2>
+<h2 id="sec3"><span class="gtag">3</span>年代はどうやって知るのか</h2>
 <p>「新生代の地層」「約 6600 万年前」といった年代は、どのように決められるのか。大きく二つの方法がある。</p>
 
-<h3 id="sec3-1">3.1 相対年代と絶対年代</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span>相対年代と絶対年代</h3>
 <p><strong>相対年代</strong>は、どちらが古いかを決める方法である。地層の上下関係や、特定の時代にだけ出現する示準化石（例：三葉虫、アンモナイト）を使う。</p>
 <p><strong>絶対年代</strong>は、何年前かを数値で決める方法である。岩石に含まれる放射性元素を使う。その代表が次節の方法である。国際的な時代区分（国際年代層序表）の数値は、<a href="https://stratigraphy.org/ICSchart/ChronostratChart2022-10.pdf">国際層序委員会の年代層序表</a>で確認できる。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></p>
 
-<h3 id="sec3-2">3.2 放射性元素という自然の時計</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span>放射性元素という自然の時計</h3>
 <p>岩石に含まれる放射性元素は、一定のペースで別の元素に変わる。元の量が半分になるまでの時間を半減期といい、元素ごとに決まっている。残っている量と変化後の量の比から、岩石ができてからの時間がわかる。</p>
 
 <figure>
@@ -422,7 +504,7 @@
 <figcaption>放射性元素は、決まったペースで減る「自然の時計」である。炭素 14 の半減期は約 5730 年、ウラン 238 の半減期は約 44 億 7000 万年とされる。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></figcaption>
 </figure>
 
-<h3 id="sec3-3">3.3 火山灰で化石の年代をはさむ</h3>
+<h3 id="sec3-3"><span class="ntag">3.3</span>火山灰で化石の年代をはさむ</h3>
 <p>古い化石そのものを直接測ることは難しい場合が多い。そのため実際には、化石をはさむ<strong>火山灰の層</strong>などを測り、年代の範囲を絞り込む。</p>
 
 <figure>
@@ -447,9 +529,9 @@
 <figcaption>火山灰は、噴火した時点の時計をもつ。化石をはさむ上下の火山灰の年代がわかれば、化石の年代の範囲が決まる。</figcaption>
 </figure>
 
-<h2 id="sec4">4. 時間の長さで見ると、ウサギはごく最近</h2>
+<h2 id="sec4"><span class="gtag">4</span>時間の長さで見ると、ウサギはごく最近</h2>
 
-<h3 id="sec4-1">4.1 地球史を一本の帯にする</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span>地球史を一本の帯にする</h3>
 <p>地球は約 46 億年前に生まれた。下の図は、その全歴史を一本の帯にしたものである。帯の長さは時間に比例している。先カンブリア時代が全体のおよそ 88% を占め、新生代は約 1.4% に過ぎない。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></p>
 
 <figure>
@@ -478,7 +560,7 @@
 <figcaption>地球史を 46 億年とすると、先カンブリア時代が約 88% 、古生代が約 6% 、中生代が約 4% 、新生代が約 1.4% である。ウサギ目の仲間が現れるのは、この最後の幅の中である。</figcaption>
 </figure>
 
-<h3 id="sec4-2">4.2 地球の一日に縮めて見る</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span>地球の一日に縮めて見る</h3>
 <p>数字が大きすぎて実感がわきにくいので、地球の歴史を<strong>一日（ 24 時間）</strong>に縮め、最後の三時間（ 21 時〜 24 時）を拡大してみよう。一時間は約 1 億 9000 万年に当たる。 0 時の地球誕生から 21 時ごろまでは、ほぼ微生物の時代である。</p>
 
 <figure>
@@ -527,9 +609,9 @@
 <figcaption>一日に縮めると、ウサギの仲間が現れるのは夜 11 時 40 分すぎ。ホモ・サピエンスは日付が変わる約 6 秒前である。図は模式図であり、各年代の位置は概数である。</figcaption>
 </figure>
 
-<h2 id="sec5">5. ウサギの祖先はどこから来たか</h2>
+<h2 id="sec5"><span class="gtag">5</span>ウサギの祖先はどこから来たか</h2>
 
-<h3 id="sec5-1">5.1 脊椎動物の大まかな系統</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span>脊椎動物の大まかな系統</h3>
 <p>ウサギは<span class="term">哺乳類</span>である。哺乳類は約 2 億 2000 万年前（中生代の三畳紀後期）に現れ、恐竜の時代には小型の動物として暮らしていた。現在の哺乳類の多くのグループが広がったのは、約 6600 万年前に恐竜（鳥を除く）が絶滅した後、新生代に入ってからである。</p>
 
 <figure>
@@ -565,7 +647,7 @@
 <figcaption>ウサギにたどり着くには、魚類→両生類→（爬虫類と共通の祖先）→哺乳類、という順に、祖先のグループが先に現れていなければならない。</figcaption>
 </figure>
 
-<h3 id="sec5-2">5.2 恐竜絶滅のあとの放散</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span>恐竜絶滅のあとの放散</h3>
 <p>恐竜の時代の哺乳類は、ネズミほどの小型の動物が中心だった。約 6600 万年前の大量絶滅で大型の陸上動物が姿を消すと、空いた生活の場所（ニッチ）に向けて、哺乳類は多様な形へ分かれていった。これを<span class="term">適応放散</span>という。ウサギ、ネズミ、ウマ、クジラ、コウモリなどの仲間は、この時期に多様化したと考えられている。</p>
 <p>ただし、その時期については見解が分かれている。化石の記録を重視する研究では、現在の哺乳類の目（もく）の多くは大量絶滅の後に現れたとされる。一方、分子系統（ DNA の比較）に基づく推定では、哺乳類の主要な分岐は白亜紀に始まっていたとされる。どちらが正しいかは決着していない。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup><sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></p>
 
@@ -603,7 +685,7 @@
 <figcaption>模式図である。恐竜がいなくなって空いた場所に、哺乳類が多様化していった。ウサギの仲間もこの流れの中で現れたとされる。</figcaption>
 </figure>
 
-<h3 id="sec5-3">5.3 ウサギ目とげっ歯目の関係</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span>ウサギ目とげっ歯目の関係</h3>
 <p>ウサギやナキウサギの仲間は<span class="term">ウサギ目</span>（兎形目）と呼ばれる。見た目はネズミに似ているが、別のグループである。ただし系統的には近く、ウサギ目とげっ歯目（ネズミ・リスなど）は共通の祖先をもつと考えられている。両者をまとめて<span class="term">グリレス類</span>と呼ぶ。</p>
 <p>違いは前歯に現れる。げっ歯目は上あごの前歯が一対だけである。ウサギ目は、大きな前歯の後ろに小さな前歯（栓歯）がもう一対あり、合計で二対である。この歯の違いは、化石でもウサギ目かどうかを見分ける手がかりになる。</p>
 
@@ -649,7 +731,7 @@
 <figcaption>模式図であり、実際の形や位置は簡略化している。</figcaption>
 </figure>
 
-<h3 id="sec5-4">5.4 ウサギ目の化石が出る時期</h3>
+<h3 id="sec5-4"><span class="ntag">5.4</span>ウサギ目の化石が出る時期</h3>
 <p>ウサギ目に近い動物の化石は、新生代の始まりである暁新世の後期（約 5600 万年前ごろ）の中国から出ている。<span class="term">ミモトナ</span>は、ウサギ目に近い原始的な仲間（幹群）とされる。ミモトナ類は、ウサギ目そのものの特徴を完全には備えていない。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></p>
 <p>確実なウサギ目の化石（真のウサギ目）は、その後の始新世前期の後半（約 5000 万年前ごろ）の中国内モンゴルの地層から報告されている。現在の「ウサギ」（ウサギ科）に近い形のものは、さらに新しい時代に現れ、種類が増えていく。それより前の中生代や古生代の地層からは、確実なウサギ目の化石は見つかっていない。 <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></p>
 <p>一方、分子系統に基づく推定では、ウサギ目の起源は白亜紀にさかのぼるとされる。化石の記録との差は、まだ解決していない。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></p>
@@ -681,9 +763,9 @@
 <figcaption>ウサギ目の仲間の化石は、新生代の地層から見つかる。確実なウサギ目の化石は、暁新世の幹群の後に現れる。</figcaption>
 </figure>
 
-<h2 id="sec6">6. 「ウサギが出たら困る」のはなぜか</h2>
+<h2 id="sec6"><span class="gtag">6</span>「ウサギが出たら困る」のはなぜか</h2>
 
-<h3 id="sec6-1">6.1 段階をとばした出現が反証になる理由</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span>段階をとばした出現が反証になる理由</h3>
 <p>進化論が予測するのは、「複雑で特殊な体をもつ動物は、より単純な祖先から段階的に生まれた」ということである。ウサギのような哺乳類が現れるには、その前に魚類、両生類、初期の哺乳類が存在している必要がある。</p>
 <p>そこで、もし先カンブリア時代（微生物や単純な生物が中心だった時代）の地層から、<strong>後から混入したのではない形で</strong>本物のウサギの化石が出てきたとする。その場合、「生物は段階的に進化してきた」という見取り図の大きな部分が崩れる。ここで理論と照らし合わせるのは、地層の年代、化石の形、そして化石の所属の三つである。</p>
 
@@ -718,7 +800,7 @@
 <figcaption>進化は段階の積み重ねである。順序を飛び越える発見は、理論に対する強い反証になりうる。</figcaption>
 </figure>
 
-<h3 id="sec6-2">6.2 分類は入れ子になる</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span>分類は入れ子になる</h3>
 <p>進化論が予測することは、もう一つある。生物の分類が<strong>入れ子（箱の中の箱）</strong>の形になることである。祖先から枝分かれして子孫が増えるなら、「すべての哺乳類」という箱の中に「ウサギ目」という箱が入る構造が生じるはずである。</p>
 
 <figure>
@@ -742,7 +824,7 @@
 <figcaption>この入れ子構造は、系統をもとに分類した結果と一致している。「ウサギ目が魚類の一部になる」といった食い違いは起きない。化石の登場順も、この入れ子構造と矛盾しない。</figcaption>
 </figure>
 
-<h3 id="sec6-3">6.3 各グループの出現順</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span>各グループの出現順</h3>
 <p>大きな脊椎動物のグループが化石として現れる時期を帯で示す。各バーの左端が、そのグループの化石が最初に出てくる時期である。目盛は一億年あたり約 98 ピクセルの直線になっている。</p>
 
 <figure>
@@ -776,10 +858,10 @@
 <figcaption>基本的に「魚類→両生類→爬虫類→哺乳類→ウサギ目」の順に始まる。ウサギ目は、暁新世後期（幹群）の出現が最後である。</figcaption>
 </figure>
 
-<h2 id="sec7">7. 実際の発見：移行化石の例</h2>
+<h2 id="sec7"><span class="gtag">7</span>実際の発見：移行化石の例</h2>
 <p>19 世紀から現在まで、世界中で多くの化石が発掘されてきた。主要な系統群について見ると、化石の出現順が体制の複雑さと大きく食い違う例は、これまでのところ報告されていない。新しい発見が、系統の予測と整合することも少なくない。以下は、そのような例である。</p>
 
-<h3 id="sec7-1">7.1 魚から陸へ：ティクターリク</h3>
+<h3 id="sec7-1"><span class="ntag">7.1</span>魚から陸へ：ティクターリク</h3>
 <p>魚類と四足動物の中間の特徴をもつ動物がいるとすれば、どの時代の地層を探すべきか。研究チームは、堆積環境から約 3 億 7500 万年前の地層を候補として調査を続けた。その結果、カナダ北極圏のエルズミア島で<span class="term">ティクターリク</span>が見つかった（ 2004 年に発見、 2006 年に記載）。ひれの中に腕に似た骨の並びをもち、首が動く、魚と四足動物の中間の動物である。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup></p>
 
 <figure>
@@ -813,7 +895,7 @@
 <figcaption>中間的な体をもつ化石が、系統の予測と整合する時代の層から見つかった例である。ここに並べた動物は、直系の祖先ではなく、近縁の仲間を時代順に並べたものである。</figcaption>
 </figure>
 
-<h3 id="sec7-2">7.2 陸から海へ：クジラの祖先</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span>陸から海へ：クジラの祖先</h3>
 <p>クジラは、陸上で暮らしていた四足の哺乳類から進化した。パキスタンやインドなどで、約 5000 万年前から順に、陸と水辺を行き来する中間的な化石が見つかっている。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></p>
 
 <figure>
@@ -848,10 +930,10 @@
 <figcaption>後ろ足が小さくなる順序が、地層の古さの順と並んでいる。ここに並べた動物は直系の祖先ではなく、近縁の仲間である。属ごとの年代には幅がある。</figcaption>
 </figure>
 
-<h3 id="sec7-3">7.3 恐竜から鳥へ：羽毛恐竜</h3>
+<h3 id="sec7-3"><span class="ntag">7.3</span>恐竜から鳥へ：羽毛恐竜</h3>
 <p>爬虫類と鳥類をつなぐ<span class="term">羽毛恐竜</span>や始祖鳥は、中生代の地層から見つかっている。中国の遼寧省などでは、羽毛の跡が残る小型恐竜の化石が多数見つかっている。</p>
 
-<h3 id="sec7-4">7.4 化石が出る時代のまとめ</h3>
+<h3 id="sec7-4"><span class="ntag">7.4</span>化石が出る時代のまとめ</h3>
 <table class="cardrow">
 <thead><tr><th>生物グループ</th><th>化石が出始める時代</th></tr></thead>
 <tbody>
@@ -864,14 +946,14 @@
 </tbody>
 </table>
 
-<h2 id="sec8">8. 注意：「絶対に出ない」ではなく「出たら大事件」</h2>
+<h2 id="sec8"><span class="gtag">8</span>注意：「絶対に出ない」ではなく「出たら大事件」</h2>
 <div class="box">
 <p><strong>化石の解釈には、見かけの年代をつくる仕組みがある。</strong>ウサギは巣穴を掘る種がいるため、現代の骨が巣穴を通じて古い地層に入り込むことがありうる。また、断層によって地層の重なりが逆転して見えることもある。</p>
 <p>そのため、古い地層から哺乳類の骨が見つかったとき、まず疑うのは「混入」や「地層の乱れ」である。それらを丁寧に除外しても、なお残る発見だけが、理論に対する反証の候補になる。</p>
 <p>さらに、反証は一度の発見で決まるとは限らない。まず測定や同定の誤りを疑い、測定方法や地層の解釈といった補助的な前提の正しさも問い直す。理論の一部を手直しして説明を保つ道もある。</p>
 </div>
 
-<h3 id="sec8-1">8.1 混入による見かけの年代</h3>
+<h3 id="sec8-1"><span class="ntag">8.1</span>混入による見かけの年代</h3>
 <figure>
 <svg class="vert" viewBox="0 0 440 470" role="img" aria-label="混入のしくみの図">
 <defs><marker id="a18" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="f-ink" d="M0 0L10 5L0 10z"/></marker></defs>
@@ -890,7 +972,7 @@
 <figcaption>混入の可能性を一つずつ除いたあとに、なお残る発見だけが反証の候補になる。</figcaption>
 </figure>
 
-<h3 id="sec8-2">8.2 断層による見かけの逆転</h3>
+<h3 id="sec8-2"><span class="ntag">8.2</span>断層による見かけの逆転</h3>
 <p>大きな地殻変動によって、古い地層が新しい地層の上に乗り上げる<span class="term">衝上断層</span>がある。北米のルイス衝上断層では、先カンブリア時代の岩石（ベルト超群）が白亜紀の地層の上に乗っている。この場合、上の層は実際には古い。ただし、時間が逆行したのではなく、できたあとの断層によって積み順が入れ替わったものである。断層という境目があることから、この状態だと判断できる。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></p>
 
 <figure>
@@ -917,7 +999,7 @@
 <figcaption>断層があるかどうかは、地質調査で確かめられる。上が古く見えるのは見かけの逆転であり、時間が逆行したわけではない。</figcaption>
 </figure>
 
-<h3 id="sec8-3">8.3 判断の手順</h3>
+<h3 id="sec8-3"><span class="ntag">8.3</span>判断の手順</h3>
 <p>古い地層から哺乳類の骨が見つかったとき、次の順に確かめる。どこかで「混入」または「地層の乱れ」と判明すれば、その発見は反証にならない。</p>
 <figure>
 <svg class="vert" viewBox="0 0 440 676" role="img" aria-label="判断のフローチャート">
@@ -959,13 +1041,13 @@
 <figcaption>各段階の「はい」は、その発見が反証でないことを示す。骨の年代が地層と一致しない場合は、骨が後から混入した可能性が高い。</figcaption>
 </figure>
 
-<h2 id="sec9">9. よくある疑問</h2>
+<h2 id="sec9"><span class="gtag">9</span>よくある疑問</h2>
 <p><strong>Q. ウサギでなくても、ほかの動物でも同じ話になるのか。</strong><br>なる。たとえば「カンブリア紀の三葉虫の層から、ライオンの化石が出た」でも同じ論理が当てはまる。ウサギが選ばれたのは、哺乳類であることが一目でわかり、イメージしやすいからだと考えられる（選んだ理由は一次資料で確認できていない）。</p>
 <p><strong>Q. 化石が見つからないことは、いなかった証拠になるのか。</strong><br>一か所で見つからないだけでは、いなかったとは言えない。化石になる確率は低いからである。大事なのは、多数の調査地点を通して一貫したパターンが得られている点である。</p>
 <p><strong>Q. 「ウサギは新生代以降にしかいない」は言いすぎではないか。</strong><br>厳密には、現在の「ウサギ」（ウサギ科）と、ナキウサギも含む「ウサギ目」を区別する必要がある。確実なウサギ目の化石は、始新世前期後半以降の地層から見つかっている。一方、暁新世後期の幹群（ミモトナ類）を含めると、新生代の始まりまでさかのぼる。さらに、分子系統の推定では、ウサギ目の起源は白亜紀にさかのぼるとされる。 <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> ただし、その祖先は「ウサギ」ではなく、両者に共通するごく原始的な小型哺乳類である。この推定と化石の記録との差は、解決していない。</p>
 <p><strong>Q. 進化論の代わりになる説明は何か。</strong><br>現時点で、化石の登場順、分類の入れ子構造、遺伝子の比較という三つの独立した証拠を、同時に説明できる別の理論は見つかっていない。どれか一つの証拠が揺らいでも、全体の見取り図は簡単には崩れない。だからこそ、一つの決定的な反例が見つかれば、それは大きな出来事になる。</p>
 
-<h2 id="sec10">10. まとめ</h2>
+<h2 id="sec10"><span class="gtag">10</span>まとめ</h2>
 <div class="box">
 <p>・ウサギ（ウサギ目）の確実な化石は、始新世前期後半以降の地層から見つかる。暁新世後期の幹群を含めても、新生代の始まりまでしかさかのぼらない。</p>
 <p>・それは、魚類→両生類→爬虫類→哺乳類、という段階的な進化の順序と整合する。</p>
@@ -983,7 +1065,7 @@
 </ul>
 </div>
 
-<h2 id="sec11">11. この文書の限界</h2>
+<h2 id="sec11"><span class="gtag">11</span>この文書の限界</h2>
 <ul>
 <li><strong>ホールデンの逸話</strong>は、一次資料が確認できていない。言い回しも伝わるうちに変わっているため、ここでは逸話として扱った。</li>
 <li><strong>ウサギ目の起源</strong>は、化石の記録（暁新世後期の幹群、始新世前期後半の真のウサギ目）と、分子系統の推定（白亜紀）とで食い違っており、決着していない。</li>
@@ -996,7 +1078,6 @@
 </ul>
 <div class="refs">
 <h2>参考文献・資料</h2>
-<p class="note">※ 各項目の ^ をクリックすると、本文の参照箇所へ戻る。同じ出典を複数箇所で参照している場合は、 ^ の後ろに並ぶ a ・ b などの文字が、それぞれの参照箇所へのリンクである。</p>
 <ol>
 <li id="ref-1"><a href="#fnref-1-1">^</a> 進化生物学者 J ・ B ・ S ・ホールデンの逸話。この言葉は、後年の回想や伝聞として広く引かれている二次的な伝承であり、一次資料は確認できていない。 <a href="https://en.wikipedia.org/wiki/Precambrian_rabbit">百科事典の項目「 Precambrian rabbit 」（二次資料）</a></li>
 <li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> 国際年代層序表（地質年代の区分と年代の数値）。 <a href="https://stratigraphy.org/ICSchart/ChronostratChart2022-10.pdf">国際層序委員会 年代層序表 (2022 年 10 月版 PDF)</a></li>
@@ -1011,5 +1092,60 @@
 </ol>
 </div>
 </main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 </body>
 </html>
