@@ -409,13 +409,25 @@ python3 -m pip check</code></pre>
 <p>合格の条件は三つある。版が 3 台とも同じであること。 <code>Location</code> の列で、本体の中にあるのが pip （ Mac は certifi も）だけで、ほかはすべてユーザー領域にあること。名簿の 9 個が 3 台ともあること。 <code>pip check</code> は、依存の不整合がないかを調べる。</p>
 
 <h3 id="sec3-6"><span class="ntag">3.6</span>Windows の certifi を確かめる</h3>
-<p>Windows の 2 台でも、 certifi を確かめ、必要な対処をする。 certifi は、認証局の証明書をまとめたライブラリである。 Windows では、 Python 標準の接続は Windows の証明書ストアを読むので、 <code>Install Certificates.command</code> にあたる作業は要らない。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 一方、名簿の <code>requests</code> は certifi を使うので、②に入っているはずである。 2 台とも、 3.3 節と 3.4 節を終えてから、次を実行する。</p>
+<p>Windows の 2 台でも、 certifi を確かめ、必要な対処をする。 certifi は、認証局の証明書をまとめたライブラリである。 Windows では、 Python 標準の接続は Windows の証明書ストアを読むので、 <code>Install Certificates.command</code> にあたる作業は要らない。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 一方、名簿の <code>requests</code> は certifi を使うので、②に入っているはずである。</p>
+<p>certifi の置き場が OS で違うのは、好みで選んだからではなく、 OS ごとの仕組みによる。表 3 にまとめる。</p>
+<table class="cards">
+<caption>表 3 : certifi の置き場が OS で違う理由</caption>
+<thead><tr><th>項目</th><th>Mac</th><th>Windows</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">Python 標準の接続が使う一覧</td><td data-label="Mac">Python 側で用意する必要がある</td><td data-label="Windows">Windows が持っている一覧を読む</td></tr>
+<tr><td data-label="項目">certifi を必要とするもの</td><td data-label="Mac">標準の接続と <code>requests</code></td><td data-label="Windows"><code>requests</code></td></tr>
+<tr><td data-label="項目">certifi が入る場所</td><td data-label="Mac">本体の中</td><td data-label="Windows">ユーザー領域</td></tr>
+<tr><td data-label="項目">入るきっかけ</td><td data-label="Mac"><code>Install Certificates.command</code> の実行</td><td data-label="Windows"><code>requests</code> の部品として、自動で入る</td></tr>
+</tbody>
+</table>
+<p>Windows の 2 台とも、 3.3 節と 3.4 節を終えてから、次を実行する。</p>
 <pre class="term"><code>python -m pip show certifi
 python -c "import urllib.request; print(urllib.request.urlopen('https://pypi.org/simple/pip/').status)"
 python -c "import requests; print(requests.get('https://pypi.org/simple/pip/').status_code); print(requests.certs.where())"</code></pre>
-<p>合格は、三つが揃うことである。 <code>Location</code> がユーザー領域（ <code>%APPDATA%\Python\Python315\site-packages</code> ）であること。二つの接続が <code>200</code> を返すこと。 <code>requests.certs.where()</code> の場所がユーザー領域の certifi であること。合わないときは、表 3 の対処をする。 LAPTOP-IPKV1ESA は、 12 月 17 日に三つとも満たした（ certifi は 2026.11.20 ）。</p>
+<p>合格は、三つが揃うことである。 <code>Location</code> がユーザー領域（ <code>%APPDATA%\Python\Python315\site-packages</code> ）であること。二つの接続が <code>200</code> を返すこと。 <code>requests.certs.where()</code> の場所がユーザー領域の certifi であること。合わないときは、表 4 の対処をする。 LAPTOP-IPKV1ESA は、 12 月 17 日に三つとも満たした（ certifi は 2026.11.20 ）。</p>
 <table class="cards">
-<caption>表 3 : Windows の certifi の対処</caption>
+<caption>表 4 : Windows の certifi の対処</caption>
 <thead><tr><th>結果</th><th>対処</th></tr></thead>
 <tbody>
 <tr><td data-label="結果">certifi がない</td><td data-label="対処"><code>python -m pip install --user certifi</code></td></tr>
@@ -442,7 +454,7 @@ python -c "import requests; print(requests.get('https://pypi.org/simple/pip/').s
 
 <h2 id="sec5"><span class="gtag">5</span> つまずきやすい点</h2>
 <table class="cards">
-<caption>表 4 : 症状と原因</caption>
+<caption>表 5 : 症状と原因</caption>
 <thead><tr><th>症状</th><th>原因と対処</th></tr></thead>
 <tbody>
 <tr><td data-label="症状">入れたはずのライブラリが <code>-I</code> で見つからない</td><td data-label="原因と対処"><code>-I</code> は②を読まない。自作のスクリプトには付けず、出所の分からないファイルを読むときにだけ付ける。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></td></tr>
@@ -461,7 +473,7 @@ python -c "import requests; print(requests.get('https://pypi.org/simple/pip/').s
 <h2 id="sec6"><span class="gtag">6</span> LAPTOP-IPKV1ESA だけにあった持ち方</h2>
 <p>この章は、 LAPTOP-IPKV1ESA の最終報告である。切り替え前にこの PC だけにあった形を記録する。内容は 12 月 17 日の切り替えの直前と直後の実測による。ただし <code>python3</code> の失敗は切り替え前の記録により、ほかの 2 台との比較は第 2 章の記録による。</p>
 <table class="cards">
-<caption>表 5 : LAPTOP-IPKV1ESA の切り替え前後</caption>
+<caption>表 6 : LAPTOP-IPKV1ESA の切り替え前後</caption>
 <thead><tr><th>項目</th><th>切り替え前</th><th>切り替え後</th></tr></thead>
 <tbody>
 <tr><td data-label="項目">本体の入れ方</td><td data-label="切り替え前">従来型のインストーラー（ winget の <code>Python.Python.3.15</code> ）。利用者ごとのインストール</td><td data-label="切り替え後">Python Install Manager</td></tr>
