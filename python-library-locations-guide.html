@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#00205b">
-<title>Python のライブラリの置き場所の解説</title>
+<title>3 台の Python を同じ持ち方にする――本体は一つ、置き場は一つ、名簿は一つ</title>
 <style>
 
-  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
      色はこの :root だけで決め、以降は var() で参照する。 */
   :root {
     color-scheme: only light;
-    /* 引き継いだ配色 */
+    /* 配色 */
     --bg: #fff;          /* 背景 */
     --text: #000;        /* 本文の文字 */
     --muted: #3b4350;    /* 補助の文字 */
@@ -231,235 +231,225 @@
 </head>
 <body>
 <main>
-<p class="kicker">解説 ・ Python ・ macOS ・ Windows</p>
-<h1>Python のライブラリはどこに置かれるのか<br>―― 3 台のコンピュータと CLAUDE.md の規則を読み解く</h1>
-<p class="subtitle">A beginner's guide to where Python libraries are installed</p>
+<p class="kicker">手順書 ・ Python ・ macOS ・ Windows</p>
+<h1>3 台の Python を同じ持ち方にする<br>――本体は一つ、置き場は一つ、名簿は一つ</h1>
+<p class="subtitle">Unifying how Python is installed and maintained across one Mac and two Windows PCs</p>
 <div class="lede">
-<p>Python のライブラリは、一か所にまとまっているのではなく、複数の「棚」に分かれて置かれる。この文書は、その棚の種類と、見分け方を、初心者向けに説明する。あわせて、 Mac と Windows で実際に確かめた結果と、 CLAUDE.md にある Python の規則の意味を解説する。</p>
+<p>揃えるべきものは、版番号よりも持ち方である。 MacBook Pro 1 台と Windows の PC 2 台は、いずれも Python 3.15 を使うが、本体の入れ方、入っているライブラリ、呼び出し方が少しずつ違う。この文書は、 3 台に共通する五つの決まりを定め、いまの状態との差を示し、差を埋める手順と、揃えたあとの保ち方を書く。</p>
 </div>
 <div class="meta">
-<p><strong>【方法と限界】</strong> 対象は、 MacBook Pro 1 台と Windows の PC 2 台の、計 3 台である。数値と場所は、 MacBook Pro が 2026 年 12 月 17 日（ライブラリをユーザー領域へ移したあと）、 Windows の 2 台（コンピュータ名 <code>LAPTOP-IPKV1ESA</code> と <code>DESKTOP-E81LHQQ</code> ）が同じ 12 月 17 日の実測である。移す前の Mac の状態は、 12 月 15 日の実測による。本文の「この Mac 」は、この MacBook Pro を指す。規則の「理由」のうち、 CLAUDE.md に明記されていないものは、「推測」と断って書いた。</p>
+<p><strong>【方法と限界】</strong> Mac の状態は、 2026 年 12 月 17 日に、この文書の作成時に読み取りだけで取得した。 Windows の 2 台の状態は、同じ 12 月 17 日の実測の記録による（作成時に取り直してはいない）。公式資料は、 12 月 17 日に読んだ。第 3 章と第 4 章の手順のうち、インストール・削除・更新をするものは、この 3 台ではまだ実行していない。「推測」と書いた箇所は、資料や実測で確かめていない。</p>
 </div>
-
 <nav class="toc" aria-label="目次">
 <p class="toc-title">目次</p>
 <ol>
-<li><a href="#sec1">はじめに押さえる言葉</a>
+<li><a href="#sec1">揃えた形</a>
 <ol>
-<li><a href="#sec1-1">Python 本体とライブラリ</a></li>
-<li><a href="#sec1-2">pip と site-packages</a></li>
+<li><a href="#sec1-1">本体と三つの棚</a></li>
+<li><a href="#sec1-2">五つの決まり</a></li>
 </ol>
 </li>
-<li><a href="#sec2">置き場所は複数ある</a>
+<li><a href="#sec2">いまの 3 台との差</a></li>
+<li><a href="#sec3">揃える手順</a>
 <ol>
-<li><a href="#sec2-1">三つの棚</a></li>
-<li><a href="#sec2-2">版ごとに別の棚</a></li>
+<li><a href="#sec3-1">始める前の控え</a></li>
+<li><a href="#sec3-2">Mac ――版を上げて、名簿を入れる</a></li>
+<li><a href="#sec3-3">LAPTOP-IPKV1ESA ――本体を入れ替える</a></li>
+<li><a href="#sec3-4">DESKTOP-E81LHQQ ―― pip を上げる</a></li>
+<li><a href="#sec3-5">揃ったことの確認</a></li>
 </ol>
 </li>
-<li><a href="#sec3">この Mac で確かめた結果</a>
+<li><a href="#sec4">揃えた状態を保つ</a>
 <ol>
-<li><a href="#sec3-1">pip list -v の読み方</a></li>
-<li><a href="#sec3-2">見落としが起きた経緯</a></li>
+<li><a href="#sec4-1">足す・更新する</a></li>
+<li><a href="#sec4-2">本体を更新する</a></li>
+<li><a href="#sec4-3">3.16 に上げる</a></li>
+<li><a href="#sec4-4">PC を初期化したとき</a></li>
 </ol>
 </li>
-<li><a href="#sec4">Windows の PC で確かめた結果</a>
-<ol>
-<li><a href="#sec4-1">LAPTOP-IPKV1ESA の結果</a></li>
-<li><a href="#sec4-2">この Mac との違いと注意点</a></li>
-<li><a href="#sec4-3">DESKTOP-E81LHQQ の結果</a></li>
-<li><a href="#sec4-4">Windows の 2 台の違い</a></li>
-</ol>
-</li>
-<li><a href="#sec5">CLAUDE.md の規則を読み解く</a>
-<ol>
-<li><a href="#sec5-1">規則の一覧と意味</a></li>
-<li><a href="#sec5-2">規則と実態の食い違いの解消</a></li>
-</ol>
-</li>
-<li><a href="#sec6">自分で確かめるコマンド</a></li>
+<li><a href="#sec5">つまずきやすい点</a></li>
 </ol>
 </nav>
 
-<h2 id="sec1"><span class="gtag">1</span> はじめに押さえる言葉</h2>
-<h3 id="sec1-1"><span class="ntag">1.1</span>Python 本体とライブラリ</h3>
-<p>Python 本体は、プログラムを動かす「工房」である。ライブラリ（パッケージともいう）は、その工房で使う「道具」である。たとえば beautifulsoup4 は、 Web ページの HTML を読み解く道具である。</p>
-<p>道具は、あとから足せる。足りない道具を、必要に応じて入れていくのが、 Python の普通の使い方である。</p>
-<h3 id="sec1-2"><span class="ntag">1.2</span>pip と site-packages</h3>
-<p>道具を入れる係が <code>pip</code> である。 <code>pip</code> は Python に付属している。「道具を入れるための道具」と考えるとよい。</p>
-<p>入れた道具をしまう棚の名前が <code>site-packages</code> である。フォルダの名前であり、場所は一つではない。次の章で見るように、棚は複数ある。</p>
-<div class="point">
-<p>ライブラリは、 <code>site-packages</code> というフォルダに置かれる。そのフォルダが複数あるので、「どこに入っているか」を確かめる必要がある。</p>
-</div>
+<h2 id="sec1"><span class="gtag">1</span> 揃えた形</h2>
+<h3 id="sec1-1"><span class="ntag">1.1</span> 本体と三つの棚</h3>
+<p>Python を持つとは、本体とライブラリを持つことである。本体はプログラムを動かす処理系で、ライブラリはあとから足す部品である。ライブラリを足す道具が <code>pip</code> 、置かれるフォルダが <code>site-packages</code> である。このフォルダは一つではない。本体の中（①）、利用者ごとの領域（②、 <code>pip install --user</code> の行き先）、仮想環境の中（③）に、別々に存在する。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup><sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup></p>
+<p>3 台で同じにするのは、何を、どの棚に、誰が入れるかである。下の図が、揃えた形の全体像になる。</p>
+<figure>
+<svg viewBox="0 0 280 356" role="img" aria-labelledby="f1t" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto">
+<title id="f1t">一つの名簿を配り、 3 台が同じ構成の棚を持つ</title>
+<g font-size="15" text-anchor="middle" fill="var(--text)">
+<rect x="10" y="4" width="260" height="54" rx="8" fill="var(--box)" stroke="var(--accent)" stroke-width="1"/>
+<text x="140" y="27" font-weight="700">名簿 requirements.txt</text>
+<text x="140" y="48">同期して 3 台に配る</text>
+<path d="M140 58V82M134 75l6 7 6-7" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<rect x="4" y="84" width="272" height="268" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/>
+<text x="140" y="108" font-weight="700">3 台それぞれが持つ形</text>
+<rect x="16" y="122" width="248" height="58" rx="8" fill="var(--box)" stroke="var(--box)" stroke-width="1"/>
+<text x="140" y="146" font-weight="700">① 本体の棚</text>
+<text x="140" y="168">pip だけ</text>
+<rect x="16" y="190" width="248" height="80" rx="8" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+<text x="140" y="214" font-weight="700">② ユーザー領域</text>
+<text x="140" y="236">名簿の 9 個と</text>
+<text x="140" y="256">その依存部品</text>
+<rect x="16" y="280" width="248" height="58" rx="8" fill="var(--box)" stroke="var(--box)" stroke-width="1"/>
+<text x="140" y="304" font-weight="700">③ 仮想環境</text>
+<text x="140" y="326">特定の道具のためだけ</text>
+</g>
+</svg>
+<figcaption>図 1 : 揃えた形。 3 台とも同じ構成にする。太枠の②が、日常使うライブラリの唯一の置き場である。名簿の 9 個が依存する部品も、②に入る。</figcaption>
+</figure>
 
-<h2 id="sec2"><span class="gtag">2</span> 置き場所は複数ある</h2>
-<h3 id="sec2-1"><span class="ntag">2.1</span> 三つの棚</h3>
-<p>主な置き場所は、三種類ある。</p>
+<h3 id="sec1-2"><span class="ntag">1.2</span> 五つの決まり</h3>
 <table class="cards">
-<caption>表 1 : ライブラリの主な置き場所</caption>
-<thead><tr><th>置き場所</th><th>たとえ</th><th>特徴</th><th>この Mac の例</th></tr></thead>
+<caption>表 1 : 3 台に共通の決まり</caption>
+<thead><tr><th>項目</th><th>決まり</th><th>そうする理由</th></tr></thead>
 <tbody>
-<tr><td data-label="置き場所">① システム側（ Python 本体と同じ場所）</td><td data-label="たとえ">工房の共用棚</td><td data-label="特徴">その Python を使うすべての作業から見える。書き込みに権限が要ることがある。</td><td data-label="この Mac の例"><code>/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages</code></td></tr>
-<tr><td data-label="置き場所">② ユーザー領域（ <code>--user</code> ）</td><td data-label="たとえ">自分専用の引き出し</td><td data-label="特徴">自分のアカウントだけに入る。本体を汚さない。</td><td data-label="この Mac の例"><code>~/Library/Python/3.15/lib/python/site-packages</code></td></tr>
-<tr><td data-label="置き場所">③ 仮想環境</td><td data-label="たとえ">案件ごとの別の工房</td><td data-label="特徴">案件ごとに道具を分けたいときに作る。作った時点の Python の写しである。</td><td data-label="この Mac の例">今回は調べていない。</td></tr>
+<tr><td data-label="項目">本体</td><td data-label="決まり">1 台で使う本体は一つ。 Windows は Python Install Manager 、 Mac は python.org のインストーラーで入れる。</td><td data-label="そうする理由">どちらも公式の入手経路である。二つあると、入れた先と実行する先が食い違う。</td></tr>
+<tr><td data-label="項目">版</td><td data-label="決まり">3.15 系の最新版。 12 月 17 日の時点では 3.15.3 。</td><td data-label="そうする理由">3.15 は不具合修正が続く系列で、サポートは 2031 年 10 月までの予定である。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="項目">置き場</td><td data-label="決まり">①は pip だけ。ライブラリは②。③は特定の道具のためにだけ作る。</td><td data-label="そうする理由">本体を更新や入れ替えで触っても、②は本体の外に残る。</td></tr>
+<tr><td data-label="項目">名簿</td><td data-label="決まり"><code>~/.claude/scripts/requirements.txt</code> の 9 個。足すときは、名簿を先に書き換える。</td><td data-label="そうする理由">同期の対象なので、 1 台で直せば 3 台に届く。</td></tr>
+<tr><td data-label="項目">呼び出し</td><td data-label="決まり">Windows は <code>python -m …</code> 、 Mac は <code>python3 -m …</code> 。</td><td data-label="そうする理由">②のコマンド置き場（ <code>Scripts</code> ・ <code>bin</code> ）は、 3 台とも PATH にない（実測）。</td></tr>
 </tbody>
 </table>
-<p>①と②の違いは、「入れるときに <code>--user</code> を付けたかどうか」で決まる。付ければ②に入り、付けなければ①に入る。</p>
-<div class="caution">
-<p>Homebrew で入れた Python は、①への書き込みを拒否することがある（ <code>externally-managed-environment</code> というエラー）。この Mac の Python は、 python.org のインストーラー版なので、この制限は出ていない。</p>
-</div>
-<h3 id="sec2-2"><span class="ntag">2.2</span> 版ごとに別の棚</h3>
-<p>棚は、 Python の版（ 3.14 、 3.15 など）ごとに別である。 3.14 に入れた道具は、 3.15 には引き継がれない。</p>
-<p>そのため、 Python を新しい版へ替えるときは、道具の一覧（名簿）を作り、新しい版へ入れ直す。名簿は <code>pip freeze</code> で作る。今日読んだ指示書の 4.4 と 4.6 は、この手順を定めていた。</p>
-<p>仮想環境も、作った版の写しなので、本体を替えると動かなくなる。作り直しが必要である。</p>
-
-<h2 id="sec3"><span class="gtag">3</span> この Mac で確かめた結果</h2>
-<h3 id="sec3-1"><span class="ntag">3.1</span>pip list -v の読み方</h3>
-<p><code>pip list -v</code> を実行すると、各ライブラリの置き場所が出る。この Mac の結果は、次のとおりである。 12 月 17 日に、 pip を除く四つをシステム側からユーザー領域へ移したあとの状態である。</p>
-<table class="cards">
-<caption>表 2 : この Mac のライブラリ（ 2026 年 12 月 17 日の実測）</caption>
-<thead><tr><th>Package</th><th>Version</th><th>Location</th><th>Installer</th></tr></thead>
-<tbody>
-<tr><td data-label="Package">beautifulsoup4</td><td data-label="Version">4.15.0</td><td data-label="Location">ユーザー領域（②）</td><td data-label="Installer">pip</td></tr>
-<tr><td data-label="Package">lxml</td><td data-label="Version">6.1.3</td><td data-label="Location">ユーザー領域（②）</td><td data-label="Installer">pip</td></tr>
-<tr><td data-label="Package">soupsieve</td><td data-label="Version">4.1</td><td data-label="Location">ユーザー領域（②）</td><td data-label="Installer">pip</td></tr>
-<tr><td data-label="Package">typing_extensions</td><td data-label="Version">4.16.0</td><td data-label="Location">ユーザー領域（②）</td><td data-label="Installer">pip</td></tr>
-<tr><td data-label="Package">pip</td><td data-label="Version">26.2.2</td><td data-label="Location">システム側（①）</td><td data-label="Installer">pip</td></tr>
-</tbody>
-</table>
-<p>表の「 Location 」は、実際には長いパスが出る。紙面の都合で、次のように略した。「ユーザー領域（②）」は <code>~/Library/Python/3.15/lib/python/site-packages</code> である。「システム側（①）」は <code>/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages</code> である。</p>
-<ul>
-<li><strong>Package ・ Version</strong> : 道具の名前と版である。</li>
-<li><strong>Location</strong> : 道具が置いてある棚である。②のユーザー領域なら、 <code>~/Library/Python/...</code> のような場所になる。</li>
-<li><strong>Installer</strong> : 入れた方法である。すべて <code>pip</code> なので、 <code>pip install</code> で入れたものである。</li>
-</ul>
-<p>四つはユーザー領域の棚にある。システム側の棚に残るのは、 pip だけである。</p>
-<p>道具の役割は、次のとおりである。 beautifulsoup4 は HTML を解析する。 lxml と soupsieve は、 beautifulsoup4 が内部で使う部品である。 typing_extensions は、型の補助をする部品である。</p>
+<p>Windows の入れ方を Install Manager にするのは、従来のインストーラーが 3.14 で非推奨になり、 3.16 以降は作られないためである。 Python の公式文書は、入手には Install Manager を使うよう案内している。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> いま従来の方法で入れた PC も、次の版では移ることになる。移るなら、版が変わらず、差が小さい今がよい。</p>
+<p>Mac には Install Manager がないので、入れる道具は OS で分かれる。揃うのは道具ではなく、公式の本体を一つだけ持ち、ライブラリを②に置くという形である。</p>
 <div class="note">
-<p>移す前の四つがシステム側にあったのは、 <code>--user</code> を付けずに入れたためと推測している。いつ、どう入れたかは確認していない。</p>
+<p><code>pip config set install.user true</code> で <code>--user</code> を自動にする方法は、採らない。仮想環境の中では <code>--user</code> が拒否されるため、道具専用の③の構築に差し支えるおそれがある。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></p>
 </div>
 
-<h3 id="sec3-2"><span class="ntag">3.2</span> 見落としが起きた経緯</h3>
-<p>移す前の 12 月 15 日のことである。最初に私（ Claude ）は、 <code>pip list --user</code> だけを実行し、結果が空だったので、「ユーザー領域には、ライブラリが一つも入っていない」と報告した。これは、当時の事実としては正しい。</p>
-<p>しかし、 CLAUDE.md には、「 <code>pip list</code> で確かめる前に『入っていない』と判断しない」とある。 <code>--user</code> は②の棚だけを見るので、①に入っているものは映らない。 <code>--user</code> を外した <code>pip list</code> は、①と②の両方を見る。</p>
-<div class="point">
-<p><code>pip list --user</code> が空でも、ライブラリがないとは限らない。確かめるときは、 <code>pip list</code> （ <code>--user</code> なし）か、場所つきの <code>pip list -v</code> を使う。</p>
+<h2 id="sec2"><span class="gtag">2</span> いまの 3 台との差</h2>
+<p>決まりと実測を突き合わせると、差は一様ではない。 Mac は置き場が正しいが名簿が足りず、ノート PC は名簿が揃っているが本体の入れ方が違う。デスクトップ PC は、ほぼそのままでよい。</p>
+<table class="cards">
+<caption>表 2 : 決まりと実態の差（ 2026 年 12 月 17 日）</caption>
+<thead><tr><th>項目</th><th>Mac</th><th>LAPTOP-IPKV1ESA</th><th>DESKTOP-E81LHQQ</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">本体の入れ方</td><td data-label="Mac">python.org 版（適合）</td><td data-label="LAPTOP-IPKV1ESA"><mark>従来型の場所にある</mark></td><td data-label="DESKTOP-E81LHQQ">Install Manager （適合）</td></tr>
+<tr><td data-label="項目">本体の版</td><td data-label="Mac"><mark>3.15.2</mark></td><td data-label="LAPTOP-IPKV1ESA">3.15.3</td><td data-label="DESKTOP-E81LHQQ">3.15.3</td></tr>
+<tr><td data-label="項目">pip</td><td data-label="Mac">26.2.2</td><td data-label="LAPTOP-IPKV1ESA">26.3</td><td data-label="DESKTOP-E81LHQQ">26.3</td></tr>
+<tr><td data-label="項目">①の中身</td><td data-label="Mac">pip だけ</td><td data-label="LAPTOP-IPKV1ESA">pip だけ</td><td data-label="DESKTOP-E81LHQQ">pip だけ</td></tr>
+<tr><td data-label="項目">名簿の 9 個</td><td data-label="Mac"><mark>1 個だけ</mark></td><td data-label="LAPTOP-IPKV1ESA">9 個</td><td data-label="DESKTOP-E81LHQQ">9 個</td></tr>
+<tr><td data-label="項目">名簿にも依存にもないもの</td><td data-label="Mac">lxml</td><td data-label="LAPTOP-IPKV1ESA">pypdfium2</td><td data-label="DESKTOP-E81LHQQ">なし</td></tr>
+<tr><td data-label="項目">②の総数</td><td data-label="Mac">4</td><td data-label="LAPTOP-IPKV1ESA">19</td><td data-label="DESKTOP-E81LHQQ">18</td></tr>
+</tbody>
+</table>
+<p>pip の最新版は、 12 月 10 日に出た 26.3.1 で、 3 台とも最新より古い。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></p>
+<p>Mac に入っている名簿の品は beautifulsoup4 だけである。残り三つのうち soupsieve と typing_extensions は beautifulsoup4 が要求する部品だが、 lxml は違う。 <code>pip show</code> で見ると、 lxml を要求しているライブラリはない。常設スクリプトも、 HTML の解析には標準の <code>html.parser</code> を指定している。 feedparser がないため、ニュース収集の <code>news_digest.py</code> は、この Mac ではそのままでは動かない。</p>
+<p>デスクトップ PC の 18 個は、名簿の 9 個と、それが引き連れる部品 9 個である。これが、揃ったときの見本になる。部品は soupsieve 、 typing_extensions 、 feedparser-sgmllib 、 defusedxml 、 urllib3 、 certifi 、 idna 、 charset-normalizer 、 et_xmlfile である。</p>
+<p>本体の外にあるものも数えておく。 Mac には、 Apple が管理する <code>/usr/bin/python3</code> （ 3.9.6 ）と、インストーラーが標準で入れる free-threaded 版（ <code>python3.15t</code> ）がある。前者は、公式文書が変更も削除もしないよう求めている。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> どちらも日常には使わず、そのまま置く。仮想環境は、 Mac の <code>~/.claude-venvs/webkit</code> （表示確認用の playwright ）が一つある。 Windows の 2 台では、浅い階層を探した範囲で見つからなかった。</p>
+
+<h2 id="sec3"><span class="gtag">3</span> 揃える手順</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span> 始める前の控え</h3>
+<p>どの PC でも、最初に②の一覧を残す。元に戻す必要が出たとき、記憶では版まで思い出せない。 Mac は次の 1 行である。</p>
+<pre class="term"><code>python3 -m pip freeze --user &gt; "$HOME/python-freeze-mac.txt"</code></pre>
+<p>Windows の PowerShell では、次を使う。</p>
+<pre class="term"><code>python -m pip freeze --user &gt; "$HOME\python-freeze-$env:COMPUTERNAME.txt"</code></pre>
+
+<h3 id="sec3-2"><span class="ntag">3.2</span>Mac ――版を上げて、名簿を入れる</h3>
+<ol>
+<li><a href="https://www.python.org/downloads/">python.org</a> から 3.15.3 の macOS 用インストーラーを入手して実行し、 <code>/Applications/Python 3.15/</code> の <code>Install Certificates.command</code> をダブルクリックする。 <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></li>
+<li>pip を上げる。 <code>python3 -m pip install --upgrade pip</code></li>
+<li>名簿を、まず下見する。 <code>--dry-run</code> は、何も入れずに、入る予定のものを表示する。<pre class="term"><code>python3 -m pip install --user --dry-run -r "$HOME/.claude/scripts/requirements.txt"</code></pre></li>
+<li>問題がなければ、 <code>--dry-run</code> を外して入れる。</li>
+<li>lxml を使う当てがなければ外す。使うなら、名簿に足して 3 台に入れる。 <code>python3 -m pip uninstall lxml</code></li>
+</ol>
+<div class="caution">
+<p>2 の実行後は、 <code>python3 -m pip list -v</code> で pip の場所を確かめる。①に書き込めないと、 pip が②にもう一つ入ることがありうる（推測）。</p>
 </div>
 
-<h2 id="sec4"><span class="gtag">4</span>Windows の PC で確かめた結果</h2>
-<h3 id="sec4-1"><span class="ntag">4.1</span>LAPTOP-IPKV1ESA の結果</h3>
-<p>コンピュータ名が <code>LAPTOP-IPKV1ESA</code> の Windows 11 の PC を、 2026 年 12 月 17 日に調べた。 Python 本体は 3.15.3 の一つだけで、 pip は 26.3 である。この PC では、ライブラリはユーザー領域（②）に入っている。</p>
-<table class="cards">
-<caption>表 3 : LAPTOP-IPKV1ESA の三つの棚</caption>
-<thead><tr><th>置き場所</th><th>フォルダ</th><th>中身</th></tr></thead>
-<tbody>
-<tr><td data-label="置き場所">① システム側</td><td data-label="フォルダ"><code>%LOCALAPPDATA%\Programs\Python\Python315\Lib\site-packages</code></td><td data-label="中身">pip のみ</td></tr>
-<tr><td data-label="置き場所">② ユーザー領域</td><td data-label="フォルダ"><code>%APPDATA%\Python\Python315\site-packages</code></td><td data-label="中身">19 個のライブラリ</td></tr>
-<tr><td data-label="置き場所">③ 仮想環境</td><td data-label="フォルダ">ホーム、 <code>Documents</code> 、 <code>%LOCALAPPDATA%</code> などの浅い階層を探した。</td><td data-label="中身">見つからなかった。深い階層は調べていない。</td></tr>
-</tbody>
-</table>
-<table class="cards">
-<caption>表 4 : ②に入っている 19 個のライブラリ</caption>
-<thead><tr><th>用途</th><th>ライブラリと版</th></tr></thead>
-<tbody>
-<tr><td data-label="用途">HTML ・ XML ・フィード・ Markdown</td><td data-label="ライブラリと版">beautifulsoup4 4.15.0 、 soupsieve 4.1.4 、 feedparser 6.0.14 、 feedparser-sgmllib 2.1.0 、 defusedxml 0.7.1 、 Markdown 3.11.4</td></tr>
-<tr><td data-label="用途">通信と取得</td><td data-label="ライブラリと版">requests 2.34.2 、 urllib3 2.8.0 、 certifi 2026.11.20 、 idna 3.22 、 charset-normalizer 3.5.3 、 youtube-transcript-api 1.2.6</td></tr>
-<tr><td data-label="用途">数値・画像・表計算・ PDF</td><td data-label="ライブラリと版">numpy 2.5.5 、 pillow 13.0.0 、 openpyxl 3.1.5 、 et_xmlfile 2.0.0 、 pypdf 7.3.1 、 pypdfium2 5.15.2</td></tr>
-<tr><td data-label="用途">型の補助</td><td data-label="ライブラリと版">typing_extensions 4.16.0</td></tr>
-</tbody>
-</table>
+<h3 id="sec3-3"><span class="ntag">3.3</span>LAPTOP-IPKV1ESA ――本体を入れ替える</h3>
+<p>本体の場所 <code>%LOCALAPPDATA%\Programs\Python\Python315</code> は、従来型のインストーラーが使う形である（推測。入れた経路の記録はない）。ここだけは、本体を入れ替える。</p>
+<p>手間は、見た目より小さいと見込んでいる。 Windows の②は <code>%APPDATA%\Python\Python315\site-packages</code> で、本体の場所とは別にある。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 実際、 Install Manager で入れたデスクトップ PC も、この同じ場所を使っている。版が 3.15 のままなら、ライブラリは引き継がれるはずである。ただし、旧本体を削除したときに②が残ることは、実機で確かめていない。控えを先に取るのは、そのためである。</p>
+<figure>
+<svg viewBox="0 0 280 286" role="img" aria-labelledby="f2t" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto">
+<title id="f2t">本体の場所は変わるが、②の場所は変わらない</title>
+<g font-size="15" text-anchor="middle" fill="var(--text)">
+<rect x="10" y="4" width="260" height="76" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/>
+<text x="140" y="26" font-weight="700">いまの本体（従来型）</text>
+<text x="140" y="48">Programs\Python\</text>
+<text x="140" y="68">Python315</text>
+<path d="M140 82V108M134 101l6 7 6-7" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<rect x="10" y="110" width="260" height="76" rx="8" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+<text x="140" y="132" font-weight="700">揃えた本体</text>
+<text x="140" y="154">Python\</text>
+<text x="140" y="174">pythoncore-3.15-64</text>
+<rect x="10" y="206" width="260" height="76" rx="8" fill="var(--box)" stroke="var(--accent)" stroke-width="1"/>
+<text x="140" y="228" font-weight="700">② は場所が同じ</text>
+<text x="140" y="250">%APPDATA%\Python\</text>
+<text x="140" y="270">Python315\site-packages</text>
+</g>
+</svg>
+<figcaption>図 2 : ノート PC の切り替え（いまの本体の型は推測）。本体だけを入れ替え、ライブラリの棚はそのまま使う見込みである。</figcaption>
+</figure>
+<ol>
+<li>いまの本体を記録する。 <code>py --list-paths</code> と <code>winget list Python</code></li>
+<li>「設定」の「インストールされているアプリ」で、 Python 3.15 と Python Launcher を削除する。古いランチャーが残ると、 <code>py</code> がそちらを呼び続ける。 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup></li>
+<li>Install Manager を入れる。 <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup><pre class="term"><code>winget install 9NQ7512CXL7T -e</code></pre></li>
+<li>PowerShell を開き直し、本体を入れる。 PATH への追加を尋ねられたら、応じる。<pre class="term"><code>py install 3.15</code></pre></li>
+<li><code>python</code> が Microsoft Store を開くなど、期待と違う動きをするときは、「アプリ実行エイリアスの管理」で<code>Python (default)</code> を有効にする。 <sup id="fnref-4-4"><a href="#ref-4">[4]</a></sup></li>
+<li>名簿を入れ直す。足りていれば「 Requirement already satisfied 」と出る。<pre class="term"><code>python -m pip install --user -r "$HOME\.claude\scripts\requirements.txt"</code></pre></li>
+<li>pip を上げる（ <code>python -m pip install --upgrade pip</code> ）。名簿にない pypdfium2 は、使う当てがなければ <code>python -m pip uninstall pypdfium2</code> で外す。</li>
+</ol>
+<p>この切り替えで、 <code>python3</code> が失敗する癖も消える可能性が高い。 Install Manager は <code>python3</code> の呼び名も用意しており、デスクトップ PC では <code>python</code> と同じ本体が起動する。 <sup id="fnref-4-5"><a href="#ref-4">[4]</a></sup></p>
 
-<h3 id="sec4-2"><span class="ntag">4.2</span> この Mac との違いと注意点</h3>
-<p>ライブラリを②に置く点は、移したあとのこの Mac と <code>LAPTOP-IPKV1ESA</code> で同じである。後で述べる CLAUDE.md の「②に入れる」という規則のとおりである。この PC で確かめた点と注意点は、次のとおりである。</p>
-<ul>
-<li><strong><code>pip list --user</code></strong> : 19 個がすべて表示される。</li>
-<li><strong><code>-I</code> を付けた実行</strong> : bs4 、 requests 、 numpy 、 PIL が見つからない。付けなければ、すべて見つかる。</li>
-<li><strong><code>python3</code></strong> : Microsoft Store の案内用の別名を指していて、実行は失敗する（終了コード 9009 ）。 <code>python</code> を使う。</li>
-<li><strong>②の <code>Scripts</code> フォルダ</strong> : PATH に含まれていない。②に入れたライブラリのコマンドは、名前だけでは呼び出せないことがある。 <code>python -m モジュール名</code> の形なら実行できる。</li>
-<li><strong>①への書き込みの制限</strong> : <code>EXTERNALLY-MANAGED</code> のファイルはなく、制限はかかっていない。</li>
-</ul>
+<h3 id="sec3-4"><span class="ntag">3.4</span>DESKTOP-E81LHQQ ―― pip を上げる</h3>
+<p>この PC は、決まりの形にすでに合っている。残るのは pip の更新だけである。</p>
+<pre class="term"><code>python -m pip install --upgrade pip</code></pre>
 
-<h3 id="sec4-3"><span class="ntag">4.3</span> DESKTOP-E81LHQQ の結果</h3>
-<p>コンピュータ名が <code>DESKTOP-E81LHQQ</code> の Windows 11 の PC も、 2026 年 12 月 17 日に調べた。 Python 本体は 3.15.3 の一つだけで、 pip は 26.3 である。ライブラリは、こちらもユーザー領域（②）に入っている。</p>
-<p>この PC の Python は、 Python Install Manager （ <code>py</code> コマンドで版を管理する仕組み）が入れて管理している。そのため、本体の場所が <code>LAPTOP-IPKV1ESA</code> と違う。</p>
+<h3 id="sec3-5"><span class="ntag">3.5</span> 揃ったことの確認</h3>
+<p>3 台で同じ三つを実行し、結果を見比べる。 Windows では <code>python3</code> を <code>python</code> と読み替える。</p>
+<pre class="term"><code>python3 -c "import sys; print(sys.version); print(sys.base_prefix)"
+python3 -m pip list -v
+python3 -m pip check</code></pre>
+<p>合格の条件は三つある。版が 3 台とも同じであること。 <code>Location</code> の列で、 pip だけが本体の中にあり、ほかはすべてユーザー領域にあること。名簿の 9 個が 3 台ともあること。 <code>pip check</code> は、依存の不整合がないかを調べる。</p>
+
+<h2 id="sec4"><span class="gtag">4</span> 揃えた状態を保つ</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span> 足す・更新する</h3>
+<p>揃えた状態は、放っておくと 1 台ずつ崩れる。崩れる入口は「この PC に、いま必要だから入れる」という 1 回である。そこで、順番を固定する。名簿に書き、同期し、 3 台で同じコマンドを打つ。同期していない PC では、古い名簿が使われる。</p>
+<pre class="term"><code>python -m pip install --user --upgrade -r "$HOME\.claude\scripts\requirements.txt"</code></pre>
+<p>上は Windows の形で、 Mac では <code>python3</code> と <code>/</code> を使う。名簿は版を固定していないので、実行する日が違えば版も違いうる。更新は 3 台で同じ日に行う。それでも足りず、版まで一致させたくなったら、 pip の制約ファイル（ <code>-c</code> ）で版を指定できる。 <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> いまは、そこまでの固定はしない。</p>
+<h3 id="sec4-2"><span class="ntag">4.2</span> 本体を更新する</h3>
+<p>修正版（ 3.15.3 から次の版など）が出たら、 Windows では次を実行し、 Mac では新しいインストーラーを実行する。</p>
+<pre class="term"><code>py install --update 3.15</code></pre>
+<p>公式文書によれば、この更新は本体に加えた変更（全体向けに入れたパッケージを含む）を消すが、 <code>site-packages</code> と <code>Scripts</code> のフォルダは残し、仮想環境には影響しない。 <sup id="fnref-4-6"><a href="#ref-4">[4]</a></sup> 本体の中に何が残るかを当てにしなくて済むのが、ライブラリを②に置く利点である。 Mac の表示確認用の仮想環境は、本体の複製を持つ。更新後に一度動かし、動かなければ作り直す。</p>
+<h3 id="sec4-3"><span class="ntag">4.3</span>3.16 に上げる</h3>
+<p>3.16.0 は、 2027 年 10 月の公開予定である。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> ②のフォルダは版ごとに別なので、 3.15 に入れたライブラリは引き継がれない。 <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 3 台まとめて上げ、名簿から入れ直す。仮想環境は持ち運びや版の乗り換えを前提にしていないので、作り直す。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 名簿のライブラリが 3.16 に対応してから上げる。</p>
+<h3 id="sec4-4"><span class="ntag">4.4</span>PC を初期化したとき</h3>
+<p>初期化の手順書は 2 本ある。 <a href="desktop-uodn5i6-reset-restore-runbook.html">デスクトップ PC 版</a>は Install Manager の 3.14 を、 <a href="laptop-ckv2umcn-reset-restore-runbook.html">ノート PC 版</a>は winget の 3.14 を入れ、 Install Manager を入れないよう定めている。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup><sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> どちらも当時の PC に合わせた手順で、この文書の決まりとは合わない。次に初期化するときは、 Python の工程だけを、 3.3 節の 3 から 6 に置き換える。</p>
+<p>手順を済ませて Mac の状態が変わったら、 <code>CLAUDE.md</code> の「環境」にある版とライブラリの記述も直す。 Claude Code は、そこを読んで作業する。</p>
+
+<h2 id="sec5"><span class="gtag">5</span> つまずきやすい点</h2>
 <table class="cards">
-<caption>表 5 : DESKTOP-E81LHQQ の三つの棚</caption>
-<thead><tr><th>置き場所</th><th>フォルダ</th><th>中身</th></tr></thead>
+<caption>表 3 : 症状と原因</caption>
+<thead><tr><th>症状</th><th>原因と対処</th></tr></thead>
 <tbody>
-<tr><td data-label="置き場所">① システム側</td><td data-label="フォルダ"><code>%LOCALAPPDATA%\Python\pythoncore-3.15-64\Lib\site-packages</code></td><td data-label="中身">pip のみ</td></tr>
-<tr><td data-label="置き場所">② ユーザー領域</td><td data-label="フォルダ"><code>%APPDATA%\Python\Python315\site-packages</code></td><td data-label="中身">18 個のライブラリ</td></tr>
-<tr><td data-label="置き場所">③ 仮想環境</td><td data-label="フォルダ">ホーム、 <code>Documents</code> 、 <code>%LOCALAPPDATA%</code> などの浅い階層を探した。</td><td data-label="中身">見つからなかった。深い階層は調べていない。</td></tr>
+<tr><td data-label="症状">入れたはずのライブラリが <code>-I</code> で見つからない</td><td data-label="原因と対処"><code>-I</code> は②を読まない。自作のスクリプトには付けず、出所の分からないファイルを読むときにだけ付ける。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></td></tr>
+<tr><td data-label="症状"><code>pip list --user</code> が空</td><td data-label="原因と対処">①は映らない。ないと判断する前に <code>pip list -v</code> で場所まで見る。</td></tr>
+<tr><td data-label="症状">コマンド名だけでは呼び出せない</td><td data-label="原因と対処">②のコマンド置き場が PATH にない。 <code>python -m モジュール名</code> の形で呼ぶ。</td></tr>
+<tr><td data-label="症状"><code>externally-managed-environment</code> と出る</td><td data-label="原因と対処">配布元が本体への pip を禁じる印を置いている。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 使う本体が違う可能性があるので、 <code>which -a python3</code> で確かめる。 3 台の公式の本体には、この症状は出ていない。</td></tr>
 </tbody>
 </table>
-<ul>
-<li><strong><code>pip list --user</code></strong> : 18 個がすべて表示される。</li>
-<li><strong><code>-I</code> を付けた実行</strong> : bs4 、 requests 、 numpy 、 PIL が見つからない。付けなければ、すべて見つかる。</li>
-<li><strong><code>python</code> ・ <code>python3</code> ・ <code>py</code></strong> : 三つとも、同じ本体が起動する。</li>
-<li><strong>②の <code>Scripts</code> フォルダ</strong> : PATH に含まれていない。 <code>python -m モジュール名</code> の形なら実行できる。</li>
-<li><strong>①への書き込みの制限</strong> : <code>EXTERNALLY-MANAGED</code> のファイルはなく、制限はかかっていない。</li>
-</ul>
-
-<h3 id="sec4-4"><span class="ntag">4.4</span> Windows の 2 台の違い</h3>
-<p>2 台は、 Python と pip の版が同じで、ライブラリを②に入れている点も同じである。違いは、次のとおりである。</p>
-<table class="cards">
-<caption>表 6 : Windows の 2 台の違い</caption>
-<thead><tr><th>項目</th><th>LAPTOP-IPKV1ESA</th><th>DESKTOP-E81LHQQ</th></tr></thead>
-<tbody>
-<tr><td data-label="項目">Python 本体の場所</td><td data-label="LAPTOP-IPKV1ESA"><code>%LOCALAPPDATA%\Programs\Python\Python315</code></td><td data-label="DESKTOP-E81LHQQ"><code>%LOCALAPPDATA%\Python\pythoncore-3.15-64</code></td></tr>
-<tr><td data-label="項目"><code>python3</code></td><td data-label="LAPTOP-IPKV1ESA">実行に失敗する（終了コード 9009 ）。</td><td data-label="DESKTOP-E81LHQQ"><code>python</code> と同じ本体が起動する。</td></tr>
-<tr><td data-label="項目">②のライブラリの数</td><td data-label="LAPTOP-IPKV1ESA">19 個</td><td data-label="DESKTOP-E81LHQQ">18 個（ pypdfium2 がない）</td></tr>
-<tr><td data-label="項目">soupsieve の版</td><td data-label="LAPTOP-IPKV1ESA">4.1.4</td><td data-label="DESKTOP-E81LHQQ">4.1.5</td></tr>
-</tbody>
-</table>
-<p>このほかのライブラリは、名前も版も同じである（表 4 を参照）。</p>
+<p>この Mac には Homebrew もあるが、調べた範囲では、 Homebrew で入れた Python はない。何かの道具を Homebrew で入れた拍子に本体が増えることはありうるので、確認の三つのコマンドは、ときどき打つ価値がある。</p>
 <div class="point">
-<p>同じ Windows でも、本体の場所、使えるコマンド、入っているライブラリは、 PC ごとに違うことがある。別の PC の結果を当てはめず、その PC で確かめる。</p>
+<p>迷ったら順番は一つである。名簿を直し、同期し、 3 台で入れ、 <code>pip list -v</code> で場所を確かめる。</p>
 </div>
 
-<h2 id="sec5"><span class="gtag">5</span>CLAUDE.md の規則を読み解く</h2>
-<h3 id="sec5-1"><span class="ntag">5.1</span> 規則の一覧と意味</h3>
-<p>CLAUDE.md の「環境」にある「 Python のライブラリ」の規則を、意味とともに整理する。</p>
-<table class="cards">
-<caption>表 7 : Python のライブラリに関する規則</caption>
-<thead><tr><th>規則</th><th>意味</th><th>理由</th></tr></thead>
-<tbody>
-<tr><td data-label="規則">ライブラリは、ユーザー領域（ <code>--user</code> ）に入れて使う。</td><td data-label="意味">②の棚に入れる。</td><td data-label="理由">CLAUDE.md には明記がない。推測では、本体を汚さず、本体の入れ替えの影響を受けにくくするためである。</td></tr>
-<tr><td data-label="規則">使う前に <code>python -m pip list</code> で確かめる。確かめる前に「入っていない」と判断しない。</td><td data-label="意味">入っているかどうかは、実測で決める。</td><td data-label="理由">記憶や思い込みで判断すると、入っているものを入れ直したり、逆に見落としたりするため。</td></tr>
-<tr><td data-label="規則">自作のスクリプトは、通常の <code>python</code> で実行する。 <code>-I</code> は、ダウンロードしたファイルや展開したアーカイブを読む Python にだけ付ける。</td><td data-label="意味">ふだんは、ライブラリが見える普通の起動をする。</td><td data-label="理由"><code>-I</code> はユーザー領域を読み込まないため、②に入れたライブラリが「見つからない」と表示される。</td></tr>
-<tr><td data-label="規則">足りないものは <code>python -m pip install --user 名前</code> で入れる（ Mac は <code>python3</code> ）。入れる前に、何をどこへ入れるかを知らせ、承認を得る。</td><td data-label="意味">勝手に入れない。入れ先を事前に示す。</td><td data-label="理由">環境を無断で変えないための、確認の手順である。</td></tr>
-</tbody>
-</table>
-<p>三番目の規則にある <code>-I</code> は、「隔離モード」である。ユーザー領域や環境変数を読まずに、 Python を起動する。出所の分からないファイルを読むときに、余計な影響を受けないための安全策である。</p>
-<p>ただし、 <code>-I</code> が読まないのは、②のユーザー領域である。①のシステム側は、読まれる。この Mac の四つのライブラリは②にあるので、 <code>-I</code> を付けると見つからない。移す前は①にあったので、見つかった。</p>
-
-<h3 id="sec5-2"><span class="ntag">5.2</span> 規則と実態の食い違いの解消</h3>
-<p>12 月 15 日の時点では、規則は「②に入れる」なのに、この Mac の実態は「①に入っている」だった。この食い違いは、 12 月 17 日に四つのライブラリを②へ移して解消した。</p>
-<table class="cards">
-<caption>表 8 : 移す前と移したあと</caption>
-<thead><tr><th>項目</th><th>移す前（ 12 月 15 日）</th><th>移したあと（ 12 月 17 日）</th></tr></thead>
-<tbody>
-<tr><td data-label="項目">四つのライブラリの場所</td><td data-label="移す前（ 12 月 15 日）">①システム側</td><td data-label="移したあと（ 12 月 17 日）">②ユーザー領域</td></tr>
-<tr><td data-label="項目"><code>pip list --user</code></td><td data-label="移す前（ 12 月 15 日）">空になる。</td><td data-label="移したあと（ 12 月 17 日）">四つが表示される。</td></tr>
-<tr><td data-label="項目"><code>-I</code> を付けた実行</td><td data-label="移す前（ 12 月 15 日）">四つが見つかる。</td><td data-label="移したあと（ 12 月 17 日）">四つが見つからない。</td></tr>
-</tbody>
-</table>
-<p>pip は本体の管理用なので、①に残している。 CLAUDE.md の Mac の記述も、移したあとの状態に更新済みである。</p>
-
-<h2 id="sec6"><span class="gtag">6</span> 自分で確かめるコマンド</h2>
-<p>次のコマンドは、どれも読み取りだけで、何も変更しない。 Mac のターミナルで、そのまま実行できる。</p>
-<table class="cards">
-<caption>表 9 : 確かめるコマンド</caption>
-<thead><tr><th>知りたいこと</th><th>コマンド</th></tr></thead>
-<tbody>
-<tr><td data-label="知りたいこと">Python の版と場所</td><td data-label="コマンド"><code class="term">python3 --version</code> と <code class="term">which -a python3</code></td></tr>
-<tr><td data-label="知りたいこと">入っているライブラリと、その場所</td><td data-label="コマンド"><code class="term">python3 -m pip list -v</code></td></tr>
-<tr><td data-label="知りたいこと">ユーザー領域だけの一覧</td><td data-label="コマンド"><code class="term">python3 -m pip list --user</code></td></tr>
-<tr><td data-label="知りたいこと">棚の場所（システム側・ユーザー領域）</td><td data-label="コマンド"><code class="term">python3 -c "import site;print(site.getsitepackages());print(site.getusersitepackages())"</code></td></tr>
-<tr><td data-label="知りたいこと">あるライブラリが、どこから読まれるか</td><td data-label="コマンド"><code class="term">python3 -c "import bs4;print(bs4.__file__)"</code></td></tr>
-</tbody>
-</table>
-<p>Windows の PowerShell では、 <code>python3</code> を <code>python</code> に読み替える。</p>
-<div class="point">
-<p>迷ったときは、 <code>python3 -m pip list -v</code> を実行し、「 Location 」の列を読む。その場所が、道具のしまわれている棚である。</p>
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> Python Software Foundation. <em>site — Site-specific configuration hook</em> （ 3.15.3 版の文書）。 2026 年 12 月 17 日に閲覧。 <a href="https://docs.python.org/3/library/site.html">docs.python.org</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> The pip developers. <em>User Guide</em> （ pip 26.3.1 版）。 2026 年 12 月 17 日に閲覧。 <a href="https://pip.pypa.io/en/stable/user_guide/">pip.pypa.io</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> Python Software Foundation. <em>Download Python</em> （版の一覧とサポート期間）。 2026 年 12 月 17 日に閲覧。 <a href="https://www.python.org/downloads/">python.org</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> <sup><a href="#fnref-4-3">c</a></sup> <sup><a href="#fnref-4-4">d</a></sup> <sup><a href="#fnref-4-5">e</a></sup> <sup><a href="#fnref-4-6">f</a></sup> Python Software Foundation. <em>Using Python on Windows</em> （ 3.15.3 版の文書）。 2026 年 12 月 17 日に閲覧。 <a href="https://docs.python.org/3/using/windows.html">docs.python.org</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> Python Package Index. <em>pip</em> （公開履歴）。 2026 年 12 月 17 日に閲覧。 <a href="https://pypi.org/project/pip/">PyPI</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> Python Software Foundation. <em>Using Python on macOS</em> （ 3.15.3 版の文書）。 2026 年 12 月 17 日に閲覧。 <a href="https://docs.python.org/3/using/mac.html">docs.python.org</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> Python Software Foundation. <em>venv — Creation of virtual environments</em> （ 3.15.3 版の文書）。 2026 年 12 月 17 日に閲覧。 <a href="https://docs.python.org/3/library/venv.html">docs.python.org</a></li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> 「初期化から復元まで、上から順に実行する―― DESKTOP-UODN5I6 の再セットアップ」第 5.3 節。 <a href="desktop-uodn5i6-reset-restore-runbook.html">手順書</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> 「初期化から復元まで、上から順に実行する―― LAPTOP-CKV2UMCN の再セットアップ」第 5.3 節。 <a href="laptop-ckv2umcn-reset-restore-runbook.html">手順書</a></li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> Python Software Foundation. <em>Command line and environment</em> （ 3.15.3 版の文書）。 2026 年 12 月 17 日に閲覧。 <a href="https://docs.python.org/3/using/cmdline.html">docs.python.org</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> Python Packaging Authority. <em>Externally Managed Environments</em>. 2026 年 12 月 17 日に閲覧。 <a href="https://packaging.python.org/en/latest/specifications/externally-managed-environments/">packaging.python.org</a></li>
+</ol>
+<p class="endnote">版番号と実機の状態は、 2026 年 12 月 17 日のものである。</p>
 </div>
 </main>
 <script>
