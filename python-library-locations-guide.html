@@ -238,7 +238,7 @@
 <p>揃えるべきものは、版番号よりも持ち方である。 MacBook Pro 1 台と Windows の PC 2 台は、いずれも Python 3.15 を使うが、本体の入れ方、入っているライブラリ、呼び出し方が少しずつ違う。この文書は、 3 台に共通する五つの決まりを定め、いまの状態との差を示し、差を埋める手順と、揃えたあとの保ち方を書く。</p>
 </div>
 <div class="meta">
-<p><strong>【方法と限界】</strong> Mac では、 2026 年 12 月 17 日に 3.2 節の手順を実行し、表と本文はその後の状態を示す。 Windows の 2 台の状態は、同じ 12 月 17 日の実測の記録による（取り直してはいない）。公式資料は、 12 月 17 日に読んだ。 Windows のインストール・削除・更新の手順と、第 4 章の更新の手順は、まだ実行していない。「推測」と書いた箇所は、資料や実測で確かめていない。</p>
+<p><strong>【方法と限界】</strong> Mac では、 2026 年 12 月 17 日に 3.2 節の手順を実行し、表と本文はその後の状態を示す。 Windows の 2 台の状態は、同じ 12 月 17 日の実測の記録による（取り直してはいない）。公式資料は、 12 月 17 日に読んだ。 Windows のインストール・削除・更新の手順と certifi の確認（ 3.6 節）、第 4 章の更新の手順は、まだ実行していない。「推測」と書いた箇所は、資料や実測で確かめていない。</p>
 </div>
 <nav class="toc" aria-label="目次">
 <p class="toc-title">目次</p>
@@ -257,6 +257,7 @@
 <li><a href="#sec3-3">LAPTOP-IPKV1ESA ――本体を入れ替える</a></li>
 <li><a href="#sec3-4">DESKTOP-E81LHQQ ―― pip を上げる</a></li>
 <li><a href="#sec3-5">揃ったことの確認</a></li>
+<li><a href="#sec3-6">Windows の certifi を確かめる</a></li>
 </ol>
 </li>
 <li><a href="#sec4">揃えた状態を保つ</a>
@@ -394,7 +395,7 @@
 <p>この切り替えで、 <code>python3</code> が失敗する癖も消える可能性が高い。 Install Manager は <code>python3</code> の呼び名も用意しており、デスクトップ PC では <code>python</code> と同じ本体が起動する。 <sup id="fnref-4-5"><a href="#ref-4">[4]</a></sup></p>
 
 <h3 id="sec3-4"><span class="ntag">3.4</span>DESKTOP-E81LHQQ ―― pip を上げる</h3>
-<p>この PC は、決まりの形にすでに合っている。残るのは pip の更新だけである。</p>
+<p>この PC は、決まりの形にすでに合っている。残るのは、 pip の更新と、 3.6 節の certifi の確認である。</p>
 <pre class="term"><code>python -m pip install --upgrade pip</code></pre>
 
 <h3 id="sec3-5"><span class="ntag">3.5</span> 揃ったことの確認</h3>
@@ -403,6 +404,23 @@
 python3 -m pip list -v
 python3 -m pip check</code></pre>
 <p>合格の条件は三つある。版が 3 台とも同じであること。 <code>Location</code> の列で、本体の中にあるのが pip （ Mac は certifi も）だけで、ほかはすべてユーザー領域にあること。名簿の 9 個が 3 台ともあること。 <code>pip check</code> は、依存の不整合がないかを調べる。</p>
+
+<h3 id="sec3-6"><span class="ntag">3.6</span>Windows の certifi を確かめる</h3>
+<p>Windows の 2 台でも、 certifi を確かめ、必要な対処をする。 certifi は、認証局の証明書をまとめたライブラリである。 Windows では、 Python 標準の接続は Windows の証明書ストアを読むので、 <code>Install Certificates.command</code> にあたる作業は要らない。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 一方、名簿の <code>requests</code> は certifi を使うので、②に入っているはずである。 2 台とも、 3.3 節と 3.4 節を終えてから、次を実行する。</p>
+<pre class="term"><code>python -m pip show certifi
+python -c "import urllib.request; print(urllib.request.urlopen('https://pypi.org/simple/pip/').status)"
+python -c "import requests; print(requests.get('https://pypi.org/simple/pip/').status_code); print(requests.certs.where())"</code></pre>
+<p>合格は、三つが揃うことである。 <code>Location</code> がユーザー領域（ <code>%APPDATA%\Python\Python315\site-packages</code> ）であること。二つの接続が <code>200</code> を返すこと。 <code>requests.certs.where()</code> の場所がユーザー領域の certifi であること。合わないときは、表 3 の対処をする。</p>
+<table class="cards">
+<caption>表 3 : Windows の certifi の対処</caption>
+<thead><tr><th>結果</th><th>対処</th></tr></thead>
+<tbody>
+<tr><td data-label="結果">certifi がない</td><td data-label="対処"><code>python -m pip install --user certifi</code></td></tr>
+<tr><td data-label="結果"><code>Location</code> が本体の中にある</td><td data-label="対処"><code>python -m pip uninstall certifi</code> のあと、 <code>python -m pip install --user certifi</code></td></tr>
+<tr><td data-label="結果"><code>requests</code> だけが証明書の検証で失敗する</td><td data-label="対処"><code>python -m pip install --user --upgrade certifi</code></td></tr>
+<tr><td data-label="結果">標準の接続が <code>CERTIFICATE_VERIFY_FAILED</code> になる</td><td data-label="対処">Windows Update を済ませ、プロキシやセキュリティ対策ソフトの通信の検査を確かめる（原因の推測）。検証を無効にする回避はしない。</td></tr>
+</tbody>
+</table>
 
 <h2 id="sec4"><span class="gtag">4</span> 揃えた状態を保つ</h2>
 <h3 id="sec4-1"><span class="ntag">4.1</span> 足す・更新する</h3>
@@ -421,7 +439,7 @@ python3 -m pip check</code></pre>
 
 <h2 id="sec5"><span class="gtag">5</span> つまずきやすい点</h2>
 <table class="cards">
-<caption>表 3 : 症状と原因</caption>
+<caption>表 4 : 症状と原因</caption>
 <thead><tr><th>症状</th><th>原因と対処</th></tr></thead>
 <tbody>
 <tr><td data-label="症状">入れたはずのライブラリが <code>-I</code> で見つからない</td><td data-label="原因と対処"><code>-I</code> は②を読まない。自作のスクリプトには付けず、出所の分からないファイルを読むときにだけ付ける。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></td></tr>
@@ -451,6 +469,7 @@ python3 -m pip check</code></pre>
 <li id="ref-9"><a href="#fnref-9-1">^</a> 「初期化から復元まで、上から順に実行する―― LAPTOP-CKV2UMCN の再セットアップ」第 5.3 節。 <a href="laptop-ckv2umcn-reset-restore-runbook.html">手順書</a></li>
 <li id="ref-10"><a href="#fnref-10-1">^</a> Python Software Foundation. <em>Command line and environment</em> （ 3.15.3 版の文書）。 2026 年 12 月 17 日に閲覧。 <a href="https://docs.python.org/3/using/cmdline.html">docs.python.org</a></li>
 <li id="ref-11"><a href="#fnref-11-1">^</a> Python Packaging Authority. <em>Externally Managed Environments</em>. 2026 年 12 月 17 日に閲覧。 <a href="https://packaging.python.org/en/latest/specifications/externally-managed-environments/">packaging.python.org</a></li>
+<li id="ref-12"><a href="#fnref-12-1">^</a> Python Software Foundation. <em>ssl — TLS/SSL wrapper for socket objects</em> （ 3.15.3 版の文書）。 2026 年 12 月 17 日に閲覧。 <a href="https://docs.python.org/3/library/ssl.html">docs.python.org</a></li>
 </ol>
 <p class="endnote">版番号と実機の状態は、 2026 年 12 月 17 日のものである。</p>
 </div>
