@@ -22,7 +22,9 @@
 - スキルの対象は記事だけで、 `portal.html` は含まない。 `portal.html` は一覧ページで、仕様は後述の「 portal.html の構造」にある。 portal 専用の意匠なので、意匠スキルの検査は当てない。
 
 ## portal.html の掲載範囲
-`portal.html` 自身を除く、すべての `*.html` をカードに載せる。掲載対象外のファイルはない。
+`portal.html` 自身と、次の掲載対象外の 2 本を除く、すべての `*.html` をカードに載せる。
+
+- 掲載対象外 : `route_ushiku_megumino.html` ・ `route_kamakura_megumino.html` 。カードにも新着（ `nav.recent` ）にも載せず、「収録 N 点」と節の件数に含めない。
 
 - `index.html` ・ `megumino.html` ・ `color-palette.html` は、節 13「その他・一時利用目的」に置く。同じ節に、 `saizeriya-honancho.html` もある。
 
@@ -177,11 +179,11 @@ script                   # 画面操作の補助
 
 ```
 grep -o '<li class="card">' portal.html | wc -l                                          # カード数。 ul.stats の「収録 N 点」と一致
-ls *.html | grep -v -e '^portal.html$' | wc -l                                           # 掲載するファイル数（ index.html を含む）。カード数と一致
+ls *.html | grep -v -e '^portal.html$' -e '^route_ushiku_megumino.html$' -e '^route_kamakura_megumino.html$' | wc -l   # 掲載するファイル数（ index.html を含む）。カード数と一致
 grep -c '<time datetime' portal.html                                                     # カード数 + 新着の 5 件
 grep -c '<h2 id="sec' portal.html                                                        # 節の数。 ul.stats の「 N 節」と nav.toc の項目数に一致
 ```
-`portal.html` を除く `*.html` のうち、どのカードからも `href` されていないものがないかも確かめる。カード数は、そのファイル数と一致する。
+`portal.html` と掲載対象外の 2 本を除く `*.html` のうち、どのカードからも `href` されていないものがないかも確かめる。カード数は、そのファイル数と一致する。
 
 ### 意匠の要点
 - portal 専用の CSS である。色は `html-article-style` の変数名と値をそのまま使い、そこから作った派生（淡い紺の地、半透明の紺の線、影）を足す。色はこれらの変数だけを使う（白の地と、札の文字の白を除く）。書体は指定しない。ライト固定（ `color-scheme: only light` ）。
