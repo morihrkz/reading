@@ -238,7 +238,7 @@
 <p>Python のライブラリは、一か所にまとまっているのではなく、複数の「棚」に分かれて置かれる。この文書は、その棚の種類と、見分け方を、初心者向けに説明する。あわせて、 Mac と Windows で実際に確かめた結果と、 CLAUDE.md にある Python の規則の意味を解説する。</p>
 </div>
 <div class="meta">
-<p><strong>【方法と限界】</strong> 対象は、 MacBook Pro 1 台と Windows の PC 2 台の、計 3 台である。数値と場所は、 MacBook Pro が 2026 年 12 月 15 日、 Windows の 2 台（コンピュータ名 <code>LAPTOP-IPKV1ESA</code> と <code>DESKTOP-E81LHQQ</code> ）が 12 月 17 日の実測である。本文の「この Mac 」は、この MacBook Pro を指す。規則の「理由」のうち、 CLAUDE.md に明記されていないものは、「推測」と断って書いた。</p>
+<p><strong>【方法と限界】</strong> 対象は、 MacBook Pro 1 台と Windows の PC 2 台の、計 3 台である。数値と場所は、 MacBook Pro が 2026 年 12 月 17 日（ライブラリをユーザー領域へ移したあと）、 Windows の 2 台（コンピュータ名 <code>LAPTOP-IPKV1ESA</code> と <code>DESKTOP-E81LHQQ</code> ）が同じ 12 月 17 日の実測である。移す前の Mac の状態は、 12 月 15 日の実測による。本文の「この Mac 」は、この MacBook Pro を指す。規則の「理由」のうち、 CLAUDE.md に明記されていないものは、「推測」と断って書いた。</p>
 </div>
 
 <nav class="toc" aria-label="目次">
@@ -273,7 +273,7 @@
 <li><a href="#sec5">CLAUDE.md の規則を読み解く</a>
 <ol>
 <li><a href="#sec5-1">規則の一覧と意味</a></li>
-<li><a href="#sec5-2">規則と実態の食い違い</a></li>
+<li><a href="#sec5-2">規則と実態の食い違いの解消</a></li>
 </ol>
 </li>
 <li><a href="#sec6">自分で確かめるコマンド</a></li>
@@ -299,7 +299,7 @@
 <thead><tr><th>置き場所</th><th>たとえ</th><th>特徴</th><th>この Mac の例</th></tr></thead>
 <tbody>
 <tr><td data-label="置き場所">① システム側（ Python 本体と同じ場所）</td><td data-label="たとえ">工房の共用棚</td><td data-label="特徴">その Python を使うすべての作業から見える。書き込みに権限が要ることがある。</td><td data-label="この Mac の例"><code>/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages</code></td></tr>
-<tr><td data-label="置き場所">② ユーザー領域（ <code>--user</code> ）</td><td data-label="たとえ">自分専用の引き出し</td><td data-label="特徴">自分のアカウントだけに入る。本体を汚さない。</td><td data-label="この Mac の例"><code>~/Library/Python/3.15/lib/python/site-packages</code> （今は存在しない）</td></tr>
+<tr><td data-label="置き場所">② ユーザー領域（ <code>--user</code> ）</td><td data-label="たとえ">自分専用の引き出し</td><td data-label="特徴">自分のアカウントだけに入る。本体を汚さない。</td><td data-label="この Mac の例"><code>~/Library/Python/3.15/lib/python/site-packages</code></td></tr>
 <tr><td data-label="置き場所">③ 仮想環境</td><td data-label="たとえ">案件ごとの別の工房</td><td data-label="特徴">案件ごとに道具を分けたいときに作る。作った時点の Python の写しである。</td><td data-label="この Mac の例">今回は調べていない。</td></tr>
 </tbody>
 </table>
@@ -314,32 +314,32 @@
 
 <h2 id="sec3"><span class="gtag">3</span> この Mac で確かめた結果</h2>
 <h3 id="sec3-1"><span class="ntag">3.1</span>pip list -v の読み方</h3>
-<p><code>pip list -v</code> を実行すると、各ライブラリの置き場所が出る。この Mac の結果は、次のとおりである。</p>
+<p><code>pip list -v</code> を実行すると、各ライブラリの置き場所が出る。この Mac の結果は、次のとおりである。 12 月 17 日に、 pip を除く四つをシステム側からユーザー領域へ移したあとの状態である。</p>
 <table class="cards">
-<caption>表 2 : この Mac のライブラリ（ 2026 年 12 月 15 日の実測）</caption>
+<caption>表 2 : この Mac のライブラリ（ 2026 年 12 月 17 日の実測）</caption>
 <thead><tr><th>Package</th><th>Version</th><th>Location</th><th>Installer</th></tr></thead>
 <tbody>
-<tr><td data-label="Package">beautifulsoup4</td><td data-label="Version">4.15.0</td><td data-label="Location">システム側（①）</td><td data-label="Installer">pip</td></tr>
-<tr><td data-label="Package">lxml</td><td data-label="Version">6.1.3</td><td data-label="Location">システム側（①）</td><td data-label="Installer">pip</td></tr>
-<tr><td data-label="Package">soupsieve</td><td data-label="Version">4.1</td><td data-label="Location">システム側（①）</td><td data-label="Installer">pip</td></tr>
-<tr><td data-label="Package">typing_extensions</td><td data-label="Version">4.16.0</td><td data-label="Location">システム側（①）</td><td data-label="Installer">pip</td></tr>
+<tr><td data-label="Package">beautifulsoup4</td><td data-label="Version">4.15.0</td><td data-label="Location">ユーザー領域（②）</td><td data-label="Installer">pip</td></tr>
+<tr><td data-label="Package">lxml</td><td data-label="Version">6.1.3</td><td data-label="Location">ユーザー領域（②）</td><td data-label="Installer">pip</td></tr>
+<tr><td data-label="Package">soupsieve</td><td data-label="Version">4.1</td><td data-label="Location">ユーザー領域（②）</td><td data-label="Installer">pip</td></tr>
+<tr><td data-label="Package">typing_extensions</td><td data-label="Version">4.16.0</td><td data-label="Location">ユーザー領域（②）</td><td data-label="Installer">pip</td></tr>
 <tr><td data-label="Package">pip</td><td data-label="Version">26.2.2</td><td data-label="Location">システム側（①）</td><td data-label="Installer">pip</td></tr>
 </tbody>
 </table>
-<p>表の「 Location 」は、実際には長いパスが出る。紙面の都合で、すべて同じ場所（ <code>/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages</code> ）なので、「システム側（①）」と略した。</p>
+<p>表の「 Location 」は、実際には長いパスが出る。紙面の都合で、次のように略した。「ユーザー領域（②）」は <code>~/Library/Python/3.15/lib/python/site-packages</code> である。「システム側（①）」は <code>/Library/Frameworks/Python.framework/Versions/3.15/lib/python3.15/site-packages</code> である。</p>
 <ul>
 <li><strong>Package ・ Version</strong> : 道具の名前と版である。</li>
-<li><strong>Location</strong> : 道具が置いてある棚である。ここが、②のユーザー領域なら、 <code>~/Library/Python/...</code> のような場所になる。</li>
+<li><strong>Location</strong> : 道具が置いてある棚である。②のユーザー領域なら、 <code>~/Library/Python/...</code> のような場所になる。</li>
 <li><strong>Installer</strong> : 入れた方法である。すべて <code>pip</code> なので、 <code>pip install</code> で入れたものである。</li>
 </ul>
-<p>五つとも、システム側の棚にある。ユーザー領域に置かれたものは、一つもない。ユーザー領域のフォルダ（ <code>~/Library/Python</code> ）自体が、存在しない。</p>
+<p>四つはユーザー領域の棚にある。システム側の棚に残るのは、 pip だけである。</p>
 <p>道具の役割は、次のとおりである。 beautifulsoup4 は HTML を解析する。 lxml と soupsieve は、 beautifulsoup4 が内部で使う部品である。 typing_extensions は、型の補助をする部品である。</p>
 <div class="note">
-<p>「 <code>--user</code> を付けずに入れたので、システム側に入った」というのは、置き場所からの推測である。いつ、どう入れたかは、確認していない。</p>
+<p>移す前の四つがシステム側にあったのは、 <code>--user</code> を付けずに入れたためと推測している。いつ、どう入れたかは確認していない。</p>
 </div>
 
 <h3 id="sec3-2"><span class="ntag">3.2</span> 見落としが起きた経緯</h3>
-<p>最初に私（ Claude ）は、 <code>pip list --user</code> だけを実行し、結果が空だったので、「ユーザー領域には、ライブラリが一つも入っていない」と報告した。これは、事実としては正しい。</p>
+<p>移す前の 12 月 15 日のことである。最初に私（ Claude ）は、 <code>pip list --user</code> だけを実行し、結果が空だったので、「ユーザー領域には、ライブラリが一つも入っていない」と報告した。これは、当時の事実としては正しい。</p>
 <p>しかし、 CLAUDE.md には、「 <code>pip list</code> で確かめる前に『入っていない』と判断しない」とある。 <code>--user</code> は②の棚だけを見るので、①に入っているものは映らない。 <code>--user</code> を外した <code>pip list</code> は、①と②の両方を見る。</p>
 <div class="point">
 <p><code>pip list --user</code> が空でも、ライブラリがないとは限らない。確かめるときは、 <code>pip list</code> （ <code>--user</code> なし）か、場所つきの <code>pip list -v</code> を使う。</p>
@@ -369,7 +369,7 @@
 </table>
 
 <h3 id="sec4-2"><span class="ntag">4.2</span> この Mac との違いと注意点</h3>
-<p>この Mac はライブラリが①にあるが、 <code>LAPTOP-IPKV1ESA</code> は②にある。後で述べる CLAUDE.md の「②に入れる」という規則のとおりである。そのため、同じ操作でも結果が変わる。</p>
+<p>ライブラリを②に置く点は、移したあとのこの Mac と <code>LAPTOP-IPKV1ESA</code> で同じである。後で述べる CLAUDE.md の「②に入れる」という規則のとおりである。この PC で確かめた点と注意点は、次のとおりである。</p>
 <ul>
 <li><strong><code>pip list --user</code></strong> : 19 個がすべて表示される。</li>
 <li><strong><code>-I</code> を付けた実行</strong> : bs4 、 requests 、 numpy 、 PIL が見つからない。付けなければ、すべて見つかる。</li>
@@ -429,24 +429,20 @@
 </tbody>
 </table>
 <p>三番目の規則にある <code>-I</code> は、「隔離モード」である。ユーザー領域や環境変数を読まずに、 Python を起動する。出所の分からないファイルを読むときに、余計な影響を受けないための安全策である。</p>
-<p>ただし、 <code>-I</code> が読まないのは、②のユーザー領域である。①のシステム側は、読まれる。この Mac のライブラリは①にあるので、 <code>-I</code> を付けても、見つかる。一方、②に入れたライブラリは、 <code>-I</code> では見つからない。</p>
+<p>ただし、 <code>-I</code> が読まないのは、②のユーザー領域である。①のシステム側は、読まれる。この Mac の四つのライブラリは②にあるので、 <code>-I</code> を付けると見つからない。移す前は①にあったので、見つかった。</p>
 
-<h3 id="sec5-2"><span class="ntag">5.2</span> 規則と実態の食い違い</h3>
-<p>規則は「②に入れる」だが、この Mac の実態は「①に入っている」である。食い違いが、一つある。</p>
+<h3 id="sec5-2"><span class="ntag">5.2</span> 規則と実態の食い違いの解消</h3>
+<p>12 月 15 日の時点では、規則は「②に入れる」なのに、この Mac の実態は「①に入っている」だった。この食い違いは、 12 月 17 日に四つのライブラリを②へ移して解消した。</p>
 <table class="cards">
-<caption>表 8 : 食い違いの整理</caption>
-<thead><tr><th>項目</th><th>規則</th><th>この Mac の実態</th></tr></thead>
+<caption>表 8 : 移す前と移したあと</caption>
+<thead><tr><th>項目</th><th>移す前（ 12 月 15 日）</th><th>移したあと（ 12 月 17 日）</th></tr></thead>
 <tbody>
-<tr><td data-label="項目">入れ先</td><td data-label="規則">②ユーザー領域</td><td data-label="この Mac の実態">①システム側</td></tr>
-<tr><td data-label="項目">確かめ方</td><td data-label="規則"><code>pip list</code></td><td data-label="この Mac の実態"><code>pip list --user</code> では空になる。</td></tr>
+<tr><td data-label="項目">四つのライブラリの場所</td><td data-label="移す前（ 12 月 15 日）">①システム側</td><td data-label="移したあと（ 12 月 17 日）">②ユーザー領域</td></tr>
+<tr><td data-label="項目"><code>pip list --user</code></td><td data-label="移す前（ 12 月 15 日）">空になる。</td><td data-label="移したあと（ 12 月 17 日）">四つが表示される。</td></tr>
+<tr><td data-label="項目"><code>-I</code> を付けた実行</td><td data-label="移す前（ 12 月 15 日）">四つが見つかる。</td><td data-label="移したあと（ 12 月 17 日）">四つが見つからない。</td></tr>
 </tbody>
 </table>
-<p>選択肢は二つある。</p>
-<ul>
-<li><strong>①から②へ揃える。</strong> 規則どおりになる。入れ直しの手間が、一度だけ要る。</li>
-<li><strong>この Mac は①のままにする。</strong> 手間はないが、規則に「 Mac は例外」と書く必要がある。</li>
-</ul>
-<p>この件は、現在、<mark>保留</mark>にしてある。 Python とライブラリには、何も変更を加えていない。 CLAUDE.md の Mac の記述は、実態に合わせて訂正済みである。</p>
+<p>pip は本体の管理用なので、①に残している。 CLAUDE.md の Mac の記述も、移したあとの状態に更新済みである。</p>
 
 <h2 id="sec6"><span class="gtag">6</span> 自分で確かめるコマンド</h2>
 <p>次のコマンドは、どれも読み取りだけで、何も変更しない。 Mac のターミナルで、そのまま実行できる。</p>
