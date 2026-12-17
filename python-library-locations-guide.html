@@ -231,14 +231,14 @@
 </head>
 <body>
 <main>
-<p class="kicker">解説 ・ Python ・ macOS</p>
-<h1>Python のライブラリはどこに置かれるのか<br>――この Mac の実測と CLAUDE.md の規則を読み解く</h1>
+<p class="kicker">解説 ・ Python ・ macOS ・ Windows</p>
+<h1>Python のライブラリはどこに置かれるのか<br>―― 3 台のコンピュータと CLAUDE.md の規則を読み解く</h1>
 <p class="subtitle">A beginner's guide to where Python libraries are installed</p>
 <div class="lede">
-<p>Python のライブラリは、一か所にまとまっているのではなく、複数の「棚」に分かれて置かれる。この文書は、その棚の種類と、見分け方を、初心者向けに説明する。あわせて、この Mac で実際に確かめた結果と、 CLAUDE.md にある Python の規則の意味を解説する。</p>
+<p>Python のライブラリは、一か所にまとまっているのではなく、複数の「棚」に分かれて置かれる。この文書は、その棚の種類と、見分け方を、初心者向けに説明する。あわせて、 Mac と Windows で実際に確かめた結果と、 CLAUDE.md にある Python の規則の意味を解説する。</p>
 </div>
 <div class="meta">
-<p><strong>【方法と限界】</strong> 数値と場所は、 2026 年 12 月 15 日にこの Mac で実測したものである。 Windows の 2 台は実測していない。規則の「理由」のうち、 CLAUDE.md に明記されていないものは、「推測」と断って書いた。</p>
+<p><strong>【方法と限界】</strong> 対象は、 MacBook Pro 1 台と Windows の PC 2 台の、計 3 台である。数値と場所は、 MacBook Pro が 2026 年 12 月 15 日、 Windows の 1 台（コンピュータ名 <code>LAPTOP-IPKV1ESA</code> ）が 12 月 17 日の実測である。もう 1 台の Windows は、まだ実測していない。本文の「この Mac 」は、この MacBook Pro を指す。規則の「理由」のうち、 CLAUDE.md に明記されていないものは、「推測」と断って書いた。</p>
 </div>
 
 <nav class="toc" aria-label="目次">
@@ -262,13 +262,19 @@
 <li><a href="#sec3-2">見落としが起きた経緯</a></li>
 </ol>
 </li>
-<li><a href="#sec4">CLAUDE.md の規則を読み解く</a>
+<li><a href="#sec4">Windows の PC で確かめた結果</a>
 <ol>
-<li><a href="#sec4-1">規則の一覧と意味</a></li>
-<li><a href="#sec4-2">規則と実態の食い違い</a></li>
+<li><a href="#sec4-1">LAPTOP-IPKV1ESA の結果</a></li>
+<li><a href="#sec4-2">この Mac との違いと注意点</a></li>
 </ol>
 </li>
-<li><a href="#sec5">自分で確かめるコマンド</a></li>
+<li><a href="#sec5">CLAUDE.md の規則を読み解く</a>
+<ol>
+<li><a href="#sec5-1">規則の一覧と意味</a></li>
+<li><a href="#sec5-2">規則と実態の食い違い</a></li>
+</ol>
+</li>
+<li><a href="#sec6">自分で確かめるコマンド</a></li>
 </ol>
 </nav>
 
@@ -337,11 +343,44 @@
 <p><code>pip list --user</code> が空でも、ライブラリがないとは限らない。確かめるときは、 <code>pip list</code> （ <code>--user</code> なし）か、場所つきの <code>pip list -v</code> を使う。</p>
 </div>
 
-<h2 id="sec4"><span class="gtag">4</span>CLAUDE.md の規則を読み解く</h2>
-<h3 id="sec4-1"><span class="ntag">4.1</span> 規則の一覧と意味</h3>
+<h2 id="sec4"><span class="gtag">4</span>Windows の PC で確かめた結果</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span>LAPTOP-IPKV1ESA の結果</h3>
+<p>コンピュータ名が <code>LAPTOP-IPKV1ESA</code> の Windows 11 の PC を、 2026 年 12 月 17 日に調べた。 Python 本体は 3.15.3 の一つだけで、 pip は 26.3 である。この PC では、ライブラリはユーザー領域（②）に入っている。</p>
+<table class="cards">
+<caption>表 3 : LAPTOP-IPKV1ESA の三つの棚</caption>
+<thead><tr><th>置き場所</th><th>フォルダ</th><th>中身</th></tr></thead>
+<tbody>
+<tr><td data-label="置き場所">① システム側</td><td data-label="フォルダ"><code>%LOCALAPPDATA%\Programs\Python\Python315\Lib\site-packages</code></td><td data-label="中身">pip のみ</td></tr>
+<tr><td data-label="置き場所">② ユーザー領域</td><td data-label="フォルダ"><code>%APPDATA%\Python\Python315\site-packages</code></td><td data-label="中身">19 個のライブラリ</td></tr>
+<tr><td data-label="置き場所">③ 仮想環境</td><td data-label="フォルダ">ホーム、 <code>Documents</code> 、 <code>%LOCALAPPDATA%</code> などの浅い階層を探した。</td><td data-label="中身">見つからなかった。深い階層は調べていない。</td></tr>
+</tbody>
+</table>
+<table class="cards">
+<caption>表 4 : ②に入っている 19 個のライブラリ</caption>
+<thead><tr><th>用途</th><th>ライブラリと版</th></tr></thead>
+<tbody>
+<tr><td data-label="用途">HTML ・ XML ・フィード・ Markdown</td><td data-label="ライブラリと版">beautifulsoup4 4.15.0 、 soupsieve 4.1.4 、 feedparser 6.0.14 、 feedparser-sgmllib 2.1.0 、 defusedxml 0.7.1 、 Markdown 3.11.4</td></tr>
+<tr><td data-label="用途">通信と取得</td><td data-label="ライブラリと版">requests 2.34.2 、 urllib3 2.8.0 、 certifi 2026.11.20 、 idna 3.22 、 charset-normalizer 3.5.3 、 youtube-transcript-api 1.2.6</td></tr>
+<tr><td data-label="用途">数値・画像・表計算・ PDF</td><td data-label="ライブラリと版">numpy 2.5.5 、 pillow 13.0.0 、 openpyxl 3.1.5 、 et_xmlfile 2.0.0 、 pypdf 7.3.1 、 pypdfium2 5.15.2</td></tr>
+<tr><td data-label="用途">型の補助</td><td data-label="ライブラリと版">typing_extensions 4.16.0</td></tr>
+</tbody>
+</table>
+
+<h3 id="sec4-2"><span class="ntag">4.2</span> この Mac との違いと注意点</h3>
+<p>この Mac はライブラリが①にあるが、 <code>LAPTOP-IPKV1ESA</code> は②にある。後で述べる CLAUDE.md の「②に入れる」という規則のとおりである。そのため、同じ操作でも結果が変わる。</p>
+<ul>
+<li><strong><code>pip list --user</code></strong> : 19 個がすべて表示される。</li>
+<li><strong><code>-I</code> を付けた実行</strong> : bs4 、 requests 、 numpy 、 PIL が見つからない。付けなければ、すべて見つかる。</li>
+<li><strong><code>python3</code></strong> : Microsoft Store の案内用の別名を指していて、実行は失敗する（終了コード 9009 ）。 <code>python</code> を使う。</li>
+<li><strong>②の <code>Scripts</code> フォルダ</strong> : PATH に含まれていない。②に入れたライブラリのコマンドは、名前だけでは呼び出せないことがある。 <code>python -m モジュール名</code> の形なら実行できる。</li>
+<li><strong>①への書き込みの制限</strong> : <code>EXTERNALLY-MANAGED</code> のファイルはなく、制限はかかっていない。</li>
+</ul>
+
+<h2 id="sec5"><span class="gtag">5</span>CLAUDE.md の規則を読み解く</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span> 規則の一覧と意味</h3>
 <p>CLAUDE.md の「環境」にある「 Python のライブラリ」の規則を、意味とともに整理する。</p>
 <table class="cards">
-<caption>表 3 : Python のライブラリに関する規則</caption>
+<caption>表 5 : Python のライブラリに関する規則</caption>
 <thead><tr><th>規則</th><th>意味</th><th>理由</th></tr></thead>
 <tbody>
 <tr><td data-label="規則">ライブラリは、ユーザー領域（ <code>--user</code> ）に入れて使う。</td><td data-label="意味">②の棚に入れる。</td><td data-label="理由">CLAUDE.md には明記がない。推測では、本体を汚さず、本体の入れ替えの影響を受けにくくするためである。</td></tr>
@@ -353,10 +392,10 @@
 <p>三番目の規則にある <code>-I</code> は、「隔離モード」である。ユーザー領域や環境変数を読まずに、 Python を起動する。出所の分からないファイルを読むときに、余計な影響を受けないための安全策である。</p>
 <p>ただし、 <code>-I</code> が読まないのは、②のユーザー領域である。①のシステム側は、読まれる。この Mac のライブラリは①にあるので、 <code>-I</code> を付けても、見つかる。一方、②に入れたライブラリは、 <code>-I</code> では見つからない。</p>
 
-<h3 id="sec4-2"><span class="ntag">4.2</span> 規則と実態の食い違い</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span> 規則と実態の食い違い</h3>
 <p>規則は「②に入れる」だが、この Mac の実態は「①に入っている」である。食い違いが、一つある。</p>
 <table class="cards">
-<caption>表 4 : 食い違いの整理</caption>
+<caption>表 6 : 食い違いの整理</caption>
 <thead><tr><th>項目</th><th>規則</th><th>この Mac の実態</th></tr></thead>
 <tbody>
 <tr><td data-label="項目">入れ先</td><td data-label="規則">②ユーザー領域</td><td data-label="この Mac の実態">①システム側</td></tr>
@@ -370,10 +409,10 @@
 </ul>
 <p>この件は、現在、<mark>保留</mark>にしてある。 Python とライブラリには、何も変更を加えていない。 CLAUDE.md の Mac の記述は、実態に合わせて訂正済みである。</p>
 
-<h2 id="sec5"><span class="gtag">5</span> 自分で確かめるコマンド</h2>
+<h2 id="sec6"><span class="gtag">6</span> 自分で確かめるコマンド</h2>
 <p>次のコマンドは、どれも読み取りだけで、何も変更しない。 Mac のターミナルで、そのまま実行できる。</p>
 <table class="cards">
-<caption>表 5 : 確かめるコマンド</caption>
+<caption>表 7 : 確かめるコマンド</caption>
 <thead><tr><th>知りたいこと</th><th>コマンド</th></tr></thead>
 <tbody>
 <tr><td data-label="知りたいこと">Python の版と場所</td><td data-label="コマンド"><code class="term">python3 --version</code> と <code class="term">which -a python3</code></td></tr>
