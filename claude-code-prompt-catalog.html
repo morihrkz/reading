@@ -730,21 +730,27 @@
 </div>
 
 <h3 id="sec7-3"><span class="ntag">7.3</span> 写真の寸法を揃え、日付を入れる</h3>
-<p>写真を拡大・縮小し、決まった寸法に揃えて、右下に日付を入れる。はじめから入っている 1074 × 1524 ピクセルは、 L 判（ 89 × 127mm ）のプリントで推奨される画素数である <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。</p>
+<p>写真を拡大・縮小し、決まった寸法に揃えて、右下に日付を入れる。はじめから入っている 1524 × 1074 ピクセルは L 判（ 89 × 127mm ）のプリントで推奨される画素数である <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。</p>
 <div class="ask">
 <form class="builder" aria-label="加工の内容を選ぶ">
 <div class="row"><label class="name" for="ph-scale">大きさ</label><select id="ph-scale" name="scale"><option value="拡大">拡大する</option><option value="縮小">縮小する</option></select></div>
 <div class="row"><label class="name" for="ph-fit">寸法の合わせ方</label><select id="ph-fit" name="fit"><option value="上下を切り落とし">上下を切り落とす</option><option value="左右を切り落とし">左右を切り落とす</option><option value="上下を切り落としてから周りに白い余白を足し">上下を切り落とし、余白を足す</option><option value="左右を切り落としてから周りに白い余白を足し">左右を切り落とし、余白を足す</option><option value="周りに白い余白を足し">余白だけを足す</option></select></div>
-<div class="row"><label class="name" for="ph-size">仕上がり</label><select id="ph-size" name="size"><option value="land">L 判の横向き（縦 1074 × 横 1524 ）</option><option value="port">L 判の縦向き（縦 1524 × 横 1074 ）</option><option value="free">ほかの寸法</option></select></div>
+<div class="row"><label class="name" for="ph-size">仕上がり</label><select id="ph-size" name="size"><option value="land">L 判の横向き（横 1524 × 縦 1074 ）</option><option value="port">L 判の縦向き（横 1074 × 縦 1524 ）</option><option value="free">ほかの寸法</option></select></div>
+<div class="row"><label class="chk"><input type="checkbox" name="tilt">傾きを直して、水平をとる</label><select name="dir" data-needs="tilt" aria-label="回す向き"><option value="右回り">右回り</option><option value="左回り">左回り</option></select></div>
+<div class="row"><label class="chk"><input type="checkbox" name="exif" checked>写真の向きの情報（ EXIF ）に従う</label></div>
+<div class="row"><label class="chk"><input type="checkbox" name="font" checked>日付の漢字に、日本語の太字フォントを使う</label></div>
+<div class="row"><label class="chk"><input type="checkbox" name="dark">日付の地を少し暗くした版も作る</label></div>
 </form>
 <div class="prompt">
-<p data-part="成果">写真 <span class="ph">[ 写真ファイル ]</span> に次の加工を順に施し、フォルダ <span class="ph">[ 出力フォルダ ]</span> （なければ作成）に保存してください。①縦横とも <span class="ph">[ 倍率 ]</span> 倍に<span data-slot="scale">拡大</span>する ②<span data-slot="fit">上下を切り落とし</span>、<span data-when="size:land">縦 1074 × 横 1524 ピクセル</span><span data-when="size:port" hidden>縦 1524 × 横 1074 ピクセル</span><span data-when="size:free" hidden>縦 <span class="ph">[ 縦 ]</span> × 横 <span class="ph">[ 横 ]</span> ピクセル</span>にする ③右下に、日付「 <span class="ph">[ 年月日：例 2026.12.15]</span> 」を白の太字で入れる</p>
-<p data-part="条件">加える変更はこの三つだけとし、色の補正・修整・描き直しはしないでください。元のファイルは、そのまま残してください。</p>
-<p data-part="確認">仕上がりの画像を開き、寸法が指定どおりで、主な被写体と日付が切れていないことを確かめてください。この倍率では寸法に届かないときは、加工を止めて、届く倍率を知らせてください。</p>
+<p data-part="成果">写真 <span class="ph">[ 写真ファイル ]</span> に次の加工を順に施し、フォルダ <span class="ph">[ 出力フォルダ ]</span> （なければ作成）に保存してください。<span data-when="tilt" hidden>①すこし<span data-slot="dir">右回り</span>に回転させ、水平をとる </span><span data-when="tilt:">①</span><span data-when="tilt" hidden>②</span>縦横とも <span class="ph">[ 倍率 ]</span> 倍に<span data-slot="scale">拡大</span>する <span data-when="tilt:">②</span><span data-when="tilt" hidden>③</span><span data-slot="fit">上下を切り落とし</span>、<span data-when="size:land">縦 1074 × 横 1524 ピクセル</span><span data-when="size:port" hidden>縦 1524 × 横 1074 ピクセル</span><span data-when="size:free" hidden>縦 <span class="ph">[ 縦 ]</span> × 横 <span class="ph">[ 横 ]</span> ピクセル</span>にする <span data-when="tilt:">③</span><span data-when="tilt" hidden>④</span>右下に、日付「 <span class="ph">[ 年月日：例 2026 年 12 月 15 日 ]</span> 」を白の太字で入れる。<span data-when="dark" hidden>このとき、日付の地を少し暗くした版も、あわせて作ってください。地は、文字の後ろに、黒を 40% の濃さで重ねた角丸の長方形を敷いて暗くします。暗くした版は <span class="ph">[ 暗くした版のファイル名 ]</span> という名前で、暗くしない版とは別に新規作成してください。</span></p>
+<p data-part="条件">加える変更は、ここに挙げたものだけとし、色の補正・修整・描き直しはしないでください。元のファイルは、そのまま残してください。<span data-when="exif">写真に向きの情報（ EXIF ）があるときは、その向きに従って扱ってください。</span><span data-when="font">日付に漢字を含むときは、日本語に対応した太字のフォントを使ってください。</span><span data-when="tilt" hidden>回転で四隅にできる空白は、写真の端を切り落として除いてください。角度は目で見て決め、決めた角度を報告してください。</span></p>
+<p data-part="確認">仕上がりの画像を開き、寸法が指定どおりで、主な被写体と日付が切れていないことを確かめてください。この倍率では寸法に届かないときは、加工を止めて、届く倍率を知らせてください。<span data-when="tilt" hidden>水平になっていることも確かめてください。</span></p>
 </div>
 </div>
 <p>同じ会話で次の写真を頼むときは、変わるところだけを伝える。</p>
 <div class="ask"><div class="prompt"><p>続けて、写真 <span class="ph">[ 次の写真ファイル ]</span> も同じ手順で加工してください。倍率は <span class="ph">[ 次の倍率 ]</span> 、日付は「 <span class="ph">[ 次の日付 ]</span> 」とし、寸法は <span class="ph">[ 次の合わせ方：例 左右を切り落として ]</span> 合わせてください。</p></div></div>
+<p>仕上がりを見て、角度や暗さを調えるときも、変えるところだけを伝える。</p>
+<div class="ask"><div class="prompt"><p><span class="ph">[ 変える項目：例 右回りの回転角 ]</span> を <span class="ph">[ 新しい値：例 6 度 ]</span> に変えて、作り直してください。ほかは変えないでください。</p></div></div>
 
 <h3 id="sec7-4"><span class="ntag">7.4</span> 画像に文章を載せて、投稿用にする</h3>
 <p>SNS に投稿する画像へ、文章を縦書きや横書きで載せる。依頼と文章を取り違えられないように、載せる文章は目印で囲む。指示と材料が混ざる依頼では、こうしたタグが読み違いを減らすとされる <sup id="fnref-3-5"><a href="#ref-3">[3]</a></sup> 。</p>
