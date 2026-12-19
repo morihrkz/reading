@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>ゆっくり MovieMaker4 の成り立ちと、最初の 1 本を書き出すまで</title>
+<style>
+
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">ソフトウェア解説</p>
+<h1>ゆっくり MovieMaker4（ YMM4 ）の解説<br>―― 成り立ちと、最初の 1 本を書き出すまで</h1>
+<p class="subtitle">An Introduction to Yukkuri MovieMaker 4: Its Background and the Path to Your First Exported Video</p>
+
+<div class="lede">
+<p>この記事は、「ゆっくり解説」などの動画を見たことはあっても、作り方を知らない人に向けた、第三者の解説です。ゆっくり MovieMaker4（ YMM4 ）の成り立ちと、最初の 1 本を書き出すまでの流れ、公開の前に確かめることを、主に公式ページの記述にもとづいてまとめます。成り立ちの一部は、二次資料も参照します。</p>
+</div>
+
+<div class="meta">
+<strong>【方法と限界】</strong>筆者は Mac で調べており、 Windows 専用の YMM4 を起動して操作していません。第 5 〜 8 章の手順は、公式ページ・公式の FAQ ・リリースノートの記述にもとづく説明で、筆者が操作して確認したものではありません。ライセンスや規約は変わることがあります。この記事は 2026 年 12 月 19 日に確認した内容で、現在の条件は公式ページで確認してください。
+</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">YMM4 とは何か</a></li>
+<li><a href="#sec2">YMM3 までのゆっくり MovieMaker</a></li>
+<li><a href="#sec3">YMM3 から YMM4 へ</a></li>
+<li><a href="#sec4">開発体制と二つの版</a></li>
+<li><a href="#sec5">入手と動作環境</a></li>
+<li><a href="#sec6">音声合成を用意する</a></li>
+<li><a href="#sec7">最初の 1 本を作る</a></li>
+<li><a href="#sec8">つまずきやすい点</a></li>
+<li><a href="#sec9">使う前の注意点</a></li>
+<li><a href="#sec10">まとめと次の一歩</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1"><span class="gtag">1</span>YMM4 とは何か</h2>
+<p>YMM4 は、セリフを入力すると声がつく、ゆっくり実況プレイ動画などに向けた動画編集ソフトです。公式ページは「ゆっくり実況プレイ動画用の動画編集ソフト」と紹介しています。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> セリフを追加すると音声が作られ、 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 字幕が表示されます。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></p>
+<p>「ゆっくり」は、もともと 2 ちゃんねる（匿名掲示板）などで使われていたアスキーアート（文字で描く絵）から生まれたキャラクターの呼び名です。東方 Project（同人ゲームのシリーズ）の登場人物、霊夢と魔理沙の頭部がモチーフで、 2007 年末から 2008 年初頭にかけて広まったとされています（ウィキペディアの記述で、厳密な時期は不明とされています）。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 解説やゲーム実況などの動画で使われているとされています。 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup></p>
+<p>この記事は、 YMM4 だけを扱います。ほかの動画編集ソフトとの比較はしません。ゆっくり動画を作る方法は、 YMM4 に限られるわけではありません。</p>
+
+<h2 id="sec2"><span class="gtag">2</span>YMM3 までのゆっくり MovieMaker</h2>
+<p>ゆっくり MovieMaker は、饅頭遣い（ manjubox ）が開発してきたソフトです。公式ページによると、 YMM3 は「ゆっくり実況プレイ動画」用の動画編集支援ソフトで、セリフの追加のほか、簡単な編集機能を備えていました。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></p>
+<p>初代・ YMM3 ・ YMM4 の公開時期は、公式ページで確認できませんでした。そのため、この記事では年表を作りません。</p>
+<p>公式は、 YMM4 の新機能に動画出力機能を挙げています。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 一方、 YMM3 が出力するのは exo ファイル（ AviUtl という別の動画編集ソフトが読み込む編集用のファイル）で、これを AviUtl に通して、はじめて MP4 になったとされています。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> ニコニコ大百科も、初代から YMM3 までの YMM が、 AviUtl の拡張編集用ファイルとして出力するソフトだと説明しています。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> どちらも二次資料です。</p>
+<p>なお、 YMM3 の公式ページは、キャラ素材（立ち絵用の素材）について説明しています。仕様と AviUtl 用スクリプトは、ズーズ氏が nicotalk（音声付き動画の作成を支援するツール）用に作ったものだそうです。 YMM の独自機能や、饅頭遣いの製作物と誤認されないようにとの求めもあります。 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup></p>
+
+<h2 id="sec3"><span class="gtag">3</span>YMM3 から YMM4 へ</h2>
+<p>公式ページは、 YMM4 を YMM3 の後継バージョンと位置づけています。新機能として挙げているのは、動画出力機能、倍速プレビュー、テンプレート機能などです。以前と比べて、プレビューの正確性と安定性も向上したとしています。 <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup></p>
+<table class="cards">
+<caption>表 1 : YMM3 と YMM4 の比較（公式ページの記述にもとづく）</caption>
+<thead><tr><th>項目</th><th>YMM3</th><th>YMM4</th></tr></thead>
+<tbody>
+<tr><td data-label="項目">サポート</td><td data-label="YMM3">サポート終了。ダウンロードは引き続き可能</td><td data-label="YMM4">公式ページで配布中</td></tr>
+<tr><td data-label="項目">動画出力</td><td data-label="YMM3">公式ページに記述なし。二次資料では、 exo を AviUtl に通して MP4 にしたとされる</td><td data-label="YMM4">新機能として挙げられている</td></tr>
+<tr><td data-label="項目">倍速プレビュー</td><td data-label="YMM3">公式ページに記述なし</td><td data-label="YMM4">新機能として挙げられている</td></tr>
+<tr><td data-label="項目">テンプレート機能</td><td data-label="YMM3">公式ページに記述なし</td><td data-label="YMM4">新機能として挙げられている</td></tr>
+</tbody>
+</table>
+<p>YMM3 で作ったプロジェクトファイル（ .ymmp ）は、 YMM4 では読み込めません。 <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> 公式は YMM3 について「サポートを終了しています」と明記し、 YMM4 への移行を検討するよう案内しています。 <sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup> 不具合の修正やお問い合わせへの対応も行っていないとのことです。</p>
+
+<h2 id="sec4"><span class="gtag">4</span> 開発体制と二つの版</h2>
+<p>開発しているのは、「饅頭遣いのおもちゃ箱」というサイトを拠点にする饅頭遣いです。公式ページには、開発者支援のページ（ FANBOX ）へのリンクもあります。 <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup></p>
+<p>機能の追加には、有志も関わっています。 v4.41.0.0 のリリースノートは、 YMM4 ではコミュニティプラグインを通じて有志が機能を追加していると説明し、実装した人を紹介しています。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 公式ページのプラグイン一覧には、取得時点で 471 件と表示されていました。ただし、この数字は取得時点の表示にすぎません。 <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup></p>
+<p>困ったときの窓口もあります。公式のお問い合わせページは、事前によくある質問の確認を求めており、ユーザー同士の交流コミュニティ「 YMM4 互助会」も案内しています。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></p>
+<p>配布される版は二つあります。 YMM4 と YMM4Lite です。 Lite は、商用利用でライセンスの購入が必要になる AquesTalk（ゆっくりボイスの元になる音声合成ライブラリ）を取り除いた版です。別途プラグインを入れれば、 AquesTalk を使えます。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> ライセンスの詳しい扱いは、第 5 章と第 9 章で書きます。</p>
+
+<h2 id="sec5"><span class="gtag">5</span> 入手と動作環境</h2>
+<p>ダウンロードは、公式ページ（ manjubox.net/ymm4 ）から行います。 <sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup> 公式ページ以外からは入手しないでください。</p>
+<p>動作環境について、公式は二つの表現を使っています。ひとつは、 Windows 8.1 以前、 Mac 、 Linux 、 ChromeOS 、 iOS 、 Android では動作しないというものです。 <sup id="fnref-1-8"><a href="#ref-1">[1]</a></sup> もうひとつは、 Windows 10 専用のアプリで、 Mac では起動できず、 Mac への対応予定もないというものです。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> ここでは、公式の二つの表現をそのまま伝えます。</p>
+<p>どちらの版を選ぶかは、使い方で決まります。 YMM4 は AquesTalk を最初から含み、 Lite は含みません。 AquesTalk の個人利用ライセンスの範囲内（広告付き動画の投稿などを含まない使い方）なら、 YMM4 を無料で使えると、公式は説明しています。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 範囲外で使うなら、 AquesTalk の使用ライセンスを購入して YMM4 を使うか、 Lite を使うかの選択になります。 Lite に AquesTalk を入れなければ、本体は商用・非商用を問わず無料です。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> ただし Lite には、標準の「ゆっくりボイス」が入っていません。 Lite でほかの音声合成を使う場合は、そのライセンスに従います。 AquesTalk を後から入れると、 YMM4 と同じ扱いになります。 <sup id="fnref-13-2"><a href="#ref-13">[13]</a></sup> 詳しい条件は、第 9 章の表 3 にまとめました。</p>
+<p>入手の手順は、公式の FAQ によると次のとおりです。ダウンロードした zip ファイルを展開し、展開したフォルダの中の YukkuriMovieMaker.exe を実行します。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> 初回の起動時に Windows が警告を出す場合があります。対処は、公式の FAQ を見てください。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> この記事では、警告を回避する手順は説明しません。</p>
+
+<h2 id="sec6"><span class="gtag">6</span> 音声合成を用意する</h2>
+<p>声をつけるには、音声合成（文章を読み上げる技術）が要ります。初心者向けの例として、この記事では VOICEVOX を取り上げます。公式ページは VOICEVOX を、商用・非商用を問わず無料で利用できるテキスト読み上げソフトウェアと紹介しています。 <sup id="fnref-1-9"><a href="#ref-1">[1]</a></sup></p>
+<p>YMM4 の公式 FAQ では、 VOICEVOX のエンジンだけを使う場合の流れは次のとおりです。セリフ入力欄の左にあるキャラクター設定ボタンを押し、ボイスの声質欄で使いたい声質を選びます。利用規約を確認して同意すると、ダウンロードが始まり、終われば声が使えるようになります。 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 初回の音声合成のときは、必要なファイルが自動でダウンロードされるため、インターネットへの接続が必要です。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup></p>
+<p>VOICEVOX を使った動画では、「 VOICEVOX: キャラクター名」の形式でクレジットを表記する必要があります。 VOICEVOX の利用規約と、音声ライブラリごとの規約にも従います。 <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup></p>
+<p>YMM4 は、ほかにも多くの音声合成に対応しています。公式の一覧には、 A.I.VOICE 、 VOICEPEAK 、 COEIROINK 、 CeVIO AI 、 AivisSpeech 、 ElevenLabs などの名前が並んでいます。 <sup id="fnref-1-10"><a href="#ref-1">[1]</a></sup> 対応の詳しい条件は、一覧の各ページで確認してください。どの声を使う場合も、それぞれの利用規約に従う必要があります。</p>
+
+<h2 id="sec7"><span class="gtag">7</span> 最初の 1 本を作る</h2>
+<p>ここからは、公式の FAQ にある手順の要点です。筆者は操作して確認していません。用語を先に説明します。タイムラインは、時間に沿って素材を並べる欄です。アイテムは、タイムラインに置く部品で、セリフの音声と字幕をまとめたボイスアイテムなどがあります。立ち絵は、画面に立たせるキャラクターの絵です。 PSD は、レイヤー（重ねた層）を持てる画像ファイルの形式です。画面の細かい項目は、バージョンによって変わる可能性があります。最初は、 2 〜 3 個のセリフで 10 秒前後の動画を作ってみる進め方を勧めます。短く作ると、一通りの流れを早く確かめられるためです。これは筆者の提案で、公式の記述ではありません。</p>
+<ol>
+<li><strong>キャラクターを作る。</strong>キャラクター設定を開き、新規作成でキャラクターを追加し、ボイスの声質で第 6 章の声を選びます。 <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup></li>
+<li><strong>セリフを入れる。</strong>タイムラインの下のキャラクター一覧でキャラクターを選び、セリフを入力して追加ボタンを押します。 <sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup> ボイスアイテムを追加しても字幕が出ない場合は、第 8 章を見てください。</li>
+<li><strong>立ち絵を設定する。</strong>立ち絵は、キャラクターの編集ウィンドウで、種類（動く立ち絵 <sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup> や PSD ファイル <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup> など）を選んで設定します。設定したら、立ち絵を出したい位置に立ち絵アイテムを追加します。表情は、ボイスアイテム側か、表情アイテム側で指定します。 <sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup></li>
+<li><strong>口パクとまばたきを設定する。</strong> PSD ファイルを立ち絵にする場合は、ツールの「 Psd 立ち絵素材マネージャー」で、口パクとまばたきのアニメーションを設定できると公式は説明しています。 <sup id="fnref-18-2"><a href="#ref-18">[18]</a></sup></li>
+<li><strong>書き出す。</strong>ファイルの「動画出力」から出力ウィンドウを開き、出力ボタンを押します。 <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup></li>
+</ol>
+<p>素材は、自分で用意したものか、利用規約で使い方が明確なものだけを使ってください。立ち絵やイラスト、 BGM 、効果音には、それぞれ別の利用規約があります。</p>
+
+<h2 id="sec8"><span class="gtag">8</span> つまずきやすい点</h2>
+<p>ここでは、公式の FAQ に載っているつまずきを、初回の書き出しまでに関わるものに絞って紹介します。選んだのは筆者です。よく起きる順に選んだわけではありません。</p>
+<table class="cards">
+<caption>表 2 : 公式 FAQ に載っているつまずきと対処</caption>
+<thead><tr><th>症状</th><th>FAQ が挙げる確認・対処</th></tr></thead>
+<tbody>
+<tr><td data-label="症状">字幕が表示されない</td><td data-label="FAQ が挙げる確認・対処">キャラクター設定で字幕の表示がオンか、字幕の位置が画面の外でないか、不透明度や拡大率、エフェクト、アイテムの重なり順、ボイスアイテム側の字幕の設定、セリフ欄が空でないかを、順に確認 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></td></tr>
+<tr><td data-label="症状">ゆっくりボイスの生成に時間がかかる</td><td data-label="FAQ が挙げる確認・対処">FAQ が挙げる原因は、 Windows 10 のバージョン 2004 で、 Microsoft IME（ Windows の日本語入力）以外の日本語入力ソフトを使っていること。対策は、 IME の設定の変更、または発音変換エンジン（文章を読みの記号に変える仕組み）の変更 <sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup></td></tr>
+<tr><td data-label="症状">動画の出力に失敗する</td><td data-label="FAQ が挙げる確認・対処">FFmpeg（動画変換ツール）による動画出力、ハードウェアデコード（映像の処理を PC の部品に任せる機能）の設定の変更、 AviUtl 経由の出力を試すよう案内 <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup></td></tr>
+</tbody>
+</table>
+<p>それ以外の困りごとも、まず公式の FAQ を見るのが基本です。解決しないときは、アプリ内のフィードバックボタンまたはお問い合わせページから報告できます。ユーザー同士の相談先としては、 YMM4 互助会があります。 <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup></p>
+<div class="note verinfo">
+<p>確認した YMM4 のバージョン : 操作による確認なし。公式の記述にもとづく説明です。参照した最新のリリースは v4.58.0.0 （ GitHub 上で 2026 年 12 月 1 日の公開）です。 <sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 確認日 : 2026 年 12 月 19 日。</p>
+</div>
+
+<h2 id="sec9"><span class="gtag">9</span> 使う前の注意点</h2>
+<p>「 YMM4 は無料」と言い切ることはできません。公式ページには、「利用状況によって、別途ライセンスの購入が必要になる場合があります」とあります。 <sup id="fnref-1-11"><a href="#ref-1">[1]</a></sup> 具体的な条件は、公式の FAQ に書かれています。</p>
+<table class="cards">
+<caption>表 3 : 版ごとのライセンスの扱い（公式 FAQ の記述の要約）</caption>
+<thead><tr><th>版</th><th>個人利用ライセンスの範囲内</th><th>範囲外（収益化、業務委託、法人利用、学校の授業や部活動など）</th></tr></thead>
+<tbody>
+<tr><td data-label="版">YMM4</td><td data-label="個人利用ライセンスの範囲内">AquesTalk の個人利用ライセンスの対象となる使い方なら無料と、公式 FAQ は説明 <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup></td><td data-label="範囲外（収益化、業務委託、法人利用、学校の授業や部活動など）">AquesTalk の使用ライセンスの購入が必要。 AquesTalk の音声を使わない場合でも必要 <sup id="fnref-13-3"><a href="#ref-13">[13]</a></sup></td></tr>
+<tr><td data-label="版">YMM4Lite （ AquesTalk なし）</td><td data-label="個人利用ライセンスの範囲内">本体は商用・非商用を問わず無料 <sup id="fnref-13-4"><a href="#ref-13">[13]</a></sup></td><td data-label="範囲外（収益化、業務委託、法人利用、学校の授業や部活動など）">本体は無料。別の音声合成を使う場合は、そのライセンスに従う <sup id="fnref-13-5"><a href="#ref-13">[13]</a></sup></td></tr>
+<tr><td data-label="版">YMM4Lite （ AquesTalk あり）</td><td data-label="個人利用ライセンスの範囲内">AquesTalk の個人利用ライセンスの対象となる使い方なら無料と、公式 FAQ は説明 <sup id="fnref-12-3"><a href="#ref-12">[12]</a></sup></td><td data-label="範囲外（収益化、業務委託、法人利用、学校の授業や部活動など）">インストールした AquesTalk の使用ライセンスの購入が必要。音声を使わない場合でも必要 <sup id="fnref-13-6"><a href="#ref-13">[13]</a></sup></td></tr>
+</tbody>
+</table>
+<p>学校の授業や部活動で使う場合も、公式 FAQ によると、 YMM4 では AquesTalk の使用ライセンスの購入が必要です。無償で使いたいときは、 AquesTalk が入っていない YMM4Lite を使う方法があると説明されています。 <sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup> 金額は変わることがあるため、この記事には書きません。公式 FAQ と AquesTalk の販売元のページを確認してください。</p>
+<p>公式の FAQ は、広告付き動画を投稿する場合を、個人利用ライセンスの対象外となる使い方の例として挙げています。 <sup id="fnref-12-4"><a href="#ref-12">[12]</a></sup> 「広告付きの動画ならライセンス料は必須ではない」という考えは誤解だと、 DIME の記事も指摘しています。 <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></p>
+<p>条件が変わった例もあります。 2025 年 4 月 15 日公開の v4.40.0.0 で、 AquesTalk1 の Ver2.0 に対応しました。買い切り版の AquesTalk1 使用ライセンスを購入していた人は、再購入が必要になる場合があると、公式は告知しています。 <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> ただし、個人利用の範囲内の場合、 AquesTalk を入れていない YMM4Lite の場合、商用コンテンツ向けの使用ライセンスを購入済みの場合は、再購入は不要とされています。 <sup id="fnref-24-2"><a href="#ref-24">[24]</a></sup> 過去の例なので、現在の条件は公式で確認してください。</p>
+<p>ほかにも、次の点に気をつけてください。</p>
+<ul>
+<li>音声合成ソフトの規約、キャラクターの利用ガイドライン、立ち絵や BGM の規約は、それぞれ別にあります。「 YMM4 で使える」ことと、「作った動画として公開してよい」ことは、別の話です。 <sup id="fnref-13-7"><a href="#ref-13">[13]</a></sup></li>
+<li>ニコニコ動画に投稿する場合は、元にした作品を登録する「コンテンツツリー」で、親作品に nc236011 （ YMM4 の登録番号）を指定するよう、公式が求めています。 <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup></li>
+<li>アプリや外部ツール、プラグインの利用で損害が出ても、開発者は責任を負わないとされています。公式は、自己責任で使うよう求めています。 <sup id="fnref-1-12"><a href="#ref-1">[1]</a></sup></li>
+</ul>
+
+<h2 id="sec10"><span class="gtag">10</span> まとめと次の一歩</h2>
+<p>YMM4 は、 YMM3 の後継として、動画出力、倍速プレビュー、テンプレート機能などを備えたソフトです。開発元は饅頭遣いで、有志がコミュニティプラグインで機能を足しています。始めるときは、公式ページから入手し、使い方に合わせて YMM4 か YMM4Lite を選びます。声の例として、この記事では VOICEVOX を取り上げました。公開の前には、ライセンスと各素材の規約を確かめてください。</p>
+<p>次の一歩は、公式の FAQ と YMM4 互助会です。まず短い動画を 1 本、書き出してみてください。</p>
+
+<div class="refs">
+<h2>参考</h2>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> <sup><a href="#fnref-1-8">h</a></sup> <sup><a href="#fnref-1-9">i</a></sup> <sup><a href="#fnref-1-10">j</a></sup> <sup><a href="#fnref-1-11">k</a></sup> <sup><a href="#fnref-1-12">l</a></sup> 公式の配布ページ。概要、使用上の注意、ライセンスの注意書き、対応する音声合成の一覧。 <a href="https://manjubox.net/ymm4/">ゆっくり MovieMaker4（公式）</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <sup><a href="#fnref-2-5">e</a></sup> 公式 FAQ 。 VOICEVOX の音声を使用する手順と利用条件。 <a href="https://manjubox.net/ymm4/faq/%E3%82%86%E3%81%A3%E3%81%8F%E3%82%8A%E3%83%9C%E3%82%A4%E3%82%B9/VOICEVOX%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B/">VOICEVOX の使用（公式 FAQ）</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> 公式 FAQ 。字幕が表示されない場合の確認項目。 <a href="https://manjubox.net/ymm4/faq/%E3%82%86%E3%81%A3%E3%81%8F%E3%82%8A%E3%83%9C%E3%82%A4%E3%82%B9/%E5%AD%97%E5%B9%95%E3%81%8C%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84/">字幕が表示されない（公式 FAQ）</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> ウィキペディア「ゆっくりしていってね !!! 」。二次資料。 <a href="https://ja.wikipedia.org/wiki/%E3%82%86%E3%81%A3%E3%81%8F%E3%82%8A%E3%81%97%E3%81%A6%E3%81%84%E3%81%A3%E3%81%A6%E3%81%AD!!!">ウィキペディア</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> <sup><a href="#fnref-5-3">c</a></sup> 公式の YMM3 のページ。サポート終了の案内、位置づけ、キャラ素材についての注意。 <a href="https://manjubox.net/ymm3/">ゆっくり MovieMaker3（公式）</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> @DIME の紹介記事、 2024 年 11 月 28 日。二次資料。 <a href="https://dime.jp/genre/1888862/">@DIME の紹介記事</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> ニコニコ大百科「ゆっくり MovieMaker 」。利用者が編集する二次資料。 <a href="https://dic.nicovideo.jp/a/%E3%82%86%E3%81%A3%E3%81%8F%E3%82%8Amoviemaker">ニコニコ大百科</a></li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> 公式のリリースノート v4.41.0.0 。 <a href="https://manjubox.net/ymm4/release/4.41.0.0/">v4.41.0.0 リリースノート（公式）</a></li>
+<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> 公式のお問い合わせページ。 <a href="https://manjubox.net/contact/">お問い合わせ（公式）</a></li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> 公式 FAQ 。 YMM4 と YMM4Lite の違い。 <a href="https://manjubox.net/ymm4/faq/etc/YMM4Lite/">YMM4 と YMM4Lite（公式 FAQ）</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> 公式 FAQ 。 Mac で YMM4 を使用したい場合。 <a href="https://manjubox.net/ymm4/faq/etc/Mac%E3%81%A7YMM4%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%9F%E3%81%84/">Mac で YMM4 を使用したい（公式 FAQ）</a></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> <sup><a href="#fnref-12-3">c</a></sup> <sup><a href="#fnref-12-4">d</a></sup> 公式 FAQ 。無料で利用できる範囲。 <a href="https://manjubox.net/ymm4/faq/etc/free/">無料で利用できる範囲（公式 FAQ）</a></li>
+<li id="ref-13">^ <sup><a href="#fnref-13-1">a</a></sup> <sup><a href="#fnref-13-2">b</a></sup> <sup><a href="#fnref-13-3">c</a></sup> <sup><a href="#fnref-13-4">d</a></sup> <sup><a href="#fnref-13-5">e</a></sup> <sup><a href="#fnref-13-6">f</a></sup> <sup><a href="#fnref-13-7">g</a></sup> 公式 FAQ 。商用利用・広告付き動画に関するライセンスの条件。 <a href="https://manjubox.net/ymm4/faq/etc/%E5%95%86%E7%94%A8%E5%88%A9%E7%94%A8%E3%83%BB%E5%BA%83%E5%91%8A%E4%BB%98%E3%81%8D%E5%8B%95%E7%94%BB%E3%82%92%E6%8A%95%E7%A8%BF%E3%81%97%E3%81%9F%E3%81%84/">商用利用・広告付き動画（公式 FAQ）</a></li>
+<li id="ref-14"><a href="#fnref-14-1">^</a> 公式 FAQ 。インストール方法・起動方法。 <a href="https://manjubox.net/ymm4/faq/startup_trouble/install/">インストール方法（公式 FAQ）</a></li>
+<li id="ref-15"><a href="#fnref-15-1">^</a> 公式 FAQ 。「 Windows によって PC が保護されました」と表示される場合。 <a href="https://manjubox.net/ymm4/faq/startup_trouble/%E3%80%8Cwindows%E3%81%AB%E3%82%88%E3%81%A3%E3%81%A6pc%E3%81%8C%E4%BF%9D%E8%AD%B7%E3%81%95%E3%82%8C%E3%81%BE%E3%81%97%E3%81%9F%E3%80%8D%E3%81%A8%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%82%8B/">Windows の警告表示（公式 FAQ）</a></li>
+<li id="ref-16">^ <sup><a href="#fnref-16-1">a</a></sup> <sup><a href="#fnref-16-2">b</a></sup> 公式 FAQ 。学校の授業や部活動での利用。 <a href="https://manjubox.net/ymm4/faq/etc/%E5%AD%A6%E6%A0%A1%E3%81%AE%E6%8E%88%E6%A5%AD%E3%82%84%E9%83%A8%E6%B4%BB%E5%8B%95%E3%81%A7%E5%88%A9%E7%94%A8%E3%81%97%E3%81%9F%E3%81%84/">学校の授業や部活動（公式 FAQ）</a></li>
+<li id="ref-17"><a href="#fnref-17-1">^</a> 公式 FAQ 。動く立ち絵の設定方法。 <a href="https://manjubox.net/ymm4/faq/%E7%AB%8B%E3%81%A1%E7%B5%B5%E6%A9%9F%E8%83%BD/%E5%8B%95%E3%81%8F%E7%AB%8B%E3%81%A1%E7%B5%B5%E3%81%AE%E8%A8%AD%E5%AE%9A%E6%96%B9%E6%B3%95/">動く立ち絵の設定方法（公式 FAQ）</a></li>
+<li id="ref-18">^ <sup><a href="#fnref-18-1">a</a></sup> <sup><a href="#fnref-18-2">b</a></sup> 公式 FAQ 。 PSD ファイルを立ち絵として利用する。 <a href="https://manjubox.net/ymm4/faq/%E7%AB%8B%E3%81%A1%E7%B5%B5%E6%A9%9F%E8%83%BD/psd/">PSD の立ち絵（公式 FAQ）</a></li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> 公式 FAQ 。立ち絵機能の使い方。 <a href="https://manjubox.net/ymm4/faq/%E7%AB%8B%E3%81%A1%E7%B5%B5%E6%A9%9F%E8%83%BD/%E7%AB%8B%E3%81%A1%E7%B5%B5%E6%A9%9F%E8%83%BD%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9/">立ち絵機能の使い方（公式 FAQ）</a></li>
+<li id="ref-20"><a href="#fnref-20-1">^</a> 公式 FAQ 。動画を出力する。 <a href="https://manjubox.net/ymm4/faq/%E5%8B%95%E7%94%BB%E5%87%BA%E5%8A%9B/%E5%8B%95%E7%94%BB%E3%82%92%E5%87%BA%E5%8A%9B%E3%81%99%E3%82%8B/">動画を出力する（公式 FAQ）</a></li>
+<li id="ref-21"><a href="#fnref-21-1">^</a> 公式 FAQ 。ゆっくりボイスの生成に時間がかかる場合。 <a href="https://manjubox.net/ymm4/faq/%E3%82%86%E3%81%A3%E3%81%8F%E3%82%8A%E3%83%9C%E3%82%A4%E3%82%B9/%E3%82%86%E3%81%A3%E3%81%8F%E3%82%8A%E3%83%9C%E3%82%A4%E3%82%B9%E3%81%AE%E7%94%9F%E6%88%90%E3%81%AB%E6%99%82%E9%96%93%E3%81%8C%E3%81%8B%E3%81%8B%E3%82%8B/">生成に時間がかかる（公式 FAQ）</a></li>
+<li id="ref-22"><a href="#fnref-22-1">^</a> 公式 FAQ 。動画の出力に失敗する場合。 <a href="https://manjubox.net/ymm4/faq/%E5%8B%95%E7%94%BB%E5%87%BA%E5%8A%9B/%E5%8B%95%E7%94%BB%E3%81%AE%E5%87%BA%E5%8A%9B%E3%81%AB%E5%A4%B1%E6%95%97%E3%81%99%E3%82%8B/">出力に失敗する（公式 FAQ）</a></li>
+<li id="ref-23"><a href="#fnref-23-1">^</a> GitHub の Releases（manju-summoner/YukkuriMovieMaker4）。最新リリースの版と公開日。 <a href="https://github.com/manju-summoner/YukkuriMovieMaker4/releases">GitHub Releases</a></li>
+<li id="ref-24">^ <sup><a href="#fnref-24-1">a</a></sup> <sup><a href="#fnref-24-2">b</a></sup> 公式の告知。 AquesTalk1 Ver2.0 への対応（2025 年 4 月）。 <a href="https://manjubox.net/info/2025-04-04/">AquesTalk1 Ver2.0 対応の告知（公式）</a></li>
+<li id="ref-25"><a href="#fnref-25-1">^</a> 公式 FAQ 。コンテンツツリーの登録方法（ニコニコ動画）。 <a href="https://manjubox.net/ymm4/faq/etc/%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E3%83%84%E3%83%AA%E3%83%BC%E3%81%AE%E7%99%BB%E9%8C%B2%E6%96%B9%E6%B3%95%EF%BC%88%E3%83%8B%E3%82%B3%E3%83%8B%E3%82%B3%E5%8B%95%E7%94%BB%EF%BC%89/">コンテンツツリーの登録方法（公式 FAQ）</a></li>
+</ol>
+<p class="endnote verinfo">確認した YMM4 のバージョン : 操作による確認なし（公式の記述にもとづく）。確認日 : 2026 年 12 月 19 日。</p>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
