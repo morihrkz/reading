@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>理学療法士・作業療法士・柔道整復師・あん摩マッサージ指圧師の比較</title>
+<style>
+
+  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 引き継いだ配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表(カードの中の表のように見せる) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
+  th { background: var(--box); font-weight: 700; }
+  td + td, th + th, th + td { border-left: 1px solid var(--line); }
+  tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">調査結果のまとめ</p>
+<h1>理学療法士・作業療法士・柔道整復師・あん摩マッサージ指圧師の比較<br>――法律上の位置づけ、人数、働く場所</h1>
+<p class="subtitle">Comparing Four Licensed Professions in Japan: Physical Therapists, Occupational Therapists, Judo Therapists, and Massage Practitioners</p>
+<div class="lede">
+<p>理学療法士（ PT ）、作業療法士（ OT ）、柔道整復師、あん摩マッサージ指圧師は、どれも厚生労働大臣の免許を受ける国家資格で、人のからだに、手や運動で働きかける点が共通する。この文書は、四つの職種を同じ重みで並べ、法律上の位置づけ、人数、働く場所、診療報酬での扱いを比べる。</p>
+</div>
+<div class="meta">
+<p><strong>【方法と限界】</strong>調査日は 2026 年 12 月 16 日。法律の条文は e-Gov 法令検索で、国家試験の結果と就業者数は厚生労働省の公表資料で確かめた。 PT と OT には、就業者を一度に数えた統計がないので、医療施設調査と介護サービス施設・事業所調査から主な施設を足した概算を使った。柔道整復師とあん摩マッサージ指圧師の、免許を持つ人の累計は確認していない。整形外科に限った人数も、公表を見つけられなかった。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">結論</a></li>
+<li><a href="#sec2">法律上の位置づけ</a>
+<ol>
+<li><a href="#sec2-1">根拠法と免許</a></li>
+<li><a href="#sec2-2">仕事の内容と医師との関係</a></li>
+<li><a href="#sec2-3">PT とあん摩マッサージ指圧師の境界</a></li>
+</ol>
+</li>
+<li><a href="#sec3">人数の比較</a>
+<ol>
+<li><a href="#sec3-1">新しく資格を得る人の数（国家試験）</a></li>
+<li><a href="#sec3-2">いま働いている人の数</a></li>
+</ol>
+</li>
+<li><a href="#sec4">働く場所</a>
+<ol>
+<li><a href="#sec4-1">医療施設（病院・一般診療所）</a></li>
+<li><a href="#sec4-2">施術所</a></li>
+<li><a href="#sec4-3">介護施設の機能訓練指導員</a></li>
+</ol>
+</li>
+<li><a href="#sec5">診療報酬のリハビリでの扱い</a>
+<ol>
+<li><a href="#sec5-1">運動器リハビリテーション料</a></li>
+<li><a href="#sec5-2">整形外科クリニックの人数</a></li>
+</ol>
+</li>
+<li><a href="#sec6">数字を読むときの注意</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1"><span class="gtag">1</span> 結論</h2>
+<div class="point"><p>四職種は、法律上の位置づけが二つに分かれる。 PT と OT は、医師の指示の下で行う職で、資格のない者の名称の使用が制限される。柔道整復師とあん摩マッサージ指圧師は、免許のない者が業として行うことが制限される。人数では、新しく資格を得る人も、働いている人も、 PT が最も多い。</p></div>
+<ul>
+<li><strong>法律上の位置づけ</strong> : PT と OT は、名称の独占である。柔道整復師とあん摩マッサージ指圧師は、業務の独占である（ 2.1 節）。</li>
+<li><strong>医師との関係</strong> : PT と OT は、法律が「医師の指示の下」と定める。柔道整復師とあん摩マッサージ指圧師は、脱臼または骨折の患部への施術に、医師の同意を要する（ 2.2 節）。</li>
+<li><strong>新しく資格を得る人</strong> : 直近の国家試験の合格者は、 PT が 11,156 人、 OT が 4,947 人、柔道整復師が 3,170 人、あん摩マッサージ指圧師が 910 人である（ 3.1 節）。</li>
+<li><strong>働いている人</strong> : 概算で、 PT が約 16.6 万人、あん摩マッサージ指圧師が約 12.0 万人、 OT が約 8.3 万人、柔道整復師が約 7.9 万人である。ただし、 PT と OT の値は下限の概算で、 OT と柔道整復師の順は決められない（ 3.2 節）。</li>
+<li><strong>働く場所</strong> : PT と OT は、約 65% が医療施設で働く。柔道整復師とあん摩マッサージ指圧師は、医療施設で働く人の割合が小さく、それぞれ約 5% と約 2% である。両者には、施術所という開設の制度がある（ 4 章）。</li>
+<li><strong>診療報酬</strong> : 運動器リハビリテーション料では、 PT と OT が点数の区分に名前を持つ。柔道整復師とあん摩マッサージ指圧師は、研修を修了すれば、条件つきで関われる（ 5 章）。</li>
+</ul>
+
+<h2 id="sec2"><span class="gtag">2</span> 法律上の位置づけ</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span> 根拠法と免許</h3>
+<p>四職種は、いずれも国家試験に合格し、厚生労働大臣から免許を受ける <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。養成の年限は、 PT 、柔道整復師、あん摩マッサージ指圧師のいずれも、大学に入学できる者が、指定または認定を受けた学校や養成施設で、 3 年以上学ぶことと定められている。</p>
+<table class="cards">
+<caption>表 1 : 根拠法、免許、独占の種類</caption>
+<thead><tr><th>職種</th><th>根拠法</th><th>免許と養成</th><th>独占の種類</th></tr></thead>
+<tbody>
+<tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="根拠法">理学療法士及び作業療法士法</td><td data-label="免許と養成">国家試験に合格し、免許を受ける。受験には、大学入学資格者が、指定された学校または養成施設で 3 年以上学ぶ（第 11 条第 1 号）</td><td data-label="独占の種類">名称の独占。免許のない者は、理学療法士という名称や、まぎらわしい名称を使えない（第 17 条第 1 項）</td></tr>
+<tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="根拠法">同じ法律</td><td data-label="免許と養成">国家試験に合格し、免許を受ける。受験資格は、第 12 条に定めがある（本文は読んでいない）</td><td data-label="独占の種類">名称の独占（第 17 条第 2 項）</td></tr>
+<tr><td data-label="職種">柔道整復師</td><td data-label="根拠法">柔道整復師法</td><td data-label="免許と養成">国家試験に合格し、免許を受ける。受験には、大学入学資格者が、指定された学校または養成施設で 3 年以上学ぶ（第 12 条）</td><td data-label="独占の種類">業務の独占。医師を除き、柔道整復師でなければ、業として柔道整復を行えない（第 15 条）</td></tr>
+<tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="根拠法">あん摩マツサージ指圧師、はり師、きゆう師等に関する法律（あはき法）</td><td data-label="免許と養成">国家試験に合格し、免許を受ける。 3 年以上の養成が要る（第 2 条）</td><td data-label="独占の種類">業務の独占。医師以外の者が、あん摩、マッサージ、指圧を業としようとするときは、免許を受けなければならない（第 1 条）</td></tr>
+</tbody>
+</table>
+<p>PT と OT の法律には、業として行うこと自体を禁じる規定が、読んだ条文（第 15 条・第 17 条）にはなかった。第 15 条は、 PT と OT が、診療の補助として理学療法または作業療法を行うことを業とできると定める。</p>
+
+<h3 id="sec2-2"><span class="ntag">2.2</span> 仕事の内容と医師との関係</h3>
+<table class="cards">
+<caption>表 2 : 法律が定める仕事の内容と、医師との関係</caption>
+<thead><tr><th>職種</th><th>法律上の仕事の定め</th><th>医師との関係</th><th>そのほかの制限</th></tr></thead>
+<tbody>
+<tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="法律上の仕事の定め">身体に障害のある者に、主として基本的動作能力の回復を図るため、治療体操その他の運動を行わせ、電気刺激、マッサージ、温熱その他の物理的手段を加える（第 2 条第 1 項）</td><td data-label="医師との関係">医師の指示の下に行う（第 2 条第 3 項）</td><td data-label="そのほかの制限">名称の使用制限（第 17 条）</td></tr>
+<tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="法律上の仕事の定め">身体または精神に障害のある者に、主として応用的動作能力または社会的適応能力の回復を図るため、手芸、工作その他の作業を行わせる（第 2 条第 2 項）</td><td data-label="医師との関係">医師の指示の下に行う（第 2 条第 4 項）</td><td data-label="そのほかの制限">名称の使用制限（第 17 条）</td></tr>
+<tr><td data-label="職種">柔道整復師</td><td data-label="法律上の仕事の定め">法律は、「柔道整復」の中身を定義していない。第 2 条は、免許を受けて柔道整復を業とする者、とだけ定める</td><td data-label="医師との関係">指示を要する旨の定めは、読んだ条文になかった。脱臼または骨折の患部への施術は、医師の同意を得た場合のほか禁止。応急手当は除く（第 17 条）</td><td data-label="そのほかの制限">外科手術、薬品の投与・指示の禁止（第 16 条）。広告の制限（第 24 条）</td></tr>
+<tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="法律上の仕事の定め">法律は、あん摩、マッサージ、指圧の中身を定義していない。第 1 条は、これらを業とするには免許が要ると定める</td><td data-label="医師との関係">指示を要する旨の定めは、読んだ条文になかった。脱臼または骨折の患部への施術は、医師の同意を得た場合のほか禁止（第 5 条）</td><td data-label="そのほかの制限">外科手術、薬品の投与・指示の禁止（第 4 条）。広告の制限（第 7 条）</td></tr>
+</tbody>
+</table>
+<p>PT と OT は、法律が仕事の内容を具体的に書き、医師の指示の下に置く。柔道整復師とあん摩マッサージ指圧師は、仕事の内容を法律が定義せず、医師の同意は、脱臼または骨折の患部への施術に限って求められる。 OT が、身体に加えて精神の障害も対象にする点は、 PT との違いである。</p>
+
+<h3 id="sec2-3"><span class="ntag">2.3</span> PT とあん摩マッサージ指圧師の境界</h3>
+<p>PT の法律の第 15 条第 2 項は、あはき法第 1 条の規定（免許を要する規定）を適用しない場合を定める <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。 PT が理学療法として行うマッサージが、病院もしくは診療所で行われる場合と、医師の具体的な指示を受けて行われる場合である。マッサージは、 PT の定義にも、あん摩マッサージ指圧師の業にも現れる。この規定は、その重なりを整理したものと読める。</p>
+<div class="note"><p>この条文の読み方は、本文から読み取ったものである。実際に、どの行為が、どちらの資格で許されるかの判断は、この調査では行っていない。</p></div>
+
+<h2 id="sec3"><span class="gtag">3</span> 人数の比較</h2>
+<h3 id="sec3-1"><span class="ntag">3.1</span> 新しく資格を得る人の数（国家試験）</h3>
+<p>直近の国家試験の結果を、表 3 に示す。出典は、 PT と OT が <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 、柔道整復師が <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 、あん摩マッサージ指圧師が <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> である。</p>
+<table class="cards">
+<caption>表 3 : 直近の国家試験の結果</caption>
+<thead><tr><th>職種</th><th>試験</th><th>受験者数</th><th>合格者数</th><th>合格率</th><th>合格者の構成比</th></tr></thead>
+<tbody>
+<tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="試験">第 61 回（令和 8 年 2 月）</td><td data-label="受験者数">12,436 人</td><td data-label="合格者数">11,156 人</td><td data-label="合格率">89.7%</td><td data-label="合格者の構成比">55.3%</td></tr>
+<tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="試験">第 61 回（令和 8 年 2 月）</td><td data-label="受験者数">5,426 人</td><td data-label="合格者数">4,947 人</td><td data-label="合格率">91.2%</td><td data-label="合格者の構成比">24.5%</td></tr>
+<tr><td data-label="職種">柔道整復師</td><td data-label="試験">第 34 回（令和 8 年 3 月）</td><td data-label="受験者数">4,434 人</td><td data-label="合格者数">3,170 人</td><td data-label="合格率">71.5%</td><td data-label="合格者の構成比">15.7%</td></tr>
+<tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="試験">第 34 回（令和 8 年 2 月）</td><td data-label="受験者数">1,070 人</td><td data-label="合格者数">910 人</td><td data-label="合格率">85.0%</td><td data-label="合格者の構成比">4.5%</td></tr>
+</tbody>
+</table>
+<p>合格者の構成比は、四職種の合格者の合計（ 20,183 人）に占める割合で、この文書で計算した。合格率が最も高いのは OT 、最も低いのは柔道整復師である。あん摩マッサージ指圧師の試験は、はり師・きゅう師の試験と同時に行われるが、ここには、あん摩マッサージ指圧師の結果だけを載せた。</p>
+<p>免許を持つ人の累計は、 PT が 247,546 人（国家試験の合格累計） <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 、 OT が 123,331 人（有資格者数） <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> である。柔道整復師とあん摩マッサージ指圧師の累計は、確認できなかった。</p>
+
+<h3 id="sec3-2"><span class="ntag">3.2</span> いま働いている人の数</h3>
+<p>柔道整復師とあん摩マッサージ指圧師は、厚生労働省の衛生行政報告例が、就業者数を 2 年ごとに数えている。令和 6 年末で、柔道整復師が 78,666 人、あん摩マッサージ指圧師が 119,703 人である <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。平成 26 年末と比べると、柔道整復師は 63,873 人から 23.2% 増え、あん摩マッサージ指圧師は 113,215 人から 5.7% 増えた。</p>
+<p>この統計は、 PT と OT を数えない。そこで、 PT と OT は、医療施設調査 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> と、介護サービス施設・事業所調査 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> から、主な施設の従事者数を拾って足した（表 5 ）。</p>
+<table class="cards">
+<caption>表 4 : 働いている人の数（四職種）</caption>
+<thead><tr><th>職種</th><th>就業者数</th><th>数え方</th></tr></thead>
+<tbody>
+<tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="就業者数">約 165,500 人</td><td data-label="数え方">主な施設の積み上げ（概算、表 5 ）</td></tr>
+<tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="就業者数">約 82,700 人</td><td data-label="数え方">主な施設の積み上げ（概算、表 5 ）</td></tr>
+<tr><td data-label="職種">柔道整復師</td><td data-label="就業者数">78,666 人</td><td data-label="数え方">衛生行政報告例の就業者数（令和 6 年末）</td></tr>
+<tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="就業者数">119,703 人</td><td data-label="数え方">衛生行政報告例の就業者数（令和 6 年末）</td></tr>
+</tbody>
+</table>
+<table class="cards">
+<caption>表 5 : PT と OT の概算の内訳</caption>
+<thead><tr><th>施設の区分</th><th>理学療法士（ PT ）</th><th>作業療法士（ OT ）</th><th>PT ÷ OT</th></tr></thead>
+<tbody>
+<tr><td data-label="施設の区分">病院（常勤換算、令和 5 年）</td><td data-label="理学療法士（ PT ）">88,925.5 人</td><td data-label="作業療法士（ OT ）">50,304.4 人</td><td data-label="PT ÷ OT">1.77 倍</td></tr>
+<tr><td data-label="施設の区分">一般診療所（常勤換算、令和 5 年）</td><td data-label="理学療法士（ PT ）">18,913.8 人</td><td data-label="作業療法士（ OT ）">3,300.4 人</td><td data-label="PT ÷ OT">5.73 倍</td></tr>
+<tr><td data-label="施設の区分">訪問看護ステーション（実人数、令和 6 年）</td><td data-label="理学療法士（ PT ）">28,666 人</td><td data-label="作業療法士（ OT ）">12,308 人</td><td data-label="PT ÷ OT">2.33 倍</td></tr>
+<tr><td data-label="施設の区分">介護老人保健施設（実人数）</td><td data-label="理学療法士（ PT ）">15,035 人</td><td data-label="作業療法士（ OT ）">9,313 人</td><td data-label="PT ÷ OT">1.61 倍</td></tr>
+<tr><td data-label="施設の区分">通所リハビリテーション（老健・介護医療院の事業所、実人数）</td><td data-label="理学療法士（ PT ）">11,761 人</td><td data-label="作業療法士（ OT ）">6,365 人</td><td data-label="PT ÷ OT">1.85 倍</td></tr>
+<tr><td data-label="施設の区分">介護医療院（実人数）</td><td data-label="理学療法士（ PT ）">2,207 人</td><td data-label="作業療法士（ OT ）">1,131 人</td><td data-label="PT ÷ OT">1.95 倍</td></tr>
+<tr><td data-label="施設の区分">合計（概算）</td><td data-label="理学療法士（ PT ）">約 165,500 人</td><td data-label="作業療法士（ OT ）">約 82,700 人</td><td data-label="PT ÷ OT">2.00 倍</td></tr>
+</tbody>
+</table>
+<p>人数の順は、 PT 、あん摩マッサージ指圧師、 OT 、柔道整復師である。ただし、 PT と OT の値は、拾っていない職場がある下限の概算なので、 OT と柔道整復師の順は決められない。</p>
+<div class="caution"><p>PT と OT の概算は、常勤換算（病院・診療所）と実人数（介護）を、単位をそろえずに足している。時点も、令和 5 年と令和 6 年で、柔道整復師とあん摩マッサージ指圧師の令和 6 年末とは違う。通所介護、特定施設、学校、行政、企業などは拾っていない。病院・診療所が行う通所リハビリテーションは、医療施設調査と重なるおそれがあるので、足していない。同じ人が複数の免許で数えられるかどうかは、確認していない。</p></div>
+
+<h2 id="sec4"><span class="gtag">4</span> 働く場所</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span> 医療施設（病院・一般診療所）</h3>
+<p>医療施設調査（令和 5 年 10 月 1 日現在）は、四職種すべてについて、病院と一般診療所の常勤換算の従事者数を載せている <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup> 。</p>
+<table class="cards">
+<caption>表 6 : 医療施設で働く人の数（常勤換算、令和 5 年）</caption>
+<thead><tr><th>職種</th><th>病院</th><th>一般診療所</th><th>合計</th><th>診療所の割合</th><th>就業者に占める割合（概算）</th></tr></thead>
+<tbody>
+<tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="病院">88,925.5 人</td><td data-label="一般診療所">18,913.8 人</td><td data-label="合計">107,839.3 人</td><td data-label="診療所の割合">17.5%</td><td data-label="就業者に占める割合（概算）">約 65%</td></tr>
+<tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="病院">50,304.4 人</td><td data-label="一般診療所">3,300.4 人</td><td data-label="合計">53,604.8 人</td><td data-label="診療所の割合">6.2%</td><td data-label="就業者に占める割合（概算）">約 65%</td></tr>
+<tr><td data-label="職種">柔道整復師</td><td data-label="病院">364.5 人</td><td data-label="一般診療所">3,316.4 人</td><td data-label="合計">3,680.9 人</td><td data-label="診療所の割合">90.1%</td><td data-label="就業者に占める割合（概算）">約 4.7%</td></tr>
+<tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="病院">703.2 人</td><td data-label="一般診療所">1,691.2 人</td><td data-label="合計">2,394.4 人</td><td data-label="診療所の割合">70.6%</td><td data-label="就業者に占める割合（概算）">約 2.0%</td></tr>
+</tbody>
+</table>
+<p>PT と OT は、医療施設で働く人の多くが病院にいる。柔道整復師とあん摩マッサージ指圧師は、医療施設で働く人が少なく、その大半が診療所にいる。医療施設で働く人の数を、就業者数（表 4 ）で割ると、 PT と OT は約 65% 、柔道整復師は約 4.7% 、あん摩マッサージ指圧師は約 2.0% である。</p>
+<div class="caution"><p>「就業者に占める割合」は、常勤換算の人数を、就業者数で割った概算である。時点も、令和 5 年 10 月と、令和 6 年末で違う。目安として読んでほしい。</p></div>
+
+<h3 id="sec4-2"><span class="ntag">4.2</span> 施術所</h3>
+<p>施術所は、柔道整復師法とあはき法が定める、開設の制度である。 PT と OT の法律は、目次で見るかぎり、施術所の章を持たない <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>令和 6 年末の施術所の数は、柔道整復の施術所が 50,924 か所である。あん摩、マッサージ、指圧を行う施術所は、それだけを行う施術所の 17,531 か所と、はり・きゅうも行う施術所の 38,595 か所を足すと、 56,126 か所になる（この足し算は、この文書で行った） <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> 。</p>
+
+<h3 id="sec4-3"><span class="ntag">4.3</span> 介護施設の機能訓練指導員</h3>
+<p>介護老人福祉施設（特別養護老人ホーム）の機能訓練指導員は、 12,794 人である。このうち、四職種の免許を持つ人の数を、表 7 に示す <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> 。</p>
+<table class="cards">
+<caption>表 7 : 介護老人福祉施設の機能訓練指導員のうち、各職種の再掲（令和 6 年、実人数）</caption>
+<thead><tr><th>職種</th><th>人数</th></tr></thead>
+<tbody>
+<tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="人数">2,676 人</td></tr>
+<tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="人数">1,499 人</td></tr>
+<tr><td data-label="職種">柔道整復師</td><td data-label="人数">1,098 人</td></tr>
+<tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="人数">545 人</td></tr>
+</tbody>
+</table>
+<p>四職種のどれも、この職務に就いている。ただし、これは再掲の値で、同じ人が複数の免許で数えられているかどうかは、確認していない。</p>
+
+<h2 id="sec5"><span class="gtag">5</span> 診療報酬のリハビリでの扱い</h2>
+<h3 id="sec5-1"><span class="ntag">5.1</span> 運動器リハビリテーション料</h3>
+<p>整形外科のリハビリの中心になる、運動器リハビリテーション料での扱いを、表 8 に示す。令和 8 年度の改定後の通知による <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。</p>
+<table class="cards">
+<caption>表 8 : 運動器リハビリテーション料での四職種の扱い</caption>
+<thead><tr><th>職種</th><th>扱い</th></tr></thead>
+<tbody>
+<tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="扱い">点数の区分に「理学療法士による場合」がある（ 1 単位あたり、（Ⅰ）が 185 点、（Ⅱ）が 170 点、（Ⅲ）が 85 点）。施設基準は、専従の常勤の PT または OT が、（Ⅰ）は合わせて 4 名以上、（Ⅱ）は 2 名以上である</td></tr>
+<tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="扱い">点数の区分に「作業療法士による場合」がある。点数は PT と同じである。施設基準の人数にも、 PT と並べて数えられる</td></tr>
+<tr><td data-label="職種">柔道整復師</td><td data-label="扱い">当分の間、適切な研修を修了し、専従の常勤職員として勤務し、医師の監督下で行う体制がある場合に、（Ⅱ）の施設基準で、理学療法士が勤務しているものとして届け出られる</td></tr>
+<tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="扱い">柔道整復師と同じ規定に含まれる。算定の留意事項では、研修を修了した「あん摩マッサージ指圧師等」が訓練を行った場合に、医師または PT が事前に指示し、事後に報告を受けるなどの条件で、（Ⅲ）の所定点数を算定できる</td></tr>
+</tbody>
+</table>
+<div class="point"><p>柔道整復師とあん摩マッサージ指圧師は、研修を修了し、条件を満たせば、施設基準の上で PT として数えられる。 PT という資格を得るわけではない。</p></div>
+<p>また、マッサージや温熱療法だけを行った場合は、リハビリテーション料ではなく、処置料で算定する <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> 。</p>
+<div class="caution"><p>この節の通知の内容は、 PT ・ OT 向けのサイトが引用した原文で確かめた。厚生労働省の原文そのものは、開いていない。「あん摩マッサージ指圧師等」の「等」に柔道整復師が含まれるかは、読んだ範囲では明記がなかった。運動器リハビリテーション料（Ⅰ）の施設基準の細部は、確認していない。</p></div>
+
+<h3 id="sec5-2"><span class="ntag">5.2</span> 整形外科クリニックの人数</h3>
+<p>整形外科に限った四職種の人数は、今回確認した厚生労働省の統計の範囲では、公表を見つけられなかった。医療施設調査は、職種別の従事者数を、診療科別には分けていない。ただし、表の全項目を調べ尽くしたわけではないので、存在しないとは言い切れない。</p>
+<p>手がかりは、表 6 の一般診療所の列である <sup id="fnref-10-3"><a href="#ref-10">[10]</a></sup> 。診療所では、 PT が最も多く、柔道整復師の約 5.7 倍いる。柔道整復師は OT とほぼ同数で、あん摩マッサージ指圧師は PT の約 11 分の 1 である。</p>
+<div class="caution"><p>これは、診療科を問わない一般診療所の値である。整形外科にいる人数や割合は、この統計からは分からない。運動器の患者を診る診療科なので、整形外科に多いと考えられるが、確かめてはいない。整形外科に絞って数えるには、医療機能情報提供制度（ナビイ）のデータファイルを、診療所ごとに集計する方法がある。この文書では、行っていない。</p></div>
+
+<h2 id="sec6"><span class="gtag">6</span> 数字を読むときの注意</h2>
+<ul>
+<li>免許を持つ人の累計は、過去の合格者の累計である。働いている人の数は、これより少ない。</li>
+<li>就業者数は、統計ごとに、数え方（常勤換算か実人数か）と、時点が違う。表 4 ・表 6 の割合は、目安にとどめる。</li>
+<li>人数の大小は、優劣や、足りているかどうかを示さない。必要な人数は、地域や分野の需要で決まる。この調査は、それを判断していない。</li>
+<li>柔道整復師の施術所での、健康保険の扱い（療養費）は、今回調べていない。</li>
+</ul>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> 理学療法士及び作業療法士法（昭和 40 年法律第 137 号）第 2 条・第 11 条・第 15 条・第 17 条。 <a href="https://laws.e-gov.go.jp/law/340AC0000000137">e-Gov 法令検索</a></li>
+<li id="ref-2"><a href="#fnref-2-1">^</a> 柔道整復師法（昭和 45 年法律第 19 号）第 2 条・第 12 条・第 15 〜 17 条・第 24 条。 <a href="https://laws.e-gov.go.jp/law/345AC1000000019">e-Gov 法令検索</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> あん摩マツサージ指圧師、はり師、きゆう師等に関する法律（昭和 22 年法律第 217 号）第 1 条・第 2 条・第 4 条・第 5 条・第 7 条。 <a href="https://laws.e-gov.go.jp/law/322AC0000000217">e-Gov 法令検索</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> 厚生労働省「第 61 回理学療法士国家試験及び第 61 回作業療法士国家試験の合格発表について」（令和 8 年 2 月 23 日実施）。 <a href="https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken08_09/about.html">厚生労働省の発表</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> 厚生労働省「第 34 回柔道整復師国家試験の合格発表について」（令和 8 年 3 月 1 日実施）。 <a href="https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken16/about.html">厚生労働省の発表</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> 厚生労働省「第 34 回あん摩マッサージ指圧師、はり師及びきゅう師国家試験の合格発表について」（令和 8 年 2 月 21 ・ 22 日実施）。 <a href="https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken13_14_15/about.html">厚生労働省の発表</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> 日本理学療法士協会「統計情報」（ 2026 年 3 月末現在）。国家試験の合格累計。 <a href="https://www.japanpt.or.jp/activity/data/">日本理学療法士協会の統計情報</a></li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> 日本作業療法士協会総務部「 2025 年度日本作業療法士協会会員統計資料」（ 2026 年 3 月 31 日現在）。有資格者数。 <a href="https://www.jaot.or.jp/statistics/">日本作業療法士協会の統計情報</a></li>
+<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> 厚生労働省「令和 6 年衛生行政報告例（就業医療関係者）の概況」表 5 ・表 6 （令和 6 年末現在）。 <a href="https://www.mhlw.go.jp/toukei/saikin/hw/eisei/24/dl/kekka3.pdf">厚生労働省の概況（ PDF ）</a></li>
+<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> <sup><a href="#fnref-10-3">c</a></sup> 厚生労働省「令和 5 （ 2023 ）年医療施設（静態・動態）調査・病院報告の概況」表 25 「職種別にみた施設の常勤換算従事者数」（令和 5 年 10 月 1 日現在）。 <a href="https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/23/dl/11gaikyo05.pdf">厚生労働省の概況（ PDF ）</a></li>
+<li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> 厚生労働省「令和 6 （ 2024 ）年介護サービス施設・事業所調査の概況」表 6 「職種別にみた従事者数（詳細票）」（令和 6 年 10 月 1 日現在）。 <a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service24/dl/kekka-gaiyou_2.pdf">厚生労働省の概況（ PDF ）</a></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> PT-OT-ST.NET 「Ｈ００２　運動器リハビリテーション料」（令和 8 年診療報酬改定情報）。診療報酬の算定留意事項（令和 8 年 3 月 5 日保医発 0305 第 6 号）と、施設基準（特掲診療料の施設基準等及びその届出に関する手続きの取扱い、第 42 運動器リハビリテーション料）の通知を引用している。 <a href="https://www.pt-ot-st.net/contents4/medical-treatment-reiwa-8/department/2602">PT-OT-ST.NET の解説ページ</a></li>
+</ol>
+<p class="endnote">この文書は、公開資料を 2026 年 12 月 16 日に確認してまとめたものである。数値は、各団体の更新で変わることがある。</p>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
