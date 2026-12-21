@@ -238,6 +238,7 @@
 </div>
 <div class="meta">
 <p>記録日 : 2026 年 12 月 17 日</p>
+<p>追記日 : 2026 年 12 月 21 日（ weasyprint と、 Python 以外の部品を追加）</p>
 </div>
 <nav class="toc" aria-label="目次">
 <p class="toc-title">目次</p>
@@ -254,7 +255,8 @@
 <li><a href="#sec3-1">始める前に</a></li>
 <li><a href="#sec3-2">Windows</a></li>
 <li><a href="#sec3-3">Mac</a></li>
-<li><a href="#sec3-4">仕上げの確認</a></li>
+<li><a href="#sec3-4">Python 以外の部品</a></li>
+<li><a href="#sec3-5">仕上げの確認</a></li>
 </ol>
 </li>
 <li><a href="#sec4">更新と保守</a>
@@ -281,6 +283,7 @@
 <tr><td data-label="項目">仮想環境</td><td data-label="基準">特定の道具のためにだけ作る。</td><td data-label="理由">既定では外のライブラリから切り離される。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></td></tr>
 <tr><td data-label="項目">ライブラリの名簿</td><td data-label="基準"><code>~/.claude/scripts/requirements.txt</code></td><td data-label="理由">同期の対象なので、 1 台で直せば 3 台に配れる。</td></tr>
 <tr><td data-label="項目">呼び方</td><td data-label="基準">Windows は <code>python -m …</code> 、 Mac は <code>python3 -m …</code></td><td data-label="理由">モジュール名で呼べば、本体と行き先がずれない。</td></tr>
+<tr><td data-label="項目">Python 以外の部品</td><td data-label="基準">weasyprint を使う PC に、 Pango を入れる。 Windows は MSYS2 から、 Mac は Homebrew から入れる。</td><td data-label="理由">Pango は、 weasyprint が文字を描くために呼ぶ C 言語の共有ライブラリで、 <code>pip</code> では入らない。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup></td></tr>
 </tbody>
 </table>
 <p>ユーザー領域の場所は次のとおりである。 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup></p>
@@ -294,7 +297,7 @@
 </table>
 <div class="caution"><p>隔離モードの <code>-I</code> と通常の仮想環境は、ユーザー領域を読まない。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup><sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> 「入れたはずのライブラリが見つからない」ときは、まず呼び方を疑う。</p></div>
 <h2 id="sec2"><span class="gtag">2</span>3 台の現状</h2>
-<p>記録日は 2026 年 12 月 17 日である。本体の入れ方・版・置き場は、 3 台とも基準に合っている。名簿の 11 個も 3 台に揃っている。</p>
+<p>記録日は 2026 年 12 月 17 日である。本体の入れ方・版・置き場は、 3 台とも基準に合っている。名簿は、 12 月 21 日に weasyprint が加わって 12 個になった。 12 個がすべてあることを実測したのは LAPTOP-IPKV1ESA だけで、 DESKTOP-E81LHQQ は作業の記録による。 MacBook Pro は確かめていない。</p>
 <h3 id="sec2-1"><span class="ntag">2.1</span> 本体と置き場</h3>
 <table class="cards">
 <caption>表 3 : 3 台の状態</caption>
@@ -303,16 +306,17 @@
 <tr><td data-label="項目">本体</td><td data-label="MacBook Pro">python.org 版 3.15.3</td><td data-label="LAPTOP-IPKV1ESA">Install Manager 版 3.15.3</td><td data-label="DESKTOP-E81LHQQ">Install Manager 版 3.15.3</td></tr>
 <tr><td data-label="項目">pip</td><td data-label="MacBook Pro">26.3.1</td><td data-label="LAPTOP-IPKV1ESA">26.3.1</td><td data-label="DESKTOP-E81LHQQ">26.3.1</td></tr>
 <tr><td data-label="項目">本体の中身</td><td data-label="MacBook Pro">pip と certifi</td><td data-label="LAPTOP-IPKV1ESA">pip</td><td data-label="DESKTOP-E81LHQQ">pip</td></tr>
-<tr><td data-label="項目">名簿の 11 個</td><td data-label="MacBook Pro">すべてある</td><td data-label="LAPTOP-IPKV1ESA">すべてある</td><td data-label="DESKTOP-E81LHQQ">すべてある</td></tr>
-<tr><td data-label="項目">ユーザー領域の総数</td><td data-label="MacBook Pro">19</td><td data-label="LAPTOP-IPKV1ESA">20</td><td data-label="DESKTOP-E81LHQQ">20</td></tr>
+<tr><td data-label="項目">名簿の 12 個</td><td data-label="MacBook Pro">未確認（ 12 月 17 日は 11 個がすべてあった）</td><td data-label="LAPTOP-IPKV1ESA">すべてある（ 12 月 21 日に実測）</td><td data-label="DESKTOP-E81LHQQ">すべてある（作業の記録による）</td></tr>
+<tr><td data-label="項目">ユーザー領域の総数</td><td data-label="MacBook Pro">19 （ 12 月 17 日の値）</td><td data-label="LAPTOP-IPKV1ESA">32 （ 12 月 21 日の値。 12 月 17 日は 20 ）</td><td data-label="DESKTOP-E81LHQQ">20 （ 12 月 17 日の値）</td></tr>
 <tr><td data-label="項目">表示確認用の仮想環境</td><td data-label="MacBook Pro"><code>~/.claude-venvs/webkit</code></td><td data-label="LAPTOP-IPKV1ESA">なし</td><td data-label="DESKTOP-E81LHQQ">なし</td></tr>
+<tr><td data-label="項目">Python 以外の部品（ weasyprint 用）</td><td data-label="MacBook Pro">未確認</td><td data-label="LAPTOP-IPKV1ESA">MSYS2 20261120 と Pango 1.58.2 （ 12 月 21 日に実測）</td><td data-label="DESKTOP-E81LHQQ">同じ（作業の記録による）</td></tr>
 </tbody>
 </table>
-<p>総数の差は <code>certifi</code> の置き場の違いである。 26.3.1 は、記録日の時点で pip の最新版である。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></p>
+<p>12 月 17 日の総数の差は、 <code>certifi</code> の置き場の違いである。 LAPTOP-IPKV1ESA の 32 は、名簿の 12 個と、依存して入る 20 個の合計である。 26.3.1 は、記録日の時点で pip の最新版である。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></p>
 <h3 id="sec2-2"><span class="ntag">2.2</span> ライブラリ一覧</h3>
-<p>版番号は DESKTOP-E81LHQQ の実測値である。同じ日の <code>pip list --outdated</code> で、古いものは出なかった。 <code>pip check</code> も不整合を報告しなかった。</p>
+<p>版番号は DESKTOP-E81LHQQ の実測値である。同じ日の <code>pip list --outdated</code> で、古いものは出なかった。 <code>pip check</code> も不整合を報告しなかった。 weasyprint と、表 5 で増えた 11 個の版は、 12 月 21 日に LAPTOP-IPKV1ESA で測った値である。</p>
 <table class="cards">
-<caption>表 4 : 名簿に書いた 11 個</caption>
+<caption>表 4 : 名簿に書いた 12 個</caption>
 <thead><tr><th>ライブラリ</th><th>版</th><th>用途</th></tr></thead>
 <tbody>
 <tr><td data-label="ライブラリ">beautifulsoup4</td><td data-label="版">4.15.0</td><td data-label="用途">HTML の解析</td></tr>
@@ -326,24 +330,37 @@
 <tr><td data-label="ライブラリ">youtube-transcript-api</td><td data-label="版">1.2.6</td><td data-label="用途">YouTube の字幕の取得</td></tr>
 <tr><td data-label="ライブラリ">lxml</td><td data-label="版">6.2.1</td><td data-label="用途">XML の処理。 docx ・ pptx ・ xlsx のスキルが使う。</td></tr>
 <tr><td data-label="ライブラリ">pypdfium2</td><td data-label="版">5.15.2</td><td data-label="用途">PDF の描画。 pdf のスキルの説明に使い方がある。</td></tr>
+<tr><td data-label="ライブラリ">weasyprint</td><td data-label="版">70.0</td><td data-label="用途">HTML と CSS から PDF を作る。 magazine-pdf のスキルが使う。動かすには、 3.4 節の Pango が要る。</td></tr>
 </tbody>
 </table>
 <table class="cards">
-<caption>表 5 : 依存して入る 9 個</caption>
+<caption>表 5 : 依存して入る 20 個</caption>
 <thead><tr><th>ライブラリ</th><th>版</th></tr></thead>
 <tbody>
+<tr><td data-label="ライブラリ">brotli</td><td data-label="版">1.2.1</td></tr>
 <tr><td data-label="ライブラリ">certifi</td><td data-label="版">2026.11.20</td></tr>
+<tr><td data-label="ライブラリ">cffi</td><td data-label="版">2.1.1</td></tr>
 <tr><td data-label="ライブラリ">charset-normalizer</td><td data-label="版">3.5.3</td></tr>
+<tr><td data-label="ライブラリ">cssselect2</td><td data-label="版">0.10.1</td></tr>
 <tr><td data-label="ライブラリ">defusedxml</td><td data-label="版">0.7.1</td></tr>
 <tr><td data-label="ライブラリ">et_xmlfile</td><td data-label="版">2.0.0</td></tr>
 <tr><td data-label="ライブラリ">feedparser-sgmllib</td><td data-label="版">2.1.0</td></tr>
+<tr><td data-label="ライブラリ">fonttools</td><td data-label="版">4.69.1</td></tr>
 <tr><td data-label="ライブラリ">idna</td><td data-label="版">3.22</td></tr>
+<tr><td data-label="ライブラリ">pycparser</td><td data-label="版">3.12</td></tr>
+<tr><td data-label="ライブラリ">pydyf</td><td data-label="版">0.13.0</td></tr>
+<tr><td data-label="ライブラリ">Pyphen</td><td data-label="版">0.19.0</td></tr>
 <tr><td data-label="ライブラリ">soupsieve</td><td data-label="版">4.1.5</td></tr>
+<tr><td data-label="ライブラリ">tinycss2</td><td data-label="版">1.5.1</td></tr>
+<tr><td data-label="ライブラリ">tinyhtml5</td><td data-label="版">2.1.0</td></tr>
 <tr><td data-label="ライブラリ">typing_extensions</td><td data-label="版">4.16.0</td></tr>
 <tr><td data-label="ライブラリ">urllib3</td><td data-label="版">2.8.1</td></tr>
+<tr><td data-label="ライブラリ">webencodings</td><td data-label="版">0.6.1</td></tr>
+<tr><td data-label="ライブラリ">zopfli</td><td data-label="版">0.4.3</td></tr>
 </tbody>
 </table>
-<div class="note"><p>MacBook Pro の <code>soupsieve</code> は、版番号を確かめていない。表 4 の <code>lxml</code> ・ <code>pypdf</code> ・ <code>pypdfium2</code> と表 5 の <code>urllib3</code> は、 3 台で同じ版を確認している。</p></div>
+<div class="note"><p>MacBook Pro の <code>soupsieve</code> は、版番号を確かめていない。表 4 の <code>lxml</code> ・ <code>pypdf</code> ・ <code>pypdfium2</code> と表 5 の <code>urllib3</code> は、 3 台で同じ版を確認している。</p>
+<p>12 月 21 日の LAPTOP-IPKV1ESA では、 <code>pip check</code> が不整合を報告しなかった。 <code>pip list --outdated</code> には、 <code>pypdf</code> （ 7.4.2 が最新）と <code>soupsieve</code> （ 4.1.6 が最新）が出た。表の版は、 12 月 17 日の値のままにしてある。</p></div>
 <h2 id="sec3"><span class="gtag">3</span> 新しい PC のセットアップ</h2>
 <p>順番は、準備・本体・ライブラリ・確認である。初期化した PC も同じ手順で進める。</p>
 <h3 id="sec3-1"><span class="ntag">3.1</span> 始める前に</h3>
@@ -373,13 +390,28 @@ python3 "$HOME/OneDrive/00_inbox/dotclaude/scripts/sync_dotclaude.py" --apply</c
 python3 -m pip install --user --dry-run -r "$HOME/.claude/scripts/requirements.txt"
 python3 -m pip install --user -r "$HOME/.claude/scripts/requirements.txt"</code></pre>
 <div class="note"><p>Mac の <code>/usr/bin/python3</code> は Apple の開発ツール用である。変更も削除もしない。 <sup id="fnref-2-5"><a href="#ref-2">[2]</a></sup></p></div>
-<p>名簿が取り込めないときは、 11 個を名前で指定して入れる。 Mac では <code>python3</code> と読み替える。</p>
-<pre class="term"><code>python -m pip install --user beautifulsoup4 feedparser Pillow Markdown openpyxl pypdf requests numpy youtube-transcript-api lxml pypdfium2</code></pre>
-<h3 id="sec3-4"><span class="ntag">3.4</span> 仕上げの確認</h3>
+<p>名簿が取り込めないときは、 12 個を名前で指定して入れる。 Mac では <code>python3</code> と読み替える。</p>
+<pre class="term"><code>python -m pip install --user beautifulsoup4 feedparser Pillow Markdown openpyxl pypdf requests numpy youtube-transcript-api lxml pypdfium2 weasyprint</code></pre>
+<h3 id="sec3-4"><span class="ntag">3.4</span> Python 以外の部品</h3>
+<p>名簿の <code>weasyprint</code> は、文字を描くために Pango （ C 言語の共有ライブラリ）を呼び出す。 Pango は <code>pip</code> では入らないので、 PC ごとに別に入れる。 <sup id="fnref-14-2"><a href="#ref-14">[14]</a></sup> 名簿を入れたあとに、この節の手順を行う。</p>
+<p>Windows では、 MSYS2 から Pango を入れる。 3 段階で進め、 2 段階目だけは手で行う。</p>
+<p>1 段階目は、 MSYS2 を入れることである。導入先は <code>C:\msys64</code> で、 Windows 全体の領域に入る。</p>
+<pre class="term"><code>winget install --id MSYS2.MSYS2 --exact --source winget --accept-package-agreements --accept-source-agreements</code></pre>
+<p>2 段階目は、 Pango を入れることである。スタートメニューから <strong>MSYS2 UCRT64</strong> （ MSYS や MINGW64 ではない）を開き、次を実行する。 <code>Proceed with installation? [Y/n]</code> には Enter で答え、終わったらシェルを閉じる。</p>
+<pre class="term"><code>pacman -S mingw-w64-ucrt-x86_64-pango</code></pre>
+<p>この導入で、 MSYS2 の中に Python 3.14.10 も入る。 Pango の依存部品だからである。 PATH には出ないので、 <code>python</code> は Install Manager 版のままである。 LAPTOP-IPKV1ESA で、 PATH に <code>C:\msys64</code> の項目がないことを確かめた。 MSYS2 の Python は使わず、触らない。基準の「本体は 1 台に一つ」は、 Windows 本体の Python に当てる。</p>
+<p>3 段階目は、 weasyprint に Pango の場所を教えることである。ユーザーの環境変数を設定し、端末を開き直す。開いたままの端末には、反映されない。</p>
+<pre class="term"><code>[Environment]::SetEnvironmentVariable("WEASYPRINT_DLL_DIRECTORIES", "C:\msys64\ucrt64\bin", "User")</code></pre>
+<div class="caution"><p>2 段階目を、コマンドラインから <code>msys2_shell.cmd</code> 経由で行わない。作業の記録によれば、 DESKTOP-E81LHQQ では、出力が空のまま止まった。強制終了したあとに、ロックファイル <code>C:\msys64\var\lib\pacman\db.lck</code> が残り、手動の <code>pacman</code> を妨げた。</p></div>
+<p>Mac では、 Homebrew で Pango を入れる。</p>
+<pre class="term"><code>brew install pango</code></pre>
+<div class="note"><p>Mac の手順は、作業の記録にある内容であり、このセッションでは実行していない。 Mac で確かめたら、表 3 の「未確認」を直す。</p></div>
+<h3 id="sec3-5"><span class="ntag">3.5</span> 仕上げの確認</h3>
 <p>どの PC でも次を実行する。 Mac では <code>python3</code> と読み替える。</p>
 <pre class="term"><code>python -c "import sys; print(sys.version); print(sys.base_prefix)"
 python -m pip list -v
 python -m pip check
+python -m weasyprint --info
 python -c "import urllib.request; print(urllib.request.urlopen('https://pypi.org/simple/pip/').status)"
 python -c "import requests; print(requests.get('https://pypi.org/simple/pip/').status_code); print(requests.certs.where())"</code></pre>
 <table class="cards">
@@ -390,6 +422,7 @@ python -c "import requests; print(requests.get('https://pypi.org/simple/pip/').s
 <tr><td data-label="確かめること">置き場</td><td data-label="合格の条件">本体にあるのは <code>pip</code> （ Mac は <code>certifi</code> も）だけである。</td></tr>
 <tr><td data-label="確かめること">依存関係</td><td data-label="合格の条件"><code>pip check</code> が不整合を報告しない。</td></tr>
 <tr><td data-label="確かめること">証明書</td><td data-label="合格の条件">二つの接続が <code>200</code> を返す。</td></tr>
+<tr><td data-label="確かめること">weasyprint</td><td data-label="合格の条件"><code>python -m weasyprint --info</code> が、 WeasyPrint の版と Pango の版を出す。 LAPTOP-IPKV1ESA の 12 月 21 日の値は、 WeasyPrint 70.0 と Pango 15802 （ 1.58.2 ）である。</td></tr>
 </tbody>
 </table>
 <p>Windows の標準の接続は、 Windows の証明書ストアを読み込む。 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> <code>requests</code> は <code>certifi</code> の一覧を使う。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> そのため Windows の最後の行は、ユーザー領域の <code>certifi</code> を指す。</p>
@@ -404,7 +437,7 @@ python -m pip list --outdated</code></pre>
 <h3 id="sec4-2"><span class="ntag">4.2</span> 本体の修正版を入れる</h3>
 <p>次の 3.15.4 は 2027 年 2 月 2 日の予定である。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> Windows は次を実行し、 Mac は新しいインストーラーを実行する。</p>
 <pre class="term"><code>py install --update 3.15</code></pre>
-<p>この更新では、本体に加えた変更が失われる。 <code>site-packages</code> と <code>Scripts</code> のフォルダは残り、仮想環境には影響しないとされる。 <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> 更新後は 3.4 節の確認を行う。</p>
+<p>この更新では、本体に加えた変更が失われる。 <code>site-packages</code> と <code>Scripts</code> のフォルダは残り、仮想環境には影響しないとされる。 <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> 更新後は 3.5 節の確認を行う。</p>
 <h3 id="sec4-3"><span class="ntag">4.3</span>3.16 に上げる</h3>
 <p>3.16.0 は 2027 年 10 月の公開予定である。 <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> ユーザー領域は版ごとに分かれるため、 3.15 のライブラリは引き継がれない。 <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup> 名簿の全ライブラリが対応してから、 3 台をまとめて上げる。</p>
 <p>仮想環境は作り直す。 <sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup> <code>~/.claude/CLAUDE.md</code> の「環境」にある版の記述も直す。</p>
@@ -415,6 +448,7 @@ python -m pip list --outdated</code></pre>
 <tbody>
 <tr><td data-label="きっかけ">PC を増やした、または手放した</td><td data-label="直す箇所">表 3</td></tr>
 <tr><td data-label="きっかけ">名簿を変えた</td><td data-label="直す箇所">表 4 ・表 5 と 3.3 節の一括指定の行</td></tr>
+<tr><td data-label="きっかけ">Python 以外の部品を足した</td><td data-label="直す箇所">表 1 ・表 3 の該当の行と 3.4 節</td></tr>
 <tr><td data-label="きっかけ">版を上げた</td><td data-label="直す箇所">表 1 ・表 3 ・表 4 ・表 5 と記録日</td></tr>
 <tr><td data-label="きっかけ">公式の手順が変わった</td><td data-label="直す箇所">第 3 章と参考文献の閲覧日</td></tr>
 </tbody>
@@ -433,6 +467,10 @@ python -m pip list --outdated</code></pre>
 <tr><td data-label="症状"><code>python</code> と <code>py</code> が別の版を起動する</td><td data-label="対処"><code>py list</code> と「インストールされているアプリ」を見比べる。 <sup id="fnref-1-8"><a href="#ref-1">[1]</a></sup></td></tr>
 <tr><td data-label="症状">Mac で <code>CERTIFICATE_VERIFY_FAILED</code></td><td data-label="対処"><code>Install Certificates.command</code> を実行する。 <sup id="fnref-2-6"><a href="#ref-2">[2]</a></sup></td></tr>
 <tr><td data-label="症状">Windows で <code>CERTIFICATE_VERIFY_FAILED</code></td><td data-label="対処"><code>requests</code> だけなら <code>certifi</code> を上げる。標準の接続でも出る場合は Windows Update と通信検査ソフトを確かめる（原因の推測）。検証は無効にしない。</td></tr>
+<tr><td data-label="症状"><code>python -m weasyprint</code> が <code>cannot load library</code> を出す</td><td data-label="対処">環境変数 <code>WEASYPRINT_DLL_DIRECTORIES</code> が、端末を開き直したあとの端末で見えるかを確かめる。 <code>C:\msys64\ucrt64\bin</code> に <code>libpango-1.0-0.dll</code> があるかも見る。 <sup id="fnref-14-3"><a href="#ref-14">[14]</a></sup></td></tr>
+<tr><td data-label="症状"><code>pacman</code> が止まる、または <code>db.lck</code> が残る</td><td data-label="対処"><code>pacman</code> は、 MSYS2 UCRT64 のシェルから手で実行する。ロックファイルは、 <code>pacman</code> が動いていないことを確かめてから消す。</td></tr>
+<tr><td data-label="症状"><code>pacman</code> が 429 や「 Operation too slow 」の <code>error</code> を出す</td><td data-label="対処">配布元の混雑による。 LAPTOP-IPKV1ESA では、取得が別の接続先で続き、整合性の検査を通って、最後まで導入された。導入が完了したかを、ログの末尾で確かめる。</td></tr>
+<tr><td data-label="症状"><code>pip install weasyprint</code> が、 <code>fonttools.exe</code> などは PATH にない、と警告する</td><td data-label="対処"><code>python -m weasyprint</code> で呼ぶので、無視してよい。 PATH は変えない。</td></tr>
 <tr><td data-label="症状"><code>externally-managed-environment</code></td><td data-label="対処">配布元がその本体への pip を禁じている。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> 狙いと違う本体を呼んでいないかを <code>which -a python3</code> で確かめる。</td></tr>
 </tbody>
 </table>
@@ -452,8 +490,9 @@ python -m pip list --outdated</code></pre>
 <li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> The pip developers. <em>User Guide</em> （ pip 26.3.1 版）。 2026 年 12 月 17 日に閲覧。 <a href="https://pip.pypa.io/en/stable/user_guide/">pip.pypa.io</a></li>
 <li id="ref-12"><a href="#fnref-12-1">^</a> <em>PEP 790 – Python 3.15 Release Schedule</em>. 2026 年 12 月 17 日に閲覧。 <a href="https://peps.python.org/pep-0790/">peps.python.org</a></li>
 <li id="ref-13"><a href="#fnref-13-1">^</a> Python Packaging Authority. <em>Externally Managed Environments</em>. 2026 年 12 月 17 日に閲覧。 <a href="https://packaging.python.org/en/latest/specifications/externally-managed-environments/">packaging.python.org</a></li>
+<li id="ref-14">^ <sup><a href="#fnref-14-1">a</a></sup> <sup><a href="#fnref-14-2">b</a></sup> <sup><a href="#fnref-14-3">c</a></sup> CourtBouillon. <em>WeasyPrint documentation: First Steps</em> （ 70.0 版）。 2026 年 12 月 21 日に確認（作業の記録による。この文書の追記では、開いていない）。 <a href="https://doc.courtbouillon.org/weasyprint/stable/first_steps.html">doc.courtbouillon.org</a></li>
 </ol>
-<p class="endnote">版番号・予定日・実機の状態は 2026 年 12 月 17 日のものである。予定は変わることがある。</p>
+<p class="endnote">版番号・予定日・実機の状態は 2026 年 12 月 17 日のものである。ただし、 weasyprint と Python 以外の部品に関わる記述は、 12 月 21 日のものである。予定は変わることがある。</p>
 </div>
 </main>
 <script>
