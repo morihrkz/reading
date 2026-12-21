@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>ソフトボールは誰の競技か――日米の学校スポーツに見る性別の偏り</title>
+<style>
+
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表 : 共通の規則は、配置(幅・余白・文字の大きさ・セルの余白)だけ。装飾(枠・角丸・影・罫線・見出し行の色)は、 table.data と table.cards にだけ付ける。
+     table.list などの装飾のない表は、打ち消しを書かずに済む。 :where() は、特異度を上げないために使う(幅 640px 以下の table.cards の規則が、これを上書きできるように) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7; }
+  th, td { padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  table:where(.data, .cards) { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  table:where(.data, .cards) thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  table:where(.data, .cards) thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  table:where(.data, .cards) caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  table:where(.data, .cards) :is(th, td) { border-bottom: 1px solid var(--line); }
+  table:where(.data, .cards) tr:last-child > :is(td, th) { border-bottom: 0; }
+  table:where(.data, .cards) th { background: var(--box); font-weight: 700; }
+  table:where(.data, .cards) :is(td + td, th + th, th + td) { border-left: 1px solid var(--line); }
+  table:where(.data, .cards) tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 箇条書きの表(table.list) : 記号の列と文の列の 2 列。文字を大きくする(.92rem → 1.125rem 。18px)。装飾は、もともと付かない(打ち消しは要らない)。カードにはしない */
+  table.list { font-size: 1.125rem; }
+  /* 記号の列(①、(A)、 ● など) : 必要最小限の幅にする */
+  table.list td:first-child { width: 1%; white-space: nowrap; }
+
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)。
+     書き方は、このリポジトリの既存の記事が文書ごとに持っていた規則と同じ。 f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名。
+     下の「足した分」は、既存の規則にない部品(淡色・注記・必須の地、薄い線、破線、補助の文字) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: var(--accent-ink); }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: var(--accent-ink); }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* 足した分 */
+  svg .f-muted { fill: var(--muted); }
+  svg .f-soft { fill: var(--accent-soft); }
+  svg .f-note { fill: var(--note-bg); }
+  svg .f-must { fill: var(--must-bg); }
+  svg .s-thin { stroke-width: 1; }
+  svg .s-dash { stroke-dasharray: 6 4; }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">考察</p>
+<h1>ソフトボールは誰の競技か<br>――日米の学校スポーツに見る性別の偏り</h1>
+<p class="subtitle">Whose Sport Is Softball? Gender Divides in School Sports in Japan and the United States</p>
+<div class="lede">
+<p>関東で育った筆者の記憶では、ソフトボールは女子の競技である。この印象は、中学・高校では正しい。しかし、競技全体では正しくない。日本ソフトボール協会の登録チームでは、中学・高校は女子が圧倒する一方で、小学生と成人は男子が多く、全体でも男子のチームが多い。男子の比率は、九州で 78% 、関東で 48% 、愛知で 34% だった。</p>
+<p>米国では、サッカーは高校で男女とも盛んで、「男子は学生のみ」という見方は事実に合わない。バレーボールは、女子に偏る状態が今も続いている。競技の男女の割り振りは、体格だけでなく、制度と歴史が決めていると考えられる。</p>
+</div>
+<div class="meta">
+<p><strong>【方法と限界】</strong>日本の数字は、日本ソフトボール協会が公表する令和 6 年度のチーム登録表を、筆者が都道府県別に集計したものである。数えたのは登録チームの数で、選手の人数ではない。米国の数字は、全米州立高校協会連盟（ NFHS ）の公式発表による。「なぜそうなるか」を述べる箇所は、推測であり、検証していない。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">問いと、確かめた三つの主張</a></li>
+<li><a href="#sec2">日本――学校年代では女子、小学生と成人では男子</a>
+<ol>
+<li><a href="#sec2-1">中高は女子が圧倒し、小学生と成人は男子が多い</a></li>
+<li><a href="#sec2-2">九州は男子が 78% 、愛知は 34% だった</a></li>
+<li><a href="#sec2-3">この数字が言えないこと</a></li>
+</ol>
+</li>
+<li><a href="#sec3">米国――サッカーは男女とも盛ん、バレーボールは女子に偏る</a>
+<ol>
+<li><a href="#sec3-1">男子サッカーは、高校の男子競技で第 4 位である</a></li>
+<li><a href="#sec3-2">バレーボールの偏りは、今も続いている</a></li>
+</ol>
+</li>
+<li><a href="#sec4">考察――競技の性別を決めているのは何か</a>
+<ol>
+<li><a href="#sec4-1">体格だけでは説明できない</a></li>
+<li><a href="#sec4-2">制度と歴史が、競技を男女に割り振る</a></li>
+<li><a href="#sec4-3">小学生から中学生で、性別が入れ替わる</a></li>
+</ol>
+</li>
+<li><a href="#sec5">結論と、残る問い</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1"><span class="gtag">1</span> 問いと、確かめた三つの主張</h2>
+<p>出発点は、次の三つの主張である。いずれも、筆者の記憶や伝聞にもとづく。</p>
+<table class="list">
+<tr><td>①</td><td>ソフトボールは、女子の競技というイメージがある。</td></tr>
+<tr><td>②</td><td>九州や愛知県などでは、ソフトボールをする男子選手が少なくないと聞く。</td></tr>
+<tr><td>③</td><td>米国では、バレーボールやサッカーは近年まで、女子か学生男子のするものというイメージがあった。</td></tr>
+</table>
+<p>この三つを、公表された数字で確かめた。結果は、①が学校年代で正しい。②が九州で正しく、愛知では数字に合わない。③は、サッカーが不正確で、バレーボールが現在も続いている。次章以降で、その根拠と、そこから考えられることを順に述べる。</p>
+
+<h2 id="sec2"><span class="gtag">2</span> 日本――学校年代では女子、小学生と成人では男子</h2>
+
+<h3 id="sec2-1"><span class="ntag">2.1</span> 中高は女子が圧倒し、小学生と成人は男子が多い</h3>
+<p>令和 6 年度に日本ソフトボール協会へ登録されたチームは、 6,890 である。男子が 4,022 、女子が 2,868 で、男子が 58% を占める <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。「ソフトボールは女子の競技」という印象と、数字は逆である。ただし、年代で分けると、印象の出どころが見える（表 1 ）。</p>
+<table class="cards">
+<caption>表 1 : 年代別の登録チーム数（令和 6 年度）</caption>
+<thead><tr><th>区分</th><th>男子</th><th>女子</th></tr></thead>
+<tbody>
+<tr><td data-label="区分">小学生</td><td data-label="男子">955</td><td data-label="女子">206</td></tr>
+<tr><td data-label="区分">中学生</td><td data-label="男子">63</td><td data-label="女子">961</td></tr>
+<tr><td data-label="区分">高校生</td><td data-label="男子">207</td><td data-label="女子">1,046</td></tr>
+<tr><td data-label="区分">一般（クラブ・実業団・大学・壮年など）</td><td data-label="男子">2,797</td><td data-label="女子">655</td></tr>
+<tr><td data-label="区分">合計</td><td data-label="男子">4,022</td><td data-label="女子">2,868</td></tr>
+</tbody>
+</table>
+<p>中学生は男子 63 に対して女子 961 、高校生は男子 207 に対して女子 1,046 である。学校の部活動を思い浮かべる人が「ソフトボールは女子の競技」と感じるのは、この数字と合う。一方、小学生は男子が女子の 4 倍以上で、一般では男子が 4 倍以上になる。</p>
+<p>この偏りには、歴史の裏づけもある。日本初のソフトボール大会は、 1946 年に大阪府下の 12 校の女子チームで開かれた。男子の全日本選手権が始まったのは、 1955 年である <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。オリンピックでも、ソフトボールは女子の種目、野球は男子の種目として並べられてきた <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。では、男子の多い地域は、どこにあるのか。</p>
+
+<h3 id="sec2-2"><span class="ntag">2.2</span> 九州は男子が 78% 、愛知は 34% だった</h3>
+<p>都道府県別に集計すると、男子の比率は大きく違う（表 2 ） <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。</p>
+<table class="cards">
+<caption>表 2 : 地域別の登録チーム数と男子の比率（令和 6 年度）</caption>
+<thead><tr><th>地域</th><th>男子</th><th>女子</th><th>男子の比率</th></tr></thead>
+<tbody>
+<tr><td data-label="地域">全国</td><td data-label="男子">4,022</td><td data-label="女子">2,868</td><td data-label="男子の比率">58%</td></tr>
+<tr><td data-label="地域">九州 7 県</td><td data-label="男子">906</td><td data-label="女子">256</td><td data-label="男子の比率">78%</td></tr>
+<tr><td data-label="地域">関東 1 都 6 県</td><td data-label="男子">664</td><td data-label="女子">720</td><td data-label="男子の比率">48%</td></tr>
+<tr><td data-label="地域">愛知県</td><td data-label="男子">149</td><td data-label="女子">287</td><td data-label="男子の比率">34%</td></tr>
+</tbody>
+</table>
+<p>九州は、男子の比率が全国平均を大きく上回る。とくに小学生で厚く、男子が 409 チーム（全国の 43% ）、女子は 11 チームしかない。県別では、鹿児島が 89% 、長崎が 86% で、九州ではない高知も 92% である。九州で育った人が「男子のソフトボールは珍しくない」と感じるのは、数字から見て自然である。</p>
+<p>愛知は、聞いていた印象と合わない。男子は 149 チームで、実数は少なくない。しかし女子が 287 チームあり、男子の比率は 34% である。全国平均の 58% を下回り、関東の 48% よりも低い。数字から見るかぎり、愛知は「女子の盛んな県」である。「男子が少なくない」という印象は、実数の多さから生まれた可能性がある。ただし、これは推測である。</p>
+
+<h3 id="sec2-3"><span class="ntag">2.3</span> この数字が言えないこと</h3>
+<p>この数字には、限界が三つある。第一に、数えたのは登録チームで、選手の人数ではない。第二に、登録していないチームが多い。表の注記は、平成 27 年度の調査で未登録のチームが 21,008 あったと記す <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 。調査の年が違うので、令和 6 年度の登録 6,890 と単純には比べられない。それでも、登録外が多いことは確かである。第三に、登録の度合いが、地域や年代で違えば、比率はずれる。表 1 と表 2 は、登録された範囲での傾向を示すにすぎない。</p>
+
+<h2 id="sec3"><span class="gtag">3</span> 米国――サッカーは男女とも盛ん、バレーボールは女子に偏る</h2>
+
+<h3 id="sec3-1"><span class="ntag">3.1</span> 男子サッカーは、高校の男子競技で第 4 位である</h3>
+<p>全米州立高校協会連盟（ NFHS ）の 2024–25 年度の調査では、高校のサッカーは、男子が 484,908 人で男子競技の第 4 位、女子が 393,048 人で女子競技の第 3 位である（表 3 ） <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。前年度の男子は 467,483 人で、第 5 位だった <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。男子サッカーは、学校スポーツの主要な競技の一つである。</p>
+<table class="cards">
+<caption>表 3 : 米国の高校の競技人口（ 2024–25 年度）</caption>
+<thead><tr><th>競技</th><th>男子</th><th>女子</th></tr></thead>
+<tbody>
+<tr><td data-label="競技">サッカー</td><td data-label="男子">484,908</td><td data-label="女子">393,048</td></tr>
+<tr><td data-label="競技">バレーボール</td><td data-label="男子">発表文に人数がない（男子の上位 10 競技に入らない）</td><td data-label="女子">492,799</td></tr>
+<tr><td data-label="競技">野球（男子）とファストピッチ・ソフトボール（女子）</td><td data-label="男子">472,598</td><td data-label="女子">331,306</td></tr>
+</tbody>
+</table>
+<p>サッカーの歴史も、「女子か学生男子のもの」という見方に合わない。男子の大学サッカーは、全米大学体育協会（ NCAA ）の選手権が 1959 年に始まった。女子の高校サッカーは、 1976 年の約 1 万人から、 1990 年の約 12.2 万人へ増えた <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。女子が急に増えたのは確かだが、男子には、その前から大学の選手権があった。③のうち、サッカーは不正確である。</p>
+
+<h3 id="sec3-2"><span class="ntag">3.2</span> バレーボールの偏りは、今も続いている</h3>
+<p>バレーボールは、女子が 492,799 人で、女子競技の第 2 位である <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> 。男子の人数は、発表文に載っていない。男子競技の上位 10 を並べた中で、最下位の水泳・飛び込みが 119,102 人なので、男子のバレーボールはそれ未満である <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> 。</p>
+<p>英語版ウィキペディアは、ほとんどの高校と大学に女子のチームがある一方で、男子の機会は少ないと記す。男子の高校チームがある州は 36 だが、州の協会が公認せず、クラブ競技として運営される州もある <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。③のうち、バレーボールは、「近年まで」ではなく、現在も続いている。男子の人数の細かい推移は、公式の一次資料で確かめられなかったので、本稿では扱わない。</p>
+
+<h2 id="sec4"><span class="gtag">4</span> 考察――競技の性別を決めているのは何か</h2>
+
+<h3 id="sec4-1"><span class="ntag">4.1</span> 体格だけでは説明できない</h3>
+<p>競技が男女に偏る理由として、まず思い浮かぶのは体格である。しかし、確かめた数字は、体格だけでは説明がつかないことを示す。</p>
+<p>第一に、同じ競技の男女比が、地域で大きく違う。ソフトボールのルールも道具も、九州と関東で同じである。それでも男子の比率は、九州が 78% 、関東が 48% である。第二に、同じ競技の女子の人数が、短期間で大きく変わる。米国の女子高校サッカーは、 14 年で約 12 倍になった <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> 。この間に、女子の体格が変わったとは考えにくい。第三に、男子のバレーボールが弱いわけではない。米国の男子代表は、 1984 年、 1988 年、 2008 年のオリンピックで金メダルを取っている <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup> 。</p>
+<p>体格は、男女別の試合を設ける根拠にはなる。しかし、誰がその競技を選ぶかまでは決めない。そう考えると、問いは「なぜ女子向きなのか」から、「誰が、その競技を男女どちらのものとして用意したのか」に変わる。</p>
+
+<h3 id="sec4-2"><span class="ntag">4.2</span> 制度と歴史が、競技を男女に割り振る</h3>
+<p>米国では、 1972 年のタイトル IX （教育機関に男女の平等を求める法律）が、大学の女子チームの設置を後押しした。女子の高校サッカーの増加は、その後に起きている <sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup> 。制度が変わると、同じ競技の人数が数倍に変わった。この事実は、競技の性別を決める力が、制度にもあることを示唆する。</p>
+<p>日本のソフトボールも、歴史から説明できる。最初の大会は女子のものだった。男子の選手権は、その 9 年後に始まった <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> 。のちに、オリンピックで野球は男子、ソフトボールは女子として並べられた。米国の高校にも、男子の野球と女子のファストピッチ・ソフトボールという、よく似た組み合わせがある（表 3 、野球 472,598 人、ソフトボール 331,306 人） <sup id="fnref-3-4"><a href="#ref-3">[3]</a></sup> 。</p>
+<p>ここから、次の仮説が立つ。学校が、似た球技を男子と女子に一つずつ割り振る。その割り振りが、競技に性別のイメージを付ける。日米で同じ型が見えることが、この仮説の根拠である。ただし、学校の競技編成を調べたわけではないので、仮説にとどまる。</p>
+
+<h3 id="sec4-3"><span class="ntag">4.3</span> 小学生から中学生で、性別が入れ替わる</h3>
+<p>表 1 には、仮説では説明しきれない落差がある。男子のチームは、小学生の 955 から、中学生の 63 へ、 15 分の 1 に減る。女子のチームは、小学生の 206 から、中学生の 961 へ、 5 倍近くに増える。同じ競技が、小学校から中学校へ進むところで、男子の競技から女子の競技に入れ替わっている。</p>
+<p>男子が中学で野球に移る可能性は、まず考えられる。しかし、中学の野球部の数は確かめていない。また、小学生のチームと中学の部活動では、登録のしかたが違うかもしれない。入れ替わりの理由は、本稿では特定できない。ただし、「ソフトボールは女子の競技」という印象が、中学・高校の部活動を通して作られている可能性がある。</p>
+
+<h2 id="sec5"><span class="gtag">5</span> 結論と、残る問い</h2>
+<p>確かめた結果を、三点にまとめる。日本のソフトボールは、中学・高校では女子の競技で、小学生と成人では男子の競技である。男子の比率は、九州で高く、愛知では低い。米国では、サッカーは高校で男女とも盛んで、バレーボールは今も女子に偏る。</p>
+<p>この偏りは、競技の性質よりも、制度と歴史が作っていると考えられる。体格は、男女別の試合を設ける理由にはなる。しかし、同じ競技の男女比が、地域や年によって数倍も動く以上、体格は主な原因ではない。</p>
+<p>残る問いは、四つある。九州の小学生で、男子のチームが厚いのはなぜか。中学で男子が減る理由は、野球への移動なのか。愛知の「男子が少なくない」という印象は、どこから来たのか。登録されていないチームを含めると、男女比は変わるのか。これらは、本稿の数字では答えが出ない。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> 日本ソフトボール協会「令和 6 年度 チーム・個人登録数」（チーム登録表。都道府県別の集計は筆者による）。 <a href="https://www.softball.or.jp/jsa/outline/pdf/2024_registered_team.pdf">日本ソフトボール協会（ PDF ）</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> 「ソフトボール」『ウィキペディア日本語版』（ソフトボールの歴史と、オリンピックの記述）。 <a href="https://ja.wikipedia.org/wiki/ソフトボール">ウィキペディア</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> <sup><a href="#fnref-3-4">d</a></sup> NFHS, “Participation in High School Sports Hits Record High with Sizable Increase in 2024-25,” September 9, 2025. <a href="https://nfhs.org/stories/participation-in-high-school-sports-hits-record-high-with-sizable-increase-in-2024-25">NFHS</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> NFHS, “Participation in High School Sports Tops Eight Million for First Time in 2023-24,” September 10, 2024. <a href="https://nfhs.org/stories/participation-in-high-school-sports-tops-eight-million-for-first-time-in-2023-24">NFHS</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> <sup><a href="#fnref-5-3">c</a></sup> “Soccer in the United States,” <em>Wikipedia</em> （全米大学体育協会の選手権、タイトル IX 、女子高校サッカーの人数）。 <a href="https://en.wikipedia.org/wiki/Soccer_in_the_United_States">Wikipedia</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> “Volleyball in the United States,” <em>Wikipedia</em> （高校・大学のチームの状況、男子代表の成績）。 <a href="https://en.wikipedia.org/wiki/Volleyball_in_the_United_States">Wikipedia</a></li>
+</ol>
+<p class="endnote">本稿は、公表資料をもとにした考察である。ウィキペディアは二次資料で、人数の推移などは一次資料で確かめていない。登録チームの数は、競技人口の代わりにはならない。</p>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
