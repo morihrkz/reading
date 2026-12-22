@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>ブラジルのサッカーは「貧困からの一発逆転」なのか――言説を三つに分けて確かめる</title>
+<style>
+
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表 : 共通の規則は、配置(幅・余白・文字の大きさ・セルの余白)だけ。装飾(枠・角丸・影・罫線・見出し行の色)は、 table.data と table.cards にだけ付ける。
+     table.list などの装飾のない表は、打ち消しを書かずに済む。 :where() は、特異度を上げないために使う(幅 640px 以下の table.cards の規則が、これを上書きできるように) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7; }
+  th, td { padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  table:where(.data, .cards) { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  table:where(.data, .cards) thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  table:where(.data, .cards) thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  table:where(.data, .cards) caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  table:where(.data, .cards) :is(th, td) { border-bottom: 1px solid var(--line); }
+  table:where(.data, .cards) tr:last-child > :is(td, th) { border-bottom: 0; }
+  table:where(.data, .cards) th { background: var(--box); font-weight: 700; }
+  table:where(.data, .cards) :is(td + td, th + th, th + td) { border-left: 1px solid var(--line); }
+  table:where(.data, .cards) tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 箇条書きの表(table.list) : 記号の列と文の列の 2 列。文字を大きくする(.92rem → 1.125rem 。18px)。装飾は、もともと付かない(打ち消しは要らない)。カードにはしない */
+  table.list { font-size: 1.125rem; }
+  /* 記号の列(①、(A)、 ● など) : 必要最小限の幅にする */
+  table.list td:first-child { width: 1%; white-space: nowrap; }
+
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)。
+     書き方は、このリポジトリの既存の記事が文書ごとに持っていた規則と同じ。 f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名。
+     下の「足した分」は、既存の規則にない部品(淡色・注記・必須の地、薄い線、破線、補助の文字) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: var(--accent-ink); }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: var(--accent-ink); }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* 足した分 */
+  svg .f-muted { fill: var(--muted); }
+  svg .f-soft { fill: var(--accent-soft); }
+  svg .f-note { fill: var(--note-bg); }
+  svg .f-must { fill: var(--must-bg); }
+  svg .s-thin { stroke-width: 1; }
+  svg .s-dash { stroke-dasharray: 6 4; }
+
+  /* 目次の番号とインデント : 章は記号の 1 、節は 1.1 、項は 1.1.1 。番号は自動連番が出す */
+  nav.toc > ol > li > ol a::before { content: counter(s) "." counter(t); flex: none; min-width: 2.4em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc > ol > li > ol > li { counter-reset: u; }
+  nav.toc > ol > li > ol > li > ol { padding-left: .4em; margin: .05em 0 .3em; font-size: .85rem; }
+  nav.toc > ol > li > ol > li > ol > li { counter-increment: u; margin: 0; }
+  nav.toc > ol > li > ol > li > ol a { padding: .18em .5em; color: var(--muted); }
+  nav.toc > ol > li > ol > li > ol a::before { content: counter(s) "." counter(t) "." counter(u); flex: none; min-width: 3.4em; font-size: .85em; text-align: right; }
+  nav.toc > ol > li > ol > li > ol a:hover, nav.toc > ol > li > ol > li > ol a.active { color: var(--accent); }
+  /* 番号を持たない章(前付など。 li.front)は、記号と番号を出さず、連番にも数えない */
+  nav.toc > ol > li.front { counter-increment: none; }
+  nav.toc > ol > li.front > a::before, nav.toc > ol > li.front > ol a::before { display: none; }
+
+  /* パンくずリスト : 本文の上端に常に表示し、読んでいる章・節・項を示す。 1 行に収まらないときは折り返す。
+     本文がずれないよう、帯が確保する高さは 3rem のままにし、増えた行は本文の上に重ねる。
+     上の負の余白は、 main の上の余白(56px 。幅 640px 以下は 40px)を打ち消して、帯を画面の上端に置くためのもの */
+  nav.crumb { position: sticky; top: 0; z-index: 20; height: 3rem; margin: -56px 0 1.6rem; }
+  nav.crumb ol { display: flex; flex-wrap: wrap; align-items: center; align-content: center; box-sizing: border-box; min-height: 3rem; margin: 0; padding: .35rem 0; list-style: none; line-height: 1.5; font-size: .85rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.crumb li { margin: 0; }
+  nav.crumb li + li::before { content: "›"; padding: 0 .6em; color: var(--muted); }
+  nav.crumb a { text-decoration: none; }
+  nav.crumb a:hover { text-decoration: underline; }
+  nav.crumb li:last-child > * { font-weight: 700; }
+  /* 移動先が帯の下に隠れないようにする(帯の高さに合わせた値は breadcrumb.js が設定する。これは JS が動かないときの値) */
+  h2, h3, h4, .refs li, sup[id] { scroll-margin-top: 4rem; }
+  @media (max-width: 640px) { nav.crumb { margin-top: -40px; } }
+  @media print { nav.crumb { display: none; } }
+</style>
+</head>
+<body>
+<main>
+<nav class="crumb" aria-label="パンくずリスト">
+<ol>
+<li><a href="portal.html">ホーム</a></li>
+<li><a href="#">ブラジルのサッカー観</a></li>
+</ol>
+</nav>
+<p class="kicker">社会とスポーツ</p>
+<h1>ブラジルのサッカーは「貧困からの一発逆転」なのか<br>――言説を三つに分けて確かめる</h1>
+<p class="subtitle">Is Football in Brazil a Long-Shot Escape from Poverty?</p>
+
+<div class="lede">
+<p>「ブラジルではサッカーのイメージが日本と少し違う。貧しい家の子が人生の一発逆転をねらって挑む、成功率の極めて低いスポーツと見られている」という言説がある。結論を先に述べる。職業としてのサッカーを目指す場面に限れば、この言説はかなりの部分で資料と合う。</p>
+<p>ただし、これをブラジル人がサッカー全体に抱くイメージだとするのは、広げすぎである。また日本との違いは、成功率の低さよりも、挑戦と引き換えに何を手放すかにあると筆者は考える。</p>
+</div>
+
+<div class="meta">
+<p><strong>【方法と限界】</strong>公開されている統計と研究を、ウェブ上で確かめた範囲で用いた。ブラジル人がサッカーに抱くイメージを直接たずねた意識調査は、今回の調査では確認していない。用いた資料には 1990 年代から 2015 年ごろのものが多く、現在の状況をそのまま示すものではない。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">言説を三つの主張に分ける</a></li>
+<li><a href="#sec2">成功率は本当に低いのか</a>
+<ol>
+<li><a href="#sec2-1">入口の狭さ</a></li>
+<li><a href="#sec2-2">プロになった後の給与</a></li>
+</ol>
+</li>
+<li><a href="#sec3">挑むのは貧しい家の子なのか</a></li>
+<li><a href="#sec4">サッカー全体がそう見られているのか</a></li>
+<li><a href="#sec5">日本との違いはどこにあるのか</a></li>
+<li><a href="#sec6">言説を書き直す</a></li>
+</ol>
+</nav>
+
+<h2 id="sec1"><span class="gtag">1</span> 言説を三つの主張に分ける</h2>
+<p>この言説は一つの文に見えるが、中身は三つの主張の重ね合わせである。第一に、サッカーで成功する確率は極めて低い。第二に、挑むのは貧しい家の子であり、人生の逆転が目的である。第三に、ブラジルの人々はサッカーというスポーツをそのようなものと見ている。</p>
+<p>三つは別々に確かめる必要がある。第一と第二が正しくても、第三が正しいとは限らないからである。競争の厳しい職業があることと、その競技全体が「賭け」と見られていることは、同じではない。</p>
+
+<h2 id="sec2"><span class="gtag">2</span> 成功率は本当に低いのか</h2>
+
+<h3 id="sec2-1"><span class="ntag">2.1</span> 入口の狭さ</h3>
+<p>ブラジルでは、クラブの下部組織に入るための入団テストを「ペネイラ」（ふるい）と呼ぶ。ソアレスらの論文は先行研究を引き、受験者のうちクラブに採られるのは平均して 1% に満たないと述べる <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 。挙げられている例では、名門サンパウロ FC のテストを 1995 年に受けた 3,500 人のうち、残ったのは 5 人だった。翌年は 4,000 人のうち 2 人である。</p>
+<p>この数字は、そのまま「プロになれる確率」ではない。少年は複数のクラブのテストを受けられるし、テスト以外の経路もある。それでも、一回ごとの関門がきわめて狭いことは読み取れる。</p>
+
+<h3 id="sec2-2"><span class="ntag">2.2</span> プロになった後の給与</h3>
+<p>狭い関門を抜けても、逆転が約束されるわけではない。ブラジルサッカー連盟（ CBF ）が公表した 2015 年の登録データでは、契約のある選手 28,203 人のうち、月給 1,000 レアル以下が 82.40% を占めた <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。同じ年の法定最低賃金は月 788 レアルである。</p>
+
+<table class="cards">
+<caption>表 1 : ブラジルの登録選手の月給分布（ 2015 年、 CBF の公表値）</caption>
+<thead><tr><th>月給（レアル）</th><th>人数</th><th>割合</th></tr></thead>
+<tbody>
+<tr><td data-label="月給（レアル）">1,000 以下</td><td data-label="人数">23,238</td><td data-label="割合">82.40%</td></tr>
+<tr><td data-label="月給（レアル）">1,000 超 5,000 以下</td><td data-label="人数">3,859</td><td data-label="割合">13.68%</td></tr>
+<tr><td data-label="月給（レアル）">5,000 超 100,000 以下</td><td data-label="人数">992</td><td data-label="割合">3.52%</td></tr>
+<tr><td data-label="月給（レアル）">100,000 超</td><td data-label="人数">114</td><td data-label="割合">0.40%</td></tr>
+</tbody>
+</table>
+
+<p>表の金額は雇用契約に記載された給与であり、肖像権料は含まれない <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup> 。上位の選手の実収入は、これより多い可能性がある。一方で、全体の形は一時的なものではないようだ。マルチンスとレイスの 2025 年の論文は、約 50 年分の資料を突き合わせ、低い給与帯の選手がおよそ 8 割という分布がほとんど変わっていないと指摘する <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。</p>
+
+<div class="point"><p>第一の主張は、おおむね支持される。低いのは「プロになる確率」だけではなく、プロになった後に高給を得る確率でもある。</p></div>
+
+<h2 id="sec3"><span class="gtag">3</span> 挑むのは貧しい家の子なのか</h2>
+<p>研究者の見立ては、言説に近いが、そこまで単純ではない。ソアレスらは、下部組織が集めるのは主に庶民層の少年だと論じる一方、中間層も含めて書いている <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。アラウジョらがサンパウロ州の一つのプロクラブで行った調査では、 11 歳から 15 歳の区分の選手 32 人のうち 78.10% が下位の社会階層に属し、志望の動機では家族の暮らしを良くするという金銭面が目立った <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。小さな調査なので、全国の比率とは読めない。</p>
+<p>階層による差を示す別の手がかりが、ダモがポルトアレグレの学校で行った調査である。公立校の男子は三人に一人がサッカー選手を望み、私立校ではその半分だった <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 。</p>
+<p>この数字は二つの方向に読める。確かに、公立校の少年のほうが選手を望む割合は高い。しかし公立校でも三人に二人は望んでおらず、私立校にも六人に一人ほどの志望者がいる。「貧しい子が挑む」は傾向としては正しく、「貧しい子は皆サッカーに賭ける」や「賭けるのは貧しい子だけだ」は正しくない。</p>
+<p>それでも庶民層にとって賭けが現実味を持つ理由はある。ソアレスらによれば、 15 歳前後やそれ以前から、親と同じかそれ以上の報酬を受け取る少年もいる <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> 。また、基礎教育を終えても、多くの庶民層にとって学校は社会的上昇の確かな道になっていないという。学歴の道が細く見えるほど、サッカーの道は相対的に太く見える。</p>
+
+<h2 id="sec4"><span class="gtag">4</span> サッカー全体がそう見られているのか</h2>
+<p>ここで言説は行き過ぎる。ブラジル地理統計院（ IBGE ）の 2015 年の調査では、 15 歳以上で過去 1 年にスポーツをした 3,880 万人のうち、 1,530 万人がサッカーを主な種目に挙げた <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。割合にして 39.3% で、全種目の首位である。</p>
+<p>この 1,530 万人の大部分は、職業を目指す少年ではなく、仕事や学業のかたわらで球を蹴る人々だと考えるのが自然である。 25 歳から 39 歳の層でも、スポーツをする人の 41.4% がサッカーを挙げている <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> 。プロを目指す年齢を過ぎた大人にとって、サッカーは遊びであり、付き合いであり、応援の対象であるはずだ。</p>
+<p>なお、同じ調査でサッカーを挙げた人の 94.5% は男性だった <sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup> 。言説が思い描く「挑戦する子」は、ほぼ男子の話だという点も見落とせない。</p>
+<p>つまりブラジルには、少なくとも二つのサッカーがある。誰もが楽しむ遊びとしてのサッカーと、一部の少年と家族が将来を託す職業としてのサッカーである。言説が語っているのは後者であり、それを前者にまで広げると、ブラジルの日常の姿を取り違えることになる。</p>
+
+<h2 id="sec5"><span class="gtag">5</span> 日本との違いはどこにあるのか</h2>
+<p>日本でも、サッカー選手は子どもの夢である。第一生命が 2025 年度に行った調査では、小学生男子の「大人になったらなりたいもの」で、サッカー選手は 8.8% の 4 位だった。 1 位は会社員の 15.0% である <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。夢を抱くこと自体は、両国に共通している。</p>
+<p>狭き門であることも共通する。民間サイトの集計では、 2025 年に高校や大学を卒業した世代で J リーグのクラブに入った 185 人は、高校 3 年生と大学 4 年生の登録選手の約 0.34% にあたる <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。ブラジルのペネイラの数字とは数え方が違うので、どちらが厳しいかは比べられない。</p>
+<p>違いが表れるのは経路である。同じ集計では、 185 人のうち大学出身が 125 人（約 68% ）、クラブのユースが 43 人、高校の部活動が 17 人だった <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 。日本では、学校に通いながら競技を続け、 18 歳で届かなくても 22 歳でもう一度機会がある道が太い。</p>
+<p>ブラジルの下部組織では、練習と学校が時間を奪い合う。ソアレスらが引くリオデジャネイロの研究では、 12 歳から 17 歳で高校を終えるまでの授業が 4,800 時間であるのに対し、サッカーの練習は試合を除いて 4,165 時間に達する <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> 。 17 歳以下の区分では約半数、 20 歳以下では 85% が夜間の学校に通う。</p>
+<p>夢破れた後の足場が違えば、同じ低い確率でも意味が変わる。日本の「サッカー選手になりたい」は、外れても次がある挑戦になりやすい。ブラジルの庶民層の少年の挑戦は、外れたときに失うものが大きい。言説にある「一発逆転」という響きは、この非対称から生まれると考えられる。</p>
+<p>ただし、これは筆者の解釈である。日本にも競技に進路のすべてを懸ける少年はいるし、ブラジルの全員が学業を犠牲にするわけでもない。また、学校を優先した場合に経済的に得だったかは、ソアレスら自身が判断できる資料はないとしている <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup> 。</p>
+
+<h2 id="sec6"><span class="gtag">6</span> 言説を書き直す</h2>
+<p>三つの主張の判定をまとめる。</p>
+
+<table class="cards">
+<caption>表 2 : 言説を構成する三つの主張の判定</caption>
+<thead><tr><th>主張</th><th>判定</th><th>留保</th></tr></thead>
+<tbody>
+<tr><td data-label="主張">成功率は極めて低い</td><td data-label="判定">おおむね支持される</td><td data-label="留保">資料が古く、確率を直接測った値ではない</td></tr>
+<tr><td data-label="主張">貧しい家の子が逆転をねらって挑む</td><td data-label="判定">傾向としては支持される</td><td data-label="留保">中間層の志望者もいて、庶民層でも志望は多数派ではない</td></tr>
+<tr><td data-label="主張">サッカーというスポーツがそう見られている</td><td data-label="判定">広げすぎである</td><td data-label="留保">イメージを直接たずねた調査は未確認</td></tr>
+</tbody>
+</table>
+
+<p>筆者なら、言説を次のように書き直す。「ブラジルでは、職業としてのサッカーは、学歴で上昇する道が細い家の少年にとって、当たれば大きいが多くは低い収入にとどまる賭けとして現実味を持つ」。長くて記憶に残りにくいが、誰の、どのサッカーの話かが分かる。</p>
+<p>元の言説が広まりやすいのは、スター選手が貧しい生い立ちから成り上がる物語が、強い印象を残すからだと考えられる。物語に登場するのは、関門を抜け、表 1 の最上段のさらに上に届いた少数である。ふるいに残らなかった多数と、ただ楽しみで球を蹴る人々は、物語に現れない。国のイメージを語る言説に出会ったときは、そこに誰が登場していないかを確かめるとよい。</p>
+
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> Soares, A. J. G. ほか「 Jogadores de futebol no Brasil: mercado, formação de atletas e escola 」 <em>Revista Brasileira de Ciências do Esporte</em> 第 33 巻第 4 号、 2011 年。 本文で挙げた Toledo 、 Damo 、 Melo の調査結果は、この論文の引用による。 <a href="https://doi.org/10.1590/S0101-32892011000400008">論文</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> Banda B 「 CBF revela que 82% dos jogadores profissionais recebem menos de mil reais 」 2016 年 2 月 23 日。 CBF の公表値を伝える報道であり、表 1 の下 2 行は内訳を筆者が合算した。 <a href="https://www.bandab.com.br/esporte/geral/cbf-revela-que-82-dos-jogadores-profissionais-recebem-menos-de-mil-reais/">報道記事</a></li>
+<li id="ref-3"><a href="#fnref-3-1">^</a> Martins, M. Z. and Reis, H. 「 O mercado de trabalho no futebol brasileiro: crescimento e desigualdades salariais e regionais 」 <em>Sociedade e Estado</em> 第 40 巻第 3 号、 2025 年。 <a href="https://doi.org/10.1590/s0102-6992-20254003e57138">論文</a></li>
+<li id="ref-4"><a href="#fnref-4-1">^</a> Araujo, H. S. O., Francisco, M. V. and Piovezan, P. R. 「 Desigualdade social, dificuldades e expectativas de jogadores da categoria de base com o futebol profissional 」 <em>Esporte e Sociedade</em>, 34, 2021. <a href="https://periodicos.uff.br/esportesociedade/article/view/51220">論文の要旨</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> <sup><a href="#fnref-5-3">c</a></sup> IBGE 「 Práticas de esporte e atividade física: 2015 」 2017 年。 <a href="https://biblioteca.ibge.gov.br/visualizacao/livros/liv100364.pdf">報告書（ PDF ）</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> 第一生命保険「第 37 回『大人になったらなりたいもの』調査結果を発表」 2026 年 3 月 26 日。 <a href="https://www.dai-ichi-life.co.jp/company/news/pdf/2025_049.pdf">発表資料（ PDF ）</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> 数字ラボ「プロサッカー選手になれる確率は？」 2026 年 1 月 12 日公開、 12 月 19 日更新。民間サイトによる概算である。 <a href="https://numberlabo.com/posts/j-leaguer-probability/">解説記事</a></li>
+</ol>
+<p class="endnote">本稿は公開資料をもとにした考察であり、ブラジルでの現地調査や意識調査にもとづくものではない。</p>
+</div>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+(function () {
+  /* パンくずリスト : 読んでいる章・節・項を追う。先頭の固定の項目(ホーム・文書の題)の後ろに足す */
+  var doc = document;
+  var crumb = doc.querySelector('nav.crumb');
+  if (!crumb) return;
+  var list = crumb.querySelector('ol');
+  var fixedCount = list.children.length;
+  var heads = doc.querySelectorAll('main h2, main h3, main h4');
+  var shown = [], ticking = false;
+
+  function label(h) {
+    var copy = h.cloneNode(true);
+    copy.querySelectorAll('sup').forEach(function (s) { s.remove(); });
+    var tag = copy.querySelector('.gtag, .ntag'), num = '';
+    if (tag) { num = tag.textContent + ' '; tag.remove(); }
+    return num + copy.textContent.trim();
+  }
+  /* 見出し・参考文献の項目・脚注の参照と、それぞれの位置で帯に出る見出しの並び */
+  var targets = doc.querySelectorAll('main h2, main h3, main h4, main .refs li, main sup[id]');
+  var margins = [], paths = [], width = 0;
+
+  function render(path) {
+    while (list.children.length > fixedCount) list.removeChild(list.lastChild);
+    path.forEach(function (h) {
+      var li = doc.createElement('li'), el = doc.createElement(h.id ? 'a' : 'span');
+      if (h.id) el.href = '#' + h.id;
+      el.textContent = label(h);
+      li.appendChild(el);
+      list.appendChild(li);
+    });
+  }
+  /* 帯の高さは読んでいる位置で変わるので、移動先ごとに測り、帯に隠れない余白にする。幅が変わったら測り直す */
+  function fit() {
+    if (!crumb.clientWidth || crumb.clientWidth === width) return;
+    width = crumb.clientWidth;
+    var stack = [], path = [], margin = 0;
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i], isHead = /^H[234]$/.test(t.tagName);
+      if (isHead) {
+        var depth = Number(t.tagName.charAt(1)) - 2;
+        stack.length = depth;
+        stack[depth] = t;
+        path = stack.filter(Boolean);
+      }
+      if (isHead || !margin) {
+        render(path);
+        margin = Math.ceil(list.getBoundingClientRect().height) + 16;
+      }
+      paths[i] = isHead ? path : null;
+      margins[i] = margin;
+      t.style.scrollMarginTop = margin + 'px';
+    }
+    shown = null;
+  }
+  function update() {
+    ticking = false;
+    fit();
+    var next = [];
+    for (var i = 0; i < heads.length; i++) {
+      var k = headIndex[i];
+      if (heads[i].getBoundingClientRect().top > margins[k] + 8) break;
+      next = paths[k];
+    }
+    if (shown && next.length === shown.length && next.every(function (h, i) { return h === shown[i]; })) return;
+    shown = next;
+    render(next);
+  }
+  var headIndex = Array.prototype.map.call(heads, function (h) { return Array.prototype.indexOf.call(targets, h); });
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  /* #id を指定して開いた場合は、余白を設定してから移動し直す(再読み込みや「戻る」では、元の位置を保つ) */
+  fit();
+  var nav = window.performance && performance.getEntriesByType('navigation')[0];
+  if (location.hash && (!nav || nav.type === 'navigate')) {
+    var target = doc.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+  }
+  onScroll();
+})();
+</script>
+</body>
+</html>
