@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#00205b">
-<title>理学療法士・作業療法士・柔道整復師・あん摩マッサージ指圧師の比較</title>
+<title>理学療法士・作業療法士・言語聴覚士・柔道整復師・あん摩マッサージ指圧師の比較</title>
 <style>
 
   /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
@@ -227,18 +227,51 @@
     h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
     .box, .lede, table { box-shadow: none; }
   }
+
+  /* パンくずリスト : 本文の上端に常に表示し、読んでいる章・節・項を示す。 1 行に収まらないときは折り返す。
+     本文がずれないよう、帯が確保する高さは 3rem のままにし、増えた行は本文の上に重ねる。
+     上の負の余白は、 main の上の余白(56px 。幅 640px 以下は 40px)を打ち消して、帯を画面の上端に置くためのもの */
+  nav.crumb { position: sticky; top: 0; z-index: 20; height: 3rem; margin: -56px 0 1.6rem; }
+  nav.crumb ol { display: flex; flex-wrap: wrap; align-items: center; align-content: center; box-sizing: border-box; min-height: 3rem; margin: 0; padding: .35rem 0; list-style: none; line-height: 1.5; font-size: .85rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.crumb li { margin: 0; }
+  nav.crumb li + li::before { content: "›"; padding: 0 .6em; color: var(--muted); }
+  nav.crumb a { text-decoration: none; }
+  nav.crumb a:hover { text-decoration: underline; }
+  nav.crumb li:last-child > * { font-weight: 700; }
+  /* 移動先が帯の下に隠れないようにする(帯の高さに合わせた値は breadcrumb.js が設定する。これは JS が動かないときの値) */
+  h2, h3, h4, .refs li, sup[id] { scroll-margin-top: 4rem; }
+  @media (max-width: 640px) { nav.crumb { margin-top: -40px; } }
+  @media print { nav.crumb { display: none; } }
+
+  /* 目次の番号とインデント : 章は記号の 1 、節は 1.1 、項は 1.1.1 。番号は自動連番が出す */
+  nav.toc > ol > li > ol a::before { content: counter(s) "." counter(t); flex: none; min-width: 2.4em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc > ol > li > ol > li { counter-reset: u; }
+  nav.toc > ol > li > ol > li > ol { padding-left: .4em; margin: .05em 0 .3em; font-size: .85rem; }
+  nav.toc > ol > li > ol > li > ol > li { counter-increment: u; margin: 0; }
+  nav.toc > ol > li > ol > li > ol a { padding: .18em .5em; color: var(--muted); }
+  nav.toc > ol > li > ol > li > ol a::before { content: counter(s) "." counter(t) "." counter(u); flex: none; min-width: 3.4em; font-size: .85em; text-align: right; }
+  nav.toc > ol > li > ol > li > ol a:hover, nav.toc > ol > li > ol > li > ol a.active { color: var(--accent); }
+  /* 番号を持たない章(前付など。 li.front)は、記号と番号を出さず、連番にも数えない */
+  nav.toc > ol > li.front { counter-increment: none; }
+  nav.toc > ol > li.front > a::before, nav.toc > ol > li.front > ol a::before { display: none; }
 </style>
 </head>
 <body>
 <main>
+<nav class="crumb" aria-label="パンくずリスト">
+<ol>
+<li><a href="portal.html">ホーム</a></li>
+<li><a href="#">リハビリ・施術の五職種の比較</a></li>
+</ol>
+</nav>
 <p class="kicker">調査結果のまとめ</p>
-<h1>理学療法士・作業療法士・柔道整復師・あん摩マッサージ指圧師の比較<br>――法律上の位置づけ、人数、働く場所</h1>
-<p class="subtitle">Comparing Four Licensed Professions in Japan: Physical Therapists, Occupational Therapists, Judo Therapists, and Massage Practitioners</p>
+<h1>理学療法士・作業療法士・言語聴覚士・柔道整復師・あん摩マッサージ指圧師の比較<br>――法律上の位置づけ、人数、働く場所</h1>
+<p class="subtitle">Comparing Five Licensed Professions in Japan: Physical Therapists, Occupational Therapists, Speech-Language-Hearing Therapists, Judo Therapists, and Massage Practitioners</p>
 <div class="lede">
-<p>理学療法士（ PT ）、作業療法士（ OT ）、柔道整復師、あん摩マッサージ指圧師は、どれも厚生労働大臣の免許を受ける国家資格で、人のからだに、手や運動で働きかける点が共通する。この文書は、四つの職種を同じ重みで並べ、法律上の位置づけ、人数、働く場所、診療報酬での扱いを比べる。</p>
+<p>理学療法士（ PT ）、作業療法士（ OT ）、言語聴覚士（ ST ）、柔道整復師、あん摩マッサージ指圧師は、どれも厚生労働大臣の免許を受ける国家資格で、人の心身の機能の回復や維持に、訓練や施術で関わる点が共通する。この文書は、五つの職種を同じ重みで並べ、法律上の位置づけ、人数、働く場所、診療報酬での扱いを比べる。</p>
 </div>
 <div class="meta">
-<p><strong>【方法と限界】</strong>調査日は 2026 年 12 月 16 日。法律の条文は e-Gov 法令検索で、国家試験の結果と就業者数は厚生労働省の公表資料で確かめた。 PT と OT には、就業者を一度に数えた統計がないので、医療施設調査と介護サービス施設・事業所調査から主な施設を足した概算を使った。柔道整復師とあん摩マッサージ指圧師の、免許を持つ人の累計は確認していない。整形外科に限った人数も、公表を見つけられなかった。</p>
+<p><strong>【方法と限界】</strong>調査日は 2026 年 12 月 16 日。 ST の情報は、 12 月 22 日に調べて加えた。法律の条文は e-Gov 法令検索で、国家試験の結果と就業者数は厚生労働省の公表資料で確かめた。 PT ・ OT ・ ST には、就業者を一度に数えた統計がないので、医療施設調査と介護サービス施設・事業所調査から主な施設を足した概算を使った。柔道整復師とあん摩マッサージ指圧師の、免許を持つ人の累計は確認していない。整形外科に限った人数も、公表を見つけられなかった。</p>
 </div>
 
 <nav class="toc" aria-label="目次">
@@ -268,7 +301,8 @@
 <li><a href="#sec5">診療報酬のリハビリでの扱い</a>
 <ol>
 <li><a href="#sec5-1">運動器リハビリテーション料</a></li>
-<li><a href="#sec5-2">整形外科クリニックの人数</a></li>
+<li><a href="#sec5-2">言語聴覚士が区分を持つリハビリ</a></li>
+<li><a href="#sec5-3">整形外科クリニックの人数</a></li>
 </ol>
 </li>
 <li><a href="#sec6">数字を読むときの注意</a></li>
@@ -276,30 +310,31 @@
 </nav>
 
 <h2 id="sec1"><span class="gtag">1</span> 結論</h2>
-<div class="point"><p>四職種は、法律上の位置づけが二つに分かれる。 PT と OT は、医師の指示の下で行う職で、資格のない者の名称の使用が制限される。柔道整復師とあん摩マッサージ指圧師は、免許のない者が業として行うことが制限される。人数では、新しく資格を得る人も、働いている人も、 PT が最も多い。</p></div>
+<div class="point"><p>五職種は、法律上の位置づけが二つに分かれる。 PT ・ OT ・ ST は、資格のない者の名称の使用が制限される職で、医師などの指示との関係も法律に定めがある。柔道整復師とあん摩マッサージ指圧師は、免許のない者が業として行うことが制限される。人数では、新しく資格を得る人も、働いている人も、 PT が最も多い。</p></div>
 <ul>
-<li><strong>法律上の位置づけ</strong> : PT と OT は、名称の独占である。柔道整復師とあん摩マッサージ指圧師は、業務の独占である（ 2.1 節）。</li>
-<li><strong>医師との関係</strong> : PT と OT は、法律が「医師の指示の下」と定める。柔道整復師とあん摩マッサージ指圧師は、脱臼または骨折の患部への施術に、医師の同意を要する（ 2.2 節）。</li>
-<li><strong>新しく資格を得る人</strong> : 直近の国家試験の合格者は、 PT が 11,156 人、 OT が 4,947 人、柔道整復師が 3,170 人、あん摩マッサージ指圧師が 910 人である（ 3.1 節）。</li>
-<li><strong>働いている人</strong> : 概算で、 PT が約 16.6 万人、あん摩マッサージ指圧師が約 12.0 万人、 OT が約 8.3 万人、柔道整復師が約 7.9 万人である。ただし、 PT と OT の値は下限の概算で、 OT と柔道整復師の順は決められない（ 3.2 節）。</li>
-<li><strong>働く場所</strong> : PT と OT は、約 65% が医療施設で働く。柔道整復師とあん摩マッサージ指圧師は、医療施設で働く人の割合が小さく、それぞれ約 5% と約 2% である。両者には、施術所という開設の制度がある（ 4 章）。</li>
-<li><strong>診療報酬</strong> : 運動器リハビリテーション料では、 PT と OT が点数の区分に名前を持つ。柔道整復師とあん摩マッサージ指圧師は、研修を修了すれば、条件つきで関われる（ 5 章）。</li>
+<li><strong>法律上の位置づけ</strong> : PT ・ OT ・ ST は、名称の独占である。柔道整復師とあん摩マッサージ指圧師は、業務の独占である（ 2.1 節）。</li>
+<li><strong>医師との関係</strong> : PT と OT は、法律が「医師の指示の下」と定める。 ST は、嚥下訓練などの診療の補助を、医師または歯科医師の指示の下に行う。柔道整復師とあん摩マッサージ指圧師は、脱臼または骨折の患部への施術に、医師の同意を要する（ 2.2 節）。</li>
+<li><strong>新しく資格を得る人</strong> : 直近の国家試験の合格者は、 PT が 11,156 人、 OT が 4,947 人、 ST が 1,453 人、柔道整復師が 3,170 人、あん摩マッサージ指圧師が 910 人である（ 3.1 節）。</li>
+<li><strong>働いている人</strong> : 概算で、 PT が約 16.6 万人、あん摩マッサージ指圧師が約 12.0 万人、 OT が約 8.3 万人、柔道整復師が約 7.9 万人、 ST が約 2.8 万人である。ただし、 PT ・ OT ・ ST の値は下限の概算で、 OT と柔道整復師の順は決められない（ 3.2 節）。</li>
+<li><strong>働く場所</strong> : PT と OT は約 65% 、 ST は約 68% が医療施設で働く。柔道整復師とあん摩マッサージ指圧師は、医療施設で働く人の割合が小さく、それぞれ約 5% と約 2% である。両者には、施術所という開設の制度がある（ 4 章）。</li>
+<li><strong>診療報酬</strong> : 運動器リハビリテーション料では、 PT と OT が点数の区分に名前を持ち、 ST の区分はない。 ST は、脳血管疾患等などのリハビリテーション料に区分を持つ。柔道整復師とあん摩マッサージ指圧師は、研修を修了すれば、条件つきで関われる（ 5 章）。</li>
 </ul>
 
 <h2 id="sec2"><span class="gtag">2</span> 法律上の位置づけ</h2>
 <h3 id="sec2-1"><span class="ntag">2.1</span> 根拠法と免許</h3>
-<p>四職種は、いずれも国家試験に合格し、厚生労働大臣から免許を受ける <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。養成の年限は、 PT 、柔道整復師、あん摩マッサージ指圧師のいずれも、大学に入学できる者が、指定または認定を受けた学校や養成施設で、 3 年以上学ぶことと定められている。</p>
+<p>五職種は、いずれも国家試験に合格し、厚生労働大臣から免許を受ける <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。養成の年限は、 PT 、 ST 、柔道整復師、あん摩マッサージ指圧師のいずれも、大学に入学できる者が、指定または認定を受けた学校や養成施設で、 3 年以上学ぶことと定められている。 ST には、大学などで指定された科目を修めた人が、 1 年以上または 2 年以上学ぶ経路もある。</p>
 <table class="cards">
 <caption>表 1 : 根拠法、免許、独占の種類</caption>
 <thead><tr><th>職種</th><th>根拠法</th><th>免許と養成</th><th>独占の種類</th></tr></thead>
 <tbody>
 <tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="根拠法">理学療法士及び作業療法士法</td><td data-label="免許と養成">国家試験に合格し、免許を受ける。受験には、大学入学資格者が、指定された学校または養成施設で 3 年以上学ぶ（第 11 条第 1 号）</td><td data-label="独占の種類">名称の独占。免許のない者は、理学療法士という名称や、まぎらわしい名称を使えない（第 17 条第 1 項）</td></tr>
 <tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="根拠法">同じ法律</td><td data-label="免許と養成">国家試験に合格し、免許を受ける。受験資格は、第 12 条に定めがある（本文は読んでいない）</td><td data-label="独占の種類">名称の独占（第 17 条第 2 項）</td></tr>
+<tr><td data-label="職種">言語聴覚士（ ST ）</td><td data-label="根拠法">言語聴覚士法</td><td data-label="免許と養成">国家試験に合格し、免許を受ける。受験には、大学入学資格者が、指定された学校または養成所で 3 年以上学ぶ（第 33 条第 1 号）</td><td data-label="独占の種類">名称の独占。言語聴覚士でない者は、言語聴覚士という名称や、まぎらわしい名称を使えない（第 45 条）</td></tr>
 <tr><td data-label="職種">柔道整復師</td><td data-label="根拠法">柔道整復師法</td><td data-label="免許と養成">国家試験に合格し、免許を受ける。受験には、大学入学資格者が、指定された学校または養成施設で 3 年以上学ぶ（第 12 条）</td><td data-label="独占の種類">業務の独占。医師を除き、柔道整復師でなければ、業として柔道整復を行えない（第 15 条）</td></tr>
 <tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="根拠法">あん摩マツサージ指圧師、はり師、きゆう師等に関する法律（あはき法）</td><td data-label="免許と養成">国家試験に合格し、免許を受ける。 3 年以上の養成が要る（第 2 条）</td><td data-label="独占の種類">業務の独占。医師以外の者が、あん摩、マッサージ、指圧を業としようとするときは、免許を受けなければならない（第 1 条）</td></tr>
 </tbody>
 </table>
-<p>PT と OT の法律には、業として行うこと自体を禁じる規定が、読んだ条文（第 15 条・第 17 条）にはなかった。第 15 条は、 PT と OT が、診療の補助として理学療法または作業療法を行うことを業とできると定める。</p>
+<p>PT と OT の法律には、業として行うこと自体を禁じる規定が、読んだ条文（第 15 条・第 17 条）にはなかった。 ST の法律の第 4 章（業務等）にも、なかった。第 15 条は、 PT と OT が、診療の補助として理学療法または作業療法を行うことを業とできると定める。</p>
 
 <h3 id="sec2-2"><span class="ntag">2.2</span> 仕事の内容と医師との関係</h3>
 <table class="cards">
@@ -308,11 +343,12 @@
 <tbody>
 <tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="法律上の仕事の定め">身体に障害のある者に、主として基本的動作能力の回復を図るため、治療体操その他の運動を行わせ、電気刺激、マッサージ、温熱その他の物理的手段を加える（第 2 条第 1 項）</td><td data-label="医師との関係">医師の指示の下に行う（第 2 条第 3 項）</td><td data-label="そのほかの制限">名称の使用制限（第 17 条）</td></tr>
 <tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="法律上の仕事の定め">身体または精神に障害のある者に、主として応用的動作能力または社会的適応能力の回復を図るため、手芸、工作その他の作業を行わせる（第 2 条第 2 項）</td><td data-label="医師との関係">医師の指示の下に行う（第 2 条第 4 項）</td><td data-label="そのほかの制限">名称の使用制限（第 17 条）</td></tr>
+<tr><td data-label="職種">言語聴覚士（ ST ）</td><td data-label="法律上の仕事の定め">音声機能、言語機能または聴覚に障害のある者に、機能の維持向上を図るため、言語訓練などの訓練、必要な検査、助言、指導などの援助を行う（第 2 条）</td><td data-label="医師との関係">診療の補助としての嚥下訓練、人工内耳の調整などは、医師または歯科医師の指示の下に行う（第 42 条第 1 項）。主治の医師や歯科医師があるときは、その指導を受ける（第 43 条第 2 項）</td><td data-label="そのほかの制限">名称の使用制限（第 45 条）。秘密を守る義務（第 44 条）</td></tr>
 <tr><td data-label="職種">柔道整復師</td><td data-label="法律上の仕事の定め">法律は、「柔道整復」の中身を定義していない。第 2 条は、免許を受けて柔道整復を業とする者、とだけ定める</td><td data-label="医師との関係">指示を要する旨の定めは、読んだ条文になかった。脱臼または骨折の患部への施術は、医師の同意を得た場合のほか禁止。応急手当は除く（第 17 条）</td><td data-label="そのほかの制限">外科手術、薬品の投与・指示の禁止（第 16 条）。広告の制限（第 24 条）</td></tr>
 <tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="法律上の仕事の定め">法律は、あん摩、マッサージ、指圧の中身を定義していない。第 1 条は、これらを業とするには免許が要ると定める</td><td data-label="医師との関係">指示を要する旨の定めは、読んだ条文になかった。脱臼または骨折の患部への施術は、医師の同意を得た場合のほか禁止（第 5 条）</td><td data-label="そのほかの制限">外科手術、薬品の投与・指示の禁止（第 4 条）。広告の制限（第 7 条）</td></tr>
 </tbody>
 </table>
-<p>PT と OT は、法律が仕事の内容を具体的に書き、医師の指示の下に置く。柔道整復師とあん摩マッサージ指圧師は、仕事の内容を法律が定義せず、医師の同意は、脱臼または骨折の患部への施術に限って求められる。 OT が、身体に加えて精神の障害も対象にする点は、 PT との違いである。</p>
+<p>PT と OT は、法律が仕事の内容を具体的に書き、医師の指示の下に置く。 ST も仕事の内容が書かれているが、指示を要するのは、診療の補助として行う行為である。歯科医師の指示も含む点が、 PT ・ OT と違う。柔道整復師とあん摩マッサージ指圧師は、仕事の内容を法律が定義せず、医師の同意は、脱臼または骨折の患部への施術に限って求められる。 OT が、身体に加えて精神の障害も対象にする点は、 PT との違いである。</p>
 
 <h3 id="sec2-3"><span class="ntag">2.3</span> PT とあん摩マッサージ指圧師の境界</h3>
 <p>PT の法律の第 15 条第 2 項は、あはき法第 1 条の規定（免許を要する規定）を適用しない場合を定める <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup> 。 PT が理学療法として行うマッサージが、病院もしくは診療所で行われる場合と、医師の具体的な指示を受けて行われる場合である。マッサージは、 PT の定義にも、あん摩マッサージ指圧師の業にも現れる。この規定は、その重なりを整理したものと読める。</p>
@@ -320,103 +356,121 @@
 
 <h2 id="sec3"><span class="gtag">3</span> 人数の比較</h2>
 <h3 id="sec3-1"><span class="ntag">3.1</span> 新しく資格を得る人の数（国家試験）</h3>
-<p>直近の国家試験の結果を、表 3 に示す。出典は、 PT と OT が <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 、柔道整復師が <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 、あん摩マッサージ指圧師が <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> である。</p>
+<p>直近の国家試験の結果を、表 3 に示す。出典は、 PT と OT が <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 、 ST が <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 、柔道整復師が <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 、あん摩マッサージ指圧師が <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> である。</p>
 <table class="cards">
 <caption>表 3 : 直近の国家試験の結果</caption>
 <thead><tr><th>職種</th><th>試験</th><th>受験者数</th><th>合格者数</th><th>合格率</th><th>合格者の構成比</th></tr></thead>
 <tbody>
-<tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="試験">第 61 回（令和 8 年 2 月）</td><td data-label="受験者数">12,436 人</td><td data-label="合格者数">11,156 人</td><td data-label="合格率">89.7%</td><td data-label="合格者の構成比">55.3%</td></tr>
-<tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="試験">第 61 回（令和 8 年 2 月）</td><td data-label="受験者数">5,426 人</td><td data-label="合格者数">4,947 人</td><td data-label="合格率">91.2%</td><td data-label="合格者の構成比">24.5%</td></tr>
-<tr><td data-label="職種">柔道整復師</td><td data-label="試験">第 34 回（令和 8 年 3 月）</td><td data-label="受験者数">4,434 人</td><td data-label="合格者数">3,170 人</td><td data-label="合格率">71.5%</td><td data-label="合格者の構成比">15.7%</td></tr>
-<tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="試験">第 34 回（令和 8 年 2 月）</td><td data-label="受験者数">1,070 人</td><td data-label="合格者数">910 人</td><td data-label="合格率">85.0%</td><td data-label="合格者の構成比">4.5%</td></tr>
+<tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="試験">第 61 回（令和 8 年 2 月）</td><td data-label="受験者数">12,436 人</td><td data-label="合格者数">11,156 人</td><td data-label="合格率">89.7%</td><td data-label="合格者の構成比">51.6%</td></tr>
+<tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="試験">第 61 回（令和 8 年 2 月）</td><td data-label="受験者数">5,426 人</td><td data-label="合格者数">4,947 人</td><td data-label="合格率">91.2%</td><td data-label="合格者の構成比">22.9%</td></tr>
+<tr><td data-label="職種">言語聴覚士（ ST ）</td><td data-label="試験">第 28 回（令和 8 年 2 月）</td><td data-label="受験者数">2,187 人</td><td data-label="合格者数">1,453 人</td><td data-label="合格率">66.4%</td><td data-label="合格者の構成比">6.7%</td></tr>
+<tr><td data-label="職種">柔道整復師</td><td data-label="試験">第 34 回（令和 8 年 3 月）</td><td data-label="受験者数">4,434 人</td><td data-label="合格者数">3,170 人</td><td data-label="合格率">71.5%</td><td data-label="合格者の構成比">14.7%</td></tr>
+<tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="試験">第 34 回（令和 8 年 2 月）</td><td data-label="受験者数">1,070 人</td><td data-label="合格者数">910 人</td><td data-label="合格率">85.0%</td><td data-label="合格者の構成比">4.2%</td></tr>
 </tbody>
 </table>
-<p>合格者の構成比は、四職種の合格者の合計（ 20,183 人）に占める割合で、この文書で計算した。合格率が最も高いのは OT 、最も低いのは柔道整復師である。あん摩マッサージ指圧師の試験は、はり師・きゅう師の試験と同時に行われるが、ここには、あん摩マッサージ指圧師の結果だけを載せた。</p>
-<p>免許を持つ人の累計は、 PT が 247,546 人（国家試験の合格累計） <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 、 OT が 123,331 人（有資格者数） <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> である。柔道整復師とあん摩マッサージ指圧師の累計は、確認できなかった。</p>
+<p>合格者の構成比は、五職種の合格者の合計（ 21,636 人）に占める割合で、この文書で計算した。合格率が最も高いのは OT 、最も低いのは ST である。あん摩マッサージ指圧師の試験は、はり師・きゅう師の試験と同時に行われるが、ここには、あん摩マッサージ指圧師の結果だけを載せた。</p>
+<p>免許を持つ人の累計は、 PT が 247,546 人（国家試験の合格累計） <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 、 OT が 123,331 人（有資格者数） <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 、 ST が 44,817 人（国家試験の合格累計） <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> である。柔道整復師とあん摩マッサージ指圧師の累計は、確認できなかった。</p>
 
 <h3 id="sec3-2"><span class="ntag">3.2</span> いま働いている人の数</h3>
-<p>柔道整復師とあん摩マッサージ指圧師は、厚生労働省の衛生行政報告例が、就業者数を 2 年ごとに数えている。令和 6 年末で、柔道整復師が 78,666 人、あん摩マッサージ指圧師が 119,703 人である <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup> 。平成 26 年末と比べると、柔道整復師は 63,873 人から 23.2% 増え、あん摩マッサージ指圧師は 113,215 人から 5.7% 増えた。</p>
-<p>この統計は、 PT と OT を数えない。そこで、 PT と OT は、医療施設調査 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> と、介護サービス施設・事業所調査 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> から、主な施設の従事者数を拾って足した（表 5 ）。</p>
+<p>柔道整復師とあん摩マッサージ指圧師は、厚生労働省の衛生行政報告例が、就業者数を 2 年ごとに数えている。令和 6 年末で、柔道整復師が 78,666 人、あん摩マッサージ指圧師が 119,703 人である <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。平成 26 年末と比べると、柔道整復師は 63,873 人から 23.2% 増え、あん摩マッサージ指圧師は 113,215 人から 5.7% 増えた。</p>
+<p>この統計は、 PT ・ OT ・ ST を数えない。そこで、この 3 職種は、医療施設調査 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup> と、介護サービス施設・事業所調査 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> から、主な施設の従事者数を拾って足した（表 5 ）。</p>
 <table class="cards">
-<caption>表 4 : 働いている人の数（四職種）</caption>
+<caption>表 4 : 働いている人の数（五職種）</caption>
 <thead><tr><th>職種</th><th>就業者数</th><th>数え方</th></tr></thead>
 <tbody>
 <tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="就業者数">約 165,500 人</td><td data-label="数え方">主な施設の積み上げ（概算、表 5 ）</td></tr>
 <tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="就業者数">約 82,700 人</td><td data-label="数え方">主な施設の積み上げ（概算、表 5 ）</td></tr>
+<tr><td data-label="職種">言語聴覚士（ ST ）</td><td data-label="就業者数">約 27,600 人</td><td data-label="数え方">主な施設の積み上げ（概算、表 5 ）</td></tr>
 <tr><td data-label="職種">柔道整復師</td><td data-label="就業者数">78,666 人</td><td data-label="数え方">衛生行政報告例の就業者数（令和 6 年末）</td></tr>
 <tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="就業者数">119,703 人</td><td data-label="数え方">衛生行政報告例の就業者数（令和 6 年末）</td></tr>
 </tbody>
 </table>
 <table class="cards">
-<caption>表 5 : PT と OT の概算の内訳</caption>
-<thead><tr><th>施設の区分</th><th>理学療法士（ PT ）</th><th>作業療法士（ OT ）</th><th>PT ÷ OT</th></tr></thead>
+<caption>表 5 : PT ・ OT ・ ST の概算の内訳</caption>
+<thead><tr><th>施設の区分</th><th>理学療法士（ PT ）</th><th>作業療法士（ OT ）</th><th>言語聴覚士（ ST ）</th><th>PT ÷ OT</th></tr></thead>
 <tbody>
-<tr><td data-label="施設の区分">病院（常勤換算、令和 5 年）</td><td data-label="理学療法士（ PT ）">88,925.5 人</td><td data-label="作業療法士（ OT ）">50,304.4 人</td><td data-label="PT ÷ OT">1.77 倍</td></tr>
-<tr><td data-label="施設の区分">一般診療所（常勤換算、令和 5 年）</td><td data-label="理学療法士（ PT ）">18,913.8 人</td><td data-label="作業療法士（ OT ）">3,300.4 人</td><td data-label="PT ÷ OT">5.73 倍</td></tr>
-<tr><td data-label="施設の区分">訪問看護ステーション（実人数、令和 6 年）</td><td data-label="理学療法士（ PT ）">28,666 人</td><td data-label="作業療法士（ OT ）">12,308 人</td><td data-label="PT ÷ OT">2.33 倍</td></tr>
-<tr><td data-label="施設の区分">介護老人保健施設（実人数）</td><td data-label="理学療法士（ PT ）">15,035 人</td><td data-label="作業療法士（ OT ）">9,313 人</td><td data-label="PT ÷ OT">1.61 倍</td></tr>
-<tr><td data-label="施設の区分">通所リハビリテーション（老健・介護医療院の事業所、実人数）</td><td data-label="理学療法士（ PT ）">11,761 人</td><td data-label="作業療法士（ OT ）">6,365 人</td><td data-label="PT ÷ OT">1.85 倍</td></tr>
-<tr><td data-label="施設の区分">介護医療院（実人数）</td><td data-label="理学療法士（ PT ）">2,207 人</td><td data-label="作業療法士（ OT ）">1,131 人</td><td data-label="PT ÷ OT">1.95 倍</td></tr>
-<tr><td data-label="施設の区分">合計（概算）</td><td data-label="理学療法士（ PT ）">約 165,500 人</td><td data-label="作業療法士（ OT ）">約 82,700 人</td><td data-label="PT ÷ OT">2.00 倍</td></tr>
+<tr><td data-label="施設の区分">病院（常勤換算、令和 5 年）</td><td data-label="理学療法士（ PT ）">88,925.5 人</td><td data-label="作業療法士（ OT ）">50,304.4 人</td><td data-label="言語聴覚士（ ST ）">17,703.1 人</td><td data-label="PT ÷ OT">1.77 倍</td></tr>
+<tr><td data-label="施設の区分">一般診療所（常勤換算、令和 5 年）</td><td data-label="理学療法士（ PT ）">18,913.8 人</td><td data-label="作業療法士（ OT ）">3,300.4 人</td><td data-label="言語聴覚士（ ST ）">1,102.3 人</td><td data-label="PT ÷ OT">5.73 倍</td></tr>
+<tr><td data-label="施設の区分">訪問看護ステーション（実人数、令和 6 年）</td><td data-label="理学療法士（ PT ）">28,666 人</td><td data-label="作業療法士（ OT ）">12,308 人</td><td data-label="言語聴覚士（ ST ）">3,527 人</td><td data-label="PT ÷ OT">2.33 倍</td></tr>
+<tr><td data-label="施設の区分">介護老人保健施設（実人数）</td><td data-label="理学療法士（ PT ）">15,035 人</td><td data-label="作業療法士（ OT ）">9,313 人</td><td data-label="言語聴覚士（ ST ）">2,892 人</td><td data-label="PT ÷ OT">1.61 倍</td></tr>
+<tr><td data-label="施設の区分">通所リハビリテーション（老健・介護医療院の事業所、実人数）</td><td data-label="理学療法士（ PT ）">11,761 人</td><td data-label="作業療法士（ OT ）">6,365 人</td><td data-label="言語聴覚士（ ST ）">1,753 人</td><td data-label="PT ÷ OT">1.85 倍</td></tr>
+<tr><td data-label="施設の区分">介護医療院（実人数）</td><td data-label="理学療法士（ PT ）">2,207 人</td><td data-label="作業療法士（ OT ）">1,131 人</td><td data-label="言語聴覚士（ ST ）">585 人</td><td data-label="PT ÷ OT">1.95 倍</td></tr>
+<tr><td data-label="施設の区分">合計（概算）</td><td data-label="理学療法士（ PT ）">約 165,500 人</td><td data-label="作業療法士（ OT ）">約 82,700 人</td><td data-label="言語聴覚士（ ST ）">約 27,600 人</td><td data-label="PT ÷ OT">2.00 倍</td></tr>
 </tbody>
 </table>
-<p>人数の順は、 PT 、あん摩マッサージ指圧師、 OT 、柔道整復師である。ただし、 PT と OT の値は、拾っていない職場がある下限の概算なので、 OT と柔道整復師の順は決められない。</p>
-<div class="caution"><p>PT と OT の概算は、常勤換算（病院・診療所）と実人数（介護）を、単位をそろえずに足している。時点も、令和 5 年と令和 6 年で、柔道整復師とあん摩マッサージ指圧師の令和 6 年末とは違う。通所介護、特定施設、学校、行政、企業などは拾っていない。病院・診療所が行う通所リハビリテーションは、医療施設調査と重なるおそれがあるので、足していない。同じ人が複数の免許で数えられるかどうかは、確認していない。</p></div>
+<p>人数の順は、 PT 、あん摩マッサージ指圧師、 OT 、柔道整復師、 ST である。 ST は、合格累計（ 44,817 人）が柔道整復師の就業者数より少ないので、最も少ないことは動かない。ただし、 PT と OT の値は、拾っていない職場がある下限の概算なので、 OT と柔道整復師の順は決められない。</p>
+<div class="caution"><p>PT ・ OT ・ ST の概算は、常勤換算（病院・診療所）と実人数（介護）を、単位をそろえずに足している。時点も、令和 5 年と令和 6 年で、柔道整復師とあん摩マッサージ指圧師の令和 6 年末とは違う。通所介護、特定施設、学校、行政、企業などは拾っていない。病院・診療所が行う通所リハビリテーションは、医療施設調査と重なるおそれがあるので、足していない。同じ人が複数の免許で数えられるかどうかは、確認していない。</p></div>
 
 <h2 id="sec4"><span class="gtag">4</span> 働く場所</h2>
 <h3 id="sec4-1"><span class="ntag">4.1</span> 医療施設（病院・一般診療所）</h3>
-<p>医療施設調査（令和 5 年 10 月 1 日現在）は、四職種すべてについて、病院と一般診療所の常勤換算の従事者数を載せている <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup> 。</p>
+<p>医療施設調査（令和 5 年 10 月 1 日現在）は、五職種すべてについて、病院と一般診療所の常勤換算の従事者数を載せている <sup id="fnref-13-2"><a href="#ref-13">[13]</a></sup> 。</p>
 <table class="cards">
 <caption>表 6 : 医療施設で働く人の数（常勤換算、令和 5 年）</caption>
 <thead><tr><th>職種</th><th>病院</th><th>一般診療所</th><th>合計</th><th>診療所の割合</th><th>就業者に占める割合（概算）</th></tr></thead>
 <tbody>
 <tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="病院">88,925.5 人</td><td data-label="一般診療所">18,913.8 人</td><td data-label="合計">107,839.3 人</td><td data-label="診療所の割合">17.5%</td><td data-label="就業者に占める割合（概算）">約 65%</td></tr>
 <tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="病院">50,304.4 人</td><td data-label="一般診療所">3,300.4 人</td><td data-label="合計">53,604.8 人</td><td data-label="診療所の割合">6.2%</td><td data-label="就業者に占める割合（概算）">約 65%</td></tr>
+<tr><td data-label="職種">言語聴覚士（ ST ）</td><td data-label="病院">17,703.1 人</td><td data-label="一般診療所">1,102.3 人</td><td data-label="合計">18,805.4 人</td><td data-label="診療所の割合">5.9%</td><td data-label="就業者に占める割合（概算）">約 68%</td></tr>
 <tr><td data-label="職種">柔道整復師</td><td data-label="病院">364.5 人</td><td data-label="一般診療所">3,316.4 人</td><td data-label="合計">3,680.9 人</td><td data-label="診療所の割合">90.1%</td><td data-label="就業者に占める割合（概算）">約 4.7%</td></tr>
 <tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="病院">703.2 人</td><td data-label="一般診療所">1,691.2 人</td><td data-label="合計">2,394.4 人</td><td data-label="診療所の割合">70.6%</td><td data-label="就業者に占める割合（概算）">約 2.0%</td></tr>
 </tbody>
 </table>
-<p>PT と OT は、医療施設で働く人の多くが病院にいる。柔道整復師とあん摩マッサージ指圧師は、医療施設で働く人が少なく、その大半が診療所にいる。医療施設で働く人の数を、就業者数（表 4 ）で割ると、 PT と OT は約 65% 、柔道整復師は約 4.7% 、あん摩マッサージ指圧師は約 2.0% である。</p>
+<p>PT ・ OT ・ ST は、医療施設で働く人の多くが病院にいる。柔道整復師とあん摩マッサージ指圧師は、医療施設で働く人が少なく、その大半が診療所にいる。医療施設で働く人の数を、就業者数（表 4 ）で割ると、 PT と OT は約 65% 、 ST は約 68% 、柔道整復師は約 4.7% 、あん摩マッサージ指圧師は約 2.0% である。</p>
 <div class="caution"><p>「就業者に占める割合」は、常勤換算の人数を、就業者数で割った概算である。時点も、令和 5 年 10 月と、令和 6 年末で違う。目安として読んでほしい。</p></div>
 
 <h3 id="sec4-2"><span class="ntag">4.2</span> 施術所</h3>
-<p>施術所は、柔道整復師法とあはき法が定める、開設の制度である。 PT と OT の法律は、目次で見るかぎり、施術所の章を持たない <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 。</p>
-<p>令和 6 年末の施術所の数は、柔道整復の施術所が 50,924 か所である。あん摩、マッサージ、指圧を行う施術所は、それだけを行う施術所の 17,531 か所と、はり・きゅうも行う施術所の 38,595 か所を足すと、 56,126 か所になる（この足し算は、この文書で行った） <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup> 。</p>
+<p>施術所は、柔道整復師法とあはき法が定める、開設の制度である。 PT ・ OT の法律と ST の法律は、目次で見るかぎり、施術所の章を持たない <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 。</p>
+<p>令和 6 年末の施術所の数は、柔道整復の施術所が 50,924 か所である。あん摩、マッサージ、指圧を行う施術所は、それだけを行う施術所の 17,531 か所と、はり・きゅうも行う施術所の 38,595 か所を足すと、 56,126 か所になる（この足し算は、この文書で行った） <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> 。</p>
 
 <h3 id="sec4-3"><span class="ntag">4.3</span> 介護施設の機能訓練指導員</h3>
-<p>介護老人福祉施設（特別養護老人ホーム）の機能訓練指導員は、 12,794 人である。このうち、四職種の免許を持つ人の数を、表 7 に示す <sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> 。</p>
+<p>介護老人福祉施設（特別養護老人ホーム）の機能訓練指導員は、 12,794 人である。このうち、五職種の免許を持つ人の数を、表 7 に示す <sup id="fnref-14-2"><a href="#ref-14">[14]</a></sup> 。</p>
 <table class="cards">
 <caption>表 7 : 介護老人福祉施設の機能訓練指導員のうち、各職種の再掲（令和 6 年、実人数）</caption>
 <thead><tr><th>職種</th><th>人数</th></tr></thead>
 <tbody>
 <tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="人数">2,676 人</td></tr>
 <tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="人数">1,499 人</td></tr>
+<tr><td data-label="職種">言語聴覚士（ ST ）</td><td data-label="人数">338 人</td></tr>
 <tr><td data-label="職種">柔道整復師</td><td data-label="人数">1,098 人</td></tr>
 <tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="人数">545 人</td></tr>
 </tbody>
 </table>
-<p>四職種のどれも、この職務に就いている。ただし、これは再掲の値で、同じ人が複数の免許で数えられているかどうかは、確認していない。</p>
+<p>五職種のどれも、この職務に就いている。ただし、これは再掲の値で、同じ人が複数の免許で数えられているかどうかは、確認していない。</p>
 
 <h2 id="sec5"><span class="gtag">5</span> 診療報酬のリハビリでの扱い</h2>
 <h3 id="sec5-1"><span class="ntag">5.1</span> 運動器リハビリテーション料</h3>
-<p>整形外科のリハビリの中心になる、運動器リハビリテーション料での扱いを、表 8 に示す。令和 8 年度の改定後の通知による <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup> 。</p>
+<p>整形外科のリハビリの中心になる、運動器リハビリテーション料での扱いを、表 8 に示す。令和 8 年度の改定後の通知による <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup> 。</p>
 <table class="cards">
-<caption>表 8 : 運動器リハビリテーション料での四職種の扱い</caption>
+<caption>表 8 : 運動器リハビリテーション料での五職種の扱い</caption>
 <thead><tr><th>職種</th><th>扱い</th></tr></thead>
 <tbody>
 <tr><td data-label="職種">理学療法士（ PT ）</td><td data-label="扱い">点数の区分に「理学療法士による場合」がある（ 1 単位あたり、（Ⅰ）が 185 点、（Ⅱ）が 170 点、（Ⅲ）が 85 点）。施設基準は、専従の常勤の PT または OT が、（Ⅰ）は合わせて 4 名以上、（Ⅱ）は 2 名以上である</td></tr>
 <tr><td data-label="職種">作業療法士（ OT ）</td><td data-label="扱い">点数の区分に「作業療法士による場合」がある。点数は PT と同じである。施設基準の人数にも、 PT と並べて数えられる</td></tr>
+<tr><td data-label="職種">言語聴覚士（ ST ）</td><td data-label="扱い">点数の区分に ST はない。区分があるのは、理学療法士、作業療法士、医師による場合である</td></tr>
 <tr><td data-label="職種">柔道整復師</td><td data-label="扱い">当分の間、適切な研修を修了し、専従の常勤職員として勤務し、医師の監督下で行う体制がある場合に、（Ⅱ）の施設基準で、理学療法士が勤務しているものとして届け出られる</td></tr>
 <tr><td data-label="職種">あん摩マッサージ指圧師</td><td data-label="扱い">柔道整復師と同じ規定に含まれる。算定の留意事項では、研修を修了した「あん摩マッサージ指圧師等」が訓練を行った場合に、医師または PT が事前に指示し、事後に報告を受けるなどの条件で、（Ⅲ）の所定点数を算定できる</td></tr>
 </tbody>
 </table>
 <div class="point"><p>柔道整復師とあん摩マッサージ指圧師は、研修を修了し、条件を満たせば、施設基準の上で PT として数えられる。 PT という資格を得るわけではない。</p></div>
-<p>また、マッサージや温熱療法だけを行った場合は、リハビリテーション料ではなく、処置料で算定する <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> 。</p>
+<p>また、マッサージや温熱療法だけを行った場合は、リハビリテーション料ではなく、処置料で算定する <sup id="fnref-15-2"><a href="#ref-15">[15]</a></sup> 。</p>
 <div class="caution"><p>この節の通知の内容は、 PT ・ OT 向けのサイトが引用した原文で確かめた。厚生労働省の原文そのものは、開いていない。「あん摩マッサージ指圧師等」の「等」に柔道整復師が含まれるかは、読んだ範囲では明記がなかった。運動器リハビリテーション料（Ⅰ）の施設基準の細部は、確認していない。</p></div>
 
-<h3 id="sec5-2"><span class="ntag">5.2</span> 整形外科クリニックの人数</h3>
-<p>整形外科に限った四職種の人数は、今回確認した厚生労働省の統計の範囲では、公表を見つけられなかった。医療施設調査は、職種別の従事者数を、診療科別には分けていない。ただし、表の全項目を調べ尽くしたわけではないので、存在しないとは言い切れない。</p>
-<p>手がかりは、表 6 の一般診療所の列である <sup id="fnref-10-3"><a href="#ref-10">[10]</a></sup> 。診療所では、 PT が最も多く、柔道整復師の約 5.7 倍いる。柔道整復師は OT とほぼ同数で、あん摩マッサージ指圧師は PT の約 11 分の 1 である。</p>
+<h3 id="sec5-2"><span class="ntag">5.2</span> 言語聴覚士が区分を持つリハビリ</h3>
+<p>ST は、運動器ではなく、脳血管疾患、廃用症候群、呼吸器のリハビリテーション料に、点数の区分を持つ <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> 。 1 単位あたりの点数を、表 9 に示す。どの区分も、 PT ・ OT と同じ点数である。</p>
+<table class="cards">
+<caption>表 9 : 「言語聴覚士による場合」の点数（ 1 単位あたり）</caption>
+<thead><tr><th>リハビリテーション料</th><th>（Ⅰ）</th><th>（Ⅱ）</th><th>（Ⅲ）</th></tr></thead>
+<tbody>
+<tr><td data-label="リハビリテーション料">脳血管疾患等</td><td data-label="（Ⅰ）">245 点</td><td data-label="（Ⅱ）">200 点</td><td data-label="（Ⅲ）">100 点</td></tr>
+<tr><td data-label="リハビリテーション料">廃用症候群</td><td data-label="（Ⅰ）">180 点</td><td data-label="（Ⅱ）">146 点</td><td data-label="（Ⅲ）">77 点</td></tr>
+<tr><td data-label="リハビリテーション料">呼吸器</td><td data-label="（Ⅰ）">175 点</td><td data-label="（Ⅱ）">85 点</td><td data-label="（Ⅲ）">区分なし</td></tr>
+</tbody>
+</table>
+<p>このほか、摂食機能療法（ 30 分以上は 185 点、 30 分未満は 130 点）は、医師または歯科医師の指示の下で ST などが訓練指導を行う場合を対象にする。集団コミュニケーション療法料（ 1 単位 50 点）は、 ST が複数の患者に訓練を行う場合の点数である。心大血管疾患リハビリテーション料には、 ST の区分がない。</p>
+
+<h3 id="sec5-3"><span class="ntag">5.3</span> 整形外科クリニックの人数</h3>
+<p>整形外科に限った五職種の人数は、今回確認した厚生労働省の統計の範囲では、公表を見つけられなかった。医療施設調査は、職種別の従事者数を、診療科別には分けていない。ただし、表の全項目を調べ尽くしたわけではないので、存在しないとは言い切れない。</p>
+<p>手がかりは、表 6 の一般診療所の列である <sup id="fnref-13-3"><a href="#ref-13">[13]</a></sup> 。診療所では、 PT が最も多く、柔道整復師の約 5.7 倍いる。柔道整復師は OT とほぼ同数で、あん摩マッサージ指圧師は PT の約 11 分の 1 、 ST は約 17 分の 1 である。</p>
 <div class="caution"><p>これは、診療科を問わない一般診療所の値である。整形外科にいる人数や割合は、この統計からは分からない。運動器の患者を診る診療科なので、整形外科に多いと考えられるが、確かめてはいない。整形外科に絞って数えるには、医療機能情報提供制度（ナビイ）のデータファイルを、診療所ごとに集計する方法がある。この文書では、行っていない。</p></div>
 
 <h2 id="sec6"><span class="gtag">6</span> 数字を読むときの注意</h2>
@@ -433,17 +487,21 @@
 <li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> 理学療法士及び作業療法士法（昭和 40 年法律第 137 号）第 2 条・第 11 条・第 15 条・第 17 条。 <a href="https://laws.e-gov.go.jp/law/340AC0000000137">e-Gov 法令検索</a></li>
 <li id="ref-2"><a href="#fnref-2-1">^</a> 柔道整復師法（昭和 45 年法律第 19 号）第 2 条・第 12 条・第 15 〜 17 条・第 24 条。 <a href="https://laws.e-gov.go.jp/law/345AC1000000019">e-Gov 法令検索</a></li>
 <li id="ref-3"><a href="#fnref-3-1">^</a> あん摩マツサージ指圧師、はり師、きゆう師等に関する法律（昭和 22 年法律第 217 号）第 1 条・第 2 条・第 4 条・第 5 条・第 7 条。 <a href="https://laws.e-gov.go.jp/law/322AC0000000217">e-Gov 法令検索</a></li>
-<li id="ref-4"><a href="#fnref-4-1">^</a> 厚生労働省「第 61 回理学療法士国家試験及び第 61 回作業療法士国家試験の合格発表について」（令和 8 年 2 月 23 日実施）。 <a href="https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken08_09/about.html">厚生労働省の発表</a></li>
-<li id="ref-5"><a href="#fnref-5-1">^</a> 厚生労働省「第 34 回柔道整復師国家試験の合格発表について」（令和 8 年 3 月 1 日実施）。 <a href="https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken16/about.html">厚生労働省の発表</a></li>
-<li id="ref-6"><a href="#fnref-6-1">^</a> 厚生労働省「第 34 回あん摩マッサージ指圧師、はり師及びきゅう師国家試験の合格発表について」（令和 8 年 2 月 21 ・ 22 日実施）。 <a href="https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken13_14_15/about.html">厚生労働省の発表</a></li>
-<li id="ref-7"><a href="#fnref-7-1">^</a> 日本理学療法士協会「統計情報」（ 2026 年 3 月末現在）。国家試験の合格累計。 <a href="https://www.japanpt.or.jp/activity/data/">日本理学療法士協会の統計情報</a></li>
-<li id="ref-8"><a href="#fnref-8-1">^</a> 日本作業療法士協会総務部「 2025 年度日本作業療法士協会会員統計資料」（ 2026 年 3 月 31 日現在）。有資格者数。 <a href="https://www.jaot.or.jp/statistics/">日本作業療法士協会の統計情報</a></li>
-<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> 厚生労働省「令和 6 年衛生行政報告例（就業医療関係者）の概況」表 5 ・表 6 （令和 6 年末現在）。 <a href="https://www.mhlw.go.jp/toukei/saikin/hw/eisei/24/dl/kekka3.pdf">厚生労働省の概況（ PDF ）</a></li>
-<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> <sup><a href="#fnref-10-3">c</a></sup> 厚生労働省「令和 5 （ 2023 ）年医療施設（静態・動態）調査・病院報告の概況」表 25 「職種別にみた施設の常勤換算従事者数」（令和 5 年 10 月 1 日現在）。 <a href="https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/23/dl/11gaikyo05.pdf">厚生労働省の概況（ PDF ）</a></li>
-<li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> 厚生労働省「令和 6 （ 2024 ）年介護サービス施設・事業所調査の概況」表 6 「職種別にみた従事者数（詳細票）」（令和 6 年 10 月 1 日現在）。 <a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service24/dl/kekka-gaiyou_2.pdf">厚生労働省の概況（ PDF ）</a></li>
-<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> PT-OT-ST.NET 「Ｈ００２　運動器リハビリテーション料」（令和 8 年診療報酬改定情報）。診療報酬の算定留意事項（令和 8 年 3 月 5 日保医発 0305 第 6 号）と、施設基準（特掲診療料の施設基準等及びその届出に関する手続きの取扱い、第 42 運動器リハビリテーション料）の通知を引用している。 <a href="https://www.pt-ot-st.net/contents4/medical-treatment-reiwa-8/department/2602">PT-OT-ST.NET の解説ページ</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> 言語聴覚士法（平成 9 年法律第 132 号）第 2 条・第 33 条・第 42 〜 45 条。 <a href="https://laws.e-gov.go.jp/law/409AC0000000132">e-Gov 法令検索</a></li>
+<li id="ref-5"><a href="#fnref-5-1">^</a> 厚生労働省「第 61 回理学療法士国家試験及び第 61 回作業療法士国家試験の合格発表について」（令和 8 年 2 月 23 日実施）。 <a href="https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken08_09/about.html">厚生労働省の発表</a></li>
+<li id="ref-6"><a href="#fnref-6-1">^</a> 厚生労働省「第 28 回言語聴覚士国家試験の合格発表について」（令和 8 年 2 月 21 日実施）。 <a href="https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken21/about.html">厚生労働省の発表</a></li>
+<li id="ref-7"><a href="#fnref-7-1">^</a> 厚生労働省「第 34 回柔道整復師国家試験の合格発表について」（令和 8 年 3 月 1 日実施）。 <a href="https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken16/about.html">厚生労働省の発表</a></li>
+<li id="ref-8"><a href="#fnref-8-1">^</a> 厚生労働省「第 34 回あん摩マッサージ指圧師、はり師及びきゅう師国家試験の合格発表について」（令和 8 年 2 月 21 ・ 22 日実施）。 <a href="https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken13_14_15/about.html">厚生労働省の発表</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> 日本理学療法士協会「統計情報」（ 2026 年 3 月末現在）。国家試験の合格累計。 <a href="https://www.japanpt.or.jp/activity/data/">日本理学療法士協会の統計情報</a></li>
+<li id="ref-10"><a href="#fnref-10-1">^</a> 日本作業療法士協会総務部「 2025 年度日本作業療法士協会会員統計資料」（ 2026 年 3 月 31 日現在）。有資格者数。 <a href="https://www.jaot.or.jp/statistics/">日本作業療法士協会の統計情報</a></li>
+<li id="ref-11"><a href="#fnref-11-1">^</a> 日本言語聴覚士協会「会員動向」（令和 8 年 3 月 31 日現在）。国家試験の合格累計。 <a href="https://www.japanslht.or.jp/about/trend.html">日本言語聴覚士協会の会員動向</a></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> 厚生労働省「令和 6 年衛生行政報告例（就業医療関係者）の概況」表 5 ・表 6 （令和 6 年末現在）。 <a href="https://www.mhlw.go.jp/toukei/saikin/hw/eisei/24/dl/kekka3.pdf">厚生労働省の概況（ PDF ）</a></li>
+<li id="ref-13">^ <sup><a href="#fnref-13-1">a</a></sup> <sup><a href="#fnref-13-2">b</a></sup> <sup><a href="#fnref-13-3">c</a></sup> 厚生労働省「令和 5 （ 2023 ）年医療施設（静態・動態）調査・病院報告の概況」表 25 「職種別にみた施設の常勤換算従事者数」（令和 5 年 10 月 1 日現在）。 <a href="https://www.mhlw.go.jp/toukei/saikin/hw/iryosd/23/dl/11gaikyo05.pdf">厚生労働省の概況（ PDF ）</a></li>
+<li id="ref-14">^ <sup><a href="#fnref-14-1">a</a></sup> <sup><a href="#fnref-14-2">b</a></sup> 厚生労働省「令和 6 （ 2024 ）年介護サービス施設・事業所調査の概況」表 6 「職種別にみた従事者数（詳細票）」（令和 6 年 10 月 1 日現在）。 <a href="https://www.mhlw.go.jp/toukei/saikin/hw/kaigo/service24/dl/kekka-gaiyou_2.pdf">厚生労働省の概況（ PDF ）</a></li>
+<li id="ref-15">^ <sup><a href="#fnref-15-1">a</a></sup> <sup><a href="#fnref-15-2">b</a></sup> PT-OT-ST.NET 「Ｈ００２　運動器リハビリテーション料」（令和 8 年診療報酬改定情報）。診療報酬の算定留意事項（令和 8 年 3 月 5 日保医発 0305 第 6 号）と、施設基準（特掲診療料の施設基準等及びその届出に関する手続きの取扱い、第 42 運動器リハビリテーション料）の通知を引用している。 <a href="https://www.pt-ot-st.net/contents4/medical-treatment-reiwa-8/department/2602">PT-OT-ST.NET の解説ページ</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> PT-OT-ST.NET 令和 8 年診療報酬改定情報。 <a href="https://www.pt-ot-st.net/contents4/medical-treatment-reiwa-8/department/2578">脳血管疾患等</a>、<a href="https://www.pt-ot-st.net/contents4/medical-treatment-reiwa-8/department/2599">廃用症候群</a>、<a href="https://www.pt-ot-st.net/contents4/medical-treatment-reiwa-8/department/2605">呼吸器</a>、<a href="https://www.pt-ot-st.net/contents4/medical-treatment-reiwa-8/department/2616">摂食機能療法</a>、<a href="https://www.pt-ot-st.net/contents4/medical-treatment-reiwa-8/department/2642">集団コミュニケーション療法料</a>、<a href="https://www.pt-ot-st.net/contents4/medical-treatment-reiwa-8/department/2563">心大血管疾患</a>。</li>
 </ol>
-<p class="endnote">この文書は、公開資料を 2026 年 12 月 16 日に確認してまとめたものである。数値は、各団体の更新で変わることがある。</p>
+<p class="endnote">この文書は、公開資料を 2026 年 12 月 16 日（ ST の情報は 12 月 22 日）に確認してまとめたものである。数値は、各団体の更新で変わることがある。</p>
 </div>
 </main>
 <script>
@@ -498,6 +556,92 @@
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+<script>
+(function () {
+  /* パンくずリスト : 読んでいる章・節・項を追う。先頭の固定の項目(ホーム・文書の題)の後ろに足す */
+  var doc = document;
+  var crumb = doc.querySelector('nav.crumb');
+  if (!crumb) return;
+  var list = crumb.querySelector('ol');
+  var fixedCount = list.children.length;
+  var heads = doc.querySelectorAll('main h2, main h3, main h4');
+  var shown = [], ticking = false;
+
+  function label(h) {
+    var copy = h.cloneNode(true);
+    copy.querySelectorAll('sup').forEach(function (s) { s.remove(); });
+    var tag = copy.querySelector('.gtag, .ntag'), num = '';
+    if (tag) { num = tag.textContent + ' '; tag.remove(); }
+    return num + copy.textContent.trim();
+  }
+  /* 見出し・参考文献の項目・脚注の参照と、それぞれの位置で帯に出る見出しの並び */
+  var targets = doc.querySelectorAll('main h2, main h3, main h4, main .refs li, main sup[id]');
+  var margins = [], paths = [], width = 0;
+
+  function render(path) {
+    while (list.children.length > fixedCount) list.removeChild(list.lastChild);
+    path.forEach(function (h) {
+      var li = doc.createElement('li'), el = doc.createElement(h.id ? 'a' : 'span');
+      if (h.id) el.href = '#' + h.id;
+      el.textContent = label(h);
+      li.appendChild(el);
+      list.appendChild(li);
+    });
+  }
+  /* 帯の高さは読んでいる位置で変わるので、移動先ごとに測り、帯に隠れない余白にする。幅が変わったら測り直す */
+  function fit() {
+    if (!crumb.clientWidth || crumb.clientWidth === width) return;
+    width = crumb.clientWidth;
+    var stack = [], path = [], margin = 0;
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i], isHead = /^H[234]$/.test(t.tagName);
+      if (isHead) {
+        var depth = Number(t.tagName.charAt(1)) - 2;
+        stack.length = depth;
+        stack[depth] = t;
+        path = stack.filter(Boolean);
+      }
+      if (isHead || !margin) {
+        render(path);
+        margin = Math.ceil(list.getBoundingClientRect().height) + 16;
+      }
+      paths[i] = isHead ? path : null;
+      margins[i] = margin;
+      t.style.scrollMarginTop = margin + 'px';
+    }
+    shown = null;
+  }
+  function update() {
+    ticking = false;
+    fit();
+    var next = [];
+    for (var i = 0; i < heads.length; i++) {
+      var k = headIndex[i];
+      if (heads[i].getBoundingClientRect().top > margins[k] + 8) break;
+      next = paths[k];
+    }
+    if (shown && next.length === shown.length && next.every(function (h, i) { return h === shown[i]; })) return;
+    shown = next;
+    render(next);
+  }
+  var headIndex = Array.prototype.map.call(heads, function (h) { return Array.prototype.indexOf.call(targets, h); });
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  /* #id を指定して開いた場合は、余白を設定してから移動し直す(再読み込みや「戻る」では、元の位置を保つ) */
+  fit();
+  var nav = window.performance && performance.getEntriesByType('navigation')[0];
+  if (location.hash && (!nav || nav.type === 'navigate')) {
+    var target = doc.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+  }
   onScroll();
 })();
 </script>
