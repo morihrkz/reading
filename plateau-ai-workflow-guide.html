@@ -248,15 +248,49 @@
     table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
   }
   /* この文書に固有の部品(contrast の色に置き換えたもの) */ .copy-btn { font: inherit; font-size: 16px; padding: 4px 14px; margin-top: 8px; cursor: pointer; }
+
+  /* 目次の番号とインデント : 章は記号の 1 、節は 1.1 、項は 1.1.1 。番号は自動連番が出す */
+  nav.toc > ol > li > ol a::before { content: counter(s) "." counter(t); flex: none; min-width: 2.4em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc > ol > li > ol > li { counter-reset: u; }
+  nav.toc > ol > li > ol > li > ol { padding-left: .4em; margin: .05em 0 .3em; font-size: .85rem; }
+  nav.toc > ol > li > ol > li > ol > li { counter-increment: u; margin: 0; }
+  nav.toc > ol > li > ol > li > ol a { padding: .18em .5em; color: var(--muted); }
+  nav.toc > ol > li > ol > li > ol a::before { content: counter(s) "." counter(t) "." counter(u); flex: none; min-width: 3.4em; font-size: .85em; text-align: right; }
+  @media (hover: hover) { nav.toc > ol > li > ol > li > ol a:hover { color: var(--accent); } }
+  /* 番号を持たない章(前付など。 li.front)は、記号と番号を出さず、連番にも数えない */
+  nav.toc > ol > li.front { counter-increment: none; }
+  nav.toc > ol > li.front > a::before, nav.toc > ol > li.front > ol a::before { display: none; }
+
+  /* パンくずリスト : 本文の上端に常に表示し、読んでいる章・節・項を示す。 1 行に収まらないときは折り返す。
+     本文がずれないよう、帯が確保する高さは 3rem のままにし、増えた行は本文の上に重ねる。
+     上の負の余白は、 main の上の余白(56px 。幅 640px 以下は 40px)を打ち消して、帯を画面の上端に置くためのもの */
+  nav.crumb { position: sticky; top: 0; z-index: 20; height: 3rem; margin: -56px 0 1.6rem; }
+  nav.crumb ol { display: flex; flex-wrap: wrap; align-items: center; align-content: center; box-sizing: border-box; min-height: 3rem; margin: 0; padding: .35rem 0; list-style: none; line-height: 1.5; font-size: .85rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.crumb li { margin: 0; }
+  nav.crumb li + li::before { content: "›"; padding: 0 .6em; color: var(--muted); }
+  nav.crumb a { text-decoration: none; }
+  nav.crumb a:hover { text-decoration: underline; }
+  nav.crumb li:last-child > * { font-weight: 700; }
+  /* 移動先が帯の下に隠れないようにする(帯の高さに合わせた値は breadcrumb.js が設定する。これは JS が動かないときの値) */
+  h2, h3, h4, .refs li, sup[id] { scroll-margin-top: 4rem; }
+  @media (max-width: 640px) { nav.crumb { margin-top: -40px; } }
+  @media print { nav.crumb { display: none; } }
 </style>
 </head>
 <body>
 <main>
+<nav class="crumb" aria-label="パンくずリスト">
+<ol>
+<li><a href="index.html">ホーム</a></li>
+<li><a href="#">PLATEAU と AI の映像制作</a></li>
+</ol>
+</nav>
 <h1>PLATEAU と AI で作る FPV ドローン風映像</h1>
-<div class="meta">作成日 : 2026-11-07 ／ 想定読者 : Blender も動画生成 AI も初めての個人制作者</div>
+<div class="meta">作成日 : 2026-11-07 ／ 更新日 : 2026-12-23 ／ 想定読者 : Blender も動画生成 AI も初めての個人制作者</div>
 
 <div class="box">
 <p>この手引書は、 PLATEAU の 3D データで街の構造を固定し、動画生成 AI で実写風にする手順を、再現しやすい形にまとめたものです。手順の数値（高さ、速度、画角、解像度など）は、そのまま入力できる形で示します。ただし、動画生成 AI の画面や機能の名称は頻繁に変わります。作成時点の画面は確認していないので、名称は読み替えてください。</p>
+<p>2026 年 12 月 23 日の更新で、スクリプトを Blender 5.2 LTS に対応させ、 <a href="#sec11">11 章</a>に AI エージェント「 Muse 」との組み合わせの考察を加えました。修正後のスクリプトは、 Blender の公開資料と照合しただけで、実行して確かめてはいません。</p>
 </div>
 
 <nav class="toc" aria-label="目次">
@@ -313,14 +347,21 @@
 </li>
 <li><a href="#sec9">工程 6 仕上げと書き出し</a></li>
 <li><a href="#sec10">AI エージェントへの任せ方</a></li>
-<li><a href="#sec11">トラブルシューティング</a></li>
-<li><a href="#sec12">公開前の確認</a></li>
+<li><a href="#sec11">PLATEAU と Muse が組み合わされる理由</a>
+<ol>
+<li><a href="#sec11-1">何が話題になったのか</a></li>
+<li><a href="#sec11-2">使われる理由の考察</a></li>
+<li><a href="#sec11-3">Muse に任せる場合の進め方</a></li>
+</ol>
+</li>
+<li><a href="#sec12">トラブルシューティング</a></li>
+<li><a href="#sec13">公開前の確認</a></li>
 </ol>
 </nav>
 
-<h2 id="sec1"><span class="gtag">1</span>この手引書の位置づけ</h2>
+<h2 id="sec1"><span class="gtag">1</span> この手引書の位置づけ</h2>
 
-<h3 id="sec1-1"><span class="ntag">1.1</span>完成物と所要時間</h3>
+<h3 id="sec1-1"><span class="ntag">1.1</span> 完成物と所要時間</h3>
 <p>完成物は、東京・渋谷のように実在する街の構造を保った、 8 〜 16 秒ほどの FPV ドローン風の映像です。 FPV とは、機体のカメラ視点で飛ぶ、低空・高速・急旋回を特徴とする撮影様式を指します。</p>
 <p>所要時間の目安は次のとおりです。初回は、準備とつまずきの解消に時間を取られます。 2 回目以降は、同じ街なら工程 3 から繰り返せます。</p>
 <table class="cardrow">
@@ -336,19 +377,19 @@
 </tbody>
 </table>
 
-<h3 id="sec1-2"><span class="ntag">1.2</span>できないこと・注意点</h3>
+<h3 id="sec1-2"><span class="ntag">1.2</span> できないこと・注意点</h3>
 <div class="caution">
 <p>動画生成 AI は、入力した 3D の形をそのまま保存する装置ではありません。建物の位置と高さを「参考にする」だけなので、看板の文字、窓の数、細部の形は AI が作り直します。測量や設計の資料としては使えません。</p>
 </div>
 <ul>
 <li>スクリプトの修正などを任せる AI エージェントには、 Claude Code のような、手元の PC でコードを実行できるものを想定します。</li>
-<li>コマンドとパスは、 Mac (zsh) を前提に書いています。 Windows では、 Blender の実行ファイルのパスを <code>C:\Program Files\Blender Foundation\Blender 4.2\blender.exe</code> のように読み替え、 PowerShell で実行してください。</li>
+<li>コマンドとパスは、 Mac (zsh) を前提に書いています。 Windows では、 Blender の実行ファイルのパスを <code>C:\Program Files\Blender Foundation\Blender 5.2\blender.exe</code> のように読み替え、 PowerShell で実行してください。</li>
 <li>各サービスの料金、商用利用の可否、生成できる長さは、利用時点の公式ページで確認してください。</li>
-<li>Blender のスクリプトは、 Blender 4.2 LTS または 4.5 LTS の API を前提にしています。 5.0 以降は、コンポジター関連の API が変わっている可能性があります。</li>
+<li>Blender のスクリプトは、 Blender 5.2 LTS と 4.5 LTS の API を前提にしています。 5.0 で空の設定と画像の合成（コンポジター）の API が変わったため <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> 、スクリプトはバージョンを見て処理を分けます。 4.2 LTS は、 2026 年 7 月にサポートが終わりました <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 。</li>
 <li>PLATEAU の配布物の構成（フォルダ名、ファイル名）は年度やデータセットで異なります。手引書の記述と違うときは、実物を見て読み替えてください。</li>
 </ul>
 
-<h2 id="sec2"><span class="gtag">2</span>全体像</h2>
+<h2 id="sec2"><span class="gtag">2</span> 全体像</h2>
 <p>街の形と、カメラの動きと、見た目の質感を、別々の工程で決めます。 AI に任せるのは最後の「質感」だけで、街の形とカメラの動きは、人が数値で決めます。</p>
 <ol>
 <li><strong>工程 1</strong><br>PLATEAU の OBJ データを入手する。</li>
@@ -359,13 +400,13 @@
 <li><strong>工程 6</strong><br>クリップを連結し、色を整え、書き出す。</li>
 </ol>
 
-<h2 id="sec3"><span class="gtag">3</span>事前準備</h2>
+<h2 id="sec3"><span class="gtag">3</span> 事前準備</h2>
 
-<h3 id="sec3-1"><span class="ntag">3.1</span>必要なもの</h3>
+<h3 id="sec3-1"><span class="ntag">3.1</span> 必要なもの</h3>
 <table class="cardrow">
 <thead><tr><th>項目</th><th>用途</th><th>入手先・目安</th></tr></thead>
 <tbody>
-<tr><th scope="row">Blender 4.2 LTS または 4.5 LTS</th><td data-label="用途">3D 空間の組み立てとレンダリング</td><td data-label="入手先・目安">公式サイトから無料。 Mac 版（ macOS 用）を入れる</td></tr>
+<tr><th scope="row">Blender 5.2 LTS （または 4.5 LTS ）</th><td data-label="用途">3D 空間の組み立てとレンダリング</td><td data-label="入手先・目安">公式サイトから無料。 Mac 版（ macOS 用）を入れる</td></tr>
 <tr><th scope="row">Python</th><td data-label="用途">この手引書では不要（ Blender に同梱の Python を使う）</td><td data-label="入手先・目安">別途の導入は要らない</td></tr>
 <tr><th scope="row">FFmpeg</th><td data-label="用途">連番画像の動画化、連結、最終フレームの切り出し</td><td data-label="入手先・目安">無料。コマンドで <code class="term">ffmpeg -version</code> が通ればよい</td></tr>
 <tr><th scope="row">動画生成 AI のアカウント</th><td data-label="用途">工程 5</td><td data-label="入手先・目安">画像から動画と、動画から動画のどちらを使うかで選ぶ。まず無料枠で試す</td></tr>
@@ -377,14 +418,14 @@
 <div class="checklist">
 <span class="cl-title">事前準備チェックリスト</span>
 <ul>
-<li><input type="checkbox" id="c0-1"><label for="c0-1">Blender を起動でき、バージョンが 4.2 または 4.5 であることを確認した</label></li>
+<li><input type="checkbox" id="c0-1"><label for="c0-1">Blender を起動でき、バージョンが 5.2 または 4.5 であることを確認した</label></li>
 <li><input type="checkbox" id="c0-2"><label for="c0-2"><code class="term">ffmpeg -version</code> を実行して、バージョンが表示された</label></li>
 <li><input type="checkbox" id="c0-3"><label for="c0-3">動画生成 AI のアカウントを作り、利用規約の商用利用の項目を読んだ</label></li>
 <li><input type="checkbox" id="c0-4"><label for="c0-4">作業用に、空き容量 20GB 以上の保存先を確保した</label></li>
 </ul>
 </div>
 
-<h3 id="sec3-2"><span class="ntag">3.2</span>作業フォルダの作り方</h3>
+<h3 id="sec3-2"><span class="ntag">3.2</span> 作業フォルダの作り方</h3>
 <p>以降のコマンドは、次のフォルダ構成を前提にします。フォルダ名は <code>shibuya-fpv</code> のように、案件を表す名前にしてください。</p>
 <pre class="nocopy"><code>shibuya-fpv/
   scripts/       build_scene.py, render_path.py, path.json
@@ -395,16 +436,16 @@
   ai/            動画生成 AI の出力（clip01.mp4 など）
   final/         完成品</code></pre>
 
-<h2 id="sec4"><span class="gtag">4</span>工程 1 PLATEAU データを入手する</h2>
+<h2 id="sec4"><span class="gtag">4</span> 工程 1 PLATEAU データを入手する</h2>
 
-<h3 id="sec4-1"><span class="ntag">4.1</span>対象エリアを決める</h3>
+<h3 id="sec4-1"><span class="ntag">4.1</span> 対象エリアを決める</h3>
 <p>PLATEAU のデータは、地域メッシュ（約 1km 四方の区画）ごとに分かれています。メッシュは 8 桁の番号で表されます。必要な区画だけを取れば、読み込みが軽く、失敗も減ります。</p>
 <p>渋谷駅からスクランブル交差点にかけての範囲は、概算ではメッシュ番号 <code>53393586</code> と <code>53393596</code> にまたがります。この番号は座標からの計算値なので、必ず地図で確かめてください。確かめ方は、次の 4.2 に書きます。</p>
 <div class="box">
 <p>最初は、 1 区画（ 1km 四方）で始めてください。複数区画を組むと、データ量が数倍になり、 Blender が重くなります。飛行経路が区画をまたぐ場合に限って、隣の区画を足します。</p>
 </div>
 
-<h3 id="sec4-2"><span class="ntag">4.2</span>ダウンロードと展開</h3>
+<h3 id="sec4-2"><span class="ntag">4.2</span> ダウンロードと展開</h3>
 <ol>
 <li>ブラウザで、国土交通省の PLATEAU の公式サイトを開き、データ配布の案内から、 G 空間情報センターの「 3D 都市モデル (Project PLATEAU) 東京都 23 区」のページへ進む。</li>
 <li>データの一覧から、 OBJ 形式のものを探す。形式の一覧に OBJ が見当たらないときは、 CityGML しかない年度である。その場合は、同じ地域の別のデータセットを探すか、 PLATEAU 公式の変換ツールで OBJ に変換する。</li>
@@ -414,17 +455,17 @@
 </ol>
 <p>建物のファイルが LOD1 （箱型）と LOD2 （屋根の形つき）の両方ある場合は、まず LOD2 を使います。テクスチャ（壁の写真）付きのデータは見栄えがよい反面、重いので、最初は付いていない方で通しで試す方が確実です。</p>
 
-<h3 id="sec4-3"><span class="ntag">4.3</span>利用条件と出典表示</h3>
+<h3 id="sec4-3"><span class="ntag">4.3</span> 利用条件と出典表示</h3>
 <ul>
-<li>PLATEAU のデータは、多くのデータセットで CC BY 4.0 の条件で提供されている。利用するデータセットのページで、実際のライセンス表記を必ず確認する。</li>
+<li>PLATEAU のサイトポリシーは、 3D 都市モデルのオープンデータを、権利表記がない限り「公共データ利用規約（第 1.0 版）」（ PDL1.0 ）の条件で利用できるとしている。この規約は CC BY 4.0 と互換性があり、著作権は各地方公共団体に帰属する <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 。利用するデータセットのページで、実際のライセンス表記を必ず確認する。</li>
 <li>公開するときは、出典を表示する。書き方の例は「 3D 都市モデル (Project PLATEAU) を加工して作成」。表記の指定がデータセットのページにあれば、そちらに従う。</li>
 <li>出典の表示と、元データを加工した旨の明記は、動画の説明欄にも書く。</li>
 </ul>
 
-<h2 id="sec5"><span class="gtag">5</span>工程 2 Blender で街を組み立てる</h2>
+<h2 id="sec5"><span class="gtag">5</span> 工程 2 Blender で街を組み立てる</h2>
 <p>Blender の GUI で手作業をしても同じことができますが、手作業は再現しにくいので、スクリプトにします。スクリプトは自分で書く必要はありません。下のコードを保存して使い、エラーが出たら、エラー全文を AI に貼って直させます。</p>
 
-<h3 id="sec5-1"><span class="ntag">5.1</span>スクリプト build_scene.py</h3>
+<h3 id="sec5-1"><span class="ntag">5.1</span> スクリプト build_scene.py</h3>
 <p>このスクリプトがやることは五つです。 OBJ の一括読み込み、向きの点検、街の中心を原点へ移動、空と太陽の設置、 <code>.blend</code> の保存です。 PLATEAU の座標は、原点から非常に遠い値になっていることがあり、そのままだと Blender の表示とレンダリングが乱れます。そのため、原点付近へ寄せます。</p>
 <p><code>scripts/build_scene.py</code> として保存します。</p>
 <pre><code>import bpy, sys, glob, os, math, argparse
@@ -489,7 +530,8 @@ bpy.context.scene.world = world
 world.use_nodes = True
 nt = world.node_tree
 sky = nt.nodes.new("ShaderNodeTexSky")
-sky.sky_type = "NISHITA"
+# 5.0 以降は NISHITA がなくなり、散乱モデルの名前に変わった
+sky.sky_type = "MULTIPLE_SCATTERING" if bpy.app.version >= (5, 0, 0) else "NISHITA"
 sky.sun_disc = False
 sky.sun_elevation = math.radians(a.sun_elevation)
 sky.sun_rotation = math.radians(a.sun_azimuth)
@@ -506,12 +548,12 @@ sun.rotation_euler = (math.radians(90 - a.sun_elevation), 0, math.radians(a.sun_
 bpy.ops.wm.save_as_mainfile(filepath=a.out)
 print("saved:", a.out)</code></pre>
 
-<h3 id="sec5-2"><span class="ntag">5.2</span>実行方法</h3>
+<h3 id="sec5-2"><span class="ntag">5.2</span> 実行方法</h3>
 <p>Blender を GUI を使わずに起動し（ <code class="term">-b</code> ）、スクリプトを渡します（ <code class="term">-P</code> ）。スクリプトへの引数は、 <code class="term">--</code> の後ろに書きます。ターミナル (zsh) で、フォルダ <code>shibuya-fpv</code> に移動してから実行します。</p>
 <pre class="term"><code>/Applications/Blender.app/Contents/MacOS/Blender -b -P scripts/build_scene.py -- --obj-dir plateau --out work/city.blend --clay</code></pre>
 <p>最初は <code class="term">--clay</code> を付けてください。粘土色にすると、形が正しいかどうかを確かめやすくなります。実行後、出力に出る「 bbox 」と「 size 」の行を確認します。 size の三つの値のうち、 Z （高さ）が最小であれば、向きは正しい読み込みです。警告が出たときは、 <code class="term">--up Z --forward Y</code> のように変えて、再実行してください。</p>
 
-<h3 id="sec5-3"><span class="ntag">5.3</span>目視で確認する項目</h3>
+<h3 id="sec5-3"><span class="ntag">5.3</span> 目視で確認する項目</h3>
 <p>Blender を GUI で起動し、 <code>work/city.blend</code> を開きます。ビューポート右上のレンダー表示（丸い球のアイコン）に切り替えて、次を確認します。</p>
 <div class="checklist">
 <span class="cl-title">工程 2 チェックリスト</span>
@@ -524,10 +566,10 @@ print("saved:", a.out)</code></pre>
 </ul>
 </div>
 
-<h2 id="sec6"><span class="gtag">6</span>工程 3 カメラ経路を設計する</h2>
+<h2 id="sec6"><span class="gtag">6</span> 工程 3 カメラ経路を設計する</h2>
 <p>ここが、この手法の中心です。経路を数値で確定しておけば、動画生成 AI のやり直しを何回しても、同じ飛行を基準にできます。</p>
 
-<h3 id="sec6-1"><span class="ntag">6.1</span>設計の数値目安</h3>
+<h3 id="sec6-1"><span class="ntag">6.1</span> 設計の数値目安</h3>
 <table class="cardrow">
 <thead><tr><th>項目</th><th>目安</th><th>理由</th></tr></thead>
 <tbody>
@@ -541,7 +583,7 @@ print("saved:", a.out)</code></pre>
 </tbody>
 </table>
 
-<h3 id="sec6-2"><span class="ntag">6.2</span>座標の測り方</h3>
+<h3 id="sec6-2"><span class="ntag">6.2</span> 座標の測り方</h3>
 <p>経路は、 Blender 上の座標（単位はメートル）で書きます。測り方は次のとおりです。</p>
 <ol>
 <li>Blender で <code>work/city.blend</code> を開き、テンキーの 7 で真上から見て、 テンキーの 5 で、平行投影に切り替える（テンキーがないときは、ビューポート上部の「ビュー」メニューから選ぶ）。</li>
@@ -554,7 +596,7 @@ print("saved:", a.out)</code></pre>
 <p>経路が建物の中を通ると、画面が真っ暗になったり、壁の内側が映ったりします。試し撮りで必ず確認します。通過点は、道路の中央に取ると安全です。</p>
 </div>
 
-<h3 id="sec6-3"><span class="ntag">6.3</span>経路ファイル path.json</h3>
+<h3 id="sec6-3"><span class="ntag">6.3</span> 経路ファイル path.json</h3>
 <p>通過点を、時刻（秒）と合わせて <code>scripts/path.json</code> に書きます。次の数値は<strong>書き方の例</strong>です。座標は、自分の測った値に置き換えます。</p>
 <pre><code>{
   "lens": 14,
@@ -584,10 +626,10 @@ print("saved:", a.out)</code></pre>
 </table>
 <p>例の経路の速度は、区間の距離を秒数で割ると約 17 〜 30m/ 秒になります。自分の経路でも、区間ごとに距離を測り、 6.1 の目安に収まるかを確かめてください。この計算は、 AI に任せても構いません。</p>
 
-<h2 id="sec7"><span class="gtag">7</span>工程 4 レンダリングする</h2>
+<h2 id="sec7"><span class="gtag">7</span> 工程 4 レンダリングする</h2>
 
-<h3 id="sec7-1"><span class="ntag">7.1</span>スクリプト render_path.py</h3>
-<p>このスクリプトは、 <code>path.json</code> の通過点をなめらかな曲線でつないで、 1 フレームごとのカメラ位置と向きを計算し、色と深度の連番画像を書き出します。深度は、近いほど白く（ミスト パスの出力）なります。もし逆に出た場合は、 ffmpeg で反転します。</p>
+<h3 id="sec7-1"><span class="ntag">7.1</span> スクリプト render_path.py</h3>
+<p>このスクリプトは、 <code>path.json</code> の通過点をなめらかな曲線でつないで、 1 フレームごとのカメラ位置と向きを計算し、色と深度の連番画像を書き出します。深度にはミスト パスを使います。ミスト パスは、近いほど黒く、遠いほど白い値を出すので、動画にするときに ffmpeg で反転します。</p>
 <p><code>scripts/render_path.py</code> として保存します。</p>
 <pre><code>import bpy, sys, os, json, math, random, argparse
 from mathutils import Vector, Quaternion
@@ -706,24 +748,38 @@ if not a.no_depth:
     scn.world.mist_settings.start = 0
     scn.world.mist_settings.depth = cfg.get("depth_range", 300)
     bpy.context.view_layer.use_pass_mist = True
-    scn.use_nodes = True
-    nt = scn.node_tree
-    nt.nodes.clear()
-    rl = nt.nodes.new("CompositorNodeRLayers")
-    comp = nt.nodes.new("CompositorNodeComposite")
-    fo = nt.nodes.new("CompositorNodeOutputFile")
-    fo.base_path = depth_dir
+    if bpy.app.version &gt;= (5, 0, 0):
+        nt = bpy.data.node_groups.new("fpv_comp", "CompositorNodeTree")
+        scn.compositing_node_group = nt
+        rl = nt.nodes.new("CompositorNodeRLayers")
+        out = nt.nodes.new("NodeGroupOutput")
+        nt.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+        fo = nt.nodes.new("CompositorNodeOutputFile")
+        fo.directory = os.path.abspath(depth_dir)
+        fo.file_name = ""
+        fo.use_file_extension = True
+        fo.format.media_type = "IMAGE"
+        fo.file_output_items.clear()
+        fo.file_output_items.new("FLOAT", "depth_####")   # #### はフレーム番号
+    else:
+        scn.use_nodes = True
+        nt = scn.node_tree
+        nt.nodes.clear()
+        rl = nt.nodes.new("CompositorNodeRLayers")
+        out = nt.nodes.new("CompositorNodeComposite")
+        fo = nt.nodes.new("CompositorNodeOutputFile")
+        fo.base_path = depth_dir
+        fo.file_slots[0].path = "depth_"
     fo.format.file_format = "PNG"
     fo.format.color_mode = "BW"
     fo.format.color_depth = "16"
-    fo.file_slots[0].path = "depth_"
-    nt.links.new(rl.outputs["Image"], comp.inputs["Image"])
+    nt.links.new(rl.outputs["Image"], out.inputs[0])
     nt.links.new(rl.outputs["Mist"], fo.inputs[0])
 
 bpy.ops.render.render(animation=True)
 print("done:", a.out_dir)</code></pre>
 
-<h3 id="sec7-2"><span class="ntag">7.2</span>試し撮りから本番まで</h3>
+<h3 id="sec7-2"><span class="ntag">7.2</span> 試し撮りから本番まで</h3>
 <p>いきなり全フレームを描くと、経路の間違いに気づくまでに時間がかかります。次の三段階で進めます。</p>
 <ol>
 <li><strong>静止画 1 枚</strong><br>最初のフレームだけを、既定の解像度 (1280 x 720) で描く。構図と明るさを確かめる。</li>
@@ -742,20 +798,20 @@ print("done:", a.out_dir)</code></pre>
 <li><input type="checkbox" id="c4-1"><label for="c4-1">静止画で、建物の影が出ていて、空が夕方の色になっている</label></li>
 <li><input type="checkbox" id="c4-2"><label for="c4-2">低解像度の動画で、建物の中を通り抜けていない</label></li>
 <li><input type="checkbox" id="c4-3"><label for="c4-3">速度感が、 FPV らしい（ゆっくりに見えるなら、経路の秒数を縮める）</label></li>
-<li><input type="checkbox" id="c4-4"><label for="c4-4">深度画像が、近い建物ほど白く、遠いほど黒い</label></li>
+<li><input type="checkbox" id="c4-4"><label for="c4-4">深度画像が、近い建物ほど黒く、遠いほど白い（動画にするときに反転する）</label></li>
 <li><input type="checkbox" id="c4-5"><label for="c4-5">最初の静止画 (frame_0001.png) を、別の場所へコピーして保管した</label></li>
 </ul>
 </div>
 
-<h3 id="sec7-3"><span class="ntag">7.3</span>連番画像を動画にする</h3>
-<p>動画生成 AI は、連番画像ではなく動画ファイルを受け取ります。 FFmpeg で、色と深度をそれぞれ動画にします。深度が逆（遠いほど白）の場合は、 <code class="term">-vf negate</code> を付けて反転します。</p>
+<h3 id="sec7-3"><span class="ntag">7.3</span> 連番画像を動画にする</h3>
+<p>動画生成 AI は、連番画像ではなく動画ファイルを受け取ります。 FFmpeg で、色と深度をそれぞれ動画にします。深度は、近いほど白い画像を受け取る機能が多いので、 <code class="term">-vf negate</code> を付けて反転します。サービスの指定が逆の場合は、外します。</p>
 <pre class="term"><code>ffmpeg -framerate 24 -i work/render/rgb/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 work/render/previz.mp4
-ffmpeg -framerate 24 -i work/render/depth/depth_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 18 work/render/depth.mp4</code></pre>
+ffmpeg -framerate 24 -i work/render/depth/depth_%04d.png -vf negate -c:v libx264 -pix_fmt yuv420p -crf 18 work/render/depth.mp4</code></pre>
 
-<h2 id="sec8"><span class="gtag">8</span>工程 5 動画生成 AI で実写風にする</h2>
+<h2 id="sec8"><span class="gtag">8</span> 工程 5 動画生成 AI で実写風にする</h2>
 <p>二つの方式があります。まず方式 A で全体を通し、街の崩れが目立つときに方式 B を試します。</p>
 
-<h3 id="sec8-1"><span class="ntag">8.1</span>方式 A 画像から動画</h3>
+<h3 id="sec8-1"><span class="ntag">8.1</span> 方式 A 画像から動画</h3>
 <p>最も手軽な方式です。経路は、プロンプトの文章でしか伝わらないため、経路どおりには飛びません。</p>
 <ol>
 <li>工程 4 の <code>frame_0001.png</code> を、動画生成 AI の「画像から動画 (Image to Video) 」に入力する。</li>
@@ -764,7 +820,7 @@ ffmpeg -framerate 24 -i work/render/depth/depth_%04d.png -c:v libx264 -pix_fmt y
 <li>4 〜 8 本を生成し、 8.4 の基準で選ぶ。</li>
 </ol>
 
-<h3 id="sec8-2"><span class="ntag">8.2</span>方式 B 動画から動画</h3>
+<h3 id="sec8-2"><span class="ntag">8.2</span> 方式 B 動画から動画</h3>
 <p>工程 4 で作った動画（ <code>previz.mp4</code> ）を元に、動画生成 AI が質感だけを作り替える方式です。経路が動画の中に含まれているので、飛行は経路どおりになり、建物の位置もずれにくくなります。</p>
 <ol>
 <li>動画生成 AI の「動画から動画（ video-to-video 、リスタイル、構造維持などの名前）」の機能を探す。</li>
@@ -772,11 +828,12 @@ ffmpeg -framerate 24 -i work/render/depth/depth_%04d.png -c:v libx264 -pix_fmt y
 <li>深度動画を入力できる機能（深度による制御）があれば、 <code>depth.mp4</code> も入力する。</li>
 <li>4 〜 8 本を生成し、 8.4 の基準で選ぶ。</li>
 </ol>
+<p>この種の機能の一例が、 Meta の Muse Video 2 です。公式の紹介では、文章や参照素材から 4 〜 30 秒、 720p の動画を作れるほか、既存の動画の見た目やカメラの動きを編集できます <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 。実際にどこまで形を保つかは、本手引書では確かめていません。</p>
 <div class="box">
 <p>手元に高性能な GPU がある場合は、 ComfyUI などで、深度による制御つきの動画生成モデルを動かす方法もあります。設定の自由度は高いものの、環境づくりに手間がかかるので、まず商用サービスで試してください。</p>
 </div>
 
-<h3 id="sec8-3"><span class="ntag">8.3</span>プロンプトの組み立て</h3>
+<h3 id="sec8-3"><span class="ntag">8.3</span> プロンプトの組み立て</h3>
 <p>プロンプトは、英語の方が効くサービスが多く、本手引書も英語を勧めます。次の五つの要素を、この順に並べます。</p>
 <table class="cardrow">
 <thead><tr><th>要素</th><th>書くこと</th><th>例</th></tr></thead>
@@ -799,7 +856,7 @@ No new buildings, no text overlays.</code></pre>
 <p>動きの指示を、長く書きすぎないでください。経路は、方式 B なら動画に含まれ、方式 A でも画像で位置が固定されています。プロンプトは「質感」の指示に使い、動きは短い言葉にとどめる方が、結果が安定します。</p>
 </div>
 
-<h3 id="sec8-4"><span class="ntag">8.4</span>選別の基準</h3>
+<h3 id="sec8-4"><span class="ntag">8.4</span> 選別の基準</h3>
 <p>生成したクリップを、次の順で見て、落とします。上の項目ほど致命的で、直せません。</p>
 <ol>
 <li><strong>建物の形と高さが、元の 3D と合っているか</strong><br>最初と最後で、タワーの形が変わっていないか。変わっていれば不採用。</li>
@@ -809,7 +866,7 @@ No new buildings, no text overlays.</code></pre>
 <li><strong>色と光が、夕方として自然か</strong><br>色は後で直せるので、最後に見る。</li>
 </ol>
 
-<h2 id="sec9"><span class="gtag">9</span>工程 6 仕上げと書き出し</h2>
+<h2 id="sec9"><span class="gtag">9</span> 工程 6 仕上げと書き出し</h2>
 <p>採用したクリップを、次の手順で一本にします。長い映像にしたいときは、工程 3 を次の区間用に作り直し、前のクリップの最終フレームを次の開始画像にして、工程 5 を繰り返します。</p>
 <ol>
 <li><strong>最終フレームの切り出し</strong><br>次のクリップの開始画像に使う。</li>
@@ -846,7 +903,51 @@ file 'clip02.mp4'</code></pre>
 速度が 15 〜 30m/秒に収まらない区間があれば、その区間の通過時刻の修正案を出してください。
 ファイルはまだ書き換えないでください。</code></pre>
 
-<h2 id="sec11"><span class="gtag">11</span>トラブルシューティング</h2>
+<h2 id="sec11"><span class="gtag">11</span>PLATEAU と Muse が組み合わされる理由</h2>
+<p>2026 年 11 月ごろから、ソーシャルメディアで「 PLATEAU と Muse で制作した」という投稿が目立つようになりました。ここでは、この組み合わせが使われる理由を考えます。投稿数を集計したわけではなく、理由の部分は、公開資料と制作例をもとにした筆者の推論です。</p>
+
+<h3 id="sec11-1"><span class="ntag">11.1</span> 何が話題になったのか</h3>
+<p>Muse は、 Meta が 2026 年 9 月 8 日に米国で公開した個人向けの AI エージェントです。指示を受けると、利用者ごとに用意されたクラウド上のコンピューターで作業を進めます <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 。日本では、 10 月 23 日に提供が始まりました <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 。</p>
+<p>11 月上旬には、大阪城の周囲を回る 30 秒の空撮風動画の投稿が広まり、東京駅、秋葉原、みなとみらい、兼六園などで試す投稿が続きました <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> 。いずれも、 PLATEAU のデータを Muse が Blender に読み込んで静止画を作り、それをもとに動画にする流れです。</p>
+<table class="cardrow">
+<thead><tr><th>名前</th><th>この組み合わせでの役割</th></tr></thead>
+<tbody>
+<tr><th scope="row">PLATEAU</th><td data-label="この組み合わせでの役割">実在する街の形（建物、地形など）のデータ</td></tr>
+<tr><th scope="row">Blender</th><td data-label="この組み合わせでの役割">データを 3D の場面に組み、決めた視点から描く</td></tr>
+<tr><th scope="row">Muse （エージェント）</th><td data-label="この組み合わせでの役割">データの取得、変換、 Blender の操作をつなぐ実行役</td></tr>
+<tr><th scope="row">Muse Image ／ Muse Video</th><td data-label="この組み合わせでの役割">描いた画像をもとに、画像や動画を生成するモデル</td></tr>
+</tbody>
+</table>
+<p>投稿の「 Muse 」は、実行役のエージェントと、生成モデルの両方をまとめて指していることがあります。大学の研究者による制作検証は、 Muse がすべての画素を直接描くのではなく、都市データの読み込みや Blender の処理は通常のプログラムが実行していると整理しています <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 。</p>
+
+<h3 id="sec11-2"><span class="ntag">11.2</span> 使われる理由の考察</h3>
+<p><strong>1. 手元の準備が要らない。</strong><br>この手引書の工程 1 〜 4 では、ソフトの導入、数 GB になりうるデータの取得、スクリプトの実行が壁になります。 Muse は、ブラウザーを備えた専用の Linux 環境でコードを書いて実行できるので <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> 、利用者の PC に Blender を入れなくても作業が進みます。</p>
+<p><strong>2. 日本語の依頼で、動画まで一続きになる。</strong><br>PLATEAU は公開の配布サイトから取得でき、仕様のそろったファイルなので、エージェントが場所の名前からデータを探し、変換する手順を組みやすい素材です <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup> 。同じサービスの中に画像と動画の生成があるため、道具を乗り換えずに完成まで進めます。</p>
+<p><strong>3. 互いの弱点を補う。</strong><br>文章だけで街の動画を生成すると、建物の配置はほぼ創作になります。 PLATEAU を使うと、撮る位置を変えながら、実際の配置に基づく参照画像を作れます。逆に PLATEAU だけでは、窓や舗装の質感、人や車の動きが足りません。そこを生成モデルが埋めます。 Meta も、 Muse Video 2 の用途の例に「 3D を映像にする」使い方を挙げています <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup> 。</p>
+<p><strong>4. 始める費用が低い。</strong><br>Muse には無料の枠があり <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup> 、 PLATEAU のデータは出典を示せば商用でも利用できます <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> 。思いついた場所をすぐ試せます。</p>
+<p><strong>5. 題材が伝わりやすく、真似しやすい。</strong><br>有名な駅や城は、知っている人なら一目で出来栄えを判断できます。作り方を添えた投稿は、そのまま次の人の手本になります。日本での提供開始の直後で、試した結果に目新しさがあったことも、後押しになったと考えられます。</p>
+<div class="point">
+<p>この組み合わせが選ばれる中心の理由は、「街の実データ」と「環境を用意せずに使える実行役」がそろうことだと考えられます。技術的に Muse でなければできないわけではなく、コードを実行できるほかのエージェントでも、同じ流れを組めます。</p>
+</div>
+<p>なお、「 PLATEAU と Muse で制作」という表示は、使った道具を示すもので、映像が実物どおりであることを保証しません。制作例では、看板の擬似的な文字や、窓の模様の変化が残ったと報告されています <sup id="fnref-8-3"><a href="#ref-8">[8]</a></sup> 。時間とともに時計が増えていく失敗例の投稿もありました <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 。</p>
+
+<h3 id="sec11-3"><span class="ntag">11.3</span>Muse に任せる場合の進め方</h3>
+<p>いきなり動画を頼むと、形が崩れた原因が分かりません。静止画で確認してから動画にします。依頼文の例です。実際の Muse でこの文を試したわけではありません。</p>
+<pre><code>PLATEAU の 3D 都市モデルを使い、東京駅の丸の内駅舎の周辺を Blender で組んでください。
+まず、斜め上から見た静止画を 1 枚だけ作ってください。
+使ったデータセットの名称、年度、LOD、利用条件も報告してください。
+データにない部分を補った場合は、その箇所を挙げてください。
+動画は、私が静止画を確認してから指示します。</code></pre>
+<ul>
+<li>飛行経路を細かく決めたいときは、 6 章の <code>path.json</code> と 7 章のスクリプトを渡し、そのとおりに描くよう指示する。</li>
+<li>完成した映像は、 8.4 の基準で、元の静止画や実物の写真と見比べる。</li>
+<li>Muse を通しても、 PLATEAU の出典と、 AI で生成した映像である旨の表示は必要になる。</li>
+</ul>
+<div class="caution">
+<p>Muse は、接続したサービスの情報や会話を扱うエージェントです。街の動画を作るだけなら、メールや決済などの接続は要りません。会話を AI の学習に使わせない設定も用意されているので、使う前に確認してください <sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup> 。利用できる量には上限があり、長い動画を何度も作ると早く達します。</p>
+</div>
+
+<h2 id="sec12"><span class="gtag">12</span> トラブルシューティング</h2>
 <table class="cardrow">
 <thead><tr><th>症状</th><th>考えられる原因</th><th>対処</th></tr></thead>
 <tbody>
@@ -854,7 +955,8 @@ file 'clip02.mp4'</code></pre>
 <tr><th scope="row">画面が真っ白、または真っ黒</th><td data-label="考えられる原因">カメラが建物の中にある。または、街から遠すぎる</td><td data-label="対処">経路の座標を確かめる。 3D 表示で、カメラの位置を見る</td></tr>
 <tr><th scope="row">表示がガタガタ、建物が揺れる</th><td data-label="考えられる原因">座標が原点から遠い</td><td data-label="対処"><code>build_scene.py</code> の中心移動が効いているか確認する</td></tr>
 <tr><th scope="row">描画が遅い</th><td data-label="考えられる原因">データが大きい。または、 GPU がない</td><td data-label="対処">区画を減らす。解像度とサンプル数を下げる。テクスチャなし（ <code class="term">--clay</code> ）にする</td></tr>
-<tr><th scope="row">深度の白黒が逆</th><td data-label="考えられる原因">ミスト パスの出力の向き</td><td data-label="対処">FFmpeg に <code class="term">-vf negate</code> を付けて反転する</td></tr>
+<tr><th scope="row">深度の白黒が逆</th><td data-label="考えられる原因">サービスが想定する向きと違う</td><td data-label="対処">FFmpeg の <code class="term">-vf negate</code> を付けるか外すかを切り替える</td></tr>
+<tr><th scope="row"><code>node_tree</code> や <code>NISHITA</code> のエラーが出る</th><td data-label="考えられる原因">Blender 4.x 向けの古いスクリプトを 5.x で実行している</td><td data-label="対処">5 章と 7 章の現在のスクリプトに差し替える</td></tr>
 <tr><th scope="row">AI の映像で、建物が別物になる</th><td data-label="考えられる原因">変化が強すぎる。またはクリップが長すぎる</td><td data-label="対処">方式 B に切り替える。変化の強さを下げる。 5 秒に短縮する</td></tr>
 <tr><th scope="row">AI の映像が、 CG のまま変わらない</th><td data-label="考えられる原因">変化が弱すぎる</td><td data-label="対処">変化の強さを上げる。プロンプトの「質感」の要素を強める</td></tr>
 <tr><th scope="row">つなぎ目で光や色が変わる</th><td data-label="考えられる原因">クリップごとに別の絵として生成された</td><td data-label="対処">前のクリップの最終フレームを、次の開始画像にする。仕上げで色を揃える</td></tr>
@@ -862,7 +964,7 @@ file 'clip02.mp4'</code></pre>
 </tbody>
 </table>
 
-<h2 id="sec12"><span class="gtag">12</span>公開前の確認</h2>
+<h2 id="sec13"><span class="gtag">13</span> 公開前の確認</h2>
 <div class="caution">
 <p>実在の街を、実写に見える映像にして公開する場合は、見た人が実写だと誤解しないようにしてください。特に、災害や事件、報道を思わせる使い方はしないでください。</p>
 </div>
@@ -876,6 +978,19 @@ file 'clip02.mp4'</code></pre>
 <li><input type="checkbox" id="c12-5"><label for="c12-5">BGM と効果音の権利を確認した</label></li>
 <li><input type="checkbox" id="c12-6"><label for="c12-6">工程の記録（ <code>path.json</code> 、プロンプト、使ったサービスと日付）を保存した</label></li>
 </ul>
+</div>
+<div class="refs">
+<h2>参考文献・資料</h2>
+<ol>
+<li id="ref-1"><a href="#fnref-1-1">^</a> Blender Foundation, 「 Blender 5.0: Python API 」 , <em>Blender Developer Documentation</em> 。 <a href="https://developer.blender.org/docs/release_notes/5.0/python_api/">5.0 の API 変更点</a></li>
+<li id="ref-2"><a href="#fnref-2-1">^</a> Blender Foundation, 「 Blender Release Notes 」 , <em>Blender Developer Documentation</em> 。 <a href="https://developer.blender.org/docs/release_notes/">バージョンとサポート期限の一覧</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> 国土交通省 , 「サイトポリシー」 , <em>PLATEAU</em> 。 <a href="https://www.mlit.go.jp/plateau/site-policy/">PLATEAU の利用条件</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> Meta, 「 Muse Video 2 」 , <em>Meta for Developers</em> 。 <a href="https://dev.meta.ai/models/muse-video">Muse Video 2 の紹介</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> Tarek Sheasha, 「 Muse の安全機能」（ 2026 年 9 月 8 日） , <em>Muse Blog</em> 。 <a href="https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse">Meta の解説記事</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> <sup><a href="#fnref-6-3">c</a></sup> Meta, 「 Meta 、パーソナル AI エージェント「 Muse 」を日本で提供開始」（ 2026 年 10 月 23 日） , <em>Meta Newsroom</em> 。 <a href="https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/">日本での提供開始の発表</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> 「 Muse で街を 3D 動画に！？ Blender ×国の 3D 都市データ PLATEAU で東京駅・兼六園を再現する方法」（ 2026 年 11 月 10 日） , <em>WEEL</em> 。 <a href="https://weel.co.jp/media/innovator/muse-blender/">X の投稿をまとめた記事</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> <sup><a href="#fnref-8-3">c</a></sup> 中西崇文 , 「 PLATEAU × Blender × Muse で実在空間を映像にする。自動化の中身と応用の入口」（ 2026 年 11 月 9 日） , <em>Zenn</em> 。 <a href="https://zenn.dev/nakanishitf/articles/5c563606266e0c">制作検証の記事</a></li>
+</ol>
 </div>
 </main>
 <script>
@@ -966,6 +1081,92 @@ file 'clip02.mp4'</code></pre>
     });
     pre.appendChild(btn);
   });
+})();
+</script>
+<script>
+(function () {
+  /* パンくずリスト : 読んでいる章・節・項を追う。先頭の固定の項目(ホーム・文書の題)の後ろに足す */
+  var doc = document;
+  var crumb = doc.querySelector('nav.crumb');
+  if (!crumb) return;
+  var list = crumb.querySelector('ol');
+  var fixedCount = list.children.length;
+  var heads = doc.querySelectorAll('main h2, main h3, main h4');
+  var shown = [], ticking = false;
+
+  function label(h) {
+    var copy = h.cloneNode(true);
+    copy.querySelectorAll('sup').forEach(function (s) { s.remove(); });
+    var tag = copy.querySelector('.gtag, .ntag'), num = '';
+    if (tag) { num = tag.textContent + ' '; tag.remove(); }
+    return num + copy.textContent.trim();
+  }
+  /* 見出し・参考文献の項目・脚注の参照と、それぞれの位置で帯に出る見出しの並び */
+  var targets = doc.querySelectorAll('main h2, main h3, main h4, main .refs li, main sup[id]');
+  var margins = [], paths = [], width = 0;
+
+  function render(path) {
+    while (list.children.length > fixedCount) list.removeChild(list.lastChild);
+    path.forEach(function (h) {
+      var li = doc.createElement('li'), el = doc.createElement(h.id ? 'a' : 'span');
+      if (h.id) el.href = '#' + h.id;
+      el.textContent = label(h);
+      li.appendChild(el);
+      list.appendChild(li);
+    });
+  }
+  /* 帯の高さは読んでいる位置で変わるので、移動先ごとに測り、帯に隠れない余白にする。幅が変わったら測り直す */
+  function fit() {
+    if (!crumb.clientWidth || crumb.clientWidth === width) return;
+    width = crumb.clientWidth;
+    var stack = [], path = [], margin = 0;
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i], isHead = /^H[234]$/.test(t.tagName);
+      if (isHead) {
+        var depth = Number(t.tagName.charAt(1)) - 2;
+        stack.length = depth;
+        stack[depth] = t;
+        path = stack.filter(Boolean);
+      }
+      if (isHead || !margin) {
+        render(path);
+        margin = Math.ceil(list.getBoundingClientRect().height) + 16;
+      }
+      paths[i] = isHead ? path : null;
+      margins[i] = margin;
+      t.style.scrollMarginTop = margin + 'px';
+    }
+    shown = null;
+  }
+  function update() {
+    ticking = false;
+    fit();
+    var next = [];
+    for (var i = 0; i < heads.length; i++) {
+      var k = headIndex[i];
+      if (heads[i].getBoundingClientRect().top > margins[k] + 8) break;
+      next = paths[k];
+    }
+    if (shown && next.length === shown.length && next.every(function (h, i) { return h === shown[i]; })) return;
+    shown = next;
+    render(next);
+  }
+  var headIndex = Array.prototype.map.call(heads, function (h) { return Array.prototype.indexOf.call(targets, h); });
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  /* #id を指定して開いた場合は、余白を設定してから移動し直す(再読み込みや「戻る」では、元の位置を保つ) */
+  fit();
+  var nav = window.performance && performance.getEntriesByType('navigation')[0];
+  if (location.hash && (!nav || nav.type === 'navigate')) {
+    var target = doc.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+  }
+  onScroll();
 })();
 </script>
 </body>
