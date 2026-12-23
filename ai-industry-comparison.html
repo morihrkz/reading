@@ -8,11 +8,11 @@
 <title>生成 AI 企業比較の基礎資料――モデル・エージェント・コーディング環境</title>
 <style>
 
-  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
      色はこの :root だけで決め、以降は var() で参照する。 */
   :root {
     color-scheme: only light;
-    /* 引き継いだ配色 */
+    /* 配色 */
     --bg: #fff;          /* 背景 */
     --text: #000;        /* 本文の文字 */
     --muted: #3b4350;    /* 補助の文字 */
@@ -97,6 +97,7 @@
   main > p:not([class]) { text-indent: 1em; }
   main > p:not([class]) + p:not([class]) { margin-top: 0; }
   main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  .lede > p { text-indent: 1em; }
   ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
   li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
@@ -110,18 +111,20 @@
   pre.term code { color: #fff; }
   code.term { background: #000; color: #fff; border-color: #000; }
 
-  /* 表(カードの中の表のように見せる) */
-  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
-    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* 表 : 共通の規則は、配置(幅・余白・文字の大きさ・セルの余白)だけ。装飾(枠・角丸・影・罫線・見出し行の色)は、 table.data と table.cards にだけ付ける。
+     table.list などの装飾のない表は、打ち消しを書かずに済む。 :where() は、特異度を上げないために使う(幅 640px 以下の table.cards の規則が、これを上書きできるように) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7; }
+  th, td { padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  table:where(.data, .cards) { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
   /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
-  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
-  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
-  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
-  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
-  th { background: var(--box); font-weight: 700; }
-  td + td, th + th, th + td { border-left: 1px solid var(--line); }
-  tbody tr:hover td { background: var(--accent-soft); }
+  table:where(.data, .cards) thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  table:where(.data, .cards) thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  table:where(.data, .cards) caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  table:where(.data, .cards) :is(th, td) { border-bottom: 1px solid var(--line); }
+  table:where(.data, .cards) tr:last-child > :is(td, th) { border-bottom: 0; }
+  table:where(.data, .cards) th { background: var(--box); font-weight: 700; }
+  table:where(.data, .cards) :is(td + td, th + th, th + td) { border-left: 1px solid var(--line); }
+  table:where(.data, .cards) tbody tr:hover td { background: var(--accent-soft); }
 
   /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
   .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
@@ -159,9 +162,7 @@
     width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
     font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
   }
-  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
-  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
-  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+  @media (hover: hover) { nav.toc a:hover { background: var(--accent-soft); color: var(--accent); } }
 
   /* 参考文献・末尾の注記 */
   .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
@@ -195,6 +196,11 @@
     nav.toc::-webkit-scrollbar { width: 6px; }
     nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
   }
+  /* 箇条書きの表(table.list) : 記号の列と文の列の 2 列。文字を大きくする(.92rem → 1.125rem 。18px)。装飾は、もともと付かない(打ち消しは要らない)。カードにはしない */
+  table.list { font-size: 1.125rem; }
+  /* 記号の列(①、(A)、 ● など) : 必要最小限の幅にする */
+  table.list td:first-child { width: 1%; white-space: nowrap; }
+
   /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
     body { font-size: 16px; }
@@ -228,13 +234,78 @@
     .box, .lede, table { box-shadow: none; }
   }
 
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)。
+     書き方は、このリポジトリの既存の記事が文書ごとに持っていた規則と同じ。 f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名。
+     下の「足した分」は、既存の規則にない部品(淡色・注記・必須の地、薄い線、破線、補助の文字) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: var(--accent-ink); }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: var(--accent-ink); }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* 足した分 */
+  svg .f-muted { fill: var(--muted); }
+  svg .f-soft { fill: var(--accent-soft); }
+  svg .f-note { fill: var(--note-bg); }
+  svg .f-must { fill: var(--must-bg); }
+  svg .s-thin { stroke-width: 1; }
+  svg .s-dash { stroke-dasharray: 6 4; }
+
   /* この文書の固有の部品(意匠の CSS の後ろに足す) */
   :root{--ink:var(--text);--navy:var(--accent);--yellow:var(--mark);--red:var(--must);--link:var(--accent);--gray:var(--box);--rule:var(--line)}
   /* この文書に固有の部品(contrast の色に置き換えたもの) */ .company { border: 3px solid var(--ink); border-radius: 14px; overflow: hidden; background: #fff; margin: 0 0 40px; scroll-margin-top: 16px; } .company-head { background: var(--yellow); color: var(--ink); padding: 16px 18px; border-bottom: 3px solid var(--ink); } .company-head h2 { font-size: 26px; color: var(--ink); background: none; padding: 0; margin: 0; border-radius: 0; } .company-head .tagline { font-size: 18px; margin-top: 6px; line-height: 1.6; } .field { border-top: 2px solid var(--rule); padding: 16px 18px; } .field:first-of-type { border-top: none; } .field-label { font-size: 16px; letter-spacing: .1em; color: var(--navy); font-weight: bold; margin-bottom: 10px; } .field-body { line-height: 1.85; } .field-body p { margin: 0 0 11px; } .field-body p:last-child { margin-bottom: 0; } .field-body ul { margin: 8px 0 0; padding-left: 1.2em; } .field-body li { margin-bottom: 8px; } .field-body strong { color: var(--navy); }
+
+  /* 目次の番号とインデント : 章は記号の 1 、節は 1.1 、項は 1.1.1 。番号は自動連番が出す */
+  nav.toc > ol > li > ol a::before { content: counter(s) "." counter(t); flex: none; min-width: 2.4em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc > ol > li > ol > li { counter-reset: u; }
+  nav.toc > ol > li > ol > li > ol { padding-left: .4em; margin: .05em 0 .3em; font-size: .85rem; }
+  nav.toc > ol > li > ol > li > ol > li { counter-increment: u; margin: 0; }
+  nav.toc > ol > li > ol > li > ol a { padding: .18em .5em; color: var(--muted); }
+  nav.toc > ol > li > ol > li > ol a::before { content: counter(s) "." counter(t) "." counter(u); flex: none; min-width: 3.4em; font-size: .85em; text-align: right; }
+  @media (hover: hover) { nav.toc > ol > li > ol > li > ol a:hover { color: var(--accent); } }
+  /* 番号を持たない章(前付など。 li.front)は、記号と番号を出さず、連番にも数えない */
+  nav.toc > ol > li.front { counter-increment: none; }
+  nav.toc > ol > li.front > a::before, nav.toc > ol > li.front > ol a::before { display: none; }
+
+  /* パンくずリスト : 本文の上端に常に表示し、読んでいる章・節・項を示す。 1 行に収まらないときは折り返す。
+     本文がずれないよう、帯が確保する高さは 3rem のままにし、増えた行は本文の上に重ねる。
+     上の負の余白は、 main の上の余白(56px 。幅 640px 以下は 40px)を打ち消して、帯を画面の上端に置くためのもの */
+  nav.crumb { position: sticky; top: 0; z-index: 20; height: 3rem; margin: -56px 0 1.6rem; }
+  nav.crumb ol { display: flex; flex-wrap: wrap; align-items: center; align-content: center; box-sizing: border-box; min-height: 3rem; margin: 0; padding: .35rem 0; list-style: none; line-height: 1.5; font-size: .85rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.crumb li { margin: 0; }
+  nav.crumb li + li::before { content: "›"; padding: 0 .6em; color: var(--muted); }
+  nav.crumb a { text-decoration: none; }
+  nav.crumb a:hover { text-decoration: underline; }
+  nav.crumb li:last-child > * { font-weight: 700; }
+  /* 移動先が帯の下に隠れないようにする(帯の高さに合わせた値は breadcrumb.js が設定する。これは JS が動かないときの値) */
+  h2, h3, h4, .refs li, sup[id] { scroll-margin-top: 4rem; }
+  @media (max-width: 640px) { nav.crumb { margin-top: -40px; } }
+  @media print { nav.crumb { display: none; } }
 </style>
 </head>
 <body>
 <main>
+<nav class="crumb" aria-label="パンくずリスト">
+<ol>
+<li><a href="portal.html">ホーム</a></li>
+<li><a href="#">生成 AI 企業比較</a></li>
+</ol>
+</nav>
 <p class="kicker">産業動向・比較資料</p>
 <h1>生成 AI 企業比較の基礎資料<br>――モデル・エージェント・コーディング環境</h1>
 <p class="subtitle">A Reference Compendium of Generative AI Enterprises: Foundation Models, Autonomous Agents, and Coding Environments</p>
@@ -770,7 +841,7 @@
   var doc = document, root = doc.documentElement;
   var toc = doc.querySelector('nav.toc');
 
-  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  /* ---------- 目次の現在位置追従(固定した目次の中でのスクロールのみ。強調はしない。折りたたまない) ---------- */
   var links = {};
   if (toc) {
     toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
@@ -779,7 +850,6 @@
   function setActive(id) {
     if (current === id || !links[id]) return;
     current = id;
-    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
     var a = links[id];
     if (getComputedStyle(toc).position === 'fixed') {
       var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
@@ -790,7 +860,7 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
     }, { rootMargin: '-10% 0px -80% 0px' });
-    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+    doc.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
   }
 
   /* ---------- 進捗バー・先頭へ戻る ---------- */
@@ -817,6 +887,92 @@
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+<script>
+(function () {
+  /* パンくずリスト : 読んでいる章・節・項を追う。先頭の固定の項目(ホーム・文書の題)の後ろに足す */
+  var doc = document;
+  var crumb = doc.querySelector('nav.crumb');
+  if (!crumb) return;
+  var list = crumb.querySelector('ol');
+  var fixedCount = list.children.length;
+  var heads = doc.querySelectorAll('main h2, main h3, main h4');
+  var shown = [], ticking = false;
+
+  function label(h) {
+    var copy = h.cloneNode(true);
+    copy.querySelectorAll('sup').forEach(function (s) { s.remove(); });
+    var tag = copy.querySelector('.gtag, .ntag'), num = '';
+    if (tag) { num = tag.textContent + ' '; tag.remove(); }
+    return num + copy.textContent.trim();
+  }
+  /* 見出し・参考文献の項目・脚注の参照と、それぞれの位置で帯に出る見出しの並び */
+  var targets = doc.querySelectorAll('main h2, main h3, main h4, main .refs li, main sup[id]');
+  var margins = [], paths = [], width = 0;
+
+  function render(path) {
+    while (list.children.length > fixedCount) list.removeChild(list.lastChild);
+    path.forEach(function (h) {
+      var li = doc.createElement('li'), el = doc.createElement(h.id ? 'a' : 'span');
+      if (h.id) el.href = '#' + h.id;
+      el.textContent = label(h);
+      li.appendChild(el);
+      list.appendChild(li);
+    });
+  }
+  /* 帯の高さは読んでいる位置で変わるので、移動先ごとに測り、帯に隠れない余白にする。幅が変わったら測り直す */
+  function fit() {
+    if (!crumb.clientWidth || crumb.clientWidth === width) return;
+    width = crumb.clientWidth;
+    var stack = [], path = [], margin = 0;
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i], isHead = /^H[234]$/.test(t.tagName);
+      if (isHead) {
+        var depth = Number(t.tagName.charAt(1)) - 2;
+        stack.length = depth;
+        stack[depth] = t;
+        path = stack.filter(Boolean);
+      }
+      if (isHead || !margin) {
+        render(path);
+        margin = Math.ceil(list.getBoundingClientRect().height) + 16;
+      }
+      paths[i] = isHead ? path : null;
+      margins[i] = margin;
+      t.style.scrollMarginTop = margin + 'px';
+    }
+    shown = null;
+  }
+  function update() {
+    ticking = false;
+    fit();
+    var next = [];
+    for (var i = 0; i < heads.length; i++) {
+      var k = headIndex[i];
+      if (heads[i].getBoundingClientRect().top > margins[k] + 8) break;
+      next = paths[k];
+    }
+    if (shown && next.length === shown.length && next.every(function (h, i) { return h === shown[i]; })) return;
+    shown = next;
+    render(next);
+  }
+  var headIndex = Array.prototype.map.call(heads, function (h) { return Array.prototype.indexOf.call(targets, h); });
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  /* #id を指定して開いた場合は、余白を設定してから移動し直す(再読み込みや「戻る」では、元の位置を保つ) */
+  fit();
+  var nav = window.performance && performance.getEntriesByType('navigation')[0];
+  if (location.hash && (!nav || nav.type === 'navigate')) {
+    var target = doc.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+  }
   onScroll();
 })();
 </script>
