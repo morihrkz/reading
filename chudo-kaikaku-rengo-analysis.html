@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#00205b">
-<title>なぜ立憲民主党出身者は立憲民主党に戻らなかったのか――「民主改革の会」結成の論理と、加わらなかった議員たち</title>
+<title>「民主改革の会」とは何か―― 2026 年末、解党を表明した 3 カ月の政党</title>
 <style>
 
-  /* html-article-style の意匠。配色は、読みやすさ重視の紺の配色( readable-navy-html-style )から引き継いだ値で、
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
      色はこの :root だけで決め、以降は var() で参照する。 */
   :root {
     color-scheme: only light;
-    /* 引き継いだ配色 */
+    /* 配色 */
     --bg: #fff;          /* 背景 */
     --text: #000;        /* 本文の文字 */
     --muted: #3b4350;    /* 補助の文字 */
@@ -97,6 +97,7 @@
   main > p:not([class]) { text-indent: 1em; }
   main > p:not([class]) + p:not([class]) { margin-top: 0; }
   main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  .lede > p { text-indent: 1em; }
   ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
   li { margin: .3em 0; }
   mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
@@ -110,18 +111,20 @@
   pre.term code { color: #fff; }
   code.term { background: #000; color: #fff; border-color: #000; }
 
-  /* 表(カードの中の表のように見せる) */
-  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7;
-    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* 表 : 共通の規則は、配置(幅・余白・文字の大きさ・セルの余白)だけ。装飾(枠・角丸・影・罫線・見出し行の色)は、 table.data と table.cards にだけ付ける。
+     table.list などの装飾のない表は、打ち消しを書かずに済む。 :where() は、特異度を上げないために使う(幅 640px 以下の table.cards の規則が、これを上書きできるように) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7; }
+  th, td { padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  table:where(.data, .cards) { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
   /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
-  thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
-  thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
-  caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
-  th, td { border-bottom: 1px solid var(--line); padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
-  tr:last-child > td, tr:last-child > th { border-bottom: 0; }
-  th { background: var(--box); font-weight: 700; }
-  td + td, th + th, th + td { border-left: 1px solid var(--line); }
-  tbody tr:hover td { background: var(--accent-soft); }
+  table:where(.data, .cards) thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  table:where(.data, .cards) thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  table:where(.data, .cards) caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  table:where(.data, .cards) :is(th, td) { border-bottom: 1px solid var(--line); }
+  table:where(.data, .cards) tr:last-child > :is(td, th) { border-bottom: 0; }
+  table:where(.data, .cards) th { background: var(--box); font-weight: 700; }
+  table:where(.data, .cards) :is(td + td, th + th, th + td) { border-left: 1px solid var(--line); }
+  table:where(.data, .cards) tbody tr:hover td { background: var(--accent-soft); }
 
   /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
   .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
@@ -159,9 +162,7 @@
     width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
     font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
   }
-  nav.toc > ol > li > ol a::before { content: counter(t); flex: none; min-width: 1.6em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
-  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
-  nav.toc a.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; box-shadow: inset 3px 0 0 var(--accent); }
+  @media (hover: hover) { nav.toc a:hover { background: var(--accent-soft); color: var(--accent); } }
 
   /* 参考文献・末尾の注記 */
   .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
@@ -195,6 +196,11 @@
     nav.toc::-webkit-scrollbar { width: 6px; }
     nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
   }
+  /* 箇条書きの表(table.list) : 記号の列と文の列の 2 列。文字を大きくする(.92rem → 1.125rem 。18px)。装飾は、もともと付かない(打ち消しは要らない)。カードにはしない */
+  table.list { font-size: 1.125rem; }
+  /* 記号の列(①、(A)、 ● など) : 必要最小限の幅にする */
+  table.list td:first-child { width: 1%; white-space: nowrap; }
+
   /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
   @media (max-width: 640px) {
     body { font-size: 16px; }
@@ -228,9 +234,9 @@
     .box, .lede, table { box-shadow: none; }
   }
 
-  /* この文書の固有の部品(意匠の CSS の後ろに足す) */
-  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)
-     f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名 */
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)。
+     書き方は、このリポジトリの既存の記事が文書ごとに持っていた規則と同じ。 f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名。
+     下の「足した分」は、既存の規則にない部品(淡色・注記・必須の地、薄い線、破線、補助の文字) */
   figure { margin: 1.2rem 0; }
   /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
   figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
@@ -238,7 +244,7 @@
   figcaption .cap { display: block; font-weight: bold; }
   svg .t { fill: var(--text); font-size: 1.5rem; }
   svg .t.lg { font-size: 1.75rem; }
-  svg .t.white { fill: #fff; }
+  svg .t.white { fill: var(--accent-ink); }
   svg .nf { fill: none; }
   svg .f-ink { fill: var(--text); }
   svg .f-accent, svg .f-navy { fill: var(--accent); }
@@ -246,213 +252,288 @@
   svg .f-red { fill: var(--must); }
   svg .f-gray { fill: var(--box); }
   svg .f-bg { fill: var(--bg); }
-  svg .f-white { fill: #fff; }
+  svg .f-white { fill: var(--accent-ink); }
   svg .s-ink { stroke: var(--text); stroke-width: 2; }
   svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
   svg .s-red { stroke: var(--must); stroke-width: 2; }
   svg .s-rule { stroke: var(--line); stroke-width: 2; }
   svg .s-thick { stroke-width: 3; }
-  @media (max-width: 640px) {
-    table.cards caption, table.cardspan caption, table.cardrow caption { display: block; }
-    table.cardrow, table.cardrow tbody, table.cardrow tr, table.cardrow td, table.cardrow th { display: block; width: 100%; }
-    table.cardrow thead, table.cardrow tr:not(:has(> td)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
-    table.cardrow tr { border: 1px solid var(--line); margin: .7rem 0; background: #fff; border-radius: 4px; overflow: hidden; }
-    table.cardrow td { border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; font-size: 1.2rem; }
-    table.cardrow td:last-child { border-bottom: 0; }
-    table.cardrow td::before { content: attr(data-label); display: block; font-size: 1rem; font-weight: bold; color: var(--accent); }
-    table.cardrow th { background: var(--box); font-size: 1.3rem; border: 0; border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; }
-  }
+  /* 足した分 */
+  svg .f-muted { fill: var(--muted); }
+  svg .f-soft { fill: var(--accent-soft); }
+  svg .f-note { fill: var(--note-bg); }
+  svg .f-must { fill: var(--must-bg); }
+  svg .s-thin { stroke-width: 1; }
+  svg .s-dash { stroke-dasharray: 6 4; }
+
+  /* 目次の番号とインデント : 章は記号の 1 、節は 1.1 、項は 1.1.1 。番号は自動連番が出す */
+  nav.toc > ol > li > ol a::before { content: counter(s) "." counter(t); flex: none; min-width: 2.4em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc > ol > li > ol > li { counter-reset: u; }
+  nav.toc > ol > li > ol > li > ol { padding-left: .4em; margin: .05em 0 .3em; font-size: .85rem; }
+  nav.toc > ol > li > ol > li > ol > li { counter-increment: u; margin: 0; }
+  nav.toc > ol > li > ol > li > ol a { padding: .18em .5em; color: var(--muted); }
+  nav.toc > ol > li > ol > li > ol a::before { content: counter(s) "." counter(t) "." counter(u); flex: none; min-width: 3.4em; font-size: .85em; text-align: right; }
+  @media (hover: hover) { nav.toc > ol > li > ol > li > ol a:hover { color: var(--accent); } }
+  /* 番号を持たない章(前付など。 li.front)は、記号と番号を出さず、連番にも数えない */
+  nav.toc > ol > li.front { counter-increment: none; }
+  nav.toc > ol > li.front > a::before, nav.toc > ol > li.front > ol a::before { display: none; }
+
+  /* パンくずリスト : 本文の上端に常に表示し、読んでいる章・節・項を示す。 1 行に収まらないときは折り返す。
+     本文がずれないよう、帯が確保する高さは 3rem のままにし、増えた行は本文の上に重ねる。
+     上の負の余白は、 main の上の余白(56px 。幅 640px 以下は 40px)を打ち消して、帯を画面の上端に置くためのもの */
+  nav.crumb { position: sticky; top: 0; z-index: 20; height: 3rem; margin: -56px 0 1.6rem; }
+  nav.crumb ol { display: flex; flex-wrap: wrap; align-items: center; align-content: center; box-sizing: border-box; min-height: 3rem; margin: 0; padding: .35rem 0; list-style: none; line-height: 1.5; font-size: .85rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.crumb li { margin: 0; }
+  nav.crumb li + li::before { content: "›"; padding: 0 .6em; color: var(--muted); }
+  nav.crumb a { text-decoration: none; }
+  nav.crumb a:hover { text-decoration: underline; }
+  nav.crumb li:last-child > * { font-weight: 700; }
+  /* 移動先が帯の下に隠れないようにする(帯の高さに合わせた値は breadcrumb.js が設定する。これは JS が動かないときの値) */
+  h2, h3, h4, .refs li, sup[id] { scroll-margin-top: 4rem; }
+  @media (max-width: 640px) { nav.crumb { margin-top: -40px; } }
+  @media print { nav.crumb { display: none; } }
 </style>
 </head>
 <body>
 <main>
+<nav class="crumb" aria-label="パンくずリスト">
+<ol>
+<li><a href="portal.html">ホーム</a></li>
+<li><a href="#">民主改革の会とは何か</a></li>
+</ol>
+</nav>
 <p class="kicker">政治解説・政党組織論</p>
-<h1>なぜ立憲民主党出身者は立憲民主党に戻らなかったのか<br>――「民主改革の会」結成の論理と、加わらなかった議員たち</h1>
-<p class="subtitle">Why Former Constitutional Democratic Party Members Formed a New Party Instead of Returning: The Logic of the Democratic Reform Party and the Lawmakers Who Stayed Out</p>
-<div class="lede"><p>2026 年 9 月 9 日に解体が決まった中道改革連合には、立憲民主党出身の衆院議員が 21 人いた。元の党である立憲民主党は存続していたのに、彼らは復党せず、新党「民主改革の会」を結成した。しかも、その新党にも全員が加わったわけではない。本稿は公明党を扱わず、立憲民主党出身者の側だけに焦点を当て、「なぜ戻らなかったのか」「なぜ新党にも入らなかった人がいるのか」を、報道で確認できる事実と、そこから導かれる推論とに分けて検討する。</p></div>
+<h1>「民主改革の会」とは何か<br>―― 2026 年末、解党を表明した 3 カ月の政党</h1>
+<p class="subtitle">The Democratic Reform Party at the End of 2026: A Three-Month Party Read Through Political Science, Logic, Psychology and Philosophy</p>
+<div class="lede"><p>民主改革の会は 2026 年 9 月に、中道改革連合を離れた立憲民主党出身の衆院議員が作った政党である。小川淳也代表は 12 月 24 日、本年をもって事実上解党すると表明した。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup> では、この年末の時点で民主改革の会とは何だといえるのか。</p>
+<p>先に答えを述べる。<strong>民主改革の会は、再編の行き先が決まらない議員を一時的にまとめた器であり、行き先を一つに決められないまま解かれつつある器である。</strong>政党の名と届け出は持っていたが、集団として進路を選ぶ力は最後まで育たなかった。</p></div>
 
-<div class="box"><strong>【方法と限界】</strong> 議員本人が「なぜ復党しないのか」を直接語った発言は多くない。時事通信は 9 月 9 日の記事で、復党ではなく新党とする理由を明記していない。したがって、本稿が「背景」として挙げるのは、報道から読み取れる要因と、それにもとづく筆者の推論であり、当事者の動機そのものではない。両者は文中で区別する。会員限定の記事は公開部分のみを確認した。情報基準日は 2026 年 10 月 13 日である。</div>
+<div class="meta"><strong>【方法と限界】</strong> 情報基準日は 2026 年 12 月 25 日である。解党は「表明」の段階にあり、法律上の解散の手続きが済んだことは確認していない。一部の記事は会員限定のため公開部分だけを読んだ。<br><strong>【読み分け】</strong> <span class="tag">前稿</span> の印がある段落と表の行は、 2026 年 10 月 13 日版の本稿から引き継いだ内容である（文章は縮めたり書き直したりしている）。 2.1 節は節の全体が引き継ぎである。印のない部分は今回加えた。学術上の概念を当てはめた箇所は筆者の分析であり、当事者の説明ではない。</div>
 
 <nav class="toc" aria-label="目次">
 <p class="toc-title">目次</p>
 <ol>
-<li><a href="#sec1">何が起きたのか――旧立憲系 21 人の行き先</a></li>
-<li><a href="#sec2">立憲民主党は扉を開けていたのか</a></li>
-<li><a href="#sec3">戻らなかった理由――報道から読み取れる四つの背景</a>
+<li><a href="#sec1">3 カ月に何が起きたか</a></li>
+<li><a href="#sec2">前稿の見立てを結果に照らす</a>
 <ol>
-<li><a href="#sec3-1">落選者の受け皿</a></li>
-<li><a href="#sec3-2">政党交付金と「中道を残す」形式</a></li>
-<li><a href="#sec3-3">「中道の旗」という看板</a></li>
-<li><a href="#sec3-4">国会日程と選挙日程のずれ</a></li>
+<li><a href="#sec2-1">前稿は何を主張したか</a></li>
+<li><a href="#sec2-2">当たったことと外れたこと</a></li>
 </ol>
 </li>
-<li><a href="#sec4">新党の性格――「仮住まい」としての民主改革の会</a></li>
-<li><a href="#sec5">加わらなかった議員たち</a>
+<li><a href="#sec3">「政党」という語は一つではない</a>
 <ol>
-<li><a href="#sec5-1">泉健太氏――交付金の扱いを理由に</a></li>
-<li><a href="#sec5-2">大島敦氏――党籍は持たず、会派には加わる</a></li>
-<li><a href="#sec5-3">渡辺創氏――残留という第三の道</a></li>
+<li><a href="#sec3-1">法律のうえの政党</a></li>
+<li><a href="#sec3-2">政治学の三つの定義</a></li>
+<li><a href="#sec3-3">哲学から見た地位と行為者</a></li>
 </ol>
 </li>
-<li><a href="#sec6">結論――「戻らなかった」のか「戻れなかった」のか</a></li>
+<li><a href="#sec4">なぜ器はもたなかったのか</a>
+<ol>
+<li><a href="#sec4-1">「自分たちは何者か」が決まらない</a></li>
+<li><a href="#sec4-2">退出と発言</a></li>
+<li><a href="#sec4-3">期限と交付金と一様でない動機</a></li>
+</ol>
+</li>
+<li><a href="#sec5">別の読み方を検討する</a></li>
+<li><a href="#sec6">結論―― 2026 年末の民主改革の会とは何か</a></li>
 </ol>
 </nav>
 
-<h2 id="sec1"><span class="gtag">1</span>何が起きたのか――旧立憲系 21 人の行き先</h2>
-<p>2026 年 9 月 9 日、中道改革連合は臨時の常任幹事会を国会内で開き、党の解体を決めた。中道は衆院議員のみで構成され、立憲民主党出身者が 21 人、公明党出身者が 28 人だった。公明党出身者は公明党へ復党し、立憲民主党出身者は新党の結成を目指す。 1 月の結党から 8 か月足らずでの幕引きだった。 <sup id="fnref-1-1"><a href="#ref-1">[1]</a></sup></p>
+<h2 id="sec1"><span class="gtag">1</span>3 カ月に何が起きたか</h2>
+<p><span class="tag">前稿</span> 中道改革連合は 2026 年 9 月 9 日に解体を決めた。所属の衆院議員は立憲民主党出身が 21 人、公明党出身が 28 人だった。公明党出身者は公明党へ戻り、立憲民主党出身者は新党を目指した。 <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 16 日に中道は 48 人の離党を確認し、清算を担う渡辺創氏だけが残って代表になった。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup></p>
+<p><span class="tag">前稿</span> 翌 17 日に民主改革の会が政治団体として届け出られた。代表は小川氏、幹事長は階猛氏である。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> 24 日の初の議員総会で入党が確認できたのは 18 人で、泉健太氏と大島敦氏は加わらなかった。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup></p>
+<p>10 月以降の焦点は立憲民主党との再結集に移った。立憲の水岡俊一代表は 12 月 8 日に協議を申し入れた。 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup> 11 日の党首会談では、衆参結集に向けてできるだけ早く結論を得ることを確認した。 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup> しかし安全保障や原発の政策、公明党との関係で党内はまとまらなかった。 23 日に小川氏は年内の再結集を断念し、希望者の先行復党を認めた。 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup> 翌 24 日には 14 人の離党希望が明らかになり、解党の表明に至った。 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup></p>
 
-<p>ここで素朴な疑問が生じる。立憲民主党は消えていない。 8 月 28 日に「組織的合流はしない」と確認して存続しており <sup id="fnref-2-1"><a href="#ref-2">[2]</a></sup> 、 21 人の古巣はそこにある。それなのに、なぜ古巣へ戻らず、新しい器を作ったのか。</p>
-
-<p>実際の経過は次のとおりである。 9 月 16 日の議員総会で、中道は所属議員 48 人の離党を確認した。立憲民主党出身者のうち渡辺創氏は、清算手続きを担うために中道に残り、代表に就いた。 <sup id="fnref-3-1"><a href="#ref-3">[3]</a></sup> 翌 17 日には、残る 20 人を軸に新党「民主改革の会」が政治団体として届け出られ、代表は小川淳也氏、幹事長は階猛氏となった。 <sup id="fnref-4-1"><a href="#ref-4">[4]</a></sup> ところが 9 月 24 日の初の議員総会で入党が確認できたのは 18 人にとどまり、元立憲民主党代表の泉健太氏と、元民進党幹事長の大島敦氏は加わらなかった。 <sup id="fnref-5-1"><a href="#ref-5">[5]</a></sup> 21 人の内訳は、新党に入った 18 人、中道に残った渡辺氏、そして新党に入らなかった泉氏と大島氏である（図 1 ）。</p>
-
-<figure>
-<svg viewBox="0 0 440 700" role="img" aria-labelledby="f1-title f1-desc">
-<title id="f1-title">旧立憲系 21 人の行き先</title>
-<desc id="f1-desc">中道改革連合の立憲民主党出身の衆院議員 21 人が、民主改革の会に入った 18 人、中道に残った渡辺創氏、新党に入らなかった泉健太氏と大島敦氏に分かれたことを示す図。</desc>
-<rect class="f-gray s-rule" x="30" y="8" width="380" height="84" rx="10"/>
-<text class="t" x="220" y="42" text-anchor="middle">中道改革連合の旧立憲系</text>
-<text class="t" x="220" y="76" text-anchor="middle">衆院議員 21 人</text>
-<line class="s-rule" x1="30" y1="92" x2="30" y2="590"/>
-<line class="s-rule" x1="30" y1="170" x2="60" y2="170"/>
-<line class="s-rule" x1="30" y1="304" x2="60" y2="304"/>
-<line class="s-rule" x1="30" y1="438" x2="60" y2="438"/>
-<line class="s-rule" x1="30" y1="572" x2="60" y2="572"/>
-<rect class="f-white s-red s-thick" x="60" y="112" width="360" height="116" rx="10"/>
-<text class="t" x="240" y="148" text-anchor="middle">民主改革の会</text>
-<text class="t" x="240" y="182" text-anchor="middle">18 人が入党</text>
-<text class="t" x="240" y="212" text-anchor="middle">9 月 24 日に確認</text>
-<rect class="f-white s-rule" x="60" y="246" width="360" height="116" rx="10"/>
-<text class="t" x="240" y="282" text-anchor="middle">渡辺創氏</text>
-<text class="t" x="240" y="316" text-anchor="middle">中道に残留</text>
-<text class="t" x="240" y="346" text-anchor="middle">清算手続きを担う</text>
-<rect class="f-white s-rule" x="60" y="380" width="360" height="116" rx="10"/>
-<text class="t" x="240" y="416" text-anchor="middle">泉健太氏</text>
-<text class="t" x="240" y="450" text-anchor="middle">新党に入らず</text>
-<text class="t" x="240" y="480" text-anchor="middle">当面は無所属</text>
-<rect class="f-white s-rule" x="60" y="514" width="360" height="116" rx="10"/>
-<text class="t" x="240" y="550" text-anchor="middle">大島敦氏</text>
-<text class="t" x="240" y="584" text-anchor="middle">新党に入らず</text>
-<text class="t" x="240" y="614" text-anchor="middle">当面は無所属</text>
-<text class="t" x="220" y="664" text-anchor="middle">大島氏と渡辺氏は、公明系を含む</text>
-<text class="t" x="220" y="692" text-anchor="middle">統一会派「中道」には加わっている</text>
-</svg>
-<figcaption>図 1: 旧立憲系 21 人は、新党に入った 18 人と、入らなかった 3 人に分かれた。</figcaption>
-</figure>
-
-<table class="cardrow">
-<thead>
-<tr><th>日付</th><th>出来事</th></tr>
-</thead>
+<table class="cards">
+<caption>表 1 　経過</caption>
+<thead><tr><th>日付</th><th>出来事</th><th>区分</th></tr></thead>
 <tbody>
-<tr><th scope="row">8 月 28 日</th><td data-label="出来事">立憲民主党が 3 党党首会談で「組織的合流はしない」ことを確認 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></td></tr>
-<tr><th scope="row">8 月 31 日</th><td data-label="出来事">3 党合流の見送りを確認 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup></td></tr>
-<tr><th scope="row">9 月 2 日</th><td data-label="出来事">立憲の田名部匡代幹事長が、立憲民主党出身者の復党について「個別の働きかけや受け入れは考えていない」と発言 <sup id="fnref-6-1"><a href="#ref-6">[6]</a></sup></td></tr>
-<tr><th scope="row">9 月 9 日</th><td data-label="出来事">中道が解体を決定。立憲民主党出身者は新党結成を目指すと発表 <sup id="fnref-1-2"><a href="#ref-1">[1]</a></sup></td></tr>
-<tr><th scope="row">9 月 16 日</th><td data-label="出来事">中道が 48 人の離党を確認。渡辺創氏が代表に <sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup></td></tr>
-<tr><th scope="row">9 月 17 日</th><td data-label="出来事">民主改革の会が政治団体として届け出 <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup></td></tr>
-<tr><th scope="row">9 月 18 日</th><td data-label="出来事">泉健太氏と大島敦氏が不参加の意向 <sup id="fnref-7-1"><a href="#ref-7">[7]</a></sup></td></tr>
-<tr><th scope="row">9 月 24 日</th><td data-label="出来事">18 人で初の議員総会。公明系と統一会派「中道」を結成 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup></td></tr>
-<tr><th scope="row">9 月 28 日</th><td data-label="出来事">立憲の水岡俊一代表が、民主改革の会との再結集に意欲 <sup id="fnref-8-1"><a href="#ref-8">[8]</a></sup></td></tr>
-<tr><th scope="row">10 月 6 日</th><td data-label="出来事">民主改革の階幹事長が、立憲との合流の前提を示す <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></td></tr>
+<tr><td data-label="日付">8 月 28 日</td><td data-label="出来事">立憲が中道・公明との組織的合流はしないことを確認 <sup id="fnref-9-1"><a href="#ref-9">[9]</a></sup></td><td data-label="区分">前稿</td></tr>
+<tr><td data-label="日付">9 月 2 日</td><td data-label="出来事">立憲の田名部匡代幹事長が、個別の復党は当面考えていないと発言 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup></td><td data-label="区分">前稿</td></tr>
+<tr><td data-label="日付">9 月 9 日</td><td data-label="出来事">中道が解体を決定 <sup id="fnref-2-2"><a href="#ref-2">[2]</a></sup></td><td data-label="区分">前稿</td></tr>
+<tr><td data-label="日付">9 月 17 日</td><td data-label="出来事">民主改革の会が届け出 <sup id="fnref-4-2"><a href="#ref-4">[4]</a></sup></td><td data-label="区分">前稿</td></tr>
+<tr><td data-label="日付">9 月 28 日</td><td data-label="出来事">水岡代表が再結集に意欲（時期は統一地方選後が念頭） <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup></td><td data-label="区分">前稿</td></tr>
+<tr><td data-label="日付">10 月 6 日</td><td data-label="出来事">階幹事長が、中道の理念・政策の受け入れを合流の前提と説明 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup></td><td data-label="区分">前稿</td></tr>
+<tr><td data-label="日付">10 月 14 日</td><td data-label="出来事">公明党が、中道・立憲との統一地方選の協力合意を解消すると表明 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup></td><td data-label="区分">今回</td></tr>
+<tr><td data-label="日付">12 月 8 日</td><td data-label="出来事">立憲が再結集の協議を申し入れ <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup></td><td data-label="区分">今回</td></tr>
+<tr><td data-label="日付">12 月 15 日</td><td data-label="出来事">公明党の岡本三成代表が、会派の継続には基本政策の堅持が必要と主張 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup></td><td data-label="区分">今回</td></tr>
+<tr><td data-label="日付">12 月 18 日</td><td data-label="出来事">中道が政党交付金 5 億 8470 万円を受領し、小川代表が釈明 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup><sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup></td><td data-label="区分">今回</td></tr>
+<tr><td data-label="日付">12 月 23 日</td><td data-label="出来事">年内の再結集を断念 <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup></td><td data-label="区分">今回</td></tr>
+<tr><td data-label="日付">12 月 24 日</td><td data-label="出来事">解党を表明。立憲が 8 人の入党を承認 <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup><sup id="fnref-17-1"><a href="#ref-17">[17]</a></sup></td><td data-label="区分">今回</td></tr>
 </tbody>
 </table>
 
-<h2 id="sec2"><span class="gtag">2</span>立憲民主党は扉を開けていたのか</h2>
-<p>「戻らなかった」のか「戻れなかった」のかを分けるために、まず受け入れ側である立憲民主党の態度を確認する。報道を見る限り、立憲は 9 月の時点で、個別の復党を当面は受け入れない姿勢を示していた。</p>
+<p>図 1 は人の動きを示す。解党表明の時点で、所属していた 18 人の行き先は分かれた。立憲に移ったのは 8 人で、 1 人は小沢一郎氏のグループの新党「自由党」に参加する。小川氏ら 9 人は無所属となる見通しである。 <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> この 9 人には、年内は民主改革の会に残るとした小川氏を含む 4 人がいる。 <sup id="fnref-18-1"><a href="#ref-18">[18]</a></sup></p>
 
-<p>8 月 28 日の全議員懇談会で、立憲は 47 都道府県連からの意見聴取を踏まえ、組織的合流を見送った。 <sup id="fnref-10-1"><a href="#ref-10">[10]</a></sup> 続く 9 月 2 日、田名部幹事長は記者会見で、立憲民主党出身者の復党について「今の段階で、個別の働きかけや受け入れは考えていない」と述べた。 <sup id="fnref-6-2"><a href="#ref-6">[6]</a></sup> 9 月 9 日の会見では、誤解を与えたとして説明を補い、「大きなかたまり」を目指して今後も連携を模索する姿勢を示した。 <sup id="fnref-11-1"><a href="#ref-11">[11]</a></sup> 9 月 28 日には水岡代表が、「衆院の仲間と一緒に戦える固まりを目指すべきだ」と述べて立憲民主党出身者 21 人との合流を模索する考えを示し、時期は来春の統一地方選以降が念頭にあるとされた。 <sup id="fnref-8-2"><a href="#ref-8">[8]</a></sup> 同じ会見で水岡氏は、「参院議員のみの党である限り、国会でパンチ力はない」とも語っている。 <sup id="fnref-12-1"><a href="#ref-12">[12]</a></sup></p>
+<figure>
+<svg viewBox="0 0 560 500" role="img" aria-label="旧立憲系21人のうち18人が民主改革の会に加わり、解党表明の時点で立憲民主党8人、自由党1人、無所属9人に分かれる">
+<rect class="f-gray s-rule" x="90" y="8" width="380" height="54" rx="10"/>
+<text class="f-ink" x="280" y="42" text-anchor="middle" font-size="20">旧立憲系の衆院議員 21 人</text>
+<path class="nf s-rule" d="M280 62 V88 M95 88 H465 M95 88 V108 M280 88 V108 M465 88 V108"/>
+<rect class="f-bg s-rule" x="10" y="108" width="170" height="70" rx="10"/>
+<text class="f-ink" x="95" y="138" text-anchor="middle" font-size="18">中道に残留</text>
+<text class="f-ink" x="95" y="164" text-anchor="middle" font-size="18">渡辺氏 1 人</text>
+<rect class="f-soft s-accent s-thick" x="195" y="108" width="170" height="70" rx="10"/>
+<text class="f-accent" x="280" y="138" text-anchor="middle" font-size="18" font-weight="700">民主改革の会</text>
+<text class="f-accent" x="280" y="164" text-anchor="middle" font-size="18" font-weight="700">18 人</text>
+<rect class="f-bg s-rule" x="380" y="108" width="170" height="70" rx="10"/>
+<text class="f-ink" x="465" y="138" text-anchor="middle" font-size="18">入党せず</text>
+<text class="f-ink" x="465" y="164" text-anchor="middle" font-size="18">泉・大島氏</text>
+<path class="nf s-rule" d="M280 178 V210 M60 210 V458 M60 210 H280 M60 260 H100 M60 334 H100 M60 408 H100"/>
+<rect class="f-bg s-accent" x="100" y="232" width="440" height="58" rx="10"/>
+<text class="f-ink" x="320" y="268" text-anchor="middle" font-size="20">立憲民主党へ 8 人</text>
+<rect class="f-bg s-rule" x="100" y="306" width="440" height="58" rx="10"/>
+<text class="f-ink" x="320" y="342" text-anchor="middle" font-size="20">自由党へ 1 人</text>
+<rect class="f-bg s-rule" x="100" y="380" width="440" height="100" rx="10"/>
+<text class="f-ink" x="320" y="418" text-anchor="middle" font-size="20">無所属となる見通し 9 人</text>
+<text class="f-muted" x="320" y="452" text-anchor="middle" font-size="17">うち 4 人は年内は会に残る</text>
+</svg>
+<figcaption>図 1 　旧立憲系 21 人と民主改革の会 18 人の行き先（ 12 月 24 日の報道にもとづく見通し）</figcaption>
+</figure>
 
-<p><strong>筆者の整理</strong><br>立憲の姿勢は、「受け入れない」の一言では表せない。個人の復党は当面受けず、まとまった形での再結集は統一地方選後に探る、という二段構えである。立憲民主党出身者にとっては、臨時国会が 10 月上旬に見込まれる中で <sup id="fnref-1-3"><a href="#ref-1">[1]</a></sup> 、いつ実現するか分からない再結集を待つ選択肢は取りにくい。つまり、復党の扉が閉ざされていたというより、<strong>扉の開く時期が、立憲民主党出身者の事情と合っていなかった</strong>と考えられる。</p>
+<h2 id="sec2"><span class="gtag">2</span> 前稿の見立てを結果に照らす</h2>
+<h3 id="sec2-1"><span class="ntag">2.1</span> 前稿は何を主張したか</h3>
+<p><span class="tag">前稿</span> 前稿の問いは、立憲民主党出身者がなぜ存続していた立憲へ戻らなかったのかだった。当時の立憲は個別の復党を当面受け入れず、まとまった再結集を統一地方選後に探る姿勢だった。 <sup id="fnref-10-2"><a href="#ref-10">[10]</a></sup><sup id="fnref-19-1"><a href="#ref-19">[19]</a></sup><sup id="fnref-11-2"><a href="#ref-11">[11]</a></sup> これを前稿は、扉が閉じていたのではなく開く時期が合わなかったのだと整理した。</p>
+<p><span class="tag">前稿</span> 立憲民主党出身者の側の背景として挙げたのは次の四つである。</p>
+<table class="list">
+<tr><td>①</td><td>落選者の受け皿。 2 月の衆院選で当選は 21 人にとどまった。中道が抱える落選者はほとんどが立民出身だった。 <sup id="fnref-4-3"><a href="#ref-4">[4]</a></sup><sup id="fnref-3-2"><a href="#ref-3">[3]</a></sup> 落選者向けの説明会では新党の本気度を問う声も出た。 <sup id="fnref-20-1"><a href="#ref-20">[20]</a></sup></td></tr>
+<tr><td>②</td><td>負債と政党交付金。中道は未払い金の返済を抱え、議員 1 人を残して存続する形をとった。 <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup><sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup><sup id="fnref-21-1"><a href="#ref-21">[21]</a></sup> この方式には「政党政治史上最低レベル」との批判も出た。 <sup id="fnref-22-1"><a href="#ref-22">[22]</a></sup></td></tr>
+<tr><td>③</td><td>「中道の旗」。新党は中道の綱領を踏襲した。 <sup id="fnref-4-4"><a href="#ref-4">[4]</a></sup> 階氏は旗を諦めていないと述べる一方で、立憲との政策の距離はそれほど大きくないとも語った。 <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup></td></tr>
+<tr><td>④</td><td>日程のずれ。臨時国会の召集前に体制を整えたい側と、統一地方選後を見る立憲とで時間軸が違った。 <sup id="fnref-2-4"><a href="#ref-2">[2]</a></sup><sup id="fnref-11-3"><a href="#ref-11">[11]</a></sup></td></tr>
+</table>
+<p><span class="tag">前稿</span> そのうえで前稿は、新党を再結集の条件が固まるまでの「仮住まい」と位置づけた。「仮住まい」は時事通信が関係者の声をもとに用いた表現である。 <sup id="fnref-20-2"><a href="#ref-20">[20]</a></sup> 党名に「党」を付けなかったのは、暫定の政党には付けるべきでないという主張があったためだった（総務省の名称に関する説明も影響した）。 <sup id="fnref-4-5"><a href="#ref-4">[4]</a></sup> 衆院議員だけの新党と参院議員だけの立憲は、互いに欠けた部分を持つ関係でもあった。 <sup id="fnref-4-6"><a href="#ref-4">[4]</a></sup><sup id="fnref-23-1"><a href="#ref-23">[23]</a></sup> 前稿は、当事者にとっての問題は戻るかどうかより、どの条件で誰といつ戻るかの交渉力を保てるかにあったとも推論した。</p>
 
-<p>なお、立憲民主党出身者の側も一枚岩ではない。時事通信は、 21 人の中にも立憲との合流に否定的な声があり、先行きは不透明だと伝えている。 <sup id="fnref-8-3"><a href="#ref-8">[8]</a></sup></p>
+<div class="point"><p><span class="tag">前稿</span> <strong>前稿の結論（要約）</strong><br>新党は復党の否定ではない。立憲側の受け入れ方と立憲民主党出身者側の事情と日程のずれが重なった結果であり、再結集の条件が整うまでの暫定的な器である。</p></div>
 
-<h2 id="sec3"><span class="gtag">3</span>戻らなかった理由――報道から読み取れる四つの背景</h2>
-<p>復党ではなく新党とした理由は、公式には明記されていない。 <sup id="fnref-1-4"><a href="#ref-1">[1]</a></sup> ただ、報道を突き合わせると、少なくとも四つの背景が浮かぶ。いずれも互いに絡み合っており、どれか一つが決定打だったとは言えない。</p>
+<h3 id="sec2-2"><span class="ntag">2.2</span> 当たったことと外れたこと</h3>
+<p>結果を知ったあとでは、起きたことは初めから分かっていたように見える。心理学でいう後知恵バイアスである。フィッシュホフの実験は、結果を知らされた人がその結果の起こりやすさを高く見積もることを示した。 <sup id="fnref-24-1"><a href="#ref-24">[24]</a></sup> そこで本稿は「解党は必然だった」とは書かず、前稿の文言と結果を一つずつ突き合わせる。</p>
+<table class="cards">
+<caption>表 2 　前稿の主張と 12 月 25 日時点の状況</caption>
+<thead><tr><th>前稿の主張</th><th>判定</th><th>根拠</th></tr></thead>
+<tbody>
+<tr><td data-label="前稿の主張">新党は復党の否定ではない</td><td data-label="判定">支持された</td><td data-label="根拠">立憲が受け入れを明言すると、 8 人が移った <sup id="fnref-8-3"><a href="#ref-8">[8]</a></sup><sup id="fnref-17-2"><a href="#ref-17">[17]</a></sup></td></tr>
+<tr><td data-label="前稿の主張">条件が固まるまで衆院議員がまとまって待つ器である</td><td data-label="判定">外れた</td><td data-label="根拠">両党の条件が固まる前に、行き先が分かれた <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup></td></tr>
+<tr><td data-label="前稿の主張">立憲の再結集の時期は統一地方選後</td><td data-label="判定">変わった</td><td data-label="根拠">立憲は年内の合流を望み、 1 月 1 日を意識して協議を急いだ <sup id="fnref-25-1"><a href="#ref-25">[25]</a></sup><sup id="fnref-6-3"><a href="#ref-6">[6]</a></sup></td></tr>
+<tr><td data-label="前稿の主張">観察点：合流協議へ進むか</td><td data-label="判定">進んだが未決着</td><td data-label="根拠">12 月 11 日に協議入りし、党としての協議は継続する <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup><sup id="fnref-26-1"><a href="#ref-26">[26]</a></sup></td></tr>
+<tr><td data-label="前稿の主張">観察点： 2027 年分の政党交付金の扱い</td><td data-label="判定">未定</td><td data-label="根拠">中道が受け取るかどうかは 18 日時点で結論が出ていない <sup id="fnref-15-2"><a href="#ref-15">[15]</a></sup></td></tr>
+<tr><td data-label="前稿の主張">観察点：泉・大島・渡辺の各氏の行き先</td><td data-label="判定">一部のみ判明</td><td data-label="根拠">渡辺氏は中道に残る。泉氏は 9 月に 2 人会派を作った。大島氏の年末の動向は今回確認していない <sup id="fnref-15-3"><a href="#ref-15">[15]</a></sup><sup id="fnref-27-1"><a href="#ref-27">[27]</a></sup></td></tr>
+<tr><td data-label="前稿の主張">観察点：地方議員のいない新党が統一地方選をどう戦うか</td><td data-label="判定">問いの前提が消えつつある</td><td data-label="根拠">解党が表明された <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup></td></tr>
+</tbody>
+</table>
+<p>外れた点は重要である。前稿の「仮住まい」という比喩は、住人がそろって次の家へ移る姿を暗に想定していた。実際の行き先は少なくとも三つに分かれた。各議員にとっては仮住まいでも、共通の転居先を持つ集団の住まいではなかった。前稿が引いた 9 月の報道は、求心力の乏しさと脱落者が続く恐れをすでに伝えていた。 <sup id="fnref-20-3"><a href="#ref-20">[20]</a></sup> 前稿はこの警告を「暫定的な器」という言葉の中に収めてしまった。</p>
 
-<h3 id="sec3-1"><span class="ntag">3.1</span>落選者の受け皿</h3>
-<p>2 月の衆院選で、立憲出身者の当選は 21 人にとどまり、解散前から 100 議席以上減ったとされる。 <sup id="fnref-4-4"><a href="#ref-4">[4]</a></sup> 日本経済新聞は、中道が抱える落選者はほとんどが立民出身であり、その支援のために政党交付金を確保する必要があったと報じている。 <sup id="fnref-3-3"><a href="#ref-3">[3]</a></sup> 小川氏は 9 月 9 日に落選者とのオンライン会合を開いて方針への理解を求め <sup id="fnref-1-5"><a href="#ref-1">[1]</a></sup> 、 14 日の落選者向け説明会では、参加者から新党の「本気度」を問う声が出たが、正面からは答えなかったという。 <sup id="fnref-13-1"><a href="#ref-13">[13]</a></sup></p>
+<h2 id="sec3"><span class="gtag">3</span> 「政党」という語は一つではない</h2>
+<p>「民主改革の会は政党か」という問いには、「政党」の意味を決めないと答えられない。同じ語を意味の違うまま使って結論を出すのは、論理学でいう多義性の誤りである。そこで法律、政治学、哲学の順に意味を分ける。</p>
 
-<p><strong>筆者の判断</strong><br>落選者は、現職議員の離党・復党の判断だけでは動かしにくい存在である。現職が個別に立憲へ戻れば、残された落選者の支援母体が空洞になる。落選者を元の立場で受け入れる枠組みを立憲が用意したとは報じられていないため、この点は推論にとどまる。ただ、新党には「現職だけでなく落選者の受け皿を保つ」という機能が期待されたと考えられる。</p>
+<h3 id="sec3-1"><span class="ntag">3.1</span> 法律のうえの政党</h3>
+<p>政党助成法の「政党」は、所属の国会議員が 5 人以上いる政治団体を指す。 5 人未満でも国会議員が 1 人以上いて、直近の国政選挙で有効投票の 2% 以上を得た団体は含まれる。交付金を受ける政党は、原則として 1 月 1 日現在の状況を届け出る。 <sup id="fnref-28-1"><a href="#ref-28">[28]</a></sup></p>
+<p>この定義を当てはめると、奇妙な対照が現れる。民主改革の会に年内残る意向の議員は 4 人で、 5 人の要件に届かない。 <sup id="fnref-18-2"><a href="#ref-18">[18]</a></sup> 国政選挙を一度も経ていないので、得票の要件でも救われない。一方の中道は所属議員が渡辺氏 1 人でも、 2 月の衆院選の得票があるため政党の要件を満たしうる。 <sup id="fnref-28-2"><a href="#ref-28">[28]</a></sup> 2026 年分の交付金も受け取り続けた。 <sup id="fnref-15-4"><a href="#ref-15">[15]</a></sup> <strong>活動を続ける議員が 4 人いる団体が要件を欠き、残務処理の 1 人だけの団体に資格が残る</strong>。法律上の政党とは、現に活動する人の集まりと同じものではない。</p>
+<p>なお「事実上の解党」は、法律上の解散と同じ意味ではない。要件を欠いても政治団体は残りうる。解散の届け出が出たかどうかは確認していない。 12 月 24 日の一部の報道は、民主改革の会も交付金の対象になる可能性に触れていた。 <sup id="fnref-26-2"><a href="#ref-26">[26]</a></sup> これは 14 人の離党が確定的になる前の見通しで、年末の状況には当てはまりにくい。</p>
 
-<h3 id="sec3-2"><span class="ntag">3.2</span>政党交付金と「中道を残す」形式</h3>
-<p>中道は、衆院議員 1 人を残して清算手続きを担わせる形をとった。日経は、これを、分党案や公明系だけが離党する案も検討された末の折衷案と報じている。あわせて、中道を後に新党へ合併させる形なら、得票数割の交付金を新党が引き継げるためにこの形式が選ばれた、とも伝えている。 <sup id="fnref-3-4"><a href="#ref-3">[3]</a></sup></p>
+<h3 id="sec3-2"><span class="ntag">3.2</span> 政治学の三つの定義</h3>
+<p>政治学の定義は、政党に何を求めるかが違う。 18 世紀のバークは、全員が一致する特定の原理に立ち、共同の努力で国益を進めるために結びついた人々の集まりを党とした。 <sup id="fnref-29-1"><a href="#ref-29">[29]</a></sup> シュンペーターはこれに反対した。原理では党を定義できず、党とは権力をめぐる競争で協調して行動しようとする人々だという。 <sup id="fnref-30-1"><a href="#ref-30">[30]</a></sup> サルトーリの最小限の定義は、公の名称を持ち、選挙に現れ、選挙を通じて公職の候補者を立てられる政治集団である。 <sup id="fnref-31-1"><a href="#ref-31">[31]</a></sup></p>
+<table class="cards">
+<caption>表 3 　三つの定義に照らした民主改革の会</caption>
+<thead><tr><th>定義</th><th>求めるもの</th><th>当てはまり</th></tr></thead>
+<tbody>
+<tr><td data-label="定義">バーク</td><td data-label="求めるもの">全員が一致する原理</td><td data-label="当てはまり">弱い。中道の綱領を継いだが、立憲との再結集の条件では割れた</td></tr>
+<tr><td data-label="定義">シュンペーター</td><td data-label="求めるもの">競争の中で協調して行動する意思</td><td data-label="当てはまり">9 月には認められる。 12 月に進路を個人に委ねた時点で失われた</td></tr>
+<tr><td data-label="定義">サルトーリ</td><td data-label="求めるもの">公の名称、選挙への登場、候補者を立てる力</td><td data-label="当てはまり">名称はある。結党後に総選挙も参院選もなく、選挙の面は試されていない</td></tr>
+</tbody>
+</table>
+<p>三つの定義は同じ答えを出さない。自分の結論に合う定義だけを選べば、どちらの結論も作れてしまう。それでも共通して言えることはある。民主改革の会は政党になる形を備えたが、政党であることを行動で示す機会がほとんどないまま解かれようとしている。国会では公明党出身者との統一会派「中道」の一部として活動した。 <sup id="fnref-5-2"><a href="#ref-5">[5]</a></sup> 有権者の前で単独の党として票を問うことはなかった。世論調査の支持率は 12 月に 0.0% と報じられた（ FNN 調査）。 <sup id="fnref-32-1"><a href="#ref-32">[32]</a></sup></p>
 
-<p>背景にあるのは負債である。時事通信によると、中道が今年受け取る政党交付金は約 23 億円で、使途の大半は 2 月の衆院選関連の未払い金の返済であり、小川氏は「完済まで解党できない」と述べた。 <sup id="fnref-1-6"><a href="#ref-1">[1]</a></sup> 2026 年分の交付決定額は 23 億 3881 万 2000 円で、うち 10 月と 12 月に交付される約 11 億 6900 万円が未交付とされ、議員を 1 人残すことが受給の要件を満たす手段になっている。 <sup id="fnref-14-1"><a href="#ref-14">[14]</a></sup> この仕組みは批判も招いた。元立憲民主党政調会長の山尾志桜里氏は X で「政党政治史上最低レベル」と批判し、「中道をなくすなら政党交付金も返せ」と主張した。 <sup id="fnref-15-1"><a href="#ref-15">[15]</a></sup></p>
+<h3 id="sec3-3"><span class="ntag">3.3</span> 哲学から見た地位と行為者</h3>
+<p>社会存在論は、制度上のものがどう存在するかを問う。サールによれば、紙幣のような制度的事実は、人々がある物に「地位の機能」を認め、受け入れ続けることで成り立つ。 <sup id="fnref-33-1"><a href="#ref-33">[33]</a></sup> この見方では、政党という地位も看板だけでは保てない。法の要件と所属する人の承認がそろって保たれる。離党届は一枚ごとに、この承認の撤回でもあった。</p>
+<p>もう一つの問いは、その集団が一つの行為者だったかである。リストとペティットは、集団が行為者であるには、成員の意見を集団としての判断にまとめる仕組みを持ち、それに従って行動できる必要があると論じた。 <sup id="fnref-34-1"><a href="#ref-34">[34]</a></sup> 民主改革の会は綱領を持ち、国会対策などの役員も置いた。しかし最大の問いである「どの条件で誰と合流するか」には、集団の判断を出せなかった。 23 日の合意は、所属の選択を「個々の意思」に任せるというものだった。 <sup id="fnref-8-4"><a href="#ref-8">[8]</a></sup> 集団で決める代わりに、決めないことを集団で決めたのである。</p>
 
-<p><strong>筆者の判断</strong><br>立憲民主党出身者 21 人が個別に立憲へ戻る形では、この交付金の受け皿と返済の枠組みを維持しにくい。復党か新党かは、理念だけでなく、負債の返済と交付金の受け取りを一つの政党の枠内で処理できるかどうかとも結びついていたと考えられる。ただし、これは報道から組み立てた推論であり、当事者がそう説明したわけではない。</p>
+<h2 id="sec4"><span class="gtag">4</span> なぜ器はもたなかったのか</h2>
+<h3 id="sec4-1"><span class="ntag">4.1</span> 「自分たちは何者か」が決まらない</h3>
+<p>社会心理学のサニとライチャーは、 1991 年のイタリア共産党の分裂を当事者への面接で分析した。分裂の土台ができるのは、一方の派が集団らしさだと考えるものを他方が集団らしさに反すると見て、両者の解釈が折り合わないときだという。 <sup id="fnref-35-1"><a href="#ref-35">[35]</a></sup> 意見の違いがあるだけでは足りず、「この集団は何か」の違いになったとき分裂に近づく。</p>
+<p>民主改革の会の対立もこの形で読める。報道は党内をおおよそ二つに分けて描いた。長妻昭氏らのリベラル系は立憲への復帰を視野に入れた。階氏らは公明党などとの中道勢力の結集を重んじた。 <sup id="fnref-36-1"><a href="#ref-36">[36]</a></sup> 小川氏は中道改革連合の政策の柱を「十字架」と表現し、公明党との関係を保ったまま立憲と協議しようとした。 <sup id="fnref-36-2"><a href="#ref-36">[36]</a></sup></p>
+<p>ただし違いもある。サニらの事例では、長く続いた党の性格を多数派が変えようとして分裂した。民主改革の会には、守るべき性格がまだ定まっていなかった。 9 月の時点で党内には国民民主党との合流を望む声とリベラル路線への回帰を望む声があった。 <sup id="fnref-20-4"><a href="#ref-20">[20]</a></sup> 分裂は新しい変化が起こしたというより、結党時に先送りした問いが期限で表に出たものと考えられる。当事者への面接にもとづく分析ではないので、これは仮説である。</p>
 
-<h3 id="sec3-3"><span class="ntag">3.3</span>「中道の旗」という看板</h3>
-<p>新党の綱領は、中道改革連合のものを踏襲した。 <sup id="fnref-4-5"><a href="#ref-4">[4]</a></sup> 階幹事長は 10 月 6 日、「中道の旗を諦めたわけではない」と述べ、立憲との合流は、中道が掲げた理念・政策を立憲が受け入れることが前提だとの認識を示した。一方で、中道と立憲の理念・政策は「そんなにかけ離れていない」とも語り、立憲の歩み寄りに期待を示している。 <sup id="fnref-9-2"><a href="#ref-9">[9]</a></sup></p>
+<h3 id="sec4-2"><span class="ntag">4.2</span> 退出と発言</h3>
+<p>ハーシュマンは、組織に不満を持つ人の反応を「退出」と、内部で声を上げる「発言」に分けた。 <sup id="fnref-37-1"><a href="#ref-37">[37]</a></sup> 民主改革の会でも 12 月には議員総会が重ねられ、発言の場はあった。 <sup id="fnref-14-2"><a href="#ref-14">[14]</a></sup><sup id="fnref-8-5"><a href="#ref-8">[8]</a></sup> だが 23 日になっても年内の結論は出なかった。同じ日に立憲の水岡代表は、復党の申請があれば受け入れると明言した。 <sup id="fnref-8-6"><a href="#ref-8">[8]</a></sup></p>
+<p>受け入れ先が開けば退出の費用は下がる。前稿の時点では閉じ気味だった扉が開き、発言を続ける理由は弱くなった。これは扉の時期が合わなかったという前稿の見方と筋が通る。一方で、扉が開いたことは集団の出口にはならなかった。通ったのは個人だった。</p>
 
-<p><strong>筆者の判断</strong><br>ここには、立憲の 8 月の決定との非対称がある。立憲は組織としての合流を見送ったが、立憲民主党出身者の側は、 1 月に自分たちが掲げた旗を降ろしていない。この状態で個別に立憲へ戻れば、旗を降ろしたことになる。新党は、旗を掲げたまま立憲と交渉するための足場だと位置づけられる。</p>
+<h3 id="sec4-3"><span class="ntag">4.3</span> 期限と交付金と一様でない動機</h3>
+<p>政党交付金の基準日である 1 月 1 日は、協議に締め切りを与えた。 <sup id="fnref-28-3"><a href="#ref-28">[28]</a></sup><sup id="fnref-6-4"><a href="#ref-6">[6]</a></sup> 交付金は離れた側の評判にも響いた。中道は 2026 年分として年間 23 億円超を受け取る形をとり、批判を浴びた。 <sup id="fnref-32-2"><a href="#ref-32">[32]</a></sup> 小川氏は、政治不信の一端となった責任は重大だと述べた。 <sup id="fnref-15-5"><a href="#ref-15">[15]</a></sup> 中道が 2027 年分も受け取るかは、民主改革の会の中で意見が割れた。 <sup id="fnref-15-6"><a href="#ref-15">[15]</a></sup> 立憲創設者の枝野幸男氏は、中道の交付金を引き継ぐ党には属さないと述べた。 <sup id="fnref-32-3"><a href="#ref-32">[32]</a></sup></p>
+<p>ただし、行き先の違いを金銭だけで説明することはできない。リードとシャイナーは 1993 年の自民党分裂を分析した。議員の離党には選挙上の誘因と政策の選好がともに関わり、同じ刺激への反応は一様でないという。 <sup id="fnref-38-1"><a href="#ref-38">[38]</a></sup> 対象も時代も違うので、そのまま当てはめることはできない。それでも、立憲、自由党、無所属へと分かれた今回の結果を一つの動機で語らないための手がかりになる。今回の 8 人それぞれの理由は確認していない。</p>
+<p><span class="tag">前稿</span> 9 月に加わらなかった議員の理由も一様ではなかった。泉氏は議員 1 人を残して交付金を受ける説明に納得できないと述べ、不参加を表明した。 <sup id="fnref-21-2"><a href="#ref-21">[21]</a></sup><sup id="fnref-27-2"><a href="#ref-27">[27]</a></sup> 大島氏は党には入らず会派には加わったが、理由の説明は確認できなかった。 <sup id="fnref-39-1"><a href="#ref-39">[39]</a></sup><sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup> 渡辺氏は清算の実務のために中道に残り、年内の最終整理は現実的に不可能だと述べた。 <sup id="fnref-3-4"><a href="#ref-3">[3]</a></sup></p>
 
-<h3 id="sec3-4"><span class="ntag">3.4</span>国会日程と選挙日程のずれ</h3>
-<p>立憲民主党出身者は、 10 月上旬に見込まれた臨時国会の召集までに、新党を結成したい考えだった。 <sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup> 日経は、 2027 年春の統一地方選を控え、国政が不安定な状態では影響が出かねないという懸念があったと伝えている。 <sup id="fnref-3-5"><a href="#ref-3">[3]</a></sup> 一方、立憲が再結集の時期として見ているのは統一地方選の後である。 <sup id="fnref-8-4"><a href="#ref-8">[8]</a></sup> 臨時国会までに体制を整える必要がある立憲民主党出身者と、統一地方選後を見据える立憲とでは、時間軸が合わない。</p>
+<h2 id="sec5"><span class="gtag">5</span> 別の読み方を検討する</h2>
+<p>ここまでの見方には反論がありうる。三つを取り上げる。</p>
+<p><strong>反論 1 ：解党は失敗ではなく通過点だ。</strong>小川氏は「ある種の創造的破壊だ」と述べ、再結集を目指し続けるとした。 <sup id="fnref-1-7"><a href="#ref-1">[1]</a></sup> 遅くとも統一地方選後の結集を目指す考えも示している。 <sup id="fnref-8-7"><a href="#ref-8">[8]</a></sup> この読みは否定できない。ただし、どんな結果でも「通過点」と呼べるなら、何も説明していないことになる。そこで条件を先に置く。統一地方選後に、残った議員と離れた議員の多くが一つの党に集まり、中道の政策が目に見える形で反映されたなら、民主改革の会は再編の中継点だったと読み直すべきである。</p>
+<p><strong>反論 2 ： 8 人が立憲に戻れたのだから器の役目は果たした。</strong>個々の議員にとっては、そう言える可能性がある。しかし前稿が想定した役目は、まとまりを保って条件を交渉することだった。その役目から見れば果たせていない。「役目」を結果に合わせて後から取り替えると、器はいつでも成功したことになる。</p>
+<p><strong>反論 3 ：初めから政党と呼ぶに値しなかった。</strong>支持率の低さや交付金への批判から、こう言いたくなるかもしれない。だが支持の少なさは政党でないことを意味しない。 3.2 節のどの定義も支持率を条件にしていない。評価が低いことと存在の種類が違うことは、分けて論じる必要がある。</p>
 
-<p>実際、新党は発足時点で国会対策委員長が決まっておらず、自民党から臨時国会に向けた話し合いを打診されても応じられなかったとされる。 <sup id="fnref-13-2"><a href="#ref-13">[13]</a></sup> 国会が動き出す前に、最低限の執行体制を作る必要があった。</p>
-
-<h2 id="sec4"><span class="gtag">4</span>新党の性格――「仮住まい」としての民主改革の会</h2>
-<p>新党の作りを見ると、恒久的な政党というより、暫定的な器として設計されたことが分かる。党名に「党」が付かないのは、暫定的な政党なので付けるべきでないとの主張があったためで、総務省から既存政党に類似した名称は認められない可能性が高いと説明されたことも影響した。 <sup id="fnref-4-6"><a href="#ref-4">[4]</a></sup> 時事通信によれば、小川氏は次の衆院選に新党として臨むかどうかを明確にしていない。党内には、国民民主党との合流を望む声と、よりリベラルな路線への回帰を望む声があり、共通の方向性は定まっていないという。同紙は、関係者の「過渡期の政党というのが共通認識」との声を伝え、新党を本格的な野党再編までの「仮住まい」と位置づけた。 <sup id="fnref-13-3"><a href="#ref-13">[13]</a></sup></p>
-
-<p>議席の基盤も薄い。衆院 18 人に対し、参院議員、都道府県議、市区町村議はいない。 <sup id="fnref-4-7"><a href="#ref-4">[4]</a></sup> 他方、水岡代表は立憲民主党を「参院議員のみの党」と語っており、衆院議員の不在を自ら弱みと認めている。 <sup id="fnref-12-2"><a href="#ref-12">[12]</a></sup> 民主改革の会は衆院に、立憲は参院と地方組織に、それぞれ足場を持つ。互いに欠けた部分を相手が持っているわけである。</p>
-
-<p><strong>筆者の判断</strong><br>「復党か新党か」を二者択一と見ると、この新党の位置づけを取り違える。「仮住まい」であるなら、新党は復党を拒否する場所ではなく、再結集の時期・相手・条件が固まるまで、衆院議員 18 人がまとまって待機する場所である。水岡氏が合流を模索し、階氏が条件つきで検討すると応じたことは、この見方と矛盾しない。 <sup id="fnref-8-5"><a href="#ref-8">[8]</a></sup><sup id="fnref-9-3"><a href="#ref-9">[9]</a></sup> 立憲民主党出身者にとっての問題は、戻るかどうかよりも、<strong>どの条件で、誰と、いつ戻るか</strong>の交渉力を保てるかにあったと考えられる。</p>
-
-<h2 id="sec5"><span class="gtag">5</span>加わらなかった議員たち</h2>
-<p>新党に入らなかった、あるいは新党とは別の位置にいる議員は 3 人いる。理由は一様ではない。</p>
-
-<h3 id="sec5-1"><span class="ntag">5.1</span>泉健太氏――交付金の扱いを理由に</h3>
-<p>泉氏は 9 月 18 日、 X に「私、泉健太は、『民主改革の会』結党に参加いたしません」と投稿した。 <sup id="fnref-14-2"><a href="#ref-14">[14]</a></sup> 理由として前面に出したのは、政党交付金の扱いである。 9 月 16 日の配信ですでに、議員 1 人を残して党を存続させる執行部の説明は「納得はなかなかしがたい」と述べていた。 <sup id="fnref-14-3"><a href="#ref-14">[14]</a></sup></p>
-
-<p>『女性自身』のインタビューでは、公明党出身の 28 人が公明党に戻って新党が 18 人に縮小した以上、得票割の交付金のうち公明 28 人分にあたる約 6.6 億円は、国庫への返還を検討すべきだと主張した。また、過去に執行部の指示で離党届や入党届を書かされた経験から、納得のないまま政党を移ることを繰り返したくない、とも語っている。 <sup id="fnref-16-1"><a href="#ref-16">[16]</a></sup> その後、 9 月 28 日に旧民主党時代からの盟友である緒方林太郎氏と、二人会派「志士の会」を立ち上げたと伝えられている。 <sup id="fnref-16-2"><a href="#ref-16">[16]</a></sup></p>
-
-<p><strong>筆者の判断</strong><br>泉氏の不参加は、立憲への復党を志向したものとは読めない。報道で確認できる限り、泉氏が問題にしたのは理念の違いではなく、交付金をめぐる説明責任という手続き面である。復党の意向について、今回確認した記事はいずれも触れておらず、確認できない。</p>
-
-<h3 id="sec5-2"><span class="ntag">5.2</span>大島敦氏――党籍は持たず、会派には加わる</h3>
-<p>大島氏も新党に入党しない意向を表明し、当面は無所属で活動するとされた。 <sup id="fnref-7-2"><a href="#ref-7">[7]</a></sup> 今回確認できた報道には、大島氏が理由を述べた箇所は見当たらなかった。注目されるのは、新党には入らない一方で、中道に残った渡辺氏とともに統一会派「中道」には加わったことである。 <sup id="fnref-5-3"><a href="#ref-5">[5]</a></sup></p>
-
-<p><strong>筆者の判断</strong><br>党籍と会派を切り離す選択は、 8 月に立憲が示した「組織的合流はしないが、国会や選挙では協力する」という整理と構造が似ている。 <sup id="fnref-2-3"><a href="#ref-2">[2]</a></sup> 立憲民主党出身者の内部でも、組織を一つにすることと、国会で協力することは、別の問題として扱われ始めたと見える。ただし、大島氏本人の説明がない以上、これは外形から見た類推にすぎない。</p>
-
-<h3 id="sec5-3"><span class="ntag">5.3</span>渡辺創氏――残留という第三の道</h3>
-<p>渡辺氏は、新党に入ることも立憲に戻ることもせず、中道に残る道を選んだ。清算の実務を担う立場にあり、年内に政党としての最終的な整理をするのは「現実的に不可能だ」と述べている。 <sup id="fnref-3-6"><a href="#ref-3">[3]</a></sup> 時事通信は、渡辺氏が将来、民主改革の会に入党する見通しだと伝えた。 <sup id="fnref-8-6"><a href="#ref-8">[8]</a></sup></p>
-
-<p>この三人の位置は、 21 人が一枚岩ではなかったことを示す。小川氏は 9 月 24 日の総会で、離脱者が出たことを陳謝し、結束を訴えた。 <sup id="fnref-5-4"><a href="#ref-5">[5]</a></sup> 時事通信は、泉氏と大島氏がともに旧民主党政権を経験したベテランであり、不参加が立憲民主党出身者の動きに影響する可能性を指摘している。 <sup id="fnref-7-3"><a href="#ref-7">[7]</a></sup></p>
-
-<h2 id="sec6"><span class="gtag">6</span>結論――「戻らなかった」のか「戻れなかった」のか</h2>
-<p>冒頭の問いに答えよう。立憲民主党出身者が立憲民主党に復党せず、新党を作った理由は、報道から読み取る限り、単一ではない。少なくとも次の三つが重なっている。</p>
-
-<ol>
-<li><strong>立憲民主党の側の事情</strong><br>個別の復党は当面受け入れず、まとまった形での再結集は統一地方選後に探る、という姿勢だった（第 2 章）。</li>
-<li><strong>立憲民主党出身者の側の事情</strong><br>落選者の受け皿、負債の返済と政党交付金、そして「中道の旗」を降ろさないという看板の維持があった（ 3.1 〜 3.3 節）。</li>
-<li><strong>日程のずれ</strong><br>臨時国会までに体制を整えたい立憲民主党出身者と、統一地方選後を見据える立憲民主党とで、時間軸が合わなかった（ 3.4 節）。</li>
-</ol>
-
-<div class="point"><p><strong>本稿の結論</strong><br>立憲民主党出身者が立憲民主党に復党せず「民主改革の会」を結成したのは、復党を拒んだからというより、立憲側が個別の受け入れを当面せず再結集を統一地方選後と見ていたこと、落選者の受け皿・政党交付金・「中道の旗」という立憲民主党出身者側の事情、国会日程とのずれが重なったためと考えられる。新党は復党の否定ではなく、再結集の条件が整うまでの暫定的な器である。ただし、当事者による直接の説明は乏しく、この整理は報道にもとづく推論である。</p></div>
-
-<p>以上を踏まえると、新党に入らなかった泉氏と大島氏の存在は、その暫定的な器にさえ、全員が納得して入ったわけではないことを示している。泉氏の場合、反対の中心は理念ではなく交付金の説明責任にある。この点は、新党が有権者や仲間の議員から信任を得られるかを左右する論点として残る。</p>
-
-<p>今後の観察点は四つある。<br>第一に、統一地方選後に立憲と民主改革の会が実際に合流協議へ進むか。階氏が示した「中道の旗を尊重すること」という条件を、立憲がどう受け止めるかが焦点になる。<br>第二に、 2027 年分以降の政党交付金の扱い。泉氏が問題にした得票割の分を返還するのかが問われる。<br>第三に、泉氏・大島氏・渡辺氏の最終的な行き先。<br>第四に、地方議員を持たない新党が、統一地方選をどう戦うのかである。</p>
+<h2 id="sec6"><span class="gtag">6</span> 結論―― 2026 年末の民主改革の会とは何か</h2>
+<p>トゥールミンは、議論を主張と根拠と論拠などに分け、限定や反論の条件も示す型を提案した。 <sup id="fnref-40-1"><a href="#ref-40">[40]</a></sup> その型を借りて結論をまとめる。</p>
+<table class="data">
+<caption>表 4 　結論の組み立て</caption>
+<tbody>
+<tr><th scope="row">主張</th><td>政党の名と形を持った再編待ちの暫定の器で、集団としての進路を決められないまま解かれつつある</td></tr>
+<tr><th scope="row">根拠</th><td>18 人中 14 人の離党希望、三方向への分散、年内の再結集の断念</td></tr>
+<tr><th scope="row">論拠</th><td>政党が一つの主体であるには、人数だけでなく、共同で決めて行動することが要る</td></tr>
+<tr><th scope="row">限定</th><td>12 月 25 日時点。法律上の解散は未確認で、党としての再結集協議は継続する</td></tr>
+<tr><th scope="row">覆る条件</th><td>反論 1 の条件が満たされれば「中継点」と読み直す</td></tr>
+</tbody>
+</table>
+<div class="point"><p><strong>本稿の結論</strong><br>2026 年末の民主改革の会とは、中道改革連合の分裂で生まれた「次をまだ決めない」ための器である。決めないでいられる間は 18 人を一つに保った。期限と受け入れ先が現れて決める必要が生じると、決定は集団から個人へ移った。残ったのは党の名と、再結集を目指すという約束を引き継ぐ少数の議員である。</p></div>
+<p>前稿の「仮住まい」は半分だけ正しかった。仮のものだったことは当たった。皆で同じ住まいへ移るための場所だという含みは外れた。今後は次の四点を見たい。</p>
+<table class="list">
+<tr><td>①</td><td>1 月の政党の届け出で、中道がどう扱われ、 2027 年分の交付金がどうなるか。</td></tr>
+<tr><td>②</td><td>民主改革の会が解散を届け出るか。党としての協議を誰が引き継ぐか。</td></tr>
+<tr><td>③</td><td>統一会派「中道」が続くか。公明党は政策の堅持を条件に挙げている。 <sup id="fnref-14-3"><a href="#ref-14">[14]</a></sup></td></tr>
+<tr><td>④</td><td>無所属となる議員と落選者が、統一地方選の前後にどこへ集まるか。立憲との再結集には落選者にも慎重論があり、新党構想も報じられた。 <sup id="fnref-41-1"><a href="#ref-41">[41]</a></sup></td></tr>
+</table>
 <div class="refs">
 <h2>参考文献・資料</h2>
 <ol>
-<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> <em>時事通信</em>「中道解体、立民系は新党　 8 カ月で幕、公明系復党へ」（ 2026 年 9 月 9 日）。 <a href="https://www.jiji.com/jc/article?k=2026090900156&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
-<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> 立憲民主党「党首会談： 3 党党首会談を開催『組織的合流はしない。政権交代へ協力を』」（ 2026 年 8 月 28 日）。 <a href="https://cdp-japan.jp/news/20260828_0552/amp" target="_blank" rel="noopener">立憲民主党公式サイト</a></li>
-<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> <sup><a href="#fnref-3-4">d</a></sup> <sup><a href="#fnref-3-5">e</a></sup> <sup><a href="#fnref-3-6">f</a></sup> <em>日本経済新聞</em>「立民系新党『民主改革の会』　中道は 48 人離党、渡辺創氏が代表に」（ 2026 年 9 月 16 日）。会員限定記事のため、公開部分を確認した。 <a href="https://www.nikkei.com/article/DGXZQOUA1614P0W6A910C2000000/" target="_blank" rel="noopener">日本経済新聞サイト</a></li>
-<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> <sup><a href="#fnref-4-3">c</a></sup> <sup><a href="#fnref-4-4">d</a></sup> <sup><a href="#fnref-4-5">e</a></sup> <sup><a href="#fnref-4-6">f</a></sup> <sup><a href="#fnref-4-7">g</a></sup> Wikipedia 「民主改革の会」（ 2026 年 10 月 13 日閲覧）。ユーザー編集型の百科事典であるため、数字や日付は報道で確認できた範囲で使い、確認できない細部は採らなかった。 <a href="https://ja.wikipedia.org/wiki/%E6%B0%91%E4%B8%BB%E6%94%B9%E9%9D%A9%E3%81%AE%E4%BC%9A" target="_blank" rel="noopener">Wikipedia</a></li>
-<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> <sup><a href="#fnref-5-3">c</a></sup> <sup><a href="#fnref-5-4">d</a></sup> <em>時事通信</em>「民主改革の会 18 人で船出　公明は復党了承、統一会派『中道』結成」（ 2026 年 9 月 24 日）。 <a href="https://www.jiji.com/jc/article?k=2026092400831&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
-<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> <em>共同通信</em>「中道分裂、立民出身者復党考えずと田名部氏」（ 2026 年 9 月 2 日）。 <a href="https://www.sanin-chuo.co.jp/articles/-/1072372" target="_blank" rel="noopener">山陰中央新報サイト</a></li>
-<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> <sup><a href="#fnref-7-3">c</a></sup> <em>時事通信</em>「泉・大島氏、民主改革に不参加　立民系結束に影響も」（ 2026 年 9 月 18 日）。 <a href="https://www.jiji.com/jc/article?k=2026091800803&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
-<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> <sup><a href="#fnref-8-3">c</a></sup> <sup><a href="#fnref-8-4">d</a></sup> <sup><a href="#fnref-8-5">e</a></sup> <sup><a href="#fnref-8-6">f</a></sup> <em>時事通信</em>「立民、中道離脱組と合流模索　水岡代表、統一地方選後目指す」（ 2026 年 9 月 28 日）。 <a href="https://www.jiji.com/jc/article?k=2026092800793&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
-<li id="ref-9">^ <sup><a href="#fnref-9-1">a</a></sup> <sup><a href="#fnref-9-2">b</a></sup> <sup><a href="#fnref-9-3">c</a></sup> <em>時事通信</em>「立民との合流、政策受け入れが前提　民主改革・階幹事長『中道の旗尊重を』」（ 2026 年 10 月 6 日）。 <a href="https://www.jiji.com/jc/article?k=2026100601042&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
-<li id="ref-10"><a href="#fnref-10-1">^</a> 立憲民主党「全議員懇談会：立憲・中道・公明の 3 党に関する合流協議について、党としての方向性を確認」（ 2026 年 8 月 28 日）。 <a href="https://cdp-japan.jp/news/20260828_0551" target="_blank" rel="noopener">立憲民主党公式サイト</a></li>
-<li id="ref-11"><a href="#fnref-11-1">^</a> 立憲民主党「幹事長会見：中道改革連合の新体制を尊重 ... 」（ 2026 年 9 月 9 日）。 <a href="https://cdp-japan.jp/news/20260909_0570" target="_blank" rel="noopener">立憲民主党公式サイト</a></li>
-<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> <em>共同通信</em>「民主改革の会との再結集意欲　立民代表『パンチ力ない』」（ 2026 年 9 月 28 日）。 <a href="https://www.chunichi.co.jp/article/1317606" target="_blank" rel="noopener">中日新聞 Web</a></li>
-<li id="ref-13">^ <sup><a href="#fnref-13-1">a</a></sup> <sup><a href="#fnref-13-2">b</a></sup> <sup><a href="#fnref-13-3">c</a></sup> <em>時事通信</em>「立民系新党、暫定色濃く　乏しい求心力、脱落者続出も」（ 2026 年 9 月 21 日）。 <a href="https://www.jiji.com/jc/article?k=2026092000183&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
-<li id="ref-14">^ <sup><a href="#fnref-14-1">a</a></sup> <sup><a href="#fnref-14-2">b</a></sup> <sup><a href="#fnref-14-3">c</a></sup> <em>Japan In-depth</em> 「泉健太が民主改革の会に入らない理由　配信で語った『納得しがたい』」（ 2026 年 9 月）。 <a href="https://japan-indepth.jp/?p=92595" target="_blank" rel="noopener">Japan In-depth</a></li>
-<li id="ref-15"><a href="#fnref-15-1">^</a> <em>デイリー新潮</em>「『政党政治史上最低レベル』の声も…中道改革連合の『偽装解党』と新党名に隠された『未練』」。 Yahoo! ニュース配信。 <a href="https://news.yahoo.co.jp/articles/791b744202b26443cfe426a2dc645a621882a1af" target="_blank" rel="noopener">Yahoo! ニュース</a></li>
-<li id="ref-16">^ <sup><a href="#fnref-16-1">a</a></sup> <sup><a href="#fnref-16-2">b</a></sup> <em>女性自身</em>「『国民に説明がつかない』泉健太氏に直撃！中道解体で新党合流を拒んだ裏にあった交付金『 6.6 億円返還』の覚悟」（ 2026 年 9 月）。 <a href="https://jisin.jp/domestic/2603537/" target="_blank" rel="noopener">女性自身 Web</a></li>
+<li id="ref-1">^ <sup><a href="#fnref-1-1">a</a></sup> <sup><a href="#fnref-1-2">b</a></sup> <sup><a href="#fnref-1-3">c</a></sup> <sup><a href="#fnref-1-4">d</a></sup> <sup><a href="#fnref-1-5">e</a></sup> <sup><a href="#fnref-1-6">f</a></sup> <sup><a href="#fnref-1-7">g</a></sup> <em>時事通信</em>「民主改革、解党へ　離党 14 人、所属「 5 人」割る」（ 2026 年 12 月 24 日）。 <a href="https://www.jiji.com/jc/article?k=2026122400909&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
+<li id="ref-2">^ <sup><a href="#fnref-2-1">a</a></sup> <sup><a href="#fnref-2-2">b</a></sup> <sup><a href="#fnref-2-3">c</a></sup> <sup><a href="#fnref-2-4">d</a></sup> <em>時事通信</em>「中道解体、立民系は新党　 8 カ月で幕、公明系復党へ」（ 2026 年 9 月 9 日）。 <a href="https://www.jiji.com/jc/article?k=2026090900156&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
+<li id="ref-3">^ <sup><a href="#fnref-3-1">a</a></sup> <sup><a href="#fnref-3-2">b</a></sup> <sup><a href="#fnref-3-3">c</a></sup> <sup><a href="#fnref-3-4">d</a></sup> <em>日本経済新聞</em>「立民系新党『民主改革の会』　中道は 48 人離党、渡辺創氏が代表に」（ 2026 年 9 月 16 日）。会員限定記事の公開部分を確認した。 <a href="https://www.nikkei.com/article/DGXZQOUA1614P0W6A910C2000000/" target="_blank" rel="noopener">日本経済新聞</a></li>
+<li id="ref-4">^ <sup><a href="#fnref-4-1">a</a></sup> <sup><a href="#fnref-4-2">b</a></sup> <sup><a href="#fnref-4-3">c</a></sup> <sup><a href="#fnref-4-4">d</a></sup> <sup><a href="#fnref-4-5">e</a></sup> <sup><a href="#fnref-4-6">f</a></sup> Wikipedia 「民主改革の会」（ 2026 年 10 月 13 日と 12 月 25 日に閲覧）。利用者が編集する百科事典である。 <a href="https://ja.wikipedia.org/wiki/%E6%B0%91%E4%B8%BB%E6%94%B9%E9%9D%A9%E3%81%AE%E4%BC%9A" target="_blank" rel="noopener">Wikipedia</a></li>
+<li id="ref-5">^ <sup><a href="#fnref-5-1">a</a></sup> <sup><a href="#fnref-5-2">b</a></sup> <sup><a href="#fnref-5-3">c</a></sup> <em>時事通信</em>「民主改革の会 18 人で船出　公明は復党了承、統一会派『中道』結成」（ 2026 年 9 月 24 日）。 <a href="https://www.jiji.com/jc/article?k=2026092400831&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
+<li id="ref-6">^ <sup><a href="#fnref-6-1">a</a></sup> <sup><a href="#fnref-6-2">b</a></sup> <sup><a href="#fnref-6-3">c</a></sup> <sup><a href="#fnref-6-4">d</a></sup> <em>時事通信</em>「立民、再結集協議申し入れ　民主改革に、交付金念頭か」（ 2026 年 12 月 8 日）。 <a href="https://www.jiji.com/jc/article?k=2026120800273&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
+<li id="ref-7">^ <sup><a href="#fnref-7-1">a</a></sup> <sup><a href="#fnref-7-2">b</a></sup> 立憲民主党「【党首会談】水岡代表、民主改革の会・小川代表と衆参結集へ協議開始」（ 2026 年 12 月 11 日）。 <a href="https://cdp-japan.jp/news/20261211_0856" target="_blank" rel="noopener">立憲民主党公式サイト</a></li>
+<li id="ref-8">^ <sup><a href="#fnref-8-1">a</a></sup> <sup><a href="#fnref-8-2">b</a></sup> <sup><a href="#fnref-8-3">c</a></sup> <sup><a href="#fnref-8-4">d</a></sup> <sup><a href="#fnref-8-5">e</a></sup> <sup><a href="#fnref-8-6">f</a></sup> <sup><a href="#fnref-8-7">g</a></sup> <em>時事通信</em>「民主改革分裂へ　年内の立民再結集断念」（ 2026 年 12 月 23 日）。 <a href="https://www.jiji.com/jc/article?k=2026122300928&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
+<li id="ref-9"><a href="#fnref-9-1">^</a> 立憲民主党「党首会談： 3 党党首会談を開催『組織的合流はしない。政権交代へ協力を』」（ 2026 年 8 月 28 日）。 <a href="https://cdp-japan.jp/news/20260828_0552/amp" target="_blank" rel="noopener">立憲民主党公式サイト</a></li>
+<li id="ref-10">^ <sup><a href="#fnref-10-1">a</a></sup> <sup><a href="#fnref-10-2">b</a></sup> <em>共同通信</em>「中道分裂、立民出身者復党考えずと田名部氏」（ 2026 年 9 月 2 日）。 <a href="https://www.sanin-chuo.co.jp/articles/-/1072372" target="_blank" rel="noopener">山陰中央新報</a></li>
+<li id="ref-11">^ <sup><a href="#fnref-11-1">a</a></sup> <sup><a href="#fnref-11-2">b</a></sup> <sup><a href="#fnref-11-3">c</a></sup> <em>時事通信</em>「立民、中道離脱組と合流模索　水岡代表、統一地方選後目指す」（ 2026 年 9 月 28 日）。 <a href="https://www.jiji.com/jc/article?k=2026092800793&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
+<li id="ref-12">^ <sup><a href="#fnref-12-1">a</a></sup> <sup><a href="#fnref-12-2">b</a></sup> <em>時事通信</em>「立民との合流、政策受け入れが前提　民主改革・階幹事長『中道の旗尊重を』」（ 2026 年 10 月 6 日）。 <a href="https://www.jiji.com/jc/article?k=2026100601042&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
+<li id="ref-13"><a href="#fnref-13-1">^</a> <em>時事通信</em>「公明、統一選協力解消　民主改革・立民に伝達」（ 2026 年 10 月 14 日）。 <a href="https://www.jiji.com/jc/article?k=2026101401191&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
+<li id="ref-14">^ <sup><a href="#fnref-14-1">a</a></sup> <sup><a href="#fnref-14-2">b</a></sup> <sup><a href="#fnref-14-3">c</a></sup> <em>時事通信</em>「会派継続、政策堅持が「必要条件」　公明党の岡本代表、立民再結集けん制」（ 2026 年 12 月 15 日）。 <a href="https://www.jiji.com/jc/article?k=2026121500829&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
+<li id="ref-15">^ <sup><a href="#fnref-15-1">a</a></sup> <sup><a href="#fnref-15-2">b</a></sup> <sup><a href="#fnref-15-3">c</a></sup> <sup><a href="#fnref-15-4">d</a></sup> <sup><a href="#fnref-15-5">e</a></sup> <sup><a href="#fnref-15-6">f</a></sup> <em>産経新聞</em>「民主改革・小川代表『大いに反省』　中道『受け子政党』批判、交付金 5 億 8000 万円受領」（ 2026 年 12 月 19 日）。 <a href="https://news.yahoo.co.jp/articles/613f1000805e58c0aa2d7465448a36ddb7998fc6" target="_blank" rel="noopener">Yahoo! ニュース</a></li>
+<li id="ref-16"><a href="#fnref-16-1">^</a> <em>時事通信</em>「政党交付金の受け取り「早期に判断」　民改の小川代表、立民の意向踏まえ」（ 2026 年 12 月 18 日）。 <a href="https://www.jiji.com/jc/article?k=2026121800984&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
+<li id="ref-17">^ <sup><a href="#fnref-17-1">a</a></sup> <sup><a href="#fnref-17-2">b</a></sup> 立憲民主党「【常任幹事会】第 173 回　国会議員 8 人の入党を承認」（ 2026 年 12 月 24 日）。 <a href="https://cdp-japan.jp/news/20261225_0917" target="_blank" rel="noopener">立憲民主党公式サイト</a></li>
+<li id="ref-18">^ <sup><a href="#fnref-18-1">a</a></sup> <sup><a href="#fnref-18-2">b</a></sup> <em>東京新聞</em>「結党 3 カ月、民主改革の会は年内で『事実上解党』」（ 2026 年 12 月 24 日）。会員限定記事の公開部分を確認した。 <a href="https://www.tokyo-np.co.jp/article/537272" target="_blank" rel="noopener">東京新聞デジタル</a></li>
+<li id="ref-19"><a href="#fnref-19-1">^</a> 立憲民主党「幹事長会見：中道改革連合の新体制を尊重 ... 」（ 2026 年 9 月 9 日）。 <a href="https://cdp-japan.jp/news/20260909_0570" target="_blank" rel="noopener">立憲民主党公式サイト</a></li>
+<li id="ref-20">^ <sup><a href="#fnref-20-1">a</a></sup> <sup><a href="#fnref-20-2">b</a></sup> <sup><a href="#fnref-20-3">c</a></sup> <sup><a href="#fnref-20-4">d</a></sup> <em>時事通信</em>「立民系新党、暫定色濃く　乏しい求心力、脱落者続出も」（ 2026 年 9 月 21 日）。 <a href="https://www.jiji.com/jc/article?k=2026092000183&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
+<li id="ref-21">^ <sup><a href="#fnref-21-1">a</a></sup> <sup><a href="#fnref-21-2">b</a></sup> <em>Japan In-depth</em> 「泉健太が民主改革の会に入らない理由　配信で語った『納得しがたい』」（ 2026 年 9 月）。 <a href="https://japan-indepth.jp/?p=92595" target="_blank" rel="noopener">Japan In-depth</a></li>
+<li id="ref-22"><a href="#fnref-22-1">^</a> <em>デイリー新潮</em>「『政党政治史上最低レベル』の声も…中道改革連合の『偽装解党』と新党名に隠された『未練』」。 12 月 25 日時点で掲載が終了していた。 10 月 13 日版の作成時に参照した。</li>
+<li id="ref-23"><a href="#fnref-23-1">^</a> <em>共同通信</em>「民主改革の会との再結集意欲　立民代表『パンチ力ない』」（ 2026 年 9 月 28 日）。 12 月 25 日時点で掲載が終了していた。 10 月 13 日版の作成時に参照した。</li>
+<li id="ref-24"><a href="#fnref-24-1">^</a> Fischhoff, B. (1975). Hindsight ≠ foresight: The effect of outcome knowledge on judgment under uncertainty. <em>Journal of Experimental Psychology: Human Perception and Performance</em>, 1(3), 288–299. <a href="https://doi.org/10.1037/0096-1523.1.3.288" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-25"><a href="#fnref-25-1">^</a> <em>日本経済新聞</em>（共同）「民主改革の会・小川代表『結集は慎重期す』　立民に党分裂の懸念伝達」（ 2026 年 12 月 13 日）。 <a href="https://www.nikkei.com/article/DGXZQOUA131XD0T11C26A2000000/" target="_blank" rel="noopener">日本経済新聞</a></li>
+<li id="ref-26">^ <sup><a href="#fnref-26-1">a</a></sup> <sup><a href="#fnref-26-2">b</a></sup> <em>スポーツ報知</em>「立憲民主党と民主改革の会再結集スタートも年内完全合流は困難」（ 2026 年 12 月 24 日）。 <a href="https://article.auone.jp/a9297fe4-18d2-4235-bdf2-b58a4532c1e6" target="_blank" rel="noopener">au Web ポータル</a></li>
+<li id="ref-27">^ <sup><a href="#fnref-27-1">a</a></sup> <sup><a href="#fnref-27-2">b</a></sup> <em>女性自身</em>「『国民に説明がつかない』泉健太氏に直撃！中道解体で新党合流を拒んだ裏にあった交付金『 6.6 億円返還』の覚悟」（ 2026 年 9 月）。 <a href="https://jisin.jp/domestic/2603537/" target="_blank" rel="noopener">女性自身</a></li>
+<li id="ref-28">^ <sup><a href="#fnref-28-1">a</a></sup> <sup><a href="#fnref-28-2">b</a></sup> <sup><a href="#fnref-28-3">c</a></sup> 政党助成法（平成 6 年法律第 5 号）。第 2 条と第 5 条を参照した。 <a href="https://laws.e-gov.go.jp/law/406AC0000000005" target="_blank" rel="noopener">e-Gov 法令検索</a></li>
+<li id="ref-29"><a href="#fnref-29-1">^</a> Burke, E. (1770). <em>Thoughts on the Cause of the Present Discontents</em>. <a href="https://www.gutenberg.org/files/2173/2173-h/2173-h.htm" target="_blank" rel="noopener">Project Gutenberg</a></li>
+<li id="ref-30"><a href="#fnref-30-1">^</a> Schumpeter, J. A. (1942). <em>Capitalism, Socialism and Democracy</em>. Harper &amp; Brothers. 該当の一節を引く記事で文言を確認した。 <a href="https://harpers.org/2008/12/schumpeter-on-political-parties/" target="_blank" rel="noopener">Harper's Magazine の引用</a></li>
+<li id="ref-31"><a href="#fnref-31-1">^</a> Sartori, G. (1976). <em>Parties and Party Systems: A Framework for Analysis</em>. Cambridge University Press, pp. 63–64. 定義の文言は二次資料で確認した。 <a href="https://openlibrary.org/search?q=sartori+parties+and+party+systems" target="_blank" rel="noopener">Open Library の書誌</a></li>
+<li id="ref-32">^ <sup><a href="#fnref-32-1">a</a></sup> <sup><a href="#fnref-32-2">b</a></sup> <sup><a href="#fnref-32-3">c</a></sup> <em>女性自身</em>「『国民感情より金を取った』民主改革の会　ついに政党支持率 0.0 ％の衝撃」（ 2026 年 12 月 21 日）。 FNN の世論調査（ 12 月 19 ・ 20 日）を紹介している。 <a href="https://jisin.jp/domestic/2616710/" target="_blank" rel="noopener">女性自身</a></li>
+<li id="ref-33"><a href="#fnref-33-1">^</a> Searle, J. R. (1995). <em>The Construction of Social Reality</em>. 解説は <em>Stanford Encyclopedia of Philosophy</em> の “Social Ontology” を参照した。 <a href="https://plato.stanford.edu/entries/social-ontology/" target="_blank" rel="noopener">SEP</a></li>
+<li id="ref-34"><a href="#fnref-34-1">^</a> List, C. &amp; Pettit, P. (2011). <em>Group Agency: The Possibility, Design, and Status of Corporate Agents</em>. Oxford University Press. 本書の書誌は書評（ <em>Mind</em> ）で確認した。 <a href="https://doi.org/10.1093/mind/fzs073" target="_blank" rel="noopener">書評の DOI</a></li>
+<li id="ref-35"><a href="#fnref-35-1">^</a> Sani, F. &amp; Reicher, S. (1998). When consensus fails: An analysis of the schism within the Italian Communist Party (1991). <em>European Journal of Social Psychology</em>, 28(4), 623–645. <a href="https://doi.org/10.1002/(SICI)1099-0992(199807/08)28:4%3C623::AID-EJSP885%3E3.0.CO;2-G" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-36">^ <sup><a href="#fnref-36-1">a</a></sup> <sup><a href="#fnref-36-2">b</a></sup> <em>時事通信</em>「再結集、揺れる民改　立・公板挟み、分裂含み」（ 2026 年 12 月 13 日）。 <a href="https://news.yahoo.co.jp/articles/fe7bba1ea6d72d080a4585b831895426ad5742d8" target="_blank" rel="noopener">Yahoo! ニュース</a></li>
+<li id="ref-37"><a href="#fnref-37-1">^</a> Hirschman, A. O. (1970). <em>Exit, Voice, and Loyalty</em>. Harvard University Press. <a href="https://en.wikipedia.org/wiki/Exit,_Voice,_and_Loyalty" target="_blank" rel="noopener">概要（ Wikipedia ）</a></li>
+<li id="ref-38"><a href="#fnref-38-1">^</a> Reed, S. R. &amp; Scheiner, E. (2003). Electoral incentives and policy preferences: Mixed motives behind party defections in Japan. <em>British Journal of Political Science</em>, 33(3), 469–490. <a href="https://doi.org/10.1017/S0007123403000206" target="_blank" rel="noopener">DOI</a></li>
+<li id="ref-39"><a href="#fnref-39-1">^</a> <em>時事通信</em>「泉・大島氏、民主改革に不参加　立民系結束に影響も」（ 2026 年 9 月 18 日）。 <a href="https://www.jiji.com/jc/article?k=2026091800803&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
+<li id="ref-40"><a href="#fnref-40-1">^</a> Toulmin, S. E. (1958). <em>The Uses of Argument</em>. Cambridge University Press. <a href="https://openlibrary.org/search?q=toulmin+the+uses+of+argument" target="_blank" rel="noopener">Open Library の書誌</a></li>
+<li id="ref-41"><a href="#fnref-41-1">^</a> <em>時事通信</em>「立民再結集に高い壁　「公明」「リベラル」両立困難―落選者慎重、新党論も」（ 2026 年 11 月 16 日）。 <a href="https://www.jiji.com/jc/article?k=2026111500178&amp;g=pol" target="_blank" rel="noopener">時事ドットコム</a></li>
 </ol>
-<p class="note">注：本稿の情報基準日は 2026 年 10 月 13 日である。報道機関や百科事典で議員数や表現に差がある箇所では、時事通信など報道機関の記述を優先した。「仮住まい」は、時事通信が関係者の発言をもとに用いた表現である。「筆者の判断」「筆者の整理」と記した箇所は本稿の推論であり、当事者の説明ではない。一部の記事は会員限定のため公開部分のみを確認した。</p>
+<p class="endnote">注：本稿の情報基準日は 2026 年 12 月 25 日である。解党と再結集をめぐる状況は年内にも変わりうる。学術文献の概念は、本件を読むための道具として筆者が当てはめたもので、各文献は民主改革の会を扱っていない。書籍は原著を通読して確認したものではない。</p>
 </div>
 </main>
 <script>
@@ -460,7 +541,7 @@
   var doc = document, root = doc.documentElement;
   var toc = doc.querySelector('nav.toc');
 
-  /* ---------- 目次の現在位置追従(強調と、固定した目次の中でのスクロールのみ。折りたたまない) ---------- */
+  /* ---------- 目次の現在位置追従(固定した目次の中でのスクロールのみ。強調はしない。折りたたまない) ---------- */
   var links = {};
   if (toc) {
     toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
@@ -469,7 +550,6 @@
   function setActive(id) {
     if (current === id || !links[id]) return;
     current = id;
-    Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === id); });
     var a = links[id];
     if (getComputedStyle(toc).position === 'fixed') {
       var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
@@ -480,7 +560,7 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
     }, { rootMargin: '-10% 0px -80% 0px' });
-    doc.querySelectorAll('main h2[id], main h3[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+    doc.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
   }
 
   /* ---------- 進捗バー・先頭へ戻る ---------- */
@@ -507,6 +587,90 @@
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+(function () {
+  /* パンくずリスト : 読んでいる章・節・項を追う。先頭の固定の項目(ホーム・文書の題)の後ろに足す */
+  var doc = document;
+  var crumb = doc.querySelector('nav.crumb');
+  if (!crumb) return;
+  var list = crumb.querySelector('ol');
+  var fixedCount = list.children.length;
+  var heads = doc.querySelectorAll('main h2, main h3, main h4');
+  var shown = [], ticking = false;
+
+  function label(h) {
+    var copy = h.cloneNode(true);
+    copy.querySelectorAll('sup').forEach(function (s) { s.remove(); });
+    var tag = copy.querySelector('.gtag, .ntag'), num = '';
+    if (tag) { num = tag.textContent + ' '; tag.remove(); }
+    return num + copy.textContent.trim();
+  }
+  /* 見出し・参考文献の項目・脚注の参照と、それぞれの位置で帯に出る見出しの並び */
+  var targets = doc.querySelectorAll('main h2, main h3, main h4, main .refs li, main sup[id]');
+  var margins = [], paths = [], width = 0;
+
+  function render(path) {
+    while (list.children.length > fixedCount) list.removeChild(list.lastChild);
+    path.forEach(function (h) {
+      var li = doc.createElement('li'), el = doc.createElement(h.id ? 'a' : 'span');
+      if (h.id) el.href = '#' + h.id;
+      el.textContent = label(h);
+      li.appendChild(el);
+      list.appendChild(li);
+    });
+  }
+  /* 帯の高さは読んでいる位置で変わるので、移動先ごとに測り、帯に隠れない余白にする。幅が変わったら測り直す */
+  function fit() {
+    if (!crumb.clientWidth || crumb.clientWidth === width) return;
+    width = crumb.clientWidth;
+    var stack = [], path = [], margin = 0;
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i], isHead = /^H[234]$/.test(t.tagName);
+      if (isHead) {
+        var depth = Number(t.tagName.charAt(1)) - 2;
+        stack.length = depth;
+        stack[depth] = t;
+        path = stack.filter(Boolean);
+      }
+      if (isHead || !margin) {
+        render(path);
+        margin = Math.ceil(list.getBoundingClientRect().height) + 16;
+      }
+      paths[i] = isHead ? path : null;
+      margins[i] = margin;
+      t.style.scrollMarginTop = margin + 'px';
+    }
+    shown = null;
+  }
+  function update() {
+    ticking = false;
+    fit();
+    var next = [];
+    for (var i = 0; i < heads.length; i++) {
+      var k = headIndex[i];
+      if (heads[i].getBoundingClientRect().top > margins[k] + 8) break;
+      next = paths[k];
+    }
+    if (shown && next.length === shown.length && next.every(function (h, i) { return h === shown[i]; })) return;
+    shown = next;
+    render(next);
+  }
+  var headIndex = Array.prototype.map.call(heads, function (h) { return Array.prototype.indexOf.call(targets, h); });
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  /* #id を指定して開いた場合は、余白を設定してから移動し直す(再読み込みや「戻る」では、元の位置を保つ) */
+  fit();
+  var nav = window.performance && performance.getEntriesByType('navigation')[0];
+  if (location.hash && (!nav || nav.type === 'navigate')) {
+    var target = doc.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+  }
   onScroll();
 })();
 </script>
