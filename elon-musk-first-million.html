@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#00205b">
+<title>イーロン・マスクに学ぶ、最初の 100 万ドルの作り方：　第一原理思考</title>
+<style>
+
+  /* html-article-style の意匠。配色は、白地に黒文字、紺のアクセントで、
+     色はこの :root だけで決め、以降は var() で参照する。 */
+  :root {
+    color-scheme: only light;
+    /* 配色 */
+    --bg: #fff;          /* 背景 */
+    --text: #000;        /* 本文の文字 */
+    --muted: #3b4350;    /* 補助の文字 */
+    --accent: #00205b;   /* 構造・リンク(紺) */
+    --line: #6b7480;     /* 罫線 */
+    --box: #e9edf2;      /* 面 */
+    --mark: #ffd400;     /* マーカー */
+    --note-bg: #fff7c2;  /* 注記・留意事項の地 */
+    --note: #ffd400;     /* 注記・留意事項の線 */
+    --must-bg: #fff0f1;  /* 必須・重要の地 */
+    --must: #a80019;     /* 必須・重要の線 */
+    /* 上の色から作る値 */
+    --accent-ink: #fff;
+    --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px -12px rgba(0,0,0,.18);
+    --side: 320px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.95; margin: 0; }
+  main { max-width: 980px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 140px; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* 冒頭部 */
+  .kicker { display: inline-block; margin: 0 0 .8em; font-weight: 700; font-size: .78rem; letter-spacing: .22em; color: var(--muted); }
+  h1 {
+    font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.4; letter-spacing: .01em; margin: 0 0 .6em;
+    background: linear-gradient(100deg, var(--text) 30%, var(--accent));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: .88rem; line-height: 1.7; margin: 0 0 1.6em; }
+  .lede {
+    margin: 1.4em 0; padding: 1px 1.4em;
+    background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 14px; box-shadow: var(--shadow);
+  }
+  .meta {
+    margin: 0 0 2.4em; padding: .9em 1.2em;
+    background: var(--box); border: 1px solid var(--line); border-radius: 12px;
+    color: var(--muted); font-size: .9rem; line-height: 1.9;
+  }
+  .meta strong { color: var(--accent); }
+
+  /* 見出し */
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  /* 章(h2) : 紺の角丸の記号(章番号)つきのカード */
+  h2 {
+    display: flex; align-items: center; gap: .9em;
+    margin: 4em 0 0; padding: .9em 1.2em;
+    font-size: 1.45rem; line-height: 1.45;
+    border-radius: 14px;
+    background: linear-gradient(100deg, var(--accent-soft), transparent 75%);
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .gtag {
+    flex: none; display: inline-grid; place-items: center;
+    width: 2.1em; height: 2.1em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1;
+    background: var(--accent); color: var(--accent-ink);
+  }
+  h2 + p, h2 + h3 { margin-top: 1.4em; }
+  /* 節(h3) : 章と同じ形の枠で全体を囲み、番号も記号で囲む。背景は地のまま(塗らない) */
+  h3 {
+    display: flex; align-items: center; gap: .9em;
+    font-size: 1.45rem; line-height: 1.45; margin: 2.6em 0 .8em; padding: .7em 1.2em;
+    border-radius: 14px; background: none;
+    border: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .ntag {
+    flex: none; display: inline-grid; place-items: center;
+    min-width: 2.1em; height: 2.1em; padding: 0 .5em; border-radius: 9px;
+    font-weight: 800; font-size: 1rem; line-height: 1; white-space: nowrap;
+    background: none; color: var(--accent); border: 2px solid var(--accent);
+  }
+  p { margin: .3em 0; }
+  main > p:not([class]) { text-indent: 1em; }
+  main > p:not([class]) + p:not([class]) { margin-top: 0; }
+  main > p:not([class]):has(+ p:not([class])) { margin-bottom: 0; }
+  .lede > p { text-indent: 1em; }
+  ul, ol { margin: 0 0 1.2em; padding-left: 1.6em; }
+  li { margin: .3em 0; }
+  mark { background: var(--mark); color: var(--text); padding: 0 .15em; }
+  sup { font-size: .72em; line-height: 0; }
+  sup a { text-decoration: none; font-weight: 700; }
+  sup a:hover { text-decoration: underline; }
+  code { font-size: .88em; background: var(--box); border: 1px solid var(--line); padding: .08em .45em; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--box); border: 1px solid var(--line); border-radius: 10px; padding: .8em 1.1em; margin: 1.2em 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.7; }
+  pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+  pre.term { background: #000; color: #fff; border-color: #000; }
+  pre.term code { color: #fff; }
+  code.term { background: #000; color: #fff; border-color: #000; }
+
+  /* 表 : 共通の規則は、配置(幅・余白・文字の大きさ・セルの余白)だけ。装飾(枠・角丸・影・罫線・見出し行の色)は、 table.data と table.cards にだけ付ける。
+     table.list などの装飾のない表は、打ち消しを書かずに済む。 :where() は、特異度を上げないために使う(幅 640px 以下の table.cards の規則が、これを上書きできるように) */
+  table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.4em 0; font-size: .92rem; line-height: 1.7; }
+  th, td { padding: .6em .8em; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+  table:where(.data, .cards) { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+  /* caption があると、 overflow: hidden の角丸がキャプションの上端に掛かり、見出し行の角が四角くはみ出す。切り取りをやめ、見出し行の外側の角に直接角丸を付ける */
+  table:where(.data, .cards) thead > tr:first-child > th:first-child { border-top-left-radius: 11px; }
+  table:where(.data, .cards) thead > tr:first-child > th:last-child { border-top-right-radius: 11px; }
+  table:where(.data, .cards) caption { font-weight: 700; text-align: left; padding: 0 0 .5em; color: var(--accent); caption-side: top; }
+  table:where(.data, .cards) :is(th, td) { border-bottom: 1px solid var(--line); }
+  table:where(.data, .cards) tr:last-child > :is(td, th) { border-bottom: 0; }
+  table:where(.data, .cards) th { background: var(--box); font-weight: 700; }
+  table:where(.data, .cards) :is(td + td, th + th, th + td) { border-left: 1px solid var(--line); }
+  table:where(.data, .cards) tbody tr:hover td { background: var(--accent-soft); }
+
+  /* 囲み : box = 補足、 note = 前提の断り(黄)、 caution = 留意事項(黄)、 point = 要点(紺)、 must = 必須(赤) */
+  .box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 22px; margin: 1.4em 0; }
+  .box strong { color: var(--accent); }
+  .note, .caution, .must {
+    border: 1px solid var(--line); border-left: 5px solid var(--note); background: var(--note-bg);
+    border-radius: 10px; padding: .7em 1.1em; margin: 1.2em 0; font-size: .95rem; line-height: 1.8;
+  }
+  .must { border-left-color: var(--must); background: var(--must-bg); }
+  .caution::before, .must::before { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .18em; }
+  .caution::before { content: "▲ 留意事項"; }
+  .must::before { content: "★ 必須"; color: var(--must); }
+  .caution > p, .note > p, .must > p { margin: .3em 0 0; }
+  .point {
+    position: relative; background: var(--box); border: 1px solid var(--line); border-left: 5px solid var(--accent);
+    border-radius: 10px; padding: 2.4em 1.2em .9em; margin: 1.4em 0; line-height: 1.85;
+  }
+  .point::before { content: "要点"; position: absolute; top: .6em; left: 1.2em; font-weight: 700; font-size: .78rem; line-height: 1; letter-spacing: .18em; color: var(--accent); }
+  .point > p { margin: 0; }
+  .tag, .yr { display: inline-block; font-size: .85rem; line-height: 1.6; background: var(--accent); color: var(--accent-ink); padding: 0 .55em; border-radius: 999px; margin-right: .3em; }
+
+  /* 目次(狭い画面では本文の途中に置くカード。広い画面では左に固定する。折りたたまず、常に全項目を表示) */
+  nav.toc { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin: 1.6em 0 2.4em; box-shadow: var(--shadow); }
+  .toc-title { font-weight: 700; font-size: .8rem; letter-spacing: .2em; color: var(--muted); margin: 0 0 .6em; }
+  nav.toc ol { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.55; }
+  nav.toc > ol { counter-reset: s; columns: 2; column-gap: 2rem; }
+  nav.toc > ol > li { counter-increment: s; counter-reset: t; margin: .9em 0 .2em; break-inside: avoid; }
+  nav.toc > ol > li:first-child { margin-top: 0; }
+  nav.toc > ol > li > ol { padding-left: 0; margin: .1em 0 0; }
+  nav.toc > ol > li > ol > li { counter-increment: t; margin: .1em 0; }
+  nav.toc a { display: flex; gap: .55em; align-items: baseline; color: var(--text); text-decoration: none; padding: .28em .5em; border-radius: 6px; }
+  nav.toc > ol > li > a { align-items: center; font-weight: 700; font-size: .88rem; letter-spacing: .04em; color: var(--muted); }
+  nav.toc > ol > li > a::before {
+    content: counter(s); flex: none; display: inline-grid; place-items: center;
+    width: 1.8em; height: 1.8em; border-radius: 6px; background: var(--accent); color: var(--accent-ink);
+    font-weight: 800; font-size: .78rem; line-height: 1; letter-spacing: 0;
+  }
+  @media (hover: hover) { nav.toc a:hover { background: var(--accent-soft); color: var(--accent); } }
+
+  /* 参考文献・末尾の注記 */
+  .refs { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 1rem; }
+  .refs h2 { margin-top: .8em; }
+  .refs p, .refs li { font-size: .88rem; line-height: 1.7; overflow-wrap: anywhere; word-break: break-word; }
+  .refs em { font-style: italic; }
+  .refs li > a:first-child { font-weight: 700; text-decoration: none; }
+  .refs sup a { font-style: italic; }
+  .refs li:target, sup:target { background: var(--mark); border-radius: 4px; }
+  .endnote { font-size: .9rem; color: var(--muted); }
+
+  /* 固定 UI(進捗バー・先頭へ戻るボタン。 article.js が作る) */
+  #progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
+  #progress i { display: block; height: 100%; width: 0; background: var(--accent); }
+  .fab {
+    position: fixed; right: 18px; z-index: 40; width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    box-shadow: var(--shadow); cursor: pointer; font-size: 1.05rem; line-height: 1;
+    display: grid; place-items: center; transition: background .15s, color .15s, opacity .2s;
+  }
+  .fab:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  #top-btn { bottom: 18px; opacity: 0; pointer-events: none; }
+  #top-btn.show { opacity: 1; pointer-events: auto; }
+
+  /* 広い画面(幅 1240px 以上) : 目次を左端に固定する */
+  @media (min-width: 1240px) {
+    main { max-width: none; margin: 0; padding-left: calc(var(--side) + 72px); padding-right: 96px; }
+    main > * { max-width: 920px; }
+    nav.toc { position: fixed; left: 24px; top: 24px; bottom: 24px; width: var(--side); margin: 0; overflow-y: auto; z-index: 10; max-width: none; }
+    nav.toc > ol { columns: 1; }
+    nav.toc::-webkit-scrollbar { width: 6px; }
+    nav.toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 6px; }
+  }
+  /* 箇条書きの表(table.list) : 記号の列と文の列の 2 列。文字を大きくする(.92rem → 1.125rem 。18px)。装飾は、もともと付かない(打ち消しは要らない)。カードにはしない */
+  table.list { font-size: 1.125rem; }
+  /* 記号の列(①、(A)、 ● など) : 必要最小限の幅にする */
+  table.list td:first-child { width: 1%; white-space: nowrap; }
+
+  /* 狭い画面(幅 640px 以下) : 表はカードになる( table.cards の表だけが対象) */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    main { padding: 40px 14px 100px; }
+    nav.toc > ol { columns: 1; }
+    .fab { right: 8px; width: 34px; height: 34px; font-size: .95rem; background: rgba(255,255,255,.88); }
+    #top-btn { bottom: 10px; }
+    #top-btn.show { opacity: .8; }
+    .lede { padding: 1px 1em; }
+    h2 { padding: .8em 1em; font-size: 1.25rem; gap: .7em; }
+    h3 { font-size: 1.25rem; padding: .65em 1em; gap: .7em; }
+    .box { padding: 14px; }
+    table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards { background: none; border: 0; box-shadow: none; overflow: visible; }
+    table.cards caption { display: block; }
+    table.cards thead, table.cards tr:has(> th) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; margin: 0; padding: 0; }
+    table.cards tr { border: 1px solid var(--line); margin: .8rem 0; background: var(--bg); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+    table.cards td { border: 0; border-bottom: 1px solid var(--line); padding: .5rem .8rem; font-size: 1rem; }
+    table.cards td:last-child { border-bottom: 0; }
+    table.cards td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 700; color: var(--accent); }
+    table.cards td:first-child { background: var(--box); font-weight: 700; font-size: 1.05rem; }
+    table.cards td:first-child::before { display: none; }
+    table.cards tbody tr:hover td { background: none; }
+    table.cards tbody tr:hover td:first-child { background: var(--box); }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    main { padding: 0; max-width: none; }
+    nav.toc, .fab, #progress { display: none !important; }
+    h1 { -webkit-text-fill-color: #000; color: #000; background: none; }
+    .box, .lede, table { box-shadow: none; }
+  }
+
+  /* 図(figure + インライン SVG)。 SVG の色と文字は、下のクラスだけで指定する(属性に色や文字サイズを書かない)。
+     書き方は、このリポジトリの既存の記事が文書ごとに持っていた規則と同じ。 f-navy ・ s-navy は、旧 contrast の書き方をそのまま使うための別名。
+     下の「足した分」は、既存の規則にない部品(淡色・注記・必須の地、薄い線、破線、補助の文字) */
+  figure { margin: 1.2rem 0; }
+  /* 幅の制限は、下のクラスで描いた図だけにかける。クラスを使わない図(横長の大きな図など)の大きさは変えない */
+  figure svg:has(.t, .nf, [class^="f-"], [class^="s-"]) { display: block; width: min(100%, 480px); height: auto; }
+  figcaption { padding: .5rem 0 0; font-size: 1.05rem; }
+  figcaption .cap { display: block; font-weight: bold; }
+  svg .t { fill: var(--text); font-size: 1.5rem; }
+  svg .t.lg { font-size: 1.75rem; }
+  svg .t.white { fill: var(--accent-ink); }
+  svg .nf { fill: none; }
+  svg .f-ink { fill: var(--text); }
+  svg .f-accent, svg .f-navy { fill: var(--accent); }
+  svg .f-yellow { fill: var(--mark); }
+  svg .f-red { fill: var(--must); }
+  svg .f-gray { fill: var(--box); }
+  svg .f-bg { fill: var(--bg); }
+  svg .f-white { fill: var(--accent-ink); }
+  svg .s-ink { stroke: var(--text); stroke-width: 2; }
+  svg .s-accent, svg .s-navy { stroke: var(--accent); stroke-width: 2; }
+  svg .s-red { stroke: var(--must); stroke-width: 2; }
+  svg .s-rule { stroke: var(--line); stroke-width: 2; }
+  svg .s-thick { stroke-width: 3; }
+  /* 足した分 */
+  svg .f-muted { fill: var(--muted); }
+  svg .f-soft { fill: var(--accent-soft); }
+  svg .f-note { fill: var(--note-bg); }
+  svg .f-must { fill: var(--must-bg); }
+  svg .s-thin { stroke-width: 1; }
+  svg .s-dash { stroke-dasharray: 6 4; }
+
+  /* 目次の番号とインデント : 章は記号の 1 、節は 1.1 、項は 1.1.1 。番号は自動連番が出す */
+  nav.toc > ol > li > ol a::before { content: counter(s) "." counter(t); flex: none; min-width: 2.4em; font-weight: 400; font-size: .85em; color: var(--muted); text-align: right; }
+  nav.toc > ol > li > ol > li { counter-reset: u; }
+  nav.toc > ol > li > ol > li > ol { padding-left: .4em; margin: .05em 0 .3em; font-size: .85rem; }
+  nav.toc > ol > li > ol > li > ol > li { counter-increment: u; margin: 0; }
+  nav.toc > ol > li > ol > li > ol a { padding: .18em .5em; color: var(--muted); }
+  nav.toc > ol > li > ol > li > ol a::before { content: counter(s) "." counter(t) "." counter(u); flex: none; min-width: 3.4em; font-size: .85em; text-align: right; }
+  @media (hover: hover) { nav.toc > ol > li > ol > li > ol a:hover { color: var(--accent); } }
+  /* 番号を持たない章(前付など。 li.front)は、記号と番号を出さず、連番にも数えない */
+  nav.toc > ol > li.front { counter-increment: none; }
+  nav.toc > ol > li.front > a::before, nav.toc > ol > li.front > ol a::before { display: none; }
+
+  /* パンくずリスト : 本文の上端に常に表示し、読んでいる章・節・項を示す。 1 行に収まらないときは折り返す。
+     本文がずれないよう、帯が確保する高さは 3rem のままにし、増えた行は本文の上に重ねる。
+     上の負の余白は、 main の上の余白(56px 。幅 640px 以下は 40px)を打ち消して、帯を画面の上端に置くためのもの */
+  nav.crumb { position: sticky; top: 0; z-index: 20; height: 3rem; margin: -56px 0 1.6rem; }
+  nav.crumb ol { display: flex; flex-wrap: wrap; align-items: center; align-content: center; box-sizing: border-box; min-height: 3rem; margin: 0; padding: .35rem 0; list-style: none; line-height: 1.5; font-size: .85rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.crumb li { margin: 0; }
+  nav.crumb li + li::before { content: "›"; padding: 0 .6em; color: var(--muted); }
+  nav.crumb a { text-decoration: none; }
+  nav.crumb a:hover { text-decoration: underline; }
+  nav.crumb li:last-child > * { font-weight: 700; }
+  /* 移動先が帯の下に隠れないようにする(帯の高さに合わせた値は breadcrumb.js が設定する。これは JS が動かないときの値) */
+  h2, h3, h4, .refs li, sup[id] { scroll-margin-top: 4rem; }
+  @media (max-width: 640px) { nav.crumb { margin-top: -40px; } }
+  @media print { nav.crumb { display: none; } }
+  /* この記事の固有の部品 */
+  .gtag.wide { width: auto; padding: 0 .7em; white-space: nowrap; }
+  .rule > p { margin: 0; }
+  .rule strong { margin-right: 1em; }
+  .box blockquote { margin: 0; }
+</style>
+</head>
+<body>
+<main>
+<nav class="crumb" aria-label="パンくずリスト">
+<ol>
+<li><a href="portal.html">ホーム</a></li>
+<li><a href="#">最初の 100 万ドルの作り方</a></li>
+</ol>
+</nav>
+<h1>イーロン・マスクに学ぶ、最初の 100 万ドルの作り方：　第一原理思考</h1>
+<div class="lede">
+<p>この記事は、 <a href="https://x.com/0xcodard/status/2135076671673991522">X の投稿</a>に貼り付けられた情報を和訳したものです。</p>
+</div>
+<nav class="toc" aria-label="目次">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#sec1">まず恐怖を消す</a></li>
+<li><a href="#sec2">100 万ドルはただの算数</a></li>
+<li><a href="#sec3">道を一つ選ぶ</a></li>
+<li><a href="#sec4">手元にあるもので始める</a></li>
+<li><a href="#sec5">ノート PC 1 台がいまやチームになる</a></li>
+<li><a href="#sec6">早く代金をもらう</a></li>
+<li><a href="#sec7">100 万ドルへのはしご</a></li>
+<li><a href="#sec8">最初の 1,000 ドル</a></li>
+<li><a href="#sec9">顧客に売ってもらう</a></li>
+<li><a href="#sec10">作る前に予約販売する</a></li>
+<li><a href="#sec11">切迫感を持って動く</a></li>
+<li><a href="#sec12">顧客が使うものを追う</a></li>
+<li><a href="#sec13">現金化せず再投資する</a></li>
+<li><a href="#sec14">すべてを失いかけた年</a></li>
+<li><a href="#sec15">危うい部分はまねしない</a></li>
+<li><a href="#sec16">100 万ドルまでの節目</a></li>
+<li><a href="#sec17">このプロンプトを Grok に貼る</a></li>
+<li><a href="#sec18">最初の 7 日間</a></li>
+<li><a href="#sec19">最後に</a></li>
+</ol>
+</nav>
+<p>12 歳のイーロン・マスクは Blastar というビデオゲームを作り、約 500 ドルで雑誌に売った。 17 歳でカナダに移ると、 1 日 1 ドルで暮らせるかを試した。 27 歳で最初の会社を売却し、 2,200 万ドルを手にした。</p>
+<p>はじめから裕福だったわけではない。元手になったのは小さく安上がりな実験と一つの習慣だった。恐怖に判断を任せる前に、何が本当に正しいのかを突き止める習慣である。これが第一原理思考だ。怖く見える目標を小さな事実に分解し、その事実に基づいて行動する。</p>
+<figure>
+<svg viewBox="0 0 360 208" role="img" aria-label="12 歳のゲーム販売から 27 歳で 2,200 万ドルを得るまでの歩み">
+<line class="s-accent" x1="24" y1="26" x2="24" y2="182"/><circle class="f-bg s-accent" cx="24" cy="26" r="9"/><circle class="f-bg s-accent" cx="24" cy="78" r="9"/><circle class="f-bg s-accent" cx="24" cy="130" r="9"/><circle class="f-accent s-accent" cx="24" cy="182" r="13"/><text class="f-ink" x="50" y="32" text-anchor="start" font-size="16" font-weight="700">12 歳</text><text class="f-muted" x="160" y="32" text-anchor="start" font-size="15" font-style="italic">500 ドルのゲーム</text><text class="f-ink" x="50" y="84" text-anchor="start" font-size="16" font-weight="700">17 歳</text><text class="f-muted" x="160" y="84" text-anchor="start" font-size="15" font-style="italic">1 日 1 ドル</text><text class="f-ink" x="50" y="136" text-anchor="start" font-size="16" font-weight="700">1995 年</text><text class="f-muted" x="160" y="136" text-anchor="start" font-size="15" font-style="italic">Zip2 創業</text><text class="f-ink" x="50" y="188" text-anchor="start" font-size="16" font-weight="700">27 歳</text><text class="f-accent" x="160" y="188" text-anchor="start" font-size="16" font-weight="700">2,200 万ドル</text>
+</svg>
+<figcaption>最初の 100 万ドルは小さく安い一歩の積み重ねから生まれた</figcaption>
+</figure>
+<p>このガイドでは彼の歩みを、今日からまねできる手順に分ける。重い作業の大半は AI に任せる。各章には今週から使えるルールを添えた。</p>
+<h2 id="sec1"><span class="gtag wide">セクション 01</span>まず恐怖を消す</h2>
+<p>17 歳のマスクは、食費を 1 か月で 30 ドルと決めた。食べたのは主にホットドッグとオレンジだった。生きるのに本当は何が必要かを知りたかったのだと、本人がニール・ドグラース・タイソンに語っている。</p>
+<p>理屈は単純だった。 1 日 1 ドルで生きられるなら「月に 30 ドル稼ぐのはかなり簡単だ」というわけだ。最悪の場合でも生き延びられると分かったので、恐れるのをやめた。</p>
+<p>多くの人が一歩を踏み出せないのは、損失が際限ないように感じるからだ。マスクは自分の損失を測った。恐怖に数字がつけば、それを織り込んで計画できる。始める前に同じことをしよう。</p>
+<figure>
+<svg viewBox="0 0 360 106" role="img" aria-label="最悪の場合は数か月とツール代を失うだけで、最良の場合は何年も稼げる事業が残る">
+<rect class="f-bg s-ink s-dash" x="3" y="28" width="170" height="74" rx="8"/><rect class="f-soft s-accent" x="187" y="28" width="170" height="74" rx="8"/><text class="f-muted" x="90" y="18" text-anchor="middle" font-size="15" font-style="italic">最悪の場合</text><text class="f-accent" x="270" y="18" text-anchor="middle" font-size="15" font-style="italic">最良の場合</text><text class="f-ink" x="88" y="60" text-anchor="middle" font-size="15">数か月の時間</text><text class="f-muted" x="88" y="86" text-anchor="middle" font-size="15" font-style="italic">と多少のツール代</text><text class="f-accent" x="272" y="60" text-anchor="middle" font-size="16" font-weight="700">事業が一つ残る</text><text class="f-muted" x="272" y="86" text-anchor="middle" font-size="15" font-style="italic">何年も稼ぎをもたらす</text>
+</svg>
+<figcaption>最悪の場合を知れば恐怖は縮む</figcaption>
+</figure>
+<div class="box rule"><p><strong>ルール</strong>最悪の場合を数字で書き出す。ほとんどの場合、恐怖よりも小さい。</p></div>
+<h2 id="sec2"><span class="gtag wide">セクション 02</span>100 万ドルはただの算数</h2>
+<p>第一原理で考えるとは、大きな目標を部品に分けることだ。「 100 万ドル稼ぐ」は不可能に聞こえる。分解してみれば、値段と人数の掛け算にすぎない。</p>
+<figure>
+<svg viewBox="0 0 360 222" role="img" aria-label="顧客の数と単価を掛けると 100 万ドルになる四つの組み合わせ">
+<rect class="f-gray s-ink" x="2" y="4" width="124" height="46" rx="8"/><rect class="f-bg s-ink" x="152" y="4" width="106" height="46" rx="8"/><rect class="f-gray s-ink" x="2" y="60" width="124" height="46" rx="8"/><rect class="f-bg s-ink" x="152" y="60" width="106" height="46" rx="8"/><rect class="f-gray s-ink" x="2" y="116" width="124" height="46" rx="8"/><rect class="f-bg s-ink" x="152" y="116" width="106" height="46" rx="8"/><rect class="f-soft s-accent" x="2" y="172" width="124" height="46" rx="8"/><rect class="f-bg s-accent" x="152" y="172" width="106" height="46" rx="8"/><text class="f-ink" x="64" y="33" text-anchor="middle" font-size="15">顧客 10,000 人</text><text class="f-ink" x="139" y="33" text-anchor="middle" font-size="22">×</text><text class="f-ink" x="205" y="33" text-anchor="middle" font-size="15">100 ドル</text><text class="f-ink" x="271" y="33" text-anchor="middle" font-size="15">＝</text><text class="f-accent" x="319" y="33" text-anchor="middle" font-size="16" font-weight="700">100 万ドル</text><text class="f-ink" x="64" y="89" text-anchor="middle" font-size="15">顧客 1,000 人</text><text class="f-ink" x="139" y="89" text-anchor="middle" font-size="22">×</text><text class="f-ink" x="205" y="89" text-anchor="middle" font-size="15">1,000 ドル</text><text class="f-ink" x="271" y="89" text-anchor="middle" font-size="15">＝</text><text class="f-accent" x="319" y="89" text-anchor="middle" font-size="16" font-weight="700">100 万ドル</text><text class="f-ink" x="64" y="145" text-anchor="middle" font-size="15">依頼主 100 社</text><text class="f-ink" x="139" y="145" text-anchor="middle" font-size="22">×</text><text class="f-ink" x="205" y="145" text-anchor="middle" font-size="15">10,000 ドル</text><text class="f-ink" x="271" y="145" text-anchor="middle" font-size="15">＝</text><text class="f-accent" x="319" y="145" text-anchor="middle" font-size="16" font-weight="700">100 万ドル</text><text class="f-ink" x="64" y="201" text-anchor="middle" font-size="15">依頼主 84 社</text><text class="f-ink" x="139" y="201" text-anchor="middle" font-size="22">×</text><text class="f-ink" x="205" y="201" text-anchor="middle" font-size="15">月 1,000 ドル</text><text class="f-ink" x="271" y="201" text-anchor="middle" font-size="15">＝</text><text class="f-accent" x="319" y="201" text-anchor="middle" font-size="16" font-weight="700">100 万ドル</text>
+</svg>
+<figcaption>100 万ドルに届く四つの方法</figcaption>
+</figure>
+<p>1,000 人に 1,000 ドルずつ払ってもらうのは大変そうだが、魔法ではない。そこが肝心だ。目標が顧客の人数になれば、その人たちを探し始められる。</p>
+<p>マスクは経歴を通じてこう考えてきた。「自分にロケットが作れるか」とは問わず、部品ごとの費用を調べた。あなたの 100 万ドルにも同じ問いを向けよう。値段はいくらで、何人が必要か。笑わずに口に出せる数字を選ぶことだ。</p>
+<h2 id="sec3"><span class="gtag wide">セクション 03</span>道を一つ選ぶ</h2>
+<p>道ごとに向いている人は違う。いま自分が得意なことに合うものを選ぼう：</p>
+<table class="cards">
+<thead><tr><th>道</th><th>向いている人</th><th>難しい点</th></tr></thead>
+<tbody>
+<tr><td data-label="道"><strong>10,000 人 × 100 ドル</strong></td><td data-label="向いている人">読者やファンを増やせる人</td><td data-label="難しい点">注目を集めること</td></tr>
+<tr><td data-label="道"><strong>1,000 人 × 1,000 ドル</strong></td><td data-label="向いている人">売るのが得意な人</td><td data-label="難しい点">毎週買い手を見つけること</td></tr>
+<tr><td data-label="道"><strong>100 社 × 10,000 ドル</strong></td><td data-label="向いている人">ある業界に詳しい人</td><td data-label="難しい点">商談が長引くこと</td></tr>
+<tr><td data-label="道"><strong>84 社 × 月 1,000 ドル</strong></td><td data-label="向いている人">初心者</td><td data-label="難しい点">依頼主に満足し続けてもらうこと</td></tr>
+</tbody>
+</table>
+<p>たいていの初心者は、最後の道である月額制の AI サービスから始めるとよい。新しい依頼主が既存の依頼主に上乗せされるので、収入は月ごとに積み上がる。</p>
+<p>理由はこうだ。月額制の依頼主は、改めて売り込まなくても翌月また支払ってくれる。月 1,000 ドルの依頼主が 12 社いれば、年に 14 万 4,000 ドルになる。毎月 1 社増やし、今の依頼主をつなぎ留めれば、合計は増え続ける。製品や大型案件は、顧客の望みが分かってからでよい。</p>
+<div class="box rule"><p><strong>ルール</strong>道は一つに絞る。最初から四つすべてを追うと、どれも手に入らない。</p></div>
+<h2 id="sec4"><span class="gtag wide">セクション 04</span>手元にあるもので始める</h2>
+<p>1995 年、マスクは弟のキンバルと Zip2 を創業した。資金は父親から借りた 2 万 8,000 ドルだった。節約のためにオフィスで寝泊まりし、 YMCA でシャワーを浴びた。</p>
+<p>「コンピューターは 1 台しかなかった」と、マスクはのちに語っている。日中はそのコンピューターでウェブサイトを動かすので、彼は夜にコードを書いた。週 7 日である。</p>
+<p>完璧な環境が整うのは待たなかった。手元にあるものを使い、出費は必要な分だけにした。それを最大限に生かしてもいた。アイザックソンによれば、小さなコンピューター 1 台を大きなラックの中に収めた。来客に巨大なサーバーがあると思わせるためだった。</p>
+<figure>
+<svg viewBox="0 0 360 296" role="img" aria-label="1995 年の 1 台のパソコンと 2026 年の 1 台のノート PC の対比">
+<rect class="f-bg s-ink s-dash" x="20" y="4" width="320" height="62" rx="8"/><line class="s-ink s-dash" x1="180" y1="66" x2="180" y2="86"/><polygon class="f-ink" points="180,92 175,83 185,83"/><rect class="f-gray s-ink" x="20" y="92" width="320" height="44" rx="8"/><rect class="f-bg s-ink s-dash" x="20" y="160" width="320" height="62" rx="8"/><line class="s-ink s-dash" x1="180" y1="222" x2="180" y2="242"/><polygon class="f-ink" points="180,248 175,239 185,239"/><rect class="f-soft s-accent" x="20" y="248" width="320" height="44" rx="8"/><text class="f-ink" x="180" y="29" text-anchor="middle" font-size="15">1995 年：パソコン 1 台</text><text class="f-muted" x="180" y="54" text-anchor="middle" font-size="15" font-style="italic">昼はサイト、夜はコード</text><text class="f-ink" x="180" y="185" text-anchor="middle" font-size="15">2026 年：ノート PC 1 台</text><text class="f-muted" x="180" y="210" text-anchor="middle" font-size="15" font-style="italic">AI が昼夜働く</text><text class="f-ink" x="180" y="120" text-anchor="middle" font-size="15">27 歳で 2,200 万ドル</text><text class="f-accent" x="180" y="276" text-anchor="middle" font-size="16" font-weight="700">あなたの最初の 100 万ドル</text>
+</svg>
+<figcaption>考え方は同じで道具が良くなった</figcaption>
+</figure>
+<p>いま必要な道具は、彼の布団より安い。 AI チャットの購読と無料のウェブサイト作成ツール、それにメールアカウントがあれば、本物のサービス業を始められる。まずはそれで始めよう。上位版に切り替えるのは、依頼主がその費用を払ってくれるようになってからだ。</p>
+<h2 id="sec5"><span class="gtag wide">セクション 05</span>ノート PC 1 台がいまやチームになる</h2>
+<p>マスクにはコンピューターとオフィスと営業担当者が必要だった。今日では AI ツールを入れたノート PC 1 台で、 1995 年の小さなチームの仕事の多くをこなせる。あなたの役目は、 AI がまだうまくできない部分である。</p>
+<table class="cards">
+<thead><tr><th>あなたがやること</th><th>AI がやること</th></tr></thead>
+<tbody>
+<tr><td data-label="あなたがやること">顧客を選ぶ</td><td data-label="AI がやること">見込み客を調べる</td></tr>
+<tr><td data-label="あなたがやること">最終判断を下す</td><td data-label="AI がやること">下書きを作る</td></tr>
+<tr><td data-label="あなたがやること">怒っている依頼主に対応する</td><td data-label="AI がやること">よくある質問に答える</td></tr>
+<tr><td data-label="あなたがやること">成果を売る</td><td data-label="AI がやること">簡単なアプリを作る</td></tr>
+</tbody>
+</table>
+<p>だから最初の 100 万ドルへの挑戦は、ほとんど元手なしで始められる。かつて費用がかさんだのは人件費だった。いまはその大部分が AI の月額料金に置き換わる。</p>
+<p>AI の仕事は完璧ではない。間違えるので、依頼主の目に触れる前にすべて確認する。それでも確認は数分で済むが、全部を自分でやれば何日もかかる。この差があなたの利益になる。</p>
+<div class="box rule"><p><strong>ルール</strong>お金を使うのは顧客が支払ってから。それまでは無料か安価な AI ツールを使う。</p></div>
+<h2 id="sec6"><span class="gtag wide">セクション 06</span>早く代金をもらう</h2>
+<p>ペンシルベニア大学時代、マスクはルームメイトのアデオ・レッシと寝室が 10 室ある大きな家を借りた。そしてマスクの言葉を借りれば「家をナイトクラブにして、入場料を 5 ドル取った」。パーティーの収益で家賃を払ったのである。</p>
+<p>教訓はパーティーの話ではない。学生たちはもともと行き場を求めていた。場所を持っていたマスクは、手頃な値段をつけて大勢に払ってもらった。レッシはのちに、マスクはパーティー自体に興味すらなかったと語っている。彼にとっては純粋な商売だった。</p>
+<p>小さくて分かりやすい AI のサービスを用意すれば、同じことが今週できる：</p>
+<figure>
+<svg viewBox="0 0 360 130" role="img" aria-label="小さな単価に人数を掛けると、家賃や 1,000 ドルになる">
+<rect class="f-gray s-ink" x="2" y="4" width="130" height="56" rx="8"/><rect class="f-bg s-ink" x="152" y="4" width="90" height="56" rx="8"/><rect class="f-soft s-accent" x="262" y="4" width="96" height="56" rx="8"/><rect class="f-gray s-ink" x="2" y="70" width="130" height="56" rx="8"/><rect class="f-bg s-ink" x="152" y="70" width="90" height="56" rx="8"/><rect class="f-soft s-accent" x="262" y="70" width="96" height="56" rx="8"/><text class="f-ink" x="67" y="27" text-anchor="middle" font-size="15">入場料 5 ドル</text><text class="f-muted" x="67" y="50" text-anchor="middle" font-size="15" font-style="italic">学生 1 人あたり</text><text class="f-ink" x="142" y="38" text-anchor="middle" font-size="22">×</text><text class="f-ink" x="197" y="38" text-anchor="middle" font-size="15">大勢の学生</text><text class="f-ink" x="252" y="38" text-anchor="middle" font-size="15">＝</text><text class="f-accent" x="310" y="38" text-anchor="middle" font-size="15" font-weight="700">家賃を支払う</text><text class="f-ink" x="67" y="93" text-anchor="middle" font-size="15">初期設定 200 ドル</text><text class="f-muted" x="67" y="116" text-anchor="middle" font-size="15" font-style="italic">依頼主 1 社あたり</text><text class="f-ink" x="142" y="104" text-anchor="middle" font-size="22">×</text><text class="f-ink" x="197" y="104" text-anchor="middle" font-size="15">依頼主 5 社</text><text class="f-ink" x="252" y="104" text-anchor="middle" font-size="15">＝</text><text class="f-accent" x="310" y="104" text-anchor="middle" font-size="16" font-weight="700">1,000 ドル</text>
+</svg>
+<figcaption>小さな値段に十分な人数を掛ける</figcaption>
+</figure>
+<p>最初の値段を低くすれば、本物の顧客がすぐにつく。顧客の一人一人が、何にならもっと払ってもらえるかを教えてくれる。たとえば地元の店向けのチャットボット設定が 200 ドル、 AI で作る商品写真一式が 150 ドル、 SNS 投稿の代行が月 300 ドルといった具合だ。</p>
+<h2 id="sec7"><span class="gtag wide">セクション 07</span>100 万ドルへのはしご</h2>
+<p>いきなり 100 万ドルに飛ぶ人はいない。四つの段を登るのであり、段ごとに求められるものが違う：</p>
+<figure>
+<svg viewBox="0 0 360 248" role="img" aria-label="1,000 ドルから 100 万ドルまで 10 倍ずつ上がる四段のはしご">
+<rect class="f-soft s-accent" x="92" y="4" width="266" height="54" rx="8"/><rect class="f-gray s-ink" x="62" y="66" width="266" height="54" rx="8"/><rect class="f-gray s-ink" x="32" y="128" width="266" height="54" rx="8"/><rect class="f-gray s-ink" x="2" y="190" width="266" height="54" rx="8"/><text class="f-accent" x="104" y="27" text-anchor="start" font-size="16" font-weight="700">100 万ドル</text><text class="f-muted" x="104" y="49" text-anchor="start" font-size="15" font-style="italic">依頼主を増やし単価を上げる</text><text class="f-ink" x="74" y="89" text-anchor="start" font-size="16" font-weight="700">10 万ドル</text><text class="f-muted" x="74" y="111" text-anchor="start" font-size="15" font-style="italic">回り続ける仕組み</text><text class="f-ink" x="44" y="151" text-anchor="start" font-size="16" font-weight="700">1 万ドル</text><text class="f-muted" x="44" y="173" text-anchor="start" font-size="15" font-style="italic">繰り返し売れる提案</text><text class="f-ink" x="14" y="213" text-anchor="start" font-size="16" font-weight="700">1,000 ドル</text><text class="f-muted" x="14" y="235" text-anchor="start" font-size="15" font-style="italic">誰かが代金を払った</text>
+</svg>
+<figcaption>一段ごとに前の段の 10 倍になる</figcaption>
+</figure>
+<p>一番大事なのは最初の段だ。最初の 1,000 ドルは、見ず知らずの人があなたの仕事にお金を払うという証拠になる。そこから先は同じことを繰り返し、次に質を上げていくだけだ。</p>
+<p>多くの人はこの最初の一歩を踏み出さない。誰かに支払いを頼む代わりに、計画ばかり立てているからだ。</p>
+<p>段ごとに新しいことが証明される。 1,000 ドルでは提案が通用すること。 1 万ドルでは別の顧客にも繰り返し売れること。 10 万ドルではあなたがすべての作業をしなくても回ること。 100 万ドルでは規模を拡大できることである。</p>
+<div class="box rule"><p><strong>ルール</strong>一段ずつ登る。各段の稼ぎが次の段の資金になる。</p></div>
+<h2 id="sec8"><span class="gtag wide">セクション 08</span>最初の 1,000 ドル</h2>
+<p>一段目に最も早くたどり着く道筋を示す。実際にやり切る人なら、たいてい 1 か月ほどで着く：</p>
+<ol>
+<li><strong>すでに持っているスキルを一つ選ぶ。</strong>それを必要とする業種も一つ決める。</li>
+<li><strong>AI を使って一つのサービスにまとめる。</strong>成果を一つ、値段を一つ明確にする（たとえば 200 ドルか 500 ドル）。</li>
+<li><strong>AI で簡単なデモを作る。</strong>支払う前に成果を見てもらえるようにする。</li>
+<li><strong>合いそうな事業者を 50 件リストアップする。</strong>それぞれの名前と連絡手段を控える。</li>
+<li><strong>50 件すべてにデモを見せる。</strong>使いたいかどうかを率直に尋ねる。</li>
+<li><strong>素早く納品する。</strong>満足した顧客にはレビューと紹介を頼む。</li>
+</ol>
+<p>多くの人は 5 番目で止まる。メッセージを送るのは怖いし、最初の何人かには断られる。それでも続けよう。 50 件のうち数件が承諾すれば、出だしとしては上々だ。断られるたびに直すべき点が分かる。値段か、約束する内容か、声をかけた相手かである。</p>
+<div class="box rule"><p><strong>ルール</strong>最初の 1,000 ドルは利益ではなく証拠だ。その証拠を取りに行こう。</p></div>
+<h2 id="sec9"><span class="gtag wide">セクション 09</span>顧客に売ってもらう</h2>
+<p>マスクは 1999 年に X.com （のちの PayPal ）を立ち上げ、口コミを広げてもらうためにお金を配った。新規会員には 20 ドル分の現金カードを贈った。友人を 1 人登録させるごとに、さらに 10 ドルを支払った。</p>
+<p>費用はかさんだが効果はあった。満足した顧客が次の顧客を連れてきたのである。</p>
+<figure>
+<svg viewBox="0 0 360 244" role="img" aria-label="依頼主が 1 社ずつ紹介すると、1、2、4、8 社と増える">
+<line class="s-rule" x1="45" y1="110" x2="135" y2="60"/><line class="s-rule" x1="45" y1="110" x2="135" y2="160"/><line class="s-rule" x1="135" y1="60" x2="225" y2="35"/><line class="s-rule" x1="135" y1="60" x2="225" y2="85"/><line class="s-rule" x1="135" y1="160" x2="225" y2="135"/><line class="s-rule" x1="135" y1="160" x2="225" y2="185"/><line class="s-rule" x1="225" y1="35" x2="315" y2="22"/><line class="s-rule" x1="225" y1="35" x2="315" y2="47"/><line class="s-rule" x1="225" y1="85" x2="315" y2="72"/><line class="s-rule" x1="225" y1="85" x2="315" y2="97"/><line class="s-rule" x1="225" y1="135" x2="315" y2="122"/><line class="s-rule" x1="225" y1="135" x2="315" y2="147"/><line class="s-rule" x1="225" y1="185" x2="315" y2="172"/><line class="s-rule" x1="225" y1="185" x2="315" y2="197"/><circle class="f-gray s-ink" cx="45" cy="110" r="20"/><circle class="f-gray s-ink" cx="135" cy="60" r="20"/><circle class="f-gray s-ink" cx="135" cy="160" r="20"/><circle class="f-gray s-ink" cx="225" cy="35" r="18"/><circle class="f-gray s-ink" cx="225" cy="85" r="18"/><circle class="f-gray s-ink" cx="225" cy="135" r="18"/><circle class="f-gray s-ink" cx="225" cy="185" r="18"/><circle class="f-accent" cx="315" cy="22" r="10"/><circle class="f-accent" cx="315" cy="47" r="10"/><circle class="f-accent" cx="315" cy="72" r="10"/><circle class="f-accent" cx="315" cy="97" r="10"/><circle class="f-accent" cx="315" cy="122" r="10"/><circle class="f-accent" cx="315" cy="147" r="10"/><circle class="f-accent" cx="315" cy="172" r="10"/><circle class="f-accent" cx="315" cy="197" r="10"/><text class="f-muted" x="45" y="232" text-anchor="middle" font-size="15" font-style="italic">依頼主 1 社</text><text class="f-muted" x="135" y="232" text-anchor="middle" font-size="15" font-style="italic">依頼主 2 社</text><text class="f-muted" x="225" y="232" text-anchor="middle" font-size="15" font-style="italic">依頼主 4 社</text><text class="f-accent" x="315" y="232" text-anchor="middle" font-size="16" font-style="italic" font-weight="700">依頼主 8 社</text>
+</svg>
+<figcaption>例：依頼主がそれぞれもう 1 社を紹介する</figcaption>
+</figure>
+<p>あなたも小規模な形でまねできる。新しい依頼主を紹介してくれるたびに、 1 か月分の無料サービスか現金の謝礼を贈るとよい。紹介で来た依頼主は、知人がすでに信頼しているので、打ち解けるのがたいてい早い。頼む時機も大切だ。依頼主が満足する成果が出た直後がよい。人が最も誰かに薦めたくなる瞬間だからである。</p>
+<div class="box rule"><p><strong>ルール</strong>満足した顧客が、時間を割いて友人に話す価値のある見返りを用意する。</p></div>
+<h2 id="sec10"><span class="gtag wide">セクション 10</span>作る前に予約販売する</h2>
+<p>2016 年 3 月、マスクは Tesla の Model 3 を世界に披露した。出荷は 1 年以上先だったが、返金可能な 1,000 ドルの予約金で 1 台を予約できた。</p>
+<p>最初の 1 週間で、予約は 32 万 5,000 件を超えた。広告も打たず、有名人に宣伝料も払っていないと同社は述べた。</p>
+<p>マスクは先に需要を証明してから作った。初心者の多くは逆をやる。何か月もかけて作り、それから誰も欲しがらないと知るのである。</p>
+<figure>
+<svg viewBox="0 0 360 224" role="img" aria-label="多くの人は作ってから売ろうとするが、マスクは予約金を受け取ってから作る">
+<rect class="f-bg s-ink s-dash" x="2" y="28" width="170" height="48" rx="8"/><line class="s-ink s-dash" x1="87" y1="76" x2="87" y2="94"/><polygon class="f-ink" points="87,100 82,91 92,91"/><rect class="f-bg s-ink s-dash" x="2" y="100" width="170" height="48" rx="8"/><line class="s-ink s-dash" x1="87" y1="148" x2="87" y2="166"/><polygon class="f-ink" points="87,172 82,163 92,163"/><rect class="f-bg s-ink s-dash" x="2" y="172" width="170" height="48" rx="8"/><rect class="f-gray s-ink" x="188" y="28" width="170" height="48" rx="8"/><line class="s-ink" x1="273" y1="76" x2="273" y2="94"/><polygon class="f-ink" points="273,100 268,91 278,91"/><rect class="f-gray s-ink" x="188" y="100" width="170" height="48" rx="8"/><line class="s-ink" x1="273" y1="148" x2="273" y2="166"/><polygon class="f-ink" points="273,172 268,163 278,163"/><rect class="f-soft s-accent" x="188" y="172" width="170" height="48" rx="8"/><text class="f-muted" x="87" y="18" text-anchor="middle" font-size="15" font-style="italic">多くの人</text><text class="f-accent" x="273" y="18" text-anchor="middle" font-size="15" font-style="italic">マスクのやり方</text><text class="f-ink" x="87" y="58" text-anchor="middle" font-size="15">まず作る</text><text class="f-ink" x="87" y="130" text-anchor="middle" font-size="15">売れると祈る</text><text class="f-ink" x="87" y="202" text-anchor="middle" font-size="15">たいてい売れない</text><text class="f-ink" x="273" y="58" text-anchor="middle" font-size="15">見せる</text><text class="f-ink" x="273" y="130" text-anchor="middle" font-size="15">予約金を受け取る</text><text class="f-accent" x="273" y="202" text-anchor="middle" font-size="16" font-weight="700">それから作る</text>
+</svg>
+<figcaption>何か月もかけて作る前に売る</figcaption>
+</figure>
+<p>AI サービスなら、予約販売はデモと有料の試験導入だけで足りる。「いま 100 ドル払っていただければ、今週中に設定します」と伝えればよい。 10 社が払うなら作る。誰も払わなくても、失うのは半年ではなく 1 週間だ。対応できない相手には返金しよう。信頼は予約金より価値がある。</p>
+<div class="box rule"><p><strong>ルール</strong>予約金を払う人がいないなら、まだ作らない。提案の中身を変える。</p></div>
+<h2 id="sec11"><span class="gtag wide">セクション 11</span>切迫感を持って動く</h2>
+<p>ウォルター・アイザックソンの伝記によれば、マスクはチームによくこう繰り返した。「狂気じみた切迫感こそ、我々の行動原理だ」</p>
+<p>AI の分野では速さがいっそう重要になる。いまはまだ、ほとんどの企業が AI を使い始めていない。この機会の窓はいつまでも開いてはいない。先に動いた人が、依頼主もレビューも紹介も手に入れる。</p>
+<figure>
+<svg viewBox="0 0 360 152" role="img" aria-label="すぐ動く人は第 1 週で依頼主を得るが、多くの人は 3 か月後も計画中である">
+<rect class="f-soft s-accent" x="80" y="6" width="104" height="44" rx="8"/><rect class="f-soft s-accent" x="192" y="6" width="166" height="44" rx="8"/><rect class="f-bg s-ink s-dash" x="80" y="62" width="278" height="44" rx="8"/><line class="s-ink" x1="80" y1="122" x2="358" y2="122"/><text class="f-accent" x="2" y="34" text-anchor="start" font-size="16" font-weight="700">あなた</text><text class="f-ink" x="132" y="34" text-anchor="middle" font-size="15">デモ：初日</text><text class="f-ink" x="275" y="34" text-anchor="middle" font-size="15">依頼主：第 1 週</text><text class="f-ink" x="2" y="90" text-anchor="start" font-size="16" font-weight="700">多くの人</text><text class="f-muted" x="219" y="90" text-anchor="middle" font-size="15" font-style="italic">3 か月たってもまだ計画中</text><text class="f-muted" x="80" y="144" text-anchor="start" font-size="15">今日</text><text class="f-muted" x="358" y="144" text-anchor="end" font-size="15">3 か月後</text>
+</svg>
+</figure>
+<p>簡単な決まりを作ろう。問い合わせには 1 時間以内に返信する。デモは 1 日以内に作る。そして誰にも支払いを頼まないまま 1 週間を過ごさない。</p>
+<p>切迫感とは、燃え尽きるまで働くことではない。待ち時間を削ることである。工程の間に長い休みを挟まない。誰も見ていないデモを磨かない。準備ができた気になるまで待たない。準備ができたと感じるのは始めた後であり、始める前ではない。</p>
+<h2 id="sec12"><span class="gtag wide">セクション 12</span>顧客が使うものを追う</h2>
+<p>マスクは X.com を、口座と投資と保険を備えた本格的なオンライン銀行にするつもりだった。ところが小さな機能が一つ際立った。メールアドレスさえ分かれば誰にでも送金できる機能である。</p>
+<p>2000 年に競合と合併した後、会社は PayPal となって決済に集中した。 2002 年には eBay が 15 億ドルで買収した。マスクの取り分は約 1 億 8,000 万ドルだった。</p>
+<figure>
+<svg viewBox="0 0 360 348" role="img" aria-label="X.com が計画した機能のうち、利用者が気に入ったメール送金が PayPal になった">
+<rect class="f-bg s-ink s-dash" x="70" y="4" width="220" height="172" rx="8"/><rect class="f-soft s-accent" x="86" y="126" width="188" height="40" rx="8"/><line class="s-accent" x1="180" y1="176" x2="180" y2="198"/><polygon class="f-accent" points="180,204 175,195 185,195"/><rect class="f-gray s-ink" x="90" y="204" width="180" height="56" rx="8"/><line class="s-ink" x1="180" y1="260" x2="180" y2="282"/><polygon class="f-ink" points="180,288 175,279 185,279"/><rect class="f-soft s-accent" x="90" y="288" width="180" height="56" rx="8"/><text class="f-ink" x="180" y="28" text-anchor="middle" font-size="16" font-weight="700">X.com の当初の計画</text><text class="f-muted" x="180" y="56" text-anchor="middle" font-size="15">オンライン銀行</text><text class="f-muted" x="180" y="82" text-anchor="middle" font-size="15">証券取引</text><text class="f-muted" x="180" y="108" text-anchor="middle" font-size="15">保険</text><text class="f-accent" x="180" y="152" text-anchor="middle" font-size="16" font-weight="700">メール送金</text><text class="f-ink" x="180" y="227" text-anchor="middle" font-size="15">利用者</text><text class="f-muted" x="180" y="250" text-anchor="middle" font-size="15" font-style="italic">これを気に入った</text><text class="f-accent" x="180" y="311" text-anchor="middle" font-size="16" font-weight="700">PayPal</text><text class="f-muted" x="180" y="334" text-anchor="middle" font-size="15" font-style="italic">15 億ドルで売却</text>
+</svg>
+<figcaption>何を作るべきかは顧客が教えてくれた</figcaption>
+</figure>
+<p>あなたの計画は推測にすぎない。事実を語るのは顧客の行動である。顧客が最もよく使い、押し売りしなくてもお金を払うもの。そこに稼ぎがある。</p>
+<p>だから小さく出して、注意深く観察しよう。どのメッセージに返信が来るか。お礼を言うとき、依頼主は何に触れるか。依頼主からのメールやメモを AI に読ませ、よく褒められる点とよく求められるものを一覧にしてもらう。その一覧が次に何を売るべきかを教えてくれる。</p>
+<div class="box rule"><p><strong>ルール</strong>小さなものをいくつか出す。そのうえで顧客が本当に気に入ったものに全力を注ぐ。</p></div>
+<h2 id="sec13"><span class="gtag wide">セクション 13</span>現金化せず再投資する</h2>
+<p>マスクは最初の財産を使い果たしたりはしなかった。 Zip2 で得た 2,200 万ドルのうち 1,000 万ドル超を X.com につぎ込んだ。 PayPal の後は、資金の大半を SpaceX と Tesla と SolarCity に投じた。</p>
+<p>そこまで大きく賭ける必要はない。それでも習慣は同じだ。初期の利益は、事業を伸ばすものに戻そう。</p>
+<figure>
+<svg viewBox="0 0 360 244" role="img" aria-label="利益を再投資して依頼主を増やし、稼ぎを増やす循環">
+<path class="nf s-accent" d="M70 96 Q70 30 113 30"/><polygon class="f-accent" points="120,30 111,25 111,35"/><path class="nf s-accent" d="M240 30 Q290 30 290 89"/><polygon class="f-accent" points="290,96 285,87 295,87"/><path class="nf s-accent" d="M320 146 Q320 214 297 214"/><polygon class="f-accent" points="290,214 299,209 299,219"/><path class="nf s-accent" d="M70 214 Q40 214 40 153"/><polygon class="f-accent" points="40,146 35,155 45,155"/><rect class="f-gray s-ink" x="120" y="6" width="120" height="48" rx="8"/><rect class="f-gray s-ink" x="244" y="96" width="114" height="50" rx="8"/><rect class="f-soft s-accent" x="70" y="190" width="220" height="48" rx="8"/><rect class="f-gray s-ink" x="2" y="96" width="114" height="50" rx="8"/><text class="f-ink" x="180" y="36" text-anchor="middle" font-size="15">利益を得る</text><text class="f-ink" x="301" y="127" text-anchor="middle" font-size="15">再投資する</text><text class="f-accent" x="180" y="220" text-anchor="middle" font-size="16" font-weight="700">より多くの依頼主に応える</text><text class="f-ink" x="59" y="127" text-anchor="middle" font-size="15">稼ぎが増える</text><text class="f-accent" x="180" y="127" text-anchor="middle" font-size="15" font-style="italic">成長の輪</text>
+</svg>
+<figcaption>事業に戻した利益は大きくなって返ってくる</figcaption>
+</figure>
+<p>再投資先の候補は、より良い AI ツールとパートの手伝い、それにきちんと対応できる依頼主を呼び込むものすべてである。ただし利益の一部は貯蓄にも残そう。マスクは全財産を賭けたせいで、次の章で見るようにほぼすべてを失いかけた。</p>
+<h2 id="sec14"><span class="gtag wide">セクション 14</span>すべてを失いかけた年</h2>
+<p>何もかも賭けるマスクのやり方は、彼を破滅の寸前まで追い込んだ。のちに彼は 2008 年を「人生最悪の年」と呼んだ。ロケットは最初の 3 機が失敗していた。 Tesla は急速に資金を失っていた。彼は友人に借金をして家賃を払っていた。</p>
+<p>ところが数か月で、すべてが一変した：</p>
+<figure>
+<svg viewBox="0 0 360 272" role="img" aria-label="2008 年 8 月の打ち上げ失敗から 12 月 24 日の資金調達成立までの流れ">
+<line class="s-accent" x1="14" y1="34" x2="14" y2="238"/><circle class="f-bg s-accent" cx="14" cy="34" r="8"/><rect class="f-bg s-ink s-dash" x="34" y="4" width="324" height="60" rx="8"/><circle class="f-bg s-accent" cx="14" cy="102" r="8"/><rect class="f-bg s-ink" x="34" y="72" width="324" height="60" rx="8"/><circle class="f-bg s-accent" cx="14" cy="170" r="8"/><rect class="f-bg s-ink" x="34" y="140" width="324" height="60" rx="8"/><circle class="f-accent s-accent" cx="14" cy="238" r="8"/><rect class="f-soft s-accent" x="34" y="208" width="324" height="60" rx="8"/><text class="f-ink" x="48" y="29" text-anchor="start" font-size="16" font-weight="700">2008 年 8 月</text><text class="f-muted" x="48" y="53" text-anchor="start" font-size="15" font-style="italic">3 回目のロケット打ち上げが失敗</text><text class="f-ink" x="48" y="97" text-anchor="start" font-size="16" font-weight="700">2008 年 9 月</text><text class="f-muted" x="48" y="121" text-anchor="start" font-size="15" font-style="italic">4 回目の打ち上げが軌道に到達</text><text class="f-ink" x="48" y="165" text-anchor="start" font-size="16" font-weight="700">12 月 23 日</text><text class="f-muted" x="48" y="189" text-anchor="start" font-size="15" font-style="italic">NASA が 16 億ドルの契約を発注</text><text class="f-ink" x="48" y="233" text-anchor="start" font-size="16" font-weight="700">12 月 24 日</text><text class="f-muted" x="48" y="257" text-anchor="start" font-size="15" font-style="italic">Tesla の資金調達が期限直前に成立</text>
+</svg>
+<figcaption>2008 年：破産寸前から救われるまで</figcaption>
+</figure>
+<p>Tesla の資金調達はクリスマスイブの午後 6 時にまとまったと、彼はのちに語った。期限の最終日の最後の 1 時間だった。</p>
+<p>多くの人がここから学ぶ教訓は「決して諦めるな」である。それは正しい。だが彼を救ったのは粘り強さだけではない。時機にも NASA の契約にも、もう一度賭けようとする投資家にも救われた。これが二つ目の教訓であり、次の章で扱う。</p>
+<h2 id="sec15"><span class="gtag wide">セクション 15</span>危うい部分はまねしない</h2>
+<p>マスクは 2008 年を生き延びたが、かろうじてであり、運も味方した。 AI で最初の 100 万ドルを稼ぐのに、すべてを危険にさらす必要はない。身を守るための簡単なルールを挙げる：</p>
+<ol>
+<li><strong>収入源は手放さない。</strong> AI 事業で生活費を 3 か月続けて賄えるようになるまでは続ける。</li>
+<li><strong>始めるために借金をしない。</strong> AI ツールは安い。</li>
+<li><strong>生活費の 3 〜 6 か月分を蓄える。</strong>専業になるのはそれからだ。</li>
+<li><strong>まず安く試す。</strong>デモ 1 本と 50 通のメッセージなら費用はほぼかからない。</li>
+<li><strong>時間がかかると覚悟する。</strong> 100 万ドルに届くまで、多くの人は数か月ではなく何年もかかる。</li>
+</ol>
+<p>これらのルールで早く金持ちになれるわけではない。ひと月の不調で挑戦全体が終わらないようにするためのものだ。そうすれば、うまくいく方法が見つかるまで何度も試せる。マスクの本当の強みは、何十年も続けたことにある。続けるには、初期の失敗を生き延びなければならない。</p>
+<div class="box rule"><p><strong>ルール</strong>賭けるのは時間と労力だ。失っては困るお金は賭けない。</p></div>
+<h2 id="sec16"><span class="gtag wide">セクション 16</span>100 万ドルまでの節目</h2>
+<p>月額制サービスの道を例に、全行程を一つの表にまとめる。数字は約束ではなく目標として扱ってほしい：</p>
+<table class="cards">
+<thead><tr><th>節目</th><th>手元にあるもの</th><th>次の一手</th></tr></thead>
+<tbody>
+<tr><td data-label="節目"><strong>1,000 ドル</strong></td><td data-label="手元にあるもの">提案一つと最初の依頼主</td><td data-label="次の一手">全工程を書き留める</td></tr>
+<tr><td data-label="節目"><strong>月 5,000 ドル</strong></td><td data-label="手元にあるもの">依頼主 5 〜 10 社</td><td data-label="次の一手">工程を AI 向けのチェックリストにする</td></tr>
+<tr><td data-label="節目"><strong>月 2 万ドル</strong></td><td data-label="手元にあるもの">回り続ける仕組み</td><td data-label="次の一手">値上げして紹介を頼む</td></tr>
+<tr><td data-label="節目"><strong>月 5 万ドル</strong></td><td data-label="手元にあるもの">人と AI エージェントの小さなチーム</td><td data-label="次の一手">パッケージ商品を加える</td></tr>
+<tr><td data-label="節目"><strong>月 8 万 4,000 ドル</strong></td><td data-label="手元にあるもの">年間で約 100 万ドル</td><td data-label="次の一手">顧客の要望が最も多いものを作る</td></tr>
+</tbody>
+</table>
+<p>金額の跳ね幅は大きくなるのに、仕事量は同じ速さでは増えないことに注目してほしい。それが仕組みと AI エージェントの力だ。依頼主が増えるほど、 1 社あたりにかかる時間は短くなる。</p>
+<p>どれくらいかかるのか。値段と市場と使える時間で決まる。多くの人にとって、 1,000 ドルから月 8 万 4,000 ドルまで登るには何年もかかる。値段を上げて早く着く人もいれば、製品を加えて早く着く人もいる。どの道を選ぶかより、止まらないことが大事だ。毎月この表と照らして進み具合を確かめよう。</p>
+<h2 id="sec17"><span class="gtag wide">セクション 17</span>このプロンプトを Grok に貼る</h2>
+<p>この計画の自分専用版は AI に作らせよう。次のプロンプトを Grok か、普段使っている AI にコピーし、角括弧の中を埋める：</p>
+<p><strong>コピーして使うプロンプト</strong></p>
+<div class="box"><blockquote><p>第一原理思考を使って、AIで最初の100万ドルを稼ぐのを手伝ってください。私のスキルは[スキル]です。最もよく知っている業界は[業界]です。週に[時間数]時間、月に[予算]ドルを使えます。100万ドルを、私に合った「値段×顧客数」に分解してください。今月中に売れるAIサービスを一つ提案し、その値段と、提供する具体的な成果を示してください。最初の1,000ドルを得て、次に月1万ドルに達するまでの計画を立ててください。何を最初に自動化すべきか、何を自分でやらなければならないかを教えてください。何が難しく、何が失敗しうるかを正直に述べてください。</p></blockquote></div>
+<p>答えは最初の下書きとして扱う。数字はすべて自分で確かめ、どこが推測なのかを AI に尋ねよう。</p>
+<p>それからもう一歩進む。「 AI ツールと週 10 時間しかない人なら、まず何をするか」と尋ね、続けて「このうち今日から始められるのはどれか」と尋ねる。最良の答えは一番立派に聞こえるものではなく、実際にやるものである。</p>
+<div class="box rule"><p><strong>ルール</strong>実行する計画は、実行しない完璧な計画に勝る。</p></div>
+<h2 id="sec18"><span class="gtag wide">セクション 18</span>最初の 7 日間</h2>
+<table class="cards">
+<thead><tr><th>日</th><th>やること</th></tr></thead>
+<tbody>
+<tr><td data-label="日">1 日目</td><td data-label="やること">最悪の場合を数字で書き出す。 100 万ドルへの道を選ぶ。</td></tr>
+<tr><td data-label="日">2 日目</td><td data-label="やること">Grok のプロンプトを実行する。提案一つと値段一つを決める。</td></tr>
+<tr><td data-label="日">3 日目</td><td data-label="やること">AI ツールで成果のデモを作る。</td></tr>
+<tr><td data-label="日">4 日目</td><td data-label="やること">それを必要とする事業者を 50 件リストアップする。</td></tr>
+<tr><td data-label="日">5 日目</td><td data-label="やること">うち 25 件に、デモと明確な値段を添えて連絡する。</td></tr>
+<tr><td data-label="日">6 日目</td><td data-label="やること">返事を追いかける。残りの 25 件にも連絡し、有料の試験導入を持ちかける。</td></tr>
+<tr><td data-label="日">7 日目</td><td data-label="やること">最初の依頼主に納品する。紹介を頼む。</td></tr>
+</tbody>
+</table>
+<p>7 日間で 100 万ドルは稼げない。分かるのは自分の提案が通用するかどうかであり、どの 100 万ドルもそこから始まる。</p>
+<p>8 日目には何が起きたかを振り返る。誰が返信し、誰が支払ったか。何を断られたか。一つだけ変えて、もう一度 7 日間を回す。マスクのロケットは 3 回失敗した後に軌道へ届いた。あなたの最初の週もうまくいかないかもしれない。多くの人が自分の売り物を見つけるのは、 2 周目か 3 周目である。</p>
+<div class="box rule"><p><strong>ルール</strong>誰かが支払うまで 7 日間を繰り返す。次の一人を見つけるために、また繰り返す。</p></div>
+<h2 id="sec19"><span class="gtag wide">セクション 19</span>最後に</h2>
+<p>マスクの最初の 100 万ドルは、一つの大きなアイデアから生まれたのではない。 500 ドルのゲーム、 1 日 1 ドルの実験、 5 ドルのパーティー、そしてコンピューター 1 台で回した会社から生まれた。どの一歩も小さく、どれも何かを証明した。</p>
+<p>あなたには彼より良い道具がある。ノート PC 1 台と AI の購読がいくつかあれば、小さなチームの仕事ができる。変わらないのは難しい部分だ。顧客を選び、支払いを頼み、明日もまた同じことをする。</p>
+<p>だから彼のように小さく始めよう。恐怖は数字で消す。 100 万ドルは値段と人数に分ける。早く代金をもらい、顧客が使うものを追い、利益を再投資して素早く動く。そしてはしごを一段ずつ登る。計算は 1995 年から変わっていない。変わったのは道具である。</p>
+<div class="box rule"><p><strong>ルール</strong>100 万ドルとは値段と人数の掛け算だ。今日値段を決めて、人を探しに行こう。</p></div>
+<p class="endnote">出典： StarTalk Radio （ 2015 年）； Ashlee Vance, <em>Elon Musk</em> （ 2015 年）； Walter Isaacson, <em>Elon Musk</em> （ 2023 年）； USC （南カリフォルニア大学）卒業式（ 2014 年）； マスクの X への投稿（ 2019 年、 2021 年）； Tesla Model 3 の発表（ 2016 年）； 60 Minutes （ 2014 年）； X.com と PayPal の社史。　例として挙げた数字は説明のためのもので、成果を約束するものではない。</p>
+</main>
+<script>
+(function () {
+  var doc = document, root = doc.documentElement;
+  var toc = doc.querySelector('nav.toc');
+
+  /* ---------- 目次の現在位置追従(固定した目次の中でのスクロールのみ。強調はしない。折りたたまない) ---------- */
+  var links = {};
+  if (toc) {
+    toc.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  }
+  var current = null;
+  function setActive(id) {
+    if (current === id || !links[id]) return;
+    current = id;
+    var a = links[id];
+    if (getComputedStyle(toc).position === 'fixed') {
+      var r = a.getBoundingClientRect(), t = toc.getBoundingClientRect();
+      if (r.top < t.top + 60 || r.bottom > t.bottom - 20) a.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  if (toc && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    doc.querySelectorAll('main h2[id], main h3[id], main h4[id]').forEach(function (h) { if (links[h.id]) io.observe(h); });
+  }
+
+  /* ---------- 進捗バー・先頭へ戻る ---------- */
+  var bar = doc.createElement('div');
+  bar.id = 'progress';
+  bar.innerHTML = '<i></i>';
+  doc.body.appendChild(bar);
+
+  var topBtn = doc.createElement('button');
+  topBtn.id = 'top-btn'; topBtn.className = 'fab'; topBtn.type = 'button';
+  topBtn.textContent = '↑'; topBtn.setAttribute('aria-label', 'ページの先頭へ戻る');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+  doc.body.appendChild(topBtn);
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      var h = root.scrollHeight - window.innerHeight;
+      bar.firstChild.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      topBtn.classList.toggle('show', window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+(function () {
+  /* パンくずリスト : 読んでいる章・節・項を追う。先頭の固定の項目(ホーム・文書の題)の後ろに足す */
+  var doc = document;
+  var crumb = doc.querySelector('nav.crumb');
+  if (!crumb) return;
+  var list = crumb.querySelector('ol');
+  var fixedCount = list.children.length;
+  var heads = doc.querySelectorAll('main h2, main h3, main h4');
+  var shown = [], ticking = false;
+
+  function label(h) {
+    var copy = h.cloneNode(true);
+    copy.querySelectorAll('sup').forEach(function (s) { s.remove(); });
+    var tag = copy.querySelector('.gtag, .ntag'), num = '';
+    if (tag) { num = tag.textContent + ' '; tag.remove(); }
+    return num + copy.textContent.trim();
+  }
+  /* 見出し・参考文献の項目・脚注の参照と、それぞれの位置で帯に出る見出しの並び */
+  var targets = doc.querySelectorAll('main h2, main h3, main h4, main .refs li, main sup[id]');
+  var margins = [], paths = [], width = 0;
+
+  function render(path) {
+    while (list.children.length > fixedCount) list.removeChild(list.lastChild);
+    path.forEach(function (h) {
+      var li = doc.createElement('li'), el = doc.createElement(h.id ? 'a' : 'span');
+      if (h.id) el.href = '#' + h.id;
+      el.textContent = label(h);
+      li.appendChild(el);
+      list.appendChild(li);
+    });
+  }
+  /* 帯の高さは読んでいる位置で変わるので、移動先ごとに測り、帯に隠れない余白にする。幅が変わったら測り直す */
+  function fit() {
+    if (!crumb.clientWidth || crumb.clientWidth === width) return;
+    width = crumb.clientWidth;
+    var stack = [], path = [], margin = 0;
+    for (var i = 0; i < targets.length; i++) {
+      var t = targets[i], isHead = /^H[234]$/.test(t.tagName);
+      if (isHead) {
+        var depth = Number(t.tagName.charAt(1)) - 2;
+        stack.length = depth;
+        stack[depth] = t;
+        path = stack.filter(Boolean);
+      }
+      if (isHead || !margin) {
+        render(path);
+        margin = Math.ceil(list.getBoundingClientRect().height) + 16;
+      }
+      paths[i] = isHead ? path : null;
+      margins[i] = margin;
+      t.style.scrollMarginTop = margin + 'px';
+    }
+    shown = null;
+  }
+  function update() {
+    ticking = false;
+    fit();
+    var next = [];
+    for (var i = 0; i < heads.length; i++) {
+      var k = headIndex[i];
+      if (heads[i].getBoundingClientRect().top > margins[k] + 8) break;
+      next = paths[k];
+    }
+    if (shown && next.length === shown.length && next.every(function (h, i) { return h === shown[i]; })) return;
+    shown = next;
+    render(next);
+  }
+  var headIndex = Array.prototype.map.call(heads, function (h) { return Array.prototype.indexOf.call(targets, h); });
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  /* #id を指定して開いた場合は、余白を設定してから移動し直す(再読み込みや「戻る」では、元の位置を保つ) */
+  fit();
+  var nav = window.performance && performance.getEntriesByType('navigation')[0];
+  if (location.hash && (!nav || nav.type === 'navigate')) {
+    var target = doc.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+  }
+  onScroll();
+})();
+</script>
+</body>
+</html>
